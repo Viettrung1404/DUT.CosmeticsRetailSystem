@@ -32,14 +32,18 @@ export default function AppHeader({
   style,
 }: AppHeaderProps) {
   return (
-    <View style={[styles.headerContainer, style]}>
+    <View style={[styles.headerContainer, centerComponent ? styles.headerWithCenter : null, style]}>
       {/* Khối bên trái: Logo + Tiêu đề thương hiệu đồng bộ */}
       <TouchableOpacity
         style={styles.brandContainer}
         onPress={onLogoPress}
         activeOpacity={onLogoPress ? 0.75 : 1}
       >
-        <Image source={GLOWUP_LOGO} style={styles.logoImage} resizeMode="cover" />
+        <Image
+          source={GLOWUP_LOGO}
+          style={[styles.logoImage, centerComponent ? styles.logoImageCompact : null]}
+          resizeMode="cover"
+        />
         <View style={styles.titleColumn}>
           <View style={styles.titleRow}>
             <Text style={styles.brandTitle} numberOfLines={1}>
@@ -88,6 +92,9 @@ const styles = StyleSheet.create({
     zIndex: 20,
     ...SHADOWS.soft,
   },
+  headerWithCenter: {
+    paddingHorizontal: 12,
+  },
   brandContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -100,6 +107,9 @@ const styles = StyleSheet.create({
     marginRight: 10,
     borderWidth: 1,
     borderColor: '#F3E8EB',
+  },
+  logoImageCompact: {
+    marginRight: 8,
   },
   titleColumn: {
     justifyContent: 'center',
@@ -138,7 +148,9 @@ const styles = StyleSheet.create({
   },
   centerSection: {
     flex: 1,
-    marginHorizontal: 10,
+    minWidth: 0,
+    marginLeft: 10,
+    marginRight: 8,
     justifyContent: 'center',
   },
   rightSection: {

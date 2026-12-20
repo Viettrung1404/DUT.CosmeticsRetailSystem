@@ -831,7 +831,7 @@ export default function HomeScreen({ navigation }: any) {
       {/* ── 1. Header đồng bộ chuẩn GlowUp (Logo + Search Bar + Cửa hàng) ── */}
       <AppHeader
         title="GlowUp"
-        subtitle="MỸ PHẨM CHÍNH HÃNG"
+        subtitle=""
         onLogoPress={() => loadHomeData()}
         centerComponent={
           <TouchableOpacity
@@ -839,7 +839,7 @@ export default function HomeScreen({ navigation }: any) {
             onPress={() => navigation.navigate('Search')}
             activeOpacity={0.85}
           >
-            <Ionicons name="search-outline" size={15} color={COLORS.textMuted} />
+            <Ionicons name="search-outline" size={16} color={COLORS.textMuted} />
             <Text style={styles.searchPlaceholder} numberOfLines={1}>
               Tìm mỹ phẩm...
             </Text>
@@ -954,19 +954,19 @@ const styles = StyleSheet.create({
   logoBtn: { marginRight: 6 },
   logoText: { fontSize: 17, fontWeight: '900', color: COLORS.primary, letterSpacing: -0.5 },
   searchBar: {
-    flex: 1,
+    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#F8F5F5',
-    borderRadius: 20,
+    borderRadius: 18,
     paddingHorizontal: 12,
     height: 36,
     borderWidth: 1,
     borderColor: '#ECE5E5',
   },
   searchPlaceholder: {
-    marginLeft: 6,
-    fontSize: 12,
+    marginLeft: 7,
+    fontSize: 13,
     color: COLORS.textMuted,
     flex: 1,
   },
