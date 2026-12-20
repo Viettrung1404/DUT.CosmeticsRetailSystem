@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "ai-service/app/llm_gateway.py": "c7ceffc406d08d1d414f79f4883652427fc0f939846ef731d06b452df12e461f",
+    "ai-service/app/models.py": "ba6c1f5584e23df47cf9984fd30dac5b9622fcfba0fc4689047a3cd0df633b7c",
+    "ai-service/research/phase3c.py": "fd2508b878700d23d206bb5d32b2615b831d521cf14098e4c269ae22f97aab30",
+    "ai-service/research/llm_baselines.py": "72e6d56bcdbd0bd7802d31762c6771a3b08e43d86cb55fdae53a4ed9df226a77",
+    "ai-service/app/execution_contract.py": "3708c91d89452a86b3280474446c1ca6c3341ca49870a966986483dfbb55a7dd",
+    "ai-service/research/oracle.py": "6fb40faea2dacdfa8f086ceb055ce0fbd5d0543c6b963ede5b7ccff60becd940",
+    "ai-service/research/gate_b_probes.py": "09cebd35e73f1c1b2a168622689fd10b92dc14c359eef7338177e865e44dae9a",
+    "backend/prisma/migrations/20261130120000_add_product_video_url/migration.sql": "990139440e0ca6f742d13d350bc61e244f845a7f48eac2b6419a9eb7c8889f79"
+  },
+  "priorArtifacts": {
+    "real-groq-pilot.json": "439109ec039f87c17a05f64db8921f8363177106f532067e0f2c22c75b75927d",
+    "real-groq-diagnostic.json": "165eaf1c135eeefe246371f8824fd7f16fd6a33488c87158dbc563fa915c43c2",
+    "real-groq-pilot-identified-client.json": "b0e1f67436c1c7557ac16dd212c98d14cbeb85ef7c3f88cb0325d317e207f776",
+    "live-contract.json": "b1067f7fcc471368fccdd620a131c79b43cf0b0b3ae14b506ce6617d598c66ea"
+  },
+  "finalAuditSourceSha256": "a411e54e385dfb6bf3a924744e0f6c2a45c453b3479b941e1dba497b38376be6"
+}

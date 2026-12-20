@@ -1,0 +1,147 @@
+{
+  "authorization": "Owner standing authorization, 2026-11-30, Gate B synthetic development only",
+  "block": "strict-slots-resolved",
+  "model": "openai/gpt-oss-20b",
+  "revision": "slot-wire-v3-low-grounded-collections",
+  "rows": [
+    {
+      "probe": "strict",
+      "request_hash": "85468cd685178b68bed08af026fc9dd9ae1efef66485d3b6f1efd603afb0297b",
+      "wire_hash": "b2ed178ac4d60fc5f09d1beda9dbbc6a94683ff6d902fcf075051e50399f6d03",
+      "prompt_hash": "2a40cf0d6656e2aaf0c5e2fb5380178c4f41b8ada1cd5af3bd8e308b176f97e4",
+      "schema_hash": "f212f64e24f2e0b03d90da1571c4bc1146fcc61d131560fade28cbec67ac0f90",
+      "config_hash": "049bedd354bb4d818a958e6be71f7947a41a010de0984b006c20ffa9203ccb9d",
+      "request_mode": "json_schema",
+      "strict_schema": true,
+      "reasoning_effort": "low",
+      "include_reasoning": null,
+      "reserved_tokens": 5380,
+      "expected": {
+        "intent": "basket",
+        "target": null,
+        "store": "A",
+        "hard": {
+          "roles": {
+            "rửa": 1,
+            "dưỡng": 1
+          },
+          "units": null,
+          "required": [],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": {
+          "op": "LT",
+          "amount": 360000,
+          "currency": "VND",
+          "tolerance": null
+        },
+        "wire_minimize_price": null
+      }
+    },
+    {
+      "probe": "inclusive",
+      "request_hash": "a8890391e789103b9d41f7b830d14cad8abc7bd38cd3842d825d3e72f39678f9",
+      "wire_hash": "7f5331539a56a1cd087fac7c3a2a6ced9db849c9eb7a3994408880c7e6bcc295",
+      "prompt_hash": "f5dabd89720fbb23702ec30480e3203615918879a646550937ecc09f5226eb7e",
+      "schema_hash": "f212f64e24f2e0b03d90da1571c4bc1146fcc61d131560fade28cbec67ac0f90",
+      "config_hash": "049bedd354bb4d818a958e6be71f7947a41a010de0984b006c20ffa9203ccb9d",
+      "request_mode": "json_schema",
+      "strict_schema": true,
+      "reasoning_effort": "low",
+      "include_reasoning": null,
+      "reserved_tokens": 5394,
+      "expected": {
+        "intent": "basket",
+        "target": null,
+        "store": "A",
+        "hard": {
+          "roles": {
+            "rửa": 2
+          },
+          "units": 2,
+          "required": [
+            "R2"
+          ],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": {
+          "op": "LE",
+          "amount": 300000,
+          "currency": "VND",
+          "tolerance": null
+        },
+        "wire_minimize_price": null
+      }
+    },
+    {
+      "probe": "lookup",
+      "request_hash": "029b300e878265bc3906597f85aad121ff5d80cb0cd04689387761357690da1b",
+      "wire_hash": "5a907117dd4ac9a2706d541e7c7d0592c83574bb0962e5f8d239be643e72fd7b",
+      "prompt_hash": "e05dad5d67fa0bed4d80b4923c65f92674abef0673ef9d3997cf485653803895",
+      "schema_hash": "53dbf4b77139aada298dae012b0a576d51877e6587a22bfbda874cc4aaa08ab5",
+      "config_hash": "50589211b62e8567d848fe3feb4766aed34b414b40868da684b12fa7c427b633",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 3781,
+      "expected": {
+        "intent": "tracking"
+      }
+    },
+    {
+      "probe": "tool",
+      "request_hash": "c14503f341ad3c189c830095cb1803249e200cf9ae669effd2ad7084c1461913",
+      "wire_hash": "b0a8ef1cd8115765917c5aba2d2b4c3befd301bbfb59871692a36ed57c98f4bd",
+      "prompt_hash": "6331ae6b8a3ebc48da866eaa0efa800d3ed7c3af741572b49b0bde6ccc03d082",
+      "schema_hash": "631f878722109ead9fce6660ca04dea3b18e8c7e3ab17f27d6c812dcb06312b1",
+      "config_hash": "3547459949484c132b0003ccfe3e2dfc2d542ff9a3ca8a266079c595d2c5c2cc",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 2014,
+      "expected": {
+        "tool": "stock",
+        "target": "R2"
+      }
+    },
+    {
+      "probe": "quote",
+      "request_hash": "07cef4219f04569f9810a82a4fc1e33740bd4bd642cc0e7157322e4daa8fac2a",
+      "wire_hash": "50a88e6a587c8151f6fea14532b8246364fe7e95e3400f82758d0d98e3096ebd",
+      "prompt_hash": "0f0c534612fb4d1cc79979486f54e378f105a5c9f4d513e60d2112a04d983448",
+      "schema_hash": "631f878722109ead9fce6660ca04dea3b18e8c7e3ab17f27d6c812dcb06312b1",
+      "config_hash": "3547459949484c132b0003ccfe3e2dfc2d542ff9a3ca8a266079c595d2c5c2cc",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 2009,
+      "expected": {
+        "tool": "preview",
+        "basket_key": "D2+R1"
+      }
+    }
+  ],
+  "attempts": 5,
+  "reserve": 18578,
+  "limits": {
+    "output_cap": 512,
+    "rpm": 30,
+    "tpm": 8000,
+    "retries": 0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "milestone": "M03",
+  "reference_mode": "deterministic_reference_fixture",
+  "strict_success": 12,
+  "cells": 12,
+  "executed_cells": 12,
+  "resumed_cells": 12,
+  "identical_resumed_rows": true,
+  "pytest_suites": {
+    "tests.test_multi_business_pilot": 26,
+    "tests.test_multi_business_foundation": 20,
+    "tests.test_multi_business_claim": 13
+  },
+  "pytest_passed": 59,
+  "live_model_calls": 0,
+  "live_backend_calls": 0,
+  "paid_cost": 0,
+  "human_ballots_received": 0,
+  "review_origin": "independent agent code review, no human annotation",
+  "locked_history": {
+    "files": 34,
+    "sha256": "3e062e0b374c5265771481c82332cbfc5a07c57b22fbb262a54358e464ef61fd"
+  }
+}

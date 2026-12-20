@@ -1,0 +1,79 @@
+{
+  "4a_fit_overlap": [
+    "family-10",
+    "family-14",
+    "family-16",
+    "family-17",
+    "family-18",
+    "family-19",
+    "family-20",
+    "family-5",
+    "family-9",
+    "family-budget-boundary"
+  ],
+  "4a_validation_overlap": [
+    "family-11",
+    "family-21",
+    "family-6",
+    "family-7",
+    "family-8"
+  ],
+  "4b_manifest_sha256": "31aa9223c552fa19d2716ca36924114af4fcbff002b5244a5616d01ded1008fa",
+  "4b_regression_matches": 400,
+  "ablation_contrast": "E-static vs E-adaptive",
+  "artifacts_sha256": {
+    "contrasts.json": "9eb333dc1bccb82d8c4ad97f3225a3e5ef6dc7d381a2e15e2b1aec99fe6a8b4c",
+    "runs.jsonl.gz": "fc906004d1498ad892794e7f3b3175352489083aedd32687aec8640ba46a9277",
+    "scorecard.json": "bfe7cf839fa551aba28ad2869d5cb8683c3300b9cc0792f50403bfcd4d55872f"
+  },
+  "block_hash": "ad55c9833deb6684b009b0b14aa1ca0ea20ca4c008ff76f8eb9fc65eb54c6d91",
+  "comparator": "H",
+  "cost_model": "3d-adapter-fanout-v2",
+  "dataset_sha256": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660",
+  "diagnostic_cap": 100,
+  "e_pair_materialized_s0": 63,
+  "e_pair_s0_checks": 100,
+  "estimator": "M1",
+  "estimator_version": "4a-probability-v1",
+  "experiment": "4c-frozen-vs-current-v1",
+  "families": 24,
+  "feature_schema_sha256": "ef4757f59d1c05fc9caa56ee3d343a78f0bb74e8cb192f01c492d300d9f63f79",
+  "feature_version": "4a-features-v1",
+  "fit_configuration_sha256": "a01a99e6b5fce8a0089bdc1a8a24f5536f37945e498324cf5e4f88eeaf851318",
+  "late_fallback": "zero, fixed adapter cost, key",
+  "main_caps": [
+    7,
+    10,
+    14
+  ],
+  "metric_version": "4a-v1",
+  "model_sha256": "bc896964e27ffb9172dfec9a5f380df0d62a0663c526309c5b89cef9a0357187",
+  "oracle_version": "4a-v1",
+  "paired_analysis": {
+    "method": "development descriptive percentile bootstrap",
+    "reps": 2000,
+    "seed": 31,
+    "unit": "family mean of paired task differences within cap"
+  },
+  "policy_arms": [
+    "A",
+    "F",
+    "H",
+    "E-static",
+    "E-adaptive"
+  ],
+  "policy_version": "4b-task-frozen-v1",
+  "policy_versions": {
+    "E-adaptive": "4c-observation-rerank-v1",
+    "E-static": "4b-task-frozen-v1"
+  },
+  "primary_contrast": "H vs E-adaptive",
+  "runs": 500,
+  "score_cache": "none",
+  "score_freeze": "post-B0-initialization T0, whole task",
+  "slots_and_pool": "gold slots, declared C",
+  "source_sha256": "9a1db3b499a96dd3f802a838cd7a3b889c7205d233f2becdeb5023586065da62",
+  "split": "development",
+  "tasks": 25,
+  "update_trigger": "before optional selection over latest admissible frontier"
+}

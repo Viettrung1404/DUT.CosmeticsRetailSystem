@@ -1,0 +1,11 @@
+{
+  "version": "m12-engineering-v3",
+  "files": {
+    "research/multi_business/m12/cases.py": "defba1926138dc3f8bacedce2d592e2c400d4ed6b2e80ac8835ee4a8e70ad31b",
+    "research/multi_business/m12/catalog.py": "86bd01e6c790a53489731fb592f00a0df1c9d61762c667feca7d5ee03f90e875",
+    "research/multi_business/m12/chat.py": "6ebce064680125a7beeaccf821730b0c7a099fb2283719b1901b68ab40ba3629",
+    "research/multi_business/m12/intent.py": "b6f20884c371f8c904b041a47a2cfad2c1b19320e3bece83236eaa3ec3a465f9",
+    "research/multi_business/m12/run.py": "d547f0693115dcd5769db27e03919b0efd10addc01a4fa1fc27c58c30ad8cef6",
+    "research/multi_business/m12/transport.py": "7e49a6969db2c3a9b97fef558a152a621f8b47786998268876bbb5c7e745a80b"
+  }
+}

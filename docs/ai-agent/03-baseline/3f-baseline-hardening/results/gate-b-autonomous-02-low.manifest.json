@@ -1,0 +1,97 @@
+{
+  "authorization": "Owner standing authorization, 2026-11-30, Gate B synthetic development only",
+  "block": "slot-diagnostic-low",
+  "model": "openai/gpt-oss-20b",
+  "revision": "slot-wire-v3-low",
+  "rows": [
+    {
+      "probe": "strict",
+      "request_hash": "509790021399d52ae3360e76d688d2be98db15dea45741166899f80de6502608",
+      "wire_hash": "b50cd76e8d97e19774a781eb638033a9c7d9b3519ef0a7580d6cd9454d85c774",
+      "prompt_hash": "22739411c844fae4d90de2d3b803c8e6d6bb78f378ac9f86e256f7cc3354fdd6",
+      "schema_hash": "20d5cf5c9696a2990dc525ebb36ac4a76e0b2a5fe58402fa9bb5feba3af38695",
+      "config_hash": "6703df5e2bbe9fa7f8be43cd78da76a9d9bac79cf6c4d6a50993fb8b26a025fc",
+      "request_mode": "json_schema",
+      "strict_schema": true,
+      "reasoning_effort": "low",
+      "include_reasoning": null,
+      "reserved_tokens": 4717,
+      "expected": {
+        "intent": "basket",
+        "target": null,
+        "store": "A",
+        "hard": {
+          "roles": {
+            "rửa": 1,
+            "dưỡng": 1
+          },
+          "units": null,
+          "required": [],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": {
+          "op": "LT",
+          "amount": 360000,
+          "currency": "VND",
+          "tolerance": null
+        },
+        "wire_minimize_price": null
+      }
+    },
+    {
+      "probe": "inclusive",
+      "request_hash": "1c40a4c650005906a041be2e45a0df1e81c54cbdcfb0587997e88b15f6e30df3",
+      "wire_hash": "847c54bfed49d95b47c75476e209e3b235e246ec41bb69a4a0aa9be1af104d5e",
+      "prompt_hash": "a836682f088eed969f661294d76b6e2584f885b424121a1799bbc8dd7c2f6578",
+      "schema_hash": "20d5cf5c9696a2990dc525ebb36ac4a76e0b2a5fe58402fa9bb5feba3af38695",
+      "config_hash": "6703df5e2bbe9fa7f8be43cd78da76a9d9bac79cf6c4d6a50993fb8b26a025fc",
+      "request_mode": "json_schema",
+      "strict_schema": true,
+      "reasoning_effort": "low",
+      "include_reasoning": null,
+      "reserved_tokens": 4731,
+      "expected": {
+        "intent": "basket",
+        "target": null,
+        "store": "A",
+        "hard": {
+          "roles": {
+            "rửa": 2
+          },
+          "units": 2,
+          "required": [
+            "R2"
+          ],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": {
+          "op": "LE",
+          "amount": 300000,
+          "currency": "VND",
+          "tolerance": null
+        },
+        "wire_minimize_price": null
+      }
+    }
+  ],
+  "attempts": 2,
+  "reserve": 9448,
+  "limits": {
+    "output_cap": 512,
+    "rpm": 30,
+    "tpm": 8000,
+    "retries": 0
+  }
+}

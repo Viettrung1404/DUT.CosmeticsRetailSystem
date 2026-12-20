@@ -1,0 +1,343 @@
+{
+  "status": "pass_development",
+  "recorded_utc": "2026-12-02T06:43:28.124Z",
+  "previous_checkpoint": "gate-b-autonomous-role-store-status.json",
+  "revision": "slot-wire-v3-low-catalog-sku-router-actions",
+  "held_out_loaded": false,
+  "billing_changed": false,
+  "capability": {
+    "passed": 5,
+    "total": 5,
+    "mode": "matched_live_wire_evidence",
+    "qualification": {
+      "inclusive": {
+        "wire_hash": "5b179243ba6db2f288544be068b0dda2a92165cb55463ecdd3e236cacfbe391f",
+        "expected": {
+          "intent": "basket",
+          "target": null,
+          "store": "A",
+          "hard": {
+            "roles": {
+              "rửa": 2
+            },
+            "units": 2,
+            "required": [
+              "R2"
+            ],
+            "avoid": null,
+            "coupon": null
+          },
+          "soft": {
+            "brand": null,
+            "prefer_sku": null,
+            "minimize_price": false
+          },
+          "budget": {
+            "op": "LE",
+            "amount": 300000,
+            "currency": "VND",
+            "tolerance": null
+          },
+          "wire_minimize_price": null
+        },
+        "source": "gate-b-autonomous-05-catalog.json",
+        "sha256": "6da68246953412bad60cd0c62f07b3a564231f840cf932231946cb04827f1ece"
+      },
+      "strict": {
+        "wire_hash": "e090ddce8446b1384c68cbaa43d656963ca58fe0048b5888eec5d8f393cd2d52",
+        "expected": {
+          "intent": "basket",
+          "target": null,
+          "store": "A",
+          "hard": {
+            "roles": {
+              "rửa": 1,
+              "dưỡng": 1
+            },
+            "units": null,
+            "required": [],
+            "avoid": null,
+            "coupon": null
+          },
+          "soft": {
+            "brand": null,
+            "prefer_sku": null,
+            "minimize_price": false
+          },
+          "budget": {
+            "op": "LT",
+            "amount": 360000,
+            "currency": "VND",
+            "tolerance": null
+          },
+          "wire_minimize_price": null
+        },
+        "source": "gate-b-autonomous-08-role-store.json",
+        "sha256": "b04547ce8ae121a7c1a64a486fa8215812403ea1dc0a0990a20c89d9c3b4ff6b"
+      },
+      "lookup": {
+        "wire_hash": "5a907117dd4ac9a2706d541e7c7d0592c83574bb0962e5f8d239be643e72fd7b",
+        "expected": {
+          "intent": "tracking"
+        },
+        "source": "gate-b-autonomous-06-action-hint.json",
+        "sha256": "04ad385d1086fc5c742b42ec5cc66a7a33876018fb87e4d8c8deb81bcf1706cc"
+      },
+      "tool": {
+        "wire_hash": "b0a8ef1cd8115765917c5aba2d2b4c3befd301bbfb59871692a36ed57c98f4bd",
+        "expected": {
+          "tool": "stock",
+          "target": "R2"
+        },
+        "source": "gate-b-autonomous-06-action-hint.json",
+        "sha256": "04ad385d1086fc5c742b42ec5cc66a7a33876018fb87e4d8c8deb81bcf1706cc"
+      },
+      "quote": {
+        "wire_hash": "50a88e6a587c8151f6fea14532b8246364fe7e95e3400f82758d0d98e3096ebd",
+        "expected": {
+          "tool": "preview",
+          "basket_key": "D2+R1"
+        },
+        "source": "gate-b-autonomous-06-action-hint.json",
+        "sha256": "04ad385d1086fc5c742b42ec5cc66a7a33876018fb87e4d8c8deb81bcf1706cc"
+      }
+    },
+    "latest_le_attempt": "gate-b-autonomous-09-named-sku.json",
+    "latest_le_attempt_passed": false
+  },
+  "development": {
+    "cells": 100,
+    "main_attempts": 87,
+    "main_artifact": "gate-b-autonomous-development-sku-router.json",
+    "main_sha256": "29835082026b5abdd372d9d0f3887f6dc36a29aafafee8b6d5fbbe542fa48a34",
+    "continuation_artifact": "gate-b-autonomous-development-sku-router-continuation.json",
+    "continuation_sha256": "36497286b481e82e53f4b9cab3fa9b8a0f4b6863d770cf9396cc1353c942951a",
+    "continuation_attempts": 1,
+    "continuation_clock": "excludes_local_schedule_waits",
+    "continued_cells": [
+      "B2/5/U04",
+      "B2/5/U04-LT"
+    ],
+    "known_usage_tokens": 147530
+  },
+  "b2": {
+    "live_adaptive": "pass_in_cap5_continuation",
+    "verified_cell": "B2/5/U04",
+    "observation_digest": "fe7a40905220272a010ea1c24a56e1dc0ab27c3f847a20caaf5e2ba0f25dffed",
+    "summary": {
+      "2": {
+        "score_rows": 24,
+        "cells_with_accepted_preview": [
+          "B2/2/U17"
+        ],
+        "cells_with_final_after_successful_observation": [],
+        "cells_with_final_after_accepted_preview": [],
+        "turn_counts": {
+          "0": 5,
+          "1": 16,
+          "2": 3
+        }
+      },
+      "5": {
+        "score_rows": 24,
+        "cells_with_accepted_preview": [
+          "B2/5/U04",
+          "B2/5/U17"
+        ],
+        "cells_with_final_after_successful_observation": [
+          "B2/5/U04",
+          "B2/5/U04-LT"
+        ],
+        "cells_with_final_after_accepted_preview": [
+          "B2/5/U04"
+        ],
+        "turn_counts": {
+          "0": 5,
+          "1": 16,
+          "2": 2,
+          "4": 1
+        }
+      }
+    },
+    "proof": {
+      "turns": [
+        {
+          "observations": 0,
+          "http_status": 200,
+          "wire_hash": "29e3605a19805cae30ddf93c7f9100d613d0b2ba61d70b58145dbefc6c97f532",
+          "preview_200": 0,
+          "reads_200": 0,
+          "final": false,
+          "basket_key": null,
+          "actions": [
+            {
+              "tool": "detail",
+              "target": "D1+R1",
+              "basket_key": "D1+R1",
+              "coupon": null
+            },
+            {
+              "tool": "detail",
+              "target": "D1+R2",
+              "basket_key": "D1+R2",
+              "coupon": null
+            },
+            {
+              "tool": "detail",
+              "target": "D2+R1",
+              "basket_key": "D2+R1",
+              "coupon": null
+            },
+            {
+              "tool": "detail",
+              "target": "D2+R2",
+              "basket_key": "D2+R2",
+              "coupon": null
+            }
+          ]
+        },
+        {
+          "observations": 4,
+          "http_status": 200,
+          "wire_hash": "34159c4a5d83d3d6dda22413b7575d1f9a7d780c18bc1e0ab1463d7f1b0fdc48",
+          "preview_200": 0,
+          "reads_200": 0,
+          "final": false,
+          "basket_key": null,
+          "actions": [
+            {
+              "tool": "detail",
+              "target": "D1+R1",
+              "basket_key": "",
+              "coupon": null
+            },
+            {
+              "tool": "detail",
+              "target": "D1+R2",
+              "basket_key": "",
+              "coupon": null
+            },
+            {
+              "tool": "detail",
+              "target": "D2+R1",
+              "basket_key": "",
+              "coupon": null
+            },
+            {
+              "tool": "detail",
+              "target": "D2+R2",
+              "basket_key": "",
+              "coupon": null
+            }
+          ]
+        },
+        {
+          "observations": 8,
+          "http_status": 200,
+          "wire_hash": "a5a699fb03d17044689b7664436d34e4d92efdbb1eb93e7d860a26b898b256ad",
+          "preview_200": 0,
+          "reads_200": 0,
+          "final": false,
+          "basket_key": null,
+          "actions": [
+            {
+              "tool": "preview",
+              "target": "",
+              "basket_key": "D1+R1",
+              "coupon": null
+            },
+            {
+              "tool": "preview",
+              "target": "",
+              "basket_key": "D1+R2",
+              "coupon": null
+            },
+            {
+              "tool": "preview",
+              "target": "",
+              "basket_key": "D2+R1",
+              "coupon": null
+            },
+            {
+              "tool": "preview",
+              "target": "",
+              "basket_key": "D2+R2",
+              "coupon": null
+            }
+          ]
+        },
+        {
+          "observations": 12,
+          "http_status": 200,
+          "wire_hash": "da701f1bd9ead1dfc23685694443f9c44b6b931aea056f84850cb3b91b20e3b9",
+          "preview_200": 4,
+          "reads_200": 4,
+          "final": true,
+          "basket_key": "D2+R1",
+          "actions": []
+        }
+      ],
+      "accepted": [
+        {
+          "tool": "preview",
+          "dispatch": "accepted",
+          "code": 200,
+          "goal_relevant": true
+        },
+        {
+          "tool": "preview",
+          "dispatch": "accepted",
+          "code": 200,
+          "goal_relevant": true
+        },
+        {
+          "tool": "preview",
+          "dispatch": "accepted",
+          "code": 200,
+          "goal_relevant": true
+        },
+        {
+          "tool": "preview",
+          "dispatch": "accepted",
+          "code": 200,
+          "goal_relevant": true
+        }
+      ],
+      "oracle_success": true
+    }
+  },
+  "backend": {
+    "nest_contract": "35/35",
+    "python_handoff": "21/21",
+    "phase3f_adapter": "21/21",
+    "source": "09_gate_b_closeout.md",
+    "reused": true
+  },
+  "regression": {
+    "pytest_passed": 269,
+    "scoped_ruff": "pass",
+    "historical_mock_rows": 200
+  },
+  "diagnostic": {
+    "attempts": 33,
+    "attempt_limit": 33,
+    "reserved_tokens": 142015,
+    "token_reserve_limit": 150000,
+    "provider_tokens_known": 36082
+  },
+  "task": {
+    "attempts": 177,
+    "reserved_tokens": 1105123,
+    "token_reserve_limit": 2000000,
+    "provider_tokens_known": 275743
+  },
+  "local_24h_accounted_tokens": 170456,
+  "last_observed_rate_limits": {
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-remaining-requests": "911",
+    "x-ratelimit-reset-requests": "2h8m9.599s",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-tokens": "5768",
+    "x-ratelimit-reset-tokens": "16.74s"
+  }
+}

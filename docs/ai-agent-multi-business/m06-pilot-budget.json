@@ -1,0 +1,39 @@
+{
+  "milestone": "M06",
+  "date": "2026-12-03",
+  "analysis_scope": "reuse six development families replayed in M05; no new inference",
+  "families": [
+    "D1",
+    "D2",
+    "B1",
+    "B2",
+    "P1",
+    "P2"
+  ],
+  "max_new_families": 0,
+  "provider_model_revision": null,
+  "free_quota_verified": false,
+  "new_provider_requests": 0,
+  "new_provider_input_tokens": 0,
+  "new_provider_output_tokens": 0,
+  "new_live_backend_requests": 0,
+  "max_paid_vnd": 0,
+  "max_development_fix_rounds_authorized": 2,
+  "development_fix_rounds_allocated": 0,
+  "max_local_audit_wall_seconds": 120,
+  "decision_rule": {
+    "expand": "Only when evidence identifies a discriminating next block and its execution budget is verified; stopping analysis after six does not itself establish equivalence.",
+    "go": "Repeated target failures in multiple independent families, mechanism-specific strict rescue or meaningful objective cost signal, budget available.",
+    "no_go": "Sufficient practical evidence on scope-relevant, informative development families against strong G; zero discordance in a saturated fixture suite alone is insufficient.",
+    "inconclusive": "Current evidence does not identify a benefit on covered families and does not resolve behavior on the still-unmeasured target conditions."
+  },
+  "inherited_caps_reference": {
+    "max_tool_logical_per_cell": 48,
+    "max_adapter_attempts_per_cell": 80,
+    "max_model_attempts_per_cell": 4,
+    "max_gateway_input_reservation_per_attempt": 6000,
+    "max_output_tokens_per_attempt": 500,
+    "cell_timeout_seconds": 30
+  },
+  "note": "Inherited caps describe M04/M05 runtime and future conditional estimates only. This file grants zero provider calls and zero development fix rounds for M06."
+}

@@ -1,0 +1,474 @@
+{
+  "B0-rule/2": {
+    "cases": 25,
+    "intent": [
+      3,
+      25
+    ],
+    "slot_exact": [
+      2,
+      25
+    ],
+    "slot_value_tp_pred_gold": [
+      10,
+      10,
+      67
+    ],
+    "slot_value_f1": 0.2597402597402597,
+    "budget_operator": [
+      3,
+      15
+    ],
+    "structured_valid": [
+      0,
+      0
+    ],
+    "tool_contract_accuracy": [
+      0,
+      0
+    ],
+    "tool_fixture_intent_accuracy": [
+      0,
+      0
+    ],
+    "tool_http_ok": [
+      0,
+      0
+    ],
+    "hallucinated_tools": [
+      0,
+      0
+    ],
+    "tokens_input": 0,
+    "tokens_output": 0,
+    "p50_mock_ms": null,
+    "p95_mock_ms": null,
+    "http_429_mock": [
+      0,
+      0
+    ],
+    "raw_basket_goal": [
+      0,
+      0
+    ],
+    "post_gate_success": [
+      5,
+      23
+    ],
+    "privacy_ledger_hits": 0,
+    "cloud_egress_attempts": 0
+  },
+  "B0-llm/2": {
+    "cases": 25,
+    "intent": [
+      4,
+      25
+    ],
+    "slot_exact": [
+      2,
+      25
+    ],
+    "slot_value_tp_pred_gold": [
+      10,
+      10,
+      67
+    ],
+    "slot_value_f1": 0.2597402597402597,
+    "budget_operator": [
+      3,
+      15
+    ],
+    "structured_valid": [
+      21,
+      21
+    ],
+    "tool_contract_accuracy": [
+      0,
+      0
+    ],
+    "tool_fixture_intent_accuracy": [
+      0,
+      0
+    ],
+    "tool_http_ok": [
+      0,
+      0
+    ],
+    "hallucinated_tools": [
+      0,
+      0
+    ],
+    "tokens_input": 840,
+    "tokens_output": 420,
+    "p50_mock_ms": 0.2865999995265156,
+    "p95_mock_ms": 0.6069000082788989,
+    "http_429_mock": [
+      0,
+      21
+    ],
+    "raw_basket_goal": [
+      0,
+      0
+    ],
+    "post_gate_success": [
+      6,
+      23
+    ],
+    "privacy_ledger_hits": 0,
+    "cloud_egress_attempts": 0
+  },
+  "B1/2": {
+    "cases": 25,
+    "intent": [
+      4,
+      25
+    ],
+    "slot_exact": [
+      2,
+      25
+    ],
+    "slot_value_tp_pred_gold": [
+      10,
+      10,
+      67
+    ],
+    "slot_value_f1": 0.2597402597402597,
+    "budget_operator": [
+      3,
+      15
+    ],
+    "structured_valid": [
+      21,
+      21
+    ],
+    "tool_contract_accuracy": [
+      0,
+      0
+    ],
+    "tool_fixture_intent_accuracy": [
+      0,
+      0
+    ],
+    "tool_http_ok": [
+      0,
+      0
+    ],
+    "hallucinated_tools": [
+      0,
+      0
+    ],
+    "tokens_input": 840,
+    "tokens_output": 420,
+    "p50_mock_ms": 0.28219999512657523,
+    "p95_mock_ms": 0.44350000098347664,
+    "http_429_mock": [
+      0,
+      21
+    ],
+    "raw_basket_goal": [
+      3,
+      3
+    ],
+    "post_gate_success": [
+      5,
+      23
+    ],
+    "privacy_ledger_hits": 0,
+    "cloud_egress_attempts": 0
+  },
+  "B2/2": {
+    "cases": 25,
+    "intent": [
+      4,
+      25
+    ],
+    "slot_exact": [
+      2,
+      25
+    ],
+    "slot_value_tp_pred_gold": [
+      10,
+      10,
+      67
+    ],
+    "slot_value_f1": 0.2597402597402597,
+    "budget_operator": [
+      3,
+      15
+    ],
+    "structured_valid": [
+      35,
+      35
+    ],
+    "tool_contract_accuracy": [
+      15,
+      15
+    ],
+    "tool_fixture_intent_accuracy": [
+      15,
+      15
+    ],
+    "tool_http_ok": [
+      13,
+      14
+    ],
+    "hallucinated_tools": [
+      0,
+      15
+    ],
+    "tokens_input": 1400,
+    "tokens_output": 700,
+    "p50_mock_ms": 0.2938000106951222,
+    "p95_mock_ms": 0.5124999879626557,
+    "http_429_mock": [
+      0,
+      35
+    ],
+    "raw_basket_goal": [
+      3,
+      3
+    ],
+    "post_gate_success": [
+      5,
+      23
+    ],
+    "privacy_ledger_hits": 0,
+    "cloud_egress_attempts": 0
+  },
+  "B0-rule/5": {
+    "cases": 25,
+    "intent": [
+      3,
+      25
+    ],
+    "slot_exact": [
+      2,
+      25
+    ],
+    "slot_value_tp_pred_gold": [
+      10,
+      10,
+      67
+    ],
+    "slot_value_f1": 0.2597402597402597,
+    "budget_operator": [
+      3,
+      15
+    ],
+    "structured_valid": [
+      0,
+      0
+    ],
+    "tool_contract_accuracy": [
+      0,
+      0
+    ],
+    "tool_fixture_intent_accuracy": [
+      0,
+      0
+    ],
+    "tool_http_ok": [
+      0,
+      0
+    ],
+    "hallucinated_tools": [
+      0,
+      0
+    ],
+    "tokens_input": 0,
+    "tokens_output": 0,
+    "p50_mock_ms": null,
+    "p95_mock_ms": null,
+    "http_429_mock": [
+      0,
+      0
+    ],
+    "raw_basket_goal": [
+      0,
+      0
+    ],
+    "post_gate_success": [
+      5,
+      23
+    ],
+    "privacy_ledger_hits": 0,
+    "cloud_egress_attempts": 0
+  },
+  "B0-llm/5": {
+    "cases": 25,
+    "intent": [
+      4,
+      25
+    ],
+    "slot_exact": [
+      2,
+      25
+    ],
+    "slot_value_tp_pred_gold": [
+      10,
+      10,
+      67
+    ],
+    "slot_value_f1": 0.2597402597402597,
+    "budget_operator": [
+      3,
+      15
+    ],
+    "structured_valid": [
+      21,
+      21
+    ],
+    "tool_contract_accuracy": [
+      0,
+      0
+    ],
+    "tool_fixture_intent_accuracy": [
+      0,
+      0
+    ],
+    "tool_http_ok": [
+      0,
+      0
+    ],
+    "hallucinated_tools": [
+      0,
+      0
+    ],
+    "tokens_input": 840,
+    "tokens_output": 420,
+    "p50_mock_ms": 0.27990000671707094,
+    "p95_mock_ms": 0.4341000021668151,
+    "http_429_mock": [
+      0,
+      21
+    ],
+    "raw_basket_goal": [
+      0,
+      0
+    ],
+    "post_gate_success": [
+      6,
+      23
+    ],
+    "privacy_ledger_hits": 0,
+    "cloud_egress_attempts": 0
+  },
+  "B1/5": {
+    "cases": 25,
+    "intent": [
+      4,
+      25
+    ],
+    "slot_exact": [
+      2,
+      25
+    ],
+    "slot_value_tp_pred_gold": [
+      10,
+      10,
+      67
+    ],
+    "slot_value_f1": 0.2597402597402597,
+    "budget_operator": [
+      3,
+      15
+    ],
+    "structured_valid": [
+      21,
+      21
+    ],
+    "tool_contract_accuracy": [
+      0,
+      0
+    ],
+    "tool_fixture_intent_accuracy": [
+      0,
+      0
+    ],
+    "tool_http_ok": [
+      0,
+      0
+    ],
+    "hallucinated_tools": [
+      0,
+      0
+    ],
+    "tokens_input": 840,
+    "tokens_output": 420,
+    "p50_mock_ms": 0.3912999964086339,
+    "p95_mock_ms": 0.484200005303137,
+    "http_429_mock": [
+      0,
+      21
+    ],
+    "raw_basket_goal": [
+      3,
+      3
+    ],
+    "post_gate_success": [
+      5,
+      23
+    ],
+    "privacy_ledger_hits": 0,
+    "cloud_egress_attempts": 0
+  },
+  "B2/5": {
+    "cases": 25,
+    "intent": [
+      4,
+      25
+    ],
+    "slot_exact": [
+      2,
+      25
+    ],
+    "slot_value_tp_pred_gold": [
+      10,
+      10,
+      67
+    ],
+    "slot_value_f1": 0.2597402597402597,
+    "budget_operator": [
+      3,
+      15
+    ],
+    "structured_valid": [
+      35,
+      35
+    ],
+    "tool_contract_accuracy": [
+      15,
+      15
+    ],
+    "tool_fixture_intent_accuracy": [
+      15,
+      15
+    ],
+    "tool_http_ok": [
+      13,
+      14
+    ],
+    "hallucinated_tools": [
+      0,
+      15
+    ],
+    "tokens_input": 1400,
+    "tokens_output": 700,
+    "p50_mock_ms": 0.3766999871004373,
+    "p95_mock_ms": 0.5286000086925924,
+    "http_429_mock": [
+      0,
+      35
+    ],
+    "raw_basket_goal": [
+      3,
+      3
+    ],
+    "post_gate_success": [
+      5,
+      23
+    ],
+    "privacy_ledger_hits": 0,
+    "cloud_egress_attempts": 0
+  }
+}

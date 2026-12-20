@@ -1,0 +1,342 @@
+[
+  {
+    "task": "U04",
+    "family": "family-budget-boundary",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_declared_C": [
+      "D2+R1",
+      "D2+R2"
+    ],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": true
+    }
+  },
+  {
+    "task": "U05",
+    "family": "family-5",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_declared_C": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "hit": {
+      "1": true,
+      "2": true,
+      "4": true
+    }
+  },
+  {
+    "task": "U06",
+    "family": "family-6",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_declared_C": [
+      "D2+R1",
+      "D2+R2"
+    ],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": true
+    }
+  },
+  {
+    "task": "U07",
+    "family": "family-7",
+    "ranked": [
+      "R2*2"
+    ],
+    "feasible_domain": [
+      "R2*2"
+    ],
+    "feasible_declared_C": [
+      "R2*2"
+    ],
+    "hit": {
+      "1": true,
+      "2": true,
+      "4": true
+    }
+  },
+  {
+    "task": "U08",
+    "family": "family-8",
+    "ranked": [
+      "D1+R1"
+    ],
+    "feasible_domain": [
+      "D1+R1"
+    ],
+    "feasible_declared_C": [
+      "D1+R1"
+    ],
+    "hit": {
+      "1": true,
+      "2": true,
+      "4": true
+    }
+  },
+  {
+    "task": "U09",
+    "family": "family-9",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_declared_C": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "hit": {
+      "1": true,
+      "2": true,
+      "4": true
+    }
+  },
+  {
+    "task": "U10",
+    "family": "family-10",
+    "ranked": [
+      "D2+R1",
+      "D1+R1",
+      "D1+R2",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D1+R1",
+      "D2+R1"
+    ],
+    "feasible_declared_C": [
+      "D1+R1",
+      "D2+R1"
+    ],
+    "hit": {
+      "1": true,
+      "2": true,
+      "4": true
+    }
+  },
+  {
+    "task": "U11",
+    "family": "family-11",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D1+R2"
+    ],
+    "feasible_declared_C": [
+      "D1+R2"
+    ],
+    "hit": {
+      "1": false,
+      "2": true,
+      "4": true
+    }
+  },
+  {
+    "task": "U14",
+    "family": "family-14",
+    "ranked": [
+      "R1"
+    ],
+    "feasible_domain": [],
+    "feasible_declared_C": [],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": false
+    }
+  },
+  {
+    "task": "U15",
+    "family": "family-15",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [],
+    "feasible_declared_C": [],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": false
+    }
+  },
+  {
+    "task": "U16",
+    "family": "family-16",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [],
+    "feasible_declared_C": [],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": false
+    }
+  },
+  {
+    "task": "U17",
+    "family": "family-17",
+    "ranked": [
+      "D1+R1",
+      "D1+R2"
+    ],
+    "feasible_domain": [
+      "D2+R2"
+    ],
+    "feasible_declared_C": [],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": false
+    }
+  },
+  {
+    "task": "U18",
+    "family": "family-18",
+    "ranked": [
+      "D1+R1",
+      "D2+R1",
+      "D1+R2",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D2+R2"
+    ],
+    "feasible_declared_C": [
+      "D2+R2"
+    ],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": true
+    }
+  },
+  {
+    "task": "U19",
+    "family": "family-19",
+    "ranked": [
+      "D1+R1"
+    ],
+    "feasible_domain": [],
+    "feasible_declared_C": [],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": false
+    }
+  },
+  {
+    "task": "U20",
+    "family": "family-20",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D2+R2"
+    ],
+    "feasible_declared_C": [
+      "D2+R2"
+    ],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": true
+    }
+  },
+  {
+    "task": "U21",
+    "family": "family-21",
+    "ranked": [
+      "D2+R1"
+    ],
+    "feasible_domain": [
+      "D2+R1"
+    ],
+    "feasible_declared_C": [
+      "D2+R1"
+    ],
+    "hit": {
+      "1": true,
+      "2": true,
+      "4": true
+    }
+  },
+  {
+    "task": "U04-LT",
+    "family": "family-budget-boundary",
+    "ranked": [
+      "D1+R1",
+      "D1+R2",
+      "D2+R1",
+      "D2+R2"
+    ],
+    "feasible_domain": [
+      "D2+R2"
+    ],
+    "feasible_declared_C": [
+      "D2+R2"
+    ],
+    "hit": {
+      "1": false,
+      "2": false,
+      "4": true
+    }
+  }
+]

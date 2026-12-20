@@ -1,0 +1,46 @@
+{
+  "config": {
+    "split": "development",
+    "policies": [
+      "A",
+      "F",
+      "H"
+    ],
+    "caps": [
+      7,
+      10,
+      14,
+      100
+    ],
+    "reference_cap": 14,
+    "candidate_caps": [
+      1,
+      2,
+      4
+    ],
+    "bootstrap_reps": 2000,
+    "seed": 31,
+    "llm_block": {
+      "k": 4,
+      "tool_cap": 14,
+      "output_cap": 512,
+      "llm_attempt_caps": [
+        2,
+        5
+      ],
+      "seed": 0
+    },
+    "real_llm": "BLOCKED",
+    "semantic_retrieval": "NOT_RUN",
+    "backend_live": "NOT_RUN"
+  },
+  "development_sha256": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660",
+  "source_sha256": "49b839f7e881e3930c2f79641c57a6a401b8630762b91b73958e7d6bfbf3976c",
+  "fit_sha256": "a01a99e6b5fce8a0089bdc1a8a24f5536f37945e498324cf5e4f88eeaf851318",
+  "oracle_version": "3f-v2",
+  "metric_version": "3f-v2",
+  "cost_model": "3d-adapter-fanout-v2",
+  "backend_audit_sha256": "23e476758477ab2692ca24770ef92a79059c11f5b06ffdbcf1b2f597be0084cd",
+  "rows_planned": 500,
+  "block_hash": "d2ca11d47f9db850a23ff024c9928a2fe9d4a71dd923f7d614b75afbb9ff788b"
+}

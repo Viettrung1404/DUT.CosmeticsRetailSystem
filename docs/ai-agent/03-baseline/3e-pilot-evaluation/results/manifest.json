@@ -1,0 +1,43 @@
+{
+  "config": {
+    "split": "development",
+    "policies": [
+      "A",
+      "F",
+      "H"
+    ],
+    "caps": [
+      7,
+      10,
+      14,
+      100
+    ],
+    "reference_cap": 14,
+    "candidate_caps": [
+      1,
+      2,
+      4
+    ],
+    "bootstrap_reps": 2000,
+    "seed": 31,
+    "llm_block": {
+      "k": 4,
+      "tool_cap": 14,
+      "output_cap": 512,
+      "llm_attempt_caps": [
+        2,
+        5
+      ],
+      "seed": 0
+    },
+    "real_llm": "BLOCKED",
+    "semantic_retrieval": "NOT_RUN",
+    "backend_live": "NOT_RUN"
+  },
+  "development_sha256": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660",
+  "source_sha256": "dfa9f6aef925a9cbdadad45badb541a4c95117b4634f0a55dd6c5f62b0476688",
+  "fit_sha256": "ba9be743560eb95e271e9a15ca91c9ed52d1f27ce190aa6e6f6530bf300d1d02",
+  "backend_audit_sha256": "23e476758477ab2692ca24770ef92a79059c11f5b06ffdbcf1b2f597be0084cd",
+  "rows_planned": 500,
+  "block_hash": "89879518a333e8ae395fac1d62ac6e7374c8fb77fc1da396427c182027c481f5"
+}

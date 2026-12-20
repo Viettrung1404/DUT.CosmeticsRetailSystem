@@ -1,0 +1,466 @@
+{
+  "validator": "Ajv 2020-12",
+  "duplicate_members_checked_before_projection_in_python": true,
+  "rows": [
+    {
+      "artifact": "gate-b-original-probe-diagnostic.json",
+      "probe": "strict",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": null,
+      "strict_mode_shape_issues": [
+        {
+          "path": "#",
+          "closed": true,
+          "optional": [
+            "target",
+            "budget"
+          ]
+        },
+        {
+          "path": "#/$defs/BudgetConstraint",
+          "closed": true,
+          "optional": [
+            "currency",
+            "tolerance"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint",
+          "closed": true,
+          "optional": [
+            "roles",
+            "units",
+            "required",
+            "avoid",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint/properties/roles",
+          "closed": false,
+          "optional": []
+        },
+        {
+          "path": "#/$defs/SoftConstraint",
+          "closed": true,
+          "optional": [
+            "brand",
+            "prefer_sku",
+            "minimize_price"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "gate-b-original-probe-diagnostic.json",
+      "probe": "tool",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": false,
+      "strict_mode_shape_issues": [
+        {
+          "path": "#",
+          "closed": true,
+          "optional": [
+            "actions",
+            "final"
+          ]
+        },
+        {
+          "path": "#/$defs/Action",
+          "closed": true,
+          "optional": [
+            "target",
+            "basket_key",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/BudgetConstraint",
+          "closed": true,
+          "optional": [
+            "currency",
+            "tolerance"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint",
+          "closed": true,
+          "optional": [
+            "roles",
+            "units",
+            "required",
+            "avoid",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint/properties/roles",
+          "closed": false,
+          "optional": []
+        },
+        {
+          "path": "#/$defs/Parsed",
+          "closed": true,
+          "optional": [
+            "target",
+            "budget"
+          ]
+        },
+        {
+          "path": "#/$defs/Proposal",
+          "closed": true,
+          "optional": [
+            "basket_key",
+            "answer",
+            "amount",
+            "abstain"
+          ]
+        },
+        {
+          "path": "#/$defs/SoftConstraint",
+          "closed": true,
+          "optional": [
+            "brand",
+            "prefer_sku",
+            "minimize_price"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "gate-b-original-probe-diagnostic.json",
+      "probe": "quote",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": true,
+      "strict_mode_shape_issues": [
+        {
+          "path": "#",
+          "closed": true,
+          "optional": [
+            "actions",
+            "final"
+          ]
+        },
+        {
+          "path": "#/$defs/Action",
+          "closed": true,
+          "optional": [
+            "target",
+            "basket_key",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/BudgetConstraint",
+          "closed": true,
+          "optional": [
+            "currency",
+            "tolerance"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint",
+          "closed": true,
+          "optional": [
+            "roles",
+            "units",
+            "required",
+            "avoid",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint/properties/roles",
+          "closed": false,
+          "optional": []
+        },
+        {
+          "path": "#/$defs/Parsed",
+          "closed": true,
+          "optional": [
+            "target",
+            "budget"
+          ]
+        },
+        {
+          "path": "#/$defs/Proposal",
+          "closed": true,
+          "optional": [
+            "basket_key",
+            "answer",
+            "amount",
+            "abstain"
+          ]
+        },
+        {
+          "path": "#/$defs/SoftConstraint",
+          "closed": true,
+          "optional": [
+            "brand",
+            "prefer_sku",
+            "minimize_price"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "gate-b-original-probe-controls.json",
+      "probe": "inclusive",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": true,
+      "strict_mode_shape_issues": [
+        {
+          "path": "#",
+          "closed": true,
+          "optional": [
+            "target",
+            "budget"
+          ]
+        },
+        {
+          "path": "#/$defs/BudgetConstraint",
+          "closed": true,
+          "optional": [
+            "currency",
+            "tolerance"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint",
+          "closed": true,
+          "optional": [
+            "roles",
+            "units",
+            "required",
+            "avoid",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint/properties/roles",
+          "closed": false,
+          "optional": []
+        },
+        {
+          "path": "#/$defs/SoftConstraint",
+          "closed": true,
+          "optional": [
+            "brand",
+            "prefer_sku",
+            "minimize_price"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "gate-b-original-probe-controls.json",
+      "probe": "lookup",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": true,
+      "strict_mode_shape_issues": [
+        {
+          "path": "#",
+          "closed": true,
+          "optional": [
+            "target",
+            "budget"
+          ]
+        },
+        {
+          "path": "#/$defs/BudgetConstraint",
+          "closed": true,
+          "optional": [
+            "currency",
+            "tolerance"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint",
+          "closed": true,
+          "optional": [
+            "roles",
+            "units",
+            "required",
+            "avoid",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint/properties/roles",
+          "closed": false,
+          "optional": []
+        },
+        {
+          "path": "#/$defs/SoftConstraint",
+          "closed": true,
+          "optional": [
+            "brand",
+            "prefer_sku",
+            "minimize_price"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "gate-b-revised-pilot.json",
+      "probe": "strict",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": true,
+      "strict_mode_shape_issues": [
+        {
+          "path": "#",
+          "closed": true,
+          "optional": [
+            "target",
+            "budget"
+          ]
+        },
+        {
+          "path": "#/$defs/BudgetConstraint",
+          "closed": true,
+          "optional": [
+            "currency",
+            "tolerance"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint",
+          "closed": true,
+          "optional": [
+            "roles",
+            "units",
+            "required",
+            "avoid",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint/properties/roles",
+          "closed": false,
+          "optional": []
+        },
+        {
+          "path": "#/$defs/SoftConstraint",
+          "closed": true,
+          "optional": [
+            "brand",
+            "prefer_sku",
+            "minimize_price"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "gate-b-revised-pilot.json",
+      "probe": "inclusive",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": null,
+      "strict_mode_shape_issues": [
+        {
+          "path": "#",
+          "closed": true,
+          "optional": [
+            "target",
+            "budget"
+          ]
+        },
+        {
+          "path": "#/$defs/BudgetConstraint",
+          "closed": true,
+          "optional": [
+            "currency",
+            "tolerance"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint",
+          "closed": true,
+          "optional": [
+            "roles",
+            "units",
+            "required",
+            "avoid",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint/properties/roles",
+          "closed": false,
+          "optional": []
+        },
+        {
+          "path": "#/$defs/SoftConstraint",
+          "closed": true,
+          "optional": [
+            "brand",
+            "prefer_sku",
+            "minimize_price"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "gate-b-revised-pilot.json",
+      "probe": "lookup",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": true,
+      "strict_mode_shape_issues": [
+        {
+          "path": "#",
+          "closed": true,
+          "optional": [
+            "target",
+            "budget"
+          ]
+        },
+        {
+          "path": "#/$defs/BudgetConstraint",
+          "closed": true,
+          "optional": [
+            "currency",
+            "tolerance"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint",
+          "closed": true,
+          "optional": [
+            "roles",
+            "units",
+            "required",
+            "avoid",
+            "coupon"
+          ]
+        },
+        {
+          "path": "#/$defs/HardConstraint/properties/roles",
+          "closed": false,
+          "optional": []
+        },
+        {
+          "path": "#/$defs/SoftConstraint",
+          "closed": true,
+          "optional": [
+            "brand",
+            "prefer_sku",
+            "minimize_price"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "gate-b-revised-pilot.json",
+      "probe": "tool",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": true,
+      "strict_mode_shape_issues": []
+    },
+    {
+      "artifact": "gate-b-revised-pilot.json",
+      "probe": "quote",
+      "golden_valid": true,
+      "raw_json_schema_after_json_parse": true,
+      "strict_mode_shape_issues": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "milestone": "M08",
+  "date": "2026-12-03",
+  "parent": {
+    "path": "docs/ai-agent-multi-business/m07-manifest.json",
+    "sha256": "bb42a207fec4bd0f9b0f17aa9ba41155fc48580561b7205e6713587fd2808d0a"
+  },
+  "scope": "Archive-only execute-or-resume handoff. Formal benchmark not applicable.",
+  "formal_freeze_status": "NOT_STARTED",
+  "files": [
+    {
+      "path": "docs/ai-agent-multi-business/09_evaluation_results.md",
+      "role": "archive_only_evaluation_report",
+      "sha256": "4179a896595b51e7c311d3b157f0bc4a9af6e6c3aeb1c145b30b0d2a6aaa5061"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m08-evaluation-results.json",
+      "role": "archived_pilot_rows_and_provenance",
+      "sha256": "cb57f0f262436d6d56650914898f8590ce5fcebf84d3b8adae35bf771598bc60"
+    },
+    {
+      "path": "ai-service/scripts/multi_business/closeout_m08.py",
+      "role": "execute_or_resume_read_only_analysis",
+      "sha256": "ea8ae73ae0c2b50c97db1f1b9ba95989e399a21af7cb12e01d1cac42d8bd2ab5"
+    }
+  ]
+}

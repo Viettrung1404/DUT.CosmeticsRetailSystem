@@ -1,0 +1,219 @@
+{
+  "scope": "exploratory_model_real_development_e2e",
+  "version": "m11-dev-gs-v2",
+  "trace": "docs/ai-agent-multi-business/evidence/m11-real-status.json",
+  "observed_model_ids": [
+    "openai/gpt-oss-20b"
+  ],
+  "observed_fingerprints": [
+    "fp_2b688e7cc3",
+    "fp_34cb00738d",
+    "fp_565badff47",
+    "fp_80501ff3a1",
+    "fp_816fc87d18",
+    "fp_8d13edce1d",
+    "fp_9b8528b477",
+    "fp_a12402de73",
+    "fp_aef561cf8e",
+    "fp_bb6a356524",
+    "fp_c5a89987dc",
+    "fp_d23c14756c",
+    "fp_e23fc997ca",
+    "fp_ef00694abe",
+    "fp_f102a3179c",
+    "fp_feb9b278f1"
+  ],
+  "provider_attempts": 31,
+  "attempts_by_phase": {
+    "preflight": 3,
+    "pilot": 23,
+    "demo": 5
+  },
+  "phase_allowance": {
+    "preflight": 3,
+    "pilot": 48,
+    "demo": 5,
+    "total": 56
+  },
+  "remaining_requests_by_phase": {
+    "preflight": 0,
+    "pilot": 25,
+    "demo": 0
+  },
+  "remaining_requests_total": 25,
+  "usage_reported_for_attempts": 21,
+  "usage_not_reported_for_attempts": 10,
+  "provider_reported": {
+    "input_tokens": 18365,
+    "output_tokens": 12070
+  },
+  "admission_reserved": {
+    "reserved_input": 108979,
+    "reserved_output": 24800,
+    "reserved_units": 133779
+  },
+  "remaining_admission_units": 258221,
+  "http_statuses": {
+    "403": 2,
+    "200": 21,
+    "400": 8
+  },
+  "pilot_sessions": 12,
+  "paired_cells": 6,
+  "scored_by_arm": {
+    "G": {
+      "completed": 6,
+      "strict_success": 1,
+      "provider_requests": 11,
+      "meter": {
+        "logical_calls": 12,
+        "adapter_attempts": 14,
+        "physical_backend_http": 0
+      },
+      "provider_usage": {
+        "input_tokens": 6100,
+        "output_tokens": 3752,
+        "reported_attempts": 7
+      },
+      "failures": {
+        "http_400": 4,
+        "account_minute_budget": 1
+      }
+    },
+    "S": {
+      "completed": 6,
+      "strict_success": 1,
+      "provider_requests": 12,
+      "meter": {
+        "logical_calls": 17,
+        "adapter_attempts": 19,
+        "physical_backend_http": 0
+      },
+      "provider_usage": {
+        "input_tokens": 9763,
+        "output_tokens": 6619,
+        "reported_attempts": 11
+      },
+      "failures": {
+        "incomplete_output": 1,
+        "invalid_structure": 2,
+        "http_400": 1,
+        "account_minute_budget": 1
+      }
+    }
+  },
+  "pairs": [
+    {
+      "family": "D1",
+      "variant": "stable",
+      "G": 1,
+      "S": 1
+    },
+    {
+      "family": "D1",
+      "variant": "changed",
+      "G": 0,
+      "S": 0
+    },
+    {
+      "family": "B2",
+      "variant": "stable",
+      "G": 0,
+      "S": 0
+    },
+    {
+      "family": "B2",
+      "variant": "changed",
+      "G": 0,
+      "S": 0
+    },
+    {
+      "family": "P1",
+      "variant": "stable",
+      "G": 0,
+      "S": 0
+    },
+    {
+      "family": "P1",
+      "variant": "changed",
+      "G": 0,
+      "S": 0
+    }
+  ],
+  "outcomes": {
+    "tie_pass": 1,
+    "tie_fail": 5
+  },
+  "equal_family_effects_pp": {
+    "D1": 0,
+    "B2": 0,
+    "P1": 0
+  },
+  "equal_family_s_minus_g_pp": 0.0,
+  "pilot_missing": [],
+  "pending": [],
+  "real_nest_test_demo": {
+    "discovery": {
+      "turns": 2,
+      "statuses": [
+        "error",
+        "error"
+      ],
+      "expected_statuses": [
+        "complete",
+        "complete"
+      ],
+      "passed": false,
+      "http": 0,
+      "failure": [
+        "unrecognized_catalog_term",
+        "http_400"
+      ],
+      "answers": [
+        "Chưa hoàn tất lượt tra cứu thử. Xem checkpoint M11.",
+        "Chưa hoàn tất lượt tra cứu thử. Xem checkpoint M11."
+      ]
+    },
+    "purchase": {
+      "turns": 1,
+      "statuses": [
+        "error"
+      ],
+      "expected_statuses": [
+        "complete"
+      ],
+      "passed": false,
+      "http": 0,
+      "failure": [
+        "http_400"
+      ],
+      "answers": [
+        "Chưa hoàn tất lượt tra cứu thử. Xem checkpoint M11."
+      ]
+    },
+    "after_sale": {
+      "turns": 2,
+      "statuses": [
+        "error",
+        "error"
+      ],
+      "expected_statuses": [
+        "needs_input",
+        "complete"
+      ],
+      "passed": false,
+      "http": 0,
+      "failure": [
+        "missing_query",
+        "http_400"
+      ],
+      "answers": [
+        "Chưa hoàn tất lượt tra cứu thử. Xem checkpoint M11.",
+        "Chưa hoàn tất lượt tra cứu thử. Xem checkpoint M11."
+      ]
+    }
+  },
+  "real_nest_test_total_business_http": 0,
+  "recorded_at_utc": "2026-12-03T07:03:28.739816+00:00",
+  "status": "COMPLETE_WITH_LIMITATIONS"
+}

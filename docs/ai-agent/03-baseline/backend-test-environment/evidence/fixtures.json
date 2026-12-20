@@ -1,0 +1,183 @@
+{
+  "version": "glowup-live-contract-v1",
+  "query": "Contract Serum",
+  "category": {
+    "id": "c0710000-0000-4000-8000-000000000001",
+    "slug": "contract-skincare"
+  },
+  "brand": {
+    "id": "c0710000-0000-4000-8000-000000000002",
+    "slug": "contract-brand"
+  },
+  "stores": {
+    "east": {
+      "id": "c0710000-0000-4000-8000-000000000010",
+      "code": "CONTRACT_EAST",
+      "type": "STORE"
+    },
+    "west": {
+      "id": "c0710000-0000-4000-8000-000000000011",
+      "code": "CONTRACT_WEST",
+      "type": "STORE"
+    },
+    "warehouse": {
+      "id": "c0710000-0000-4000-8000-000000000012",
+      "code": "STORE_ONLINE",
+      "type": "WAREHOUSE"
+    }
+  },
+  "people": {
+    "a": {
+      "userId": "c0710000-0000-4000-8000-000000000020",
+      "customerId": "c0710000-0000-4000-8000-000000000021",
+      "email": "contract-a@example.test"
+    },
+    "b": {
+      "userId": "c0710000-0000-4000-8000-000000000022",
+      "customerId": "c0710000-0000-4000-8000-000000000023",
+      "email": "contract-b@example.test"
+    }
+  },
+  "products": {
+    "full": {
+      "id": "c0710000-0000-4000-8000-000000000030",
+      "slug": "contract-serum-full",
+      "name": "Contract Serum Full",
+      "evidence": "synthetic_full_manifest",
+      "ingredients": [
+        "Aqua",
+        "Glycerin",
+        "Niacinamide"
+      ]
+    },
+    "partial": {
+      "id": "c0710000-0000-4000-8000-000000000031",
+      "slug": "contract-serum-partial",
+      "name": "Contract Serum Partial",
+      "evidence": "partial",
+      "ingredients": [
+        "Panthenol"
+      ]
+    },
+    "missing": {
+      "id": "c0710000-0000-4000-8000-000000000032",
+      "slug": "contract-serum-missing",
+      "name": "Contract Serum Missing",
+      "evidence": "missing",
+      "ingredients": []
+    },
+    "inactive": {
+      "id": "c0710000-0000-4000-8000-000000000033",
+      "slug": "contract-serum-inactive",
+      "name": "Contract Serum Inactive",
+      "evidence": "missing",
+      "ingredients": [],
+      "isActive": false
+    }
+  },
+  "variants": {
+    "exact": {
+      "id": "c0710000-0000-4000-8000-000000000040",
+      "product": "full",
+      "sku": "CONTRACT-FULL-30",
+      "price": 100000,
+      "size": "30ml",
+      "stock": {
+        "east": 10,
+        "west": 3,
+        "warehouse": 20
+      }
+    },
+    "above": {
+      "id": "c0710000-0000-4000-8000-000000000041",
+      "product": "full",
+      "sku": "CONTRACT-FULL-50",
+      "price": 100001,
+      "size": "50ml",
+      "stock": {
+        "east": 5,
+        "west": 5,
+        "warehouse": 5
+      }
+    },
+    "zero": {
+      "id": "c0710000-0000-4000-8000-000000000042",
+      "product": "partial",
+      "sku": "CONTRACT-PARTIAL-30",
+      "price": 80000,
+      "size": "30ml",
+      "stock": {
+        "east": 0,
+        "west": 4,
+        "warehouse": 4
+      }
+    },
+    "warehouseOnly": {
+      "id": "c0710000-0000-4000-8000-000000000043",
+      "product": "missing",
+      "sku": "CONTRACT-MISSING-30",
+      "price": 90000,
+      "size": "30ml",
+      "stock": {
+        "warehouse": 6
+      }
+    },
+    "inactive": {
+      "id": "c0710000-0000-4000-8000-000000000044",
+      "product": "inactive",
+      "sku": "CONTRACT-INACTIVE-30",
+      "price": 20000,
+      "size": "30ml",
+      "stock": {
+        "east": 4
+      }
+    }
+  },
+  "promotion": {
+    "id": "c0710000-0000-4000-8000-000000000050",
+    "discount": 5000,
+    "product": "partial"
+  },
+  "coupons": {
+    "public": {
+      "id": "c0710000-0000-4000-8000-000000000051",
+      "code": "CONTRACT-PUBLIC",
+      "discount": 10000
+    },
+    "privateA": {
+      "id": "c0710000-0000-4000-8000-000000000052",
+      "code": "CONTRACT-A-ONLY",
+      "discount": 20000,
+      "owner": "a"
+    },
+    "expired": {
+      "id": "c0710000-0000-4000-8000-000000000053",
+      "code": "CONTRACT-EXPIRED",
+      "discount": 15000,
+      "expired": true
+    }
+  },
+  "orders": {
+    "a": {
+      "id": "c0710000-0000-4000-8000-000000000060",
+      "itemId": "c0710000-0000-4000-8000-000000000062",
+      "shipmentId": "c0710000-0000-4000-8000-000000000064",
+      "number": "CONTRACT-ORDER-A",
+      "status": "DELIVERED"
+    },
+    "b": {
+      "id": "c0710000-0000-4000-8000-000000000061",
+      "itemId": "c0710000-0000-4000-8000-000000000063",
+      "shipmentId": "c0710000-0000-4000-8000-000000000065",
+      "number": "CONTRACT-ORDER-B",
+      "status": "SHIPPING"
+    }
+  },
+  "absentId": "c0710000-0000-4000-8000-000000000099",
+  "guestSession": "c0710000-0000-4000-8000-000000000070",
+  "budget": 100000,
+  "drift": {
+    "price": 120000,
+    "eastStock": 0
+  }
+}

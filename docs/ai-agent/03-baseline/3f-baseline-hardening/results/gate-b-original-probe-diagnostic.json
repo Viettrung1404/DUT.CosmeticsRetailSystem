@@ -1,0 +1,207 @@
+{
+  "block": "diagnostic",
+  "model": "openai/gpt-oss-20b",
+  "revision_label": "phase3c-original-body-diagnostic-v1",
+  "recorded_utc": "2026-11-30T11:34:34.869696+00:00",
+  "rows": [
+    {
+      "probe": "strict",
+      "request_hash": "3b8d2b8ec783c94b62ca619a6bd781e816b9caba0641e5584e58735b0baad019",
+      "wire_hash": "cb9cadf99c10ea6b6ec988627bf77433c1bd115f4fda43028b83f24e0966e203",
+      "prompt_hash": "742bc534feefc33844632deb08f1f6c806619b311aeeff00dccffeddb1311a0f",
+      "schema_hash": "53dbf4b77139aada298dae012b0a576d51877e6587a22bfbda874cc4aaa08ab5",
+      "config_hash": "50589211b62e8567d848fe3feb4766aed34b414b40868da684b12fa7c427b633",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 3436,
+      "expected": {
+        "intent": "basket",
+        "operator": "LT",
+        "amount": 360000
+      },
+      "reply": {
+        "http_status": 400,
+        "finish_reason": null,
+        "observed_model": null,
+        "provider_created": null,
+        "provider_error_code": "json_validate_failed",
+        "provider_error_message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+        "usage": null,
+        "content": null
+      },
+      "gateway_error": "http_400",
+      "raw_schema_valid": null,
+      "normalized_schema_valid": null,
+      "semantic_match": null,
+      "parsed_output": null,
+      "schema_errors": [],
+      "differences": {}
+    },
+    {
+      "probe": "tool",
+      "request_hash": "36a0bde4a8d3aef908f2b73c639bc2d57ece91f333c068537bdc116e4d65c24c",
+      "wire_hash": "7c2fee00ed40ff9d5245a4066eb0788f6932633ba2fcf286b9a4bc67abad3ef6",
+      "prompt_hash": "4294f482dcd3f75e87e070d31c87da49f7c25e1e7d14b2164a42e9aaed006394",
+      "schema_hash": "15ec60bebca61d042a80847f503169a6757130e6d396e6396f7de4a5d69cb5e6",
+      "config_hash": "3bfe04c821132beccd41074a948a480a8316cf382f44ebe45251042bddcd59c0",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 4333,
+      "expected": {
+        "tool": "stock",
+        "target": "R2"
+      },
+      "reply": {
+        "http_status": 200,
+        "finish_reason": "stop",
+        "observed_model": "openai/gpt-oss-20b",
+        "provider_created": 1796038412,
+        "provider_error_code": null,
+        "provider_error_message": null,
+        "usage": {
+          "prompt_tokens": 1006,
+          "completion_tokens": 309,
+          "total_tokens": 1315
+        },
+        "content": "{\"basket_key\":\"\",\"coupon\":null,\"target\":\"R2\",\"tool\":\"stock\"}"
+      },
+      "gateway_error": "invalid_structure",
+      "raw_schema_valid": false,
+      "normalized_schema_valid": false,
+      "semantic_match": null,
+      "parsed_output": null,
+      "schema_errors": [
+        {
+          "path": [
+            "basket_key"
+          ],
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted"
+        },
+        {
+          "path": [
+            "coupon"
+          ],
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted"
+        },
+        {
+          "path": [
+            "target"
+          ],
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted"
+        },
+        {
+          "path": [
+            "tool"
+          ],
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted"
+        }
+      ],
+      "differences": {}
+    },
+    {
+      "probe": "quote",
+      "request_hash": "7f4d42f5f5f7c01642423b8575283ce5275b5a7702765853adaca3fd22d8ea29",
+      "wire_hash": "2a001560919c946932077b69b72516b1361147681a2ff75211702b20f64d8d59",
+      "prompt_hash": "f35bcf5d9c88e78c20c8a2909221e06175700f66e3c7885136521fc8d018e21f",
+      "schema_hash": "15ec60bebca61d042a80847f503169a6757130e6d396e6396f7de4a5d69cb5e6",
+      "config_hash": "3bfe04c821132beccd41074a948a480a8316cf382f44ebe45251042bddcd59c0",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 4328,
+      "expected": {
+        "tool": "preview",
+        "basket_key": "D2+R1"
+      },
+      "reply": {
+        "http_status": 200,
+        "finish_reason": "stop",
+        "observed_model": "openai/gpt-oss-20b",
+        "provider_created": 1796038474,
+        "provider_error_code": null,
+        "provider_error_message": null,
+        "usage": {
+          "prompt_tokens": 1011,
+          "completion_tokens": 332,
+          "total_tokens": 1343
+        },
+        "content": "{\"actions\":[{\"tool\":\"basket_price\",\"basket_key\":\"D2+R1\",\"target\":\"\"}],\"final\":null}"
+      },
+      "gateway_error": null,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": false,
+      "parsed_output": {
+        "actions": [
+          {
+            "tool": "basket_price",
+            "target": "",
+            "basket_key": "D2+R1",
+            "coupon": null
+          }
+        ],
+        "final": null
+      },
+      "schema_errors": [],
+      "differences": {
+        "tool": {
+          "actual": "basket_price",
+          "expected": "preview"
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "task": "strict",
+      "attempt": 1,
+      "mode": "live",
+      "prompt_hash": "3b8d2b8ec783c94b62ca619a6bd781e816b9caba0641e5584e58735b0baad019",
+      "reserved_input": 2924,
+      "reserved_output": 512,
+      "http_status": 400,
+      "error": "http_400",
+      "latency_ms": 1279.9459999951068
+    },
+    {
+      "task": "tool",
+      "attempt": 1,
+      "mode": "live",
+      "prompt_hash": "36a0bde4a8d3aef908f2b73c639bc2d57ece91f333c068537bdc116e4d65c24c",
+      "reserved_input": 3821,
+      "reserved_output": 512,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 1006,
+        "output_tokens": 309
+      },
+      "error": "invalid_structure",
+      "latency_ms": 1038.707699990482
+    },
+    {
+      "task": "quote",
+      "attempt": 1,
+      "mode": "live",
+      "prompt_hash": "7f4d42f5f5f7c01642423b8575283ce5275b5a7702765853adaca3fd22d8ea29",
+      "reserved_input": 3816,
+      "reserved_output": 512,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 1011,
+        "output_tokens": 332
+      },
+      "valid": true,
+      "observed_model": "openai/gpt-oss-20b",
+      "latency_ms": 1109.1309999901569
+    }
+  ]
+}

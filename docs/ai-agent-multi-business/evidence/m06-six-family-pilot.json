@@ -1,0 +1,442 @@
+{
+  "report_sha256": "6081c0489fb01ef138c6e949768928e71b72da74a0a410d3a62a7682bd359ce4",
+  "report": {
+    "source": "existing_mock_plan_replay_development",
+    "decision": "INCONCLUSIVE",
+    "decision_scope": "S versus strong G",
+    "budget": {
+      "milestone": "M06",
+      "date": "2026-12-03",
+      "analysis_scope": "reuse six development families replayed in M05; no new inference",
+      "families": [
+        "D1",
+        "D2",
+        "B1",
+        "B2",
+        "P1",
+        "P2"
+      ],
+      "max_new_families": 0,
+      "provider_model_revision": null,
+      "free_quota_verified": false,
+      "new_provider_requests": 0,
+      "new_provider_input_tokens": 0,
+      "new_provider_output_tokens": 0,
+      "new_live_backend_requests": 0,
+      "max_paid_vnd": 0,
+      "max_development_fix_rounds_authorized": 2,
+      "development_fix_rounds_allocated": 0,
+      "max_local_audit_wall_seconds": 120,
+      "decision_rule": {
+        "expand": "Only when evidence identifies a discriminating next block and its execution budget is verified; stopping analysis after six does not itself establish equivalence.",
+        "go": "Repeated target failures in multiple independent families, mechanism-specific strict rescue or meaningful objective cost signal, budget available.",
+        "no_go": "Sufficient practical evidence on scope-relevant, informative development families against strong G; zero discordance in a saturated fixture suite alone is insufficient.",
+        "inconclusive": "Current evidence does not identify a benefit on covered families and does not resolve behavior on the still-unmeasured target conditions."
+      },
+      "inherited_caps_reference": {
+        "max_tool_logical_per_cell": 48,
+        "max_adapter_attempts_per_cell": 80,
+        "max_model_attempts_per_cell": 4,
+        "max_gateway_input_reservation_per_attempt": 6000,
+        "max_output_tokens_per_attempt": 500,
+        "cell_timeout_seconds": 30
+      },
+      "note": "Inherited caps describe M04/M05 runtime and future conditional estimates only. This file grants zero provider calls and zero development fix rounds for M06."
+    },
+    "input_sha256": {
+      "docs/ai-agent-multi-business/m06-pilot-budget.json": "b7e7fc325c6fa08a3d97988afedad6aa7e600676c4ac0c3376d3e99bf22b0375",
+      "ai-service/research/multi_business/scope/pilot_audit.py": "ef7a85319b4cb32ec4209e8e59862ec953ed23444939b12d83e58f771281a110",
+      "docs/ai-agent-multi-business/m03-manifest.json": "16042f51da63e06f1b2c5a7722679387c0b850c3d003193e9d0985776811823c",
+      "docs/ai-agent-multi-business/evidence/m03-reference-traces.json": "d1239e1b35424a77a36ac2c70a413fdbec948ef31ff21edc9721f41623f0c3c1",
+      "docs/ai-agent-multi-business/m04-manifest.json": "e7d3a00775362864e5fe172429b698da710ff65c71ab135e615a5fff8be3b79c",
+      "docs/ai-agent-multi-business/evidence/m04-checks.json": "a20bbc5545ca2ce2f56eac300ad2b4e7869c658ad4f4641f62c3f3bd31ed87e9",
+      "docs/ai-agent-multi-business/m05-manifest.json": "fb29af8929a83edca23e21f18753050f20ad505af5b5decb1eb184fd3f8e3702",
+      "docs/ai-agent-multi-business/evidence/m05-checks.json": "e88301d89076674f98a95803a62b81aefae03215e94412710ecbf9698f561cad",
+      "docs/ai-agent-multi-business/evidence/m05-replay-traces.json": "36d3d1dc529781761b117649cc35b17d0b939d880228f7ad1cf3f7de07ff079f",
+      "docs/ai-agent-multi-business/evidence/m05-scope-diagnostics.json": "f7f6ecb60162eea72afdde4c234a00cdbed57c9393e64051a7ba623e8aae4d8c"
+    },
+    "families": 6,
+    "paired_variants": 12,
+    "rows": [
+      {
+        "family": "B1",
+        "variant": "changed",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        },
+        "F_control": {
+          "strict_success": 1,
+          "claims_equal_to_S": true,
+          "F_minus_G_adapter": 3,
+          "F_minus_G_logical": 3
+        }
+      },
+      {
+        "family": "B1",
+        "variant": "stable",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        }
+      },
+      {
+        "family": "B2",
+        "variant": "changed",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        },
+        "F_control": {
+          "strict_success": 1,
+          "claims_equal_to_S": true,
+          "F_minus_G_adapter": 13,
+          "F_minus_G_logical": 11
+        }
+      },
+      {
+        "family": "B2",
+        "variant": "stable",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        }
+      },
+      {
+        "family": "D1",
+        "variant": "changed",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        },
+        "F_control": {
+          "strict_success": 1,
+          "claims_equal_to_S": true,
+          "F_minus_G_adapter": 3,
+          "F_minus_G_logical": 3
+        }
+      },
+      {
+        "family": "D1",
+        "variant": "stable",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        }
+      },
+      {
+        "family": "D2",
+        "variant": "changed",
+        "reference": 1,
+        "feasibility": "partial_missing_data",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        },
+        "F_control": {
+          "strict_success": 1,
+          "claims_equal_to_S": true,
+          "F_minus_G_adapter": 3,
+          "F_minus_G_logical": 3
+        }
+      },
+      {
+        "family": "D2",
+        "variant": "stable",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        }
+      },
+      {
+        "family": "P1",
+        "variant": "changed",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        },
+        "F_control": {
+          "strict_success": 1,
+          "claims_equal_to_S": true,
+          "F_minus_G_adapter": 3,
+          "F_minus_G_logical": 3
+        }
+      },
+      {
+        "family": "P1",
+        "variant": "stable",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        }
+      },
+      {
+        "family": "P2",
+        "variant": "changed",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        },
+        "F_control": {
+          "strict_success": 1,
+          "claims_equal_to_S": true,
+          "F_minus_G_adapter": 5,
+          "F_minus_G_logical": 5
+        }
+      },
+      {
+        "family": "P2",
+        "variant": "stable",
+        "reference": 1,
+        "feasibility": "feasible",
+        "reference_error": null,
+        "G": 1,
+        "S": 1,
+        "outcome": "tie_pass",
+        "improved_goals": [],
+        "regressed_goals": [],
+        "claims_equal": true,
+        "target_failure_candidate": false,
+        "scope_only_rescue_unverified": false,
+        "partial_improvement_without_strict": false,
+        "delta_S_minus_G": {
+          "logical_calls": 0,
+          "adapter_attempts": 0,
+          "model_calls": 0,
+          "retries": 0,
+          "tokens_in_reserved": 0,
+          "tokens_out_reserved": 0
+        }
+      }
+    ],
+    "reference_strict": 12,
+    "paired_S_minus_G_pp": 0,
+    "outcomes": {
+      "tie_pass": 12
+    },
+    "target_failures_for_review": 0,
+    "scope_only_rescues_observed": 0,
+    "scope_only_rescues_unverified": 0,
+    "partial_improvements_without_strict": 0,
+    "delta_S_minus_G_cost": {
+      "logical_calls": 0,
+      "adapter_attempts": 0,
+      "model_calls": 0,
+      "retries": 0,
+      "tokens_in_reserved": 0,
+      "tokens_out_reserved": 0
+    },
+    "F_changed_only": {
+      "cells": 6,
+      "strict": 6,
+      "F_minus_G_adapter": 30,
+      "F_minus_G_logical": 28
+    },
+    "controlled_plan_faults_separate": {
+      "B1-changed": {
+        "F": 1,
+        "G": 1,
+        "S": 1
+      },
+      "D1-changed": {
+        "F": 1,
+        "G": 1,
+        "S": 1
+      }
+    },
+    "structured_controls_separate": [
+      "announced_stock",
+      "different_product",
+      "known_stock_quantity",
+      "return_to_a",
+      "same_product_sku",
+      "store_change",
+      "two_baskets",
+      "unrelated_change"
+    ],
+    "S_median_claim_support_ns": 120600.0,
+    "fixture_median_wall_ns": {
+      "G": 7772550.0,
+      "S": 7634650.0,
+      "F": 7640750.0
+    },
+    "new_executed_agent_cells": 0,
+    "live_calls": 0,
+    "test_set_status": "unopened",
+    "amendment": null
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "mode": "offline-replay",
+  "source": "gate-b-revised-pilot.json",
+  "physical_http_attempts": 0,
+  "rows": [
+    {
+      "probe": "strict",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": true,
+      "parsed_output": {
+        "intent": "basket",
+        "target": "",
+        "hard": {
+          "description": "Buy wash and moisturizer at location A",
+          "roles": {},
+          "units": null,
+          "required": [],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "description": "Prefer cheapest options",
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": true
+        },
+        "budget": {
+          "description": "budget under 360k",
+          "op": "LT",
+          "amount": 360000,
+          "currency": "VND",
+          "tolerance": null
+        }
+      },
+      "schema_errors": [],
+      "differences": {}
+    },
+    {
+      "probe": "inclusive",
+      "replay_error": "http_400",
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": null,
+      "normalized_schema_valid": null,
+      "semantic_match": null,
+      "parsed_output": null,
+      "schema_errors": [],
+      "differences": {}
+    },
+    {
+      "probe": "lookup",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": true,
+      "parsed_output": {
+        "intent": "tracking",
+        "target": "",
+        "hard": {
+          "description": "No hard constraints",
+          "roles": {},
+          "units": null,
+          "required": [],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "description": "No soft constraints",
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": null
+      },
+      "schema_errors": [],
+      "differences": {}
+    },
+    {
+      "probe": "tool",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": true,
+      "parsed_output": {
+        "actions": [
+          {
+            "tool": "stock",
+            "target": "R2",
+            "basket_key": "",
+            "coupon": null
+          }
+        ],
+        "final": null
+      },
+      "schema_errors": [],
+      "differences": {}
+    },
+    {
+      "probe": "quote",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": true,
+      "parsed_output": {
+        "actions": [
+          {
+            "tool": "preview",
+            "target": "",
+            "basket_key": "D2+R1",
+            "coupon": null
+          }
+        ],
+        "final": null
+      },
+      "schema_errors": [],
+      "differences": {}
+    }
+  ]
+}

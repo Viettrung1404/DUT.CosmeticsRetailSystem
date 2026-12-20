@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-30",
+  "status": "BLOCKED",
+  "physical_llm_attempts": 8,
+  "successful_llm_responses": 4,
+  "model_selected": null,
+  "candidate": "openai/gpt-oss-20b",
+  "credential_readiness": {
+    "provider": "groq",
+    "source": "ai-service/.env",
+    "probe": "GET /openai/v1/models/openai/gpt-oss-20b",
+    "http_status": 200,
+    "model_active": true,
+    "quota_headers_present": false
+  },
+  "plan_only_probes": {
+    "groq": 5,
+    "gemini": 5,
+    "ollama": 5
+  },
+  "organization_limit_caps": {
+    "source": "User-supplied Groq Console Organization Limits screenshot",
+    "model": "openai/gpt-oss-20b",
+    "requests_per_minute": 30,
+    "requests_per_day": 1000,
+    "tokens_per_minute": 8000,
+    "tokens_per_day": 200000
+  },
+  "account_quota_evidence": {
+    "source": "Owner attestation at dispatch",
+    "plan": "Free",
+    "billing_enabled": false,
+    "usage_before_pilot": "unused",
+    "limits_before_pilot": "same as organization table",
+    "provider_counters_observed": false,
+    "reset_timestamp": null
+  },
+  "execution_permit_verified": true,
+  "pilot_reservation_tokens": 18984,
+  "pilot_output_token_cap_per_call": 512,
+  "real_inference": {
+    "artifact": "real-groq-pilot-identified-client.json",
+    "status": "PILOT_BELOW_REQUIREMENTS",
+    "prior_edge_rejections": 3,
+    "prior_edge_evidence": ["real-groq-pilot.json", "real-groq-diagnostic.json"],
+    "pilot_attempts": 5,
+    "http_200": 4,
+    "schema_valid": 3,
+    "expected_fields_match": 2,
+    "tool_probes_matching": 0,
+    "provider_token_usage": {"input_tokens": 3549, "output_tokens": 1325, "reported_responses": 4},
+    "client_attempt_latency_ms": {"p50": 1141.03, "p95": 2083.95},
+    "unattempted_probes": 0,
+    "retries": 0
+  },
+  "real_development_tuning": null,
+  "reason": "Cloudflare rejected the default urllib client. A descriptive GlowUp User-Agent resolved the 403. The five-probe live rerun matched only two probes and neither tool probe, so no model was selected or tuned."
+}

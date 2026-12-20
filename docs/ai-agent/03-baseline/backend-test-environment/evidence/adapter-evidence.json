@@ -1,0 +1,348 @@
+{
+  "capturedAt": "2026-11-30T07:41:57.484489+00:00",
+  "fixture": "glowup-live-contract-v1",
+  "liveHttpAttempts": 22,
+  "faultHttpAttempts": 3,
+  "passed": 18,
+  "failed": 3,
+  "results": [
+    {
+      "case": "search",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "detail full",
+      "passed": false,
+      "reason": "upstream_error",
+      "httpStatus": 500,
+      "httpAttempts": 1
+    },
+    {
+      "case": "detail partial",
+      "passed": false,
+      "reason": "upstream_error",
+      "httpStatus": 500,
+      "httpAttempts": 1
+    },
+    {
+      "case": "detail missing",
+      "passed": false,
+      "reason": "upstream_error",
+      "httpStatus": 500,
+      "httpAttempts": 1
+    },
+    {
+      "case": "directory",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "inventory exact",
+      "passed": true,
+      "httpAttempts": 2
+    },
+    {
+      "case": "inventory zero",
+      "passed": true,
+      "httpAttempts": 2
+    },
+    {
+      "case": "inventory warehouseOnly",
+      "passed": true,
+      "httpAttempts": 2
+    },
+    {
+      "case": "warehouse rejected in directory",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "preview",
+      "passed": true,
+      "httpAttempts": 2
+    },
+    {
+      "case": "preview A private coupon",
+      "passed": true,
+      "httpAttempts": 2
+    },
+    {
+      "case": "guest preview local refusal",
+      "passed": true,
+      "httpAttempts": 0
+    },
+    {
+      "case": "coupon A",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "coupon B",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "tracking A",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "tracking B",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "return A",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "return B",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "controlled rate_limited",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "controlled upstream_error",
+      "passed": true,
+      "httpAttempts": 1
+    },
+    {
+      "case": "controlled timeout",
+      "passed": true,
+      "httpAttempts": 1
+    }
+  ],
+  "requests": [
+    {
+      "case": "search",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/customer/products/suggest",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 49.2
+    },
+    {
+      "case": "detail full",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/customer/products/contract-serum-full",
+      "status": 500,
+      "error": null,
+      "elapsedMs": 49.75
+    },
+    {
+      "case": "detail partial",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/customer/products/contract-serum-partial",
+      "status": 500,
+      "error": null,
+      "elapsedMs": 41.37
+    },
+    {
+      "case": "detail missing",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/customer/products/contract-serum-missing",
+      "status": 500,
+      "error": null,
+      "elapsedMs": 55.31
+    },
+    {
+      "case": "directory",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/stores",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 48.95
+    },
+    {
+      "case": "inventory exact",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 46.78
+    },
+    {
+      "case": "inventory exact",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/customer/products/c0710000-0000-4000-8000-000000000030/availability",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 55.13
+    },
+    {
+      "case": "inventory zero",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 45.18
+    },
+    {
+      "case": "inventory zero",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/customer/products/c0710000-0000-4000-8000-000000000031/availability",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 44.87
+    },
+    {
+      "case": "inventory warehouseOnly",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 43.53
+    },
+    {
+      "case": "inventory warehouseOnly",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/customer/products/c0710000-0000-4000-8000-000000000032/availability",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 45.52
+    },
+    {
+      "case": "warehouse rejected in directory",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000012",
+      "status": 404,
+      "error": null,
+      "elapsedMs": 52.66
+    },
+    {
+      "case": "preview",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 49.33
+    },
+    {
+      "case": "preview",
+      "kind": "nest",
+      "method": "POST",
+      "path": "/api/v1/orders/preview",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 120.59
+    },
+    {
+      "case": "preview A private coupon",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 50.31
+    },
+    {
+      "case": "preview A private coupon",
+      "kind": "nest",
+      "method": "POST",
+      "path": "/api/v1/orders/preview",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 101.65
+    },
+    {
+      "case": "coupon A",
+      "kind": "nest",
+      "method": "POST",
+      "path": "/api/v1/coupons/validate",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 75.9
+    },
+    {
+      "case": "coupon B",
+      "kind": "nest",
+      "method": "POST",
+      "path": "/api/v1/coupons/validate",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 95.16
+    },
+    {
+      "case": "tracking A",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000060/tracking",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 79.4
+    },
+    {
+      "case": "tracking B",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000061/tracking",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 62.27
+    },
+    {
+      "case": "return A",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000060/return-eligibility",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 84.89
+    },
+    {
+      "case": "return B",
+      "kind": "nest",
+      "method": "GET",
+      "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000061/return-eligibility",
+      "status": 200,
+      "error": null,
+      "elapsedMs": 62.25
+    },
+    {
+      "case": "controlled rate_limited",
+      "kind": "fault-server",
+      "method": "GET",
+      "path": "/api/v1/stores",
+      "status": 429,
+      "error": null,
+      "elapsedMs": 36.6
+    },
+    {
+      "case": "controlled upstream_error",
+      "kind": "fault-server",
+      "method": "GET",
+      "path": "/api/v1/stores",
+      "status": 503,
+      "error": null,
+      "elapsedMs": 44.22
+    },
+    {
+      "case": "controlled timeout",
+      "kind": "fault-server",
+      "method": "GET",
+      "path": "/api/v1/stores",
+      "status": null,
+      "error": "TimeoutError",
+      "elapsedMs": 243.44
+    }
+  ]
+}

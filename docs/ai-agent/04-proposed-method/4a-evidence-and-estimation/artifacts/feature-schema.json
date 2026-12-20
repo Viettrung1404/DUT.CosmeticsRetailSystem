@@ -1,0 +1,173 @@
+{
+  "categorical": {
+    "completeness": [
+      "missing",
+      "full",
+      "key",
+      "conflict",
+      "unknown"
+    ],
+    "operation": [
+      "directory",
+      "detail",
+      "ingredients",
+      "stock",
+      "preview"
+    ],
+    "reliability": [
+      "missing",
+      "scoped_label",
+      "adapter",
+      "unconfirmed"
+    ]
+  },
+  "clip": [
+    -3,
+    3
+  ],
+  "nullable": [
+    "age",
+    "budget_margin",
+    "stock_margin"
+  ],
+  "numeric_divisors": {
+    "age": 10,
+    "budget_margin": 100000,
+    "candidates": 12,
+    "constraints": 8,
+    "cost": 4,
+    "invalidated": 1,
+    "missing_constraints": 1,
+    "prior_reads": 15,
+    "remaining_attempts": 30,
+    "shared_baskets": 8,
+    "stock_margin": 5,
+    "unresolved_dependencies": 4
+  },
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "age": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Age"
+      },
+      "budget_margin": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Budget Margin"
+      },
+      "candidates": {
+        "title": "Candidates",
+        "type": "integer"
+      },
+      "completeness": {
+        "enum": [
+          "missing",
+          "full",
+          "key",
+          "conflict",
+          "unknown"
+        ],
+        "title": "Completeness",
+        "type": "string"
+      },
+      "constraints": {
+        "title": "Constraints",
+        "type": "integer"
+      },
+      "cost": {
+        "title": "Cost",
+        "type": "integer"
+      },
+      "invalidated": {
+        "title": "Invalidated",
+        "type": "boolean"
+      },
+      "missing_constraints": {
+        "title": "Missing Constraints",
+        "type": "number"
+      },
+      "operation": {
+        "enum": [
+          "directory",
+          "detail",
+          "ingredients",
+          "stock",
+          "preview"
+        ],
+        "title": "Operation",
+        "type": "string"
+      },
+      "prior_reads": {
+        "title": "Prior Reads",
+        "type": "integer"
+      },
+      "reliability": {
+        "enum": [
+          "missing",
+          "scoped_label",
+          "adapter",
+          "unconfirmed"
+        ],
+        "title": "Reliability",
+        "type": "string"
+      },
+      "remaining_attempts": {
+        "title": "Remaining Attempts",
+        "type": "integer"
+      },
+      "shared_baskets": {
+        "title": "Shared Baskets",
+        "type": "integer"
+      },
+      "stock_margin": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Stock Margin"
+      },
+      "unresolved_dependencies": {
+        "title": "Unresolved Dependencies",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "operation",
+      "completeness",
+      "reliability",
+      "age",
+      "constraints",
+      "shared_baskets",
+      "unresolved_dependencies",
+      "budget_margin",
+      "stock_margin",
+      "candidates",
+      "missing_constraints",
+      "prior_reads",
+      "invalidated",
+      "remaining_attempts",
+      "cost"
+    ],
+    "title": "Features",
+    "type": "object"
+  },
+  "version": "4a-features-v1"
+}

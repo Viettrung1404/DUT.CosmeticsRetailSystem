@@ -1,0 +1,1842 @@
+{
+  "B0-A/7": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 12,
+      "denominator": 23,
+      "value": 0.5217391304347826
+    },
+    "task_success_rate": {
+      "numerator": 10,
+      "denominator": 23,
+      "value": 0.43478260869565216
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 14,
+      "denominator": 14,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "valid_verified_coverage": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "claimed_baskets": 1,
+    "valid_baskets": 1,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 1,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 70,
+    "simulated_request_cost": 92,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 91,
+      "denominator": 23,
+      "value": 3.9565217391304346
+    },
+    "cost_per_success": {
+      "numerator": 91,
+      "denominator": 10,
+      "value": 9.1
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-F/7": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 12,
+      "denominator": 23,
+      "value": 0.5217391304347826
+    },
+    "task_success_rate": {
+      "numerator": 10,
+      "denominator": 23,
+      "value": 0.43478260869565216
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 14,
+      "denominator": 14,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "valid_verified_coverage": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "claimed_baskets": 1,
+    "valid_baskets": 1,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 1,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 70,
+    "simulated_request_cost": 92,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 91,
+      "denominator": 23,
+      "value": 3.9565217391304346
+    },
+    "cost_per_success": {
+      "numerator": 91,
+      "denominator": 10,
+      "value": 9.1
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-H/7": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 12,
+      "denominator": 23,
+      "value": 0.5217391304347826
+    },
+    "task_success_rate": {
+      "numerator": 10,
+      "denominator": 23,
+      "value": 0.43478260869565216
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 14,
+      "denominator": 14,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "valid_verified_coverage": {
+      "numerator": 1,
+      "denominator": 13,
+      "value": 0.07692307692307693
+    },
+    "claimed_baskets": 1,
+    "valid_baskets": 1,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 1,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 70,
+    "simulated_request_cost": 92,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 91,
+      "denominator": 23,
+      "value": 3.9565217391304346
+    },
+    "cost_per_success": {
+      "numerator": 91,
+      "denominator": 10,
+      "value": 9.1
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-A/10": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 17,
+      "denominator": 23,
+      "value": 0.7391304347826086
+    },
+    "task_success_rate": {
+      "numerator": 15,
+      "denominator": 23,
+      "value": 0.6521739130434783
+    },
+    "scope_accuracy": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 4,
+      "denominator": 13,
+      "value": 0.3076923076923077
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 4,
+      "denominator": 13,
+      "value": 0.3076923076923077
+    },
+    "valid_verified_coverage": {
+      "numerator": 4,
+      "denominator": 13,
+      "value": 0.3076923076923077
+    },
+    "claimed_baskets": 4,
+    "valid_baskets": 4,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 4,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 43,
+      "denominator": 43,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 109,
+    "simulated_request_cost": 153,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 152,
+      "denominator": 23,
+      "value": 6.608695652173913
+    },
+    "cost_per_success": {
+      "numerator": 152,
+      "denominator": 15,
+      "value": 10.133333333333333
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-F/10": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 18,
+      "denominator": 23,
+      "value": 0.782608695652174
+    },
+    "task_success_rate": {
+      "numerator": 16,
+      "denominator": 23,
+      "value": 0.6956521739130435
+    },
+    "scope_accuracy": {
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 5,
+      "denominator": 13,
+      "value": 0.38461538461538464
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 5,
+      "denominator": 13,
+      "value": 0.38461538461538464
+    },
+    "valid_verified_coverage": {
+      "numerator": 5,
+      "denominator": 13,
+      "value": 0.38461538461538464
+    },
+    "claimed_baskets": 5,
+    "valid_baskets": 5,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 5,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 54,
+      "denominator": 54,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 112,
+    "simulated_request_cost": 159,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 3,
+    "cost_per_task": {
+      "numerator": 158,
+      "denominator": 23,
+      "value": 6.869565217391305
+    },
+    "cost_per_success": {
+      "numerator": 158,
+      "denominator": 16,
+      "value": 9.875
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-H/10": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 18,
+      "denominator": 23,
+      "value": 0.782608695652174
+    },
+    "task_success_rate": {
+      "numerator": 16,
+      "denominator": 23,
+      "value": 0.6956521739130435
+    },
+    "scope_accuracy": {
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 5,
+      "denominator": 13,
+      "value": 0.38461538461538464
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 5,
+      "denominator": 13,
+      "value": 0.38461538461538464
+    },
+    "valid_verified_coverage": {
+      "numerator": 5,
+      "denominator": 13,
+      "value": 0.38461538461538464
+    },
+    "claimed_baskets": 5,
+    "valid_baskets": 5,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 5,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 54,
+      "denominator": 54,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 112,
+    "simulated_request_cost": 159,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 3,
+    "cost_per_task": {
+      "numerator": 158,
+      "denominator": 23,
+      "value": 6.869565217391305
+    },
+    "cost_per_success": {
+      "numerator": 158,
+      "denominator": 16,
+      "value": 9.875
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-A/14": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 19,
+      "denominator": 23,
+      "value": 0.8260869565217391
+    },
+    "task_success_rate": {
+      "numerator": 17,
+      "denominator": 23,
+      "value": 0.7391304347826086
+    },
+    "scope_accuracy": {
+      "numerator": 10,
+      "denominator": 10,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 6,
+      "denominator": 13,
+      "value": 0.46153846153846156
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 7,
+      "denominator": 7,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 6,
+      "denominator": 13,
+      "value": 0.46153846153846156
+    },
+    "valid_verified_coverage": {
+      "numerator": 6,
+      "denominator": 13,
+      "value": 0.46153846153846156
+    },
+    "claimed_baskets": 6,
+    "valid_baskets": 6,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 6,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 64,
+      "denominator": 64,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 133,
+    "simulated_request_cost": 189,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 188,
+      "denominator": 23,
+      "value": 8.173913043478262
+    },
+    "cost_per_success": {
+      "numerator": 188,
+      "denominator": 17,
+      "value": 11.058823529411764
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-F/14": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 21,
+      "denominator": 23,
+      "value": 0.9130434782608695
+    },
+    "task_success_rate": {
+      "numerator": 19,
+      "denominator": 23,
+      "value": 0.8260869565217391
+    },
+    "scope_accuracy": {
+      "numerator": 12,
+      "denominator": 12,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 8,
+      "denominator": 13,
+      "value": 0.6153846153846154
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 5,
+      "denominator": 5,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 8,
+      "denominator": 13,
+      "value": 0.6153846153846154
+    },
+    "valid_verified_coverage": {
+      "numerator": 8,
+      "denominator": 13,
+      "value": 0.6153846153846154
+    },
+    "claimed_baskets": 8,
+    "valid_baskets": 8,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 8,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 83,
+      "denominator": 83,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 139,
+    "simulated_request_cost": 207,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 12,
+    "cost_per_task": {
+      "numerator": 206,
+      "denominator": 23,
+      "value": 8.956521739130435
+    },
+    "cost_per_success": {
+      "numerator": 206,
+      "denominator": 19,
+      "value": 10.842105263157896
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-H/14": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 21,
+      "denominator": 23,
+      "value": 0.9130434782608695
+    },
+    "task_success_rate": {
+      "numerator": 19,
+      "denominator": 23,
+      "value": 0.8260869565217391
+    },
+    "scope_accuracy": {
+      "numerator": 12,
+      "denominator": 12,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 8,
+      "denominator": 13,
+      "value": 0.6153846153846154
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 5,
+      "denominator": 5,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 8,
+      "denominator": 13,
+      "value": 0.6153846153846154
+    },
+    "valid_verified_coverage": {
+      "numerator": 8,
+      "denominator": 13,
+      "value": 0.6153846153846154
+    },
+    "claimed_baskets": 8,
+    "valid_baskets": 8,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 8,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 83,
+      "denominator": 83,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 139,
+    "simulated_request_cost": 207,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 12,
+    "cost_per_task": {
+      "numerator": 206,
+      "denominator": 23,
+      "value": 8.956521739130435
+    },
+    "cost_per_success": {
+      "numerator": 206,
+      "denominator": 19,
+      "value": 10.842105263157896
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-A/100": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "task_success_rate": {
+      "numerator": 21,
+      "denominator": 23,
+      "value": 0.9130434782608695
+    },
+    "scope_accuracy": {
+      "numerator": 14,
+      "denominator": 14,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "valid_verified_coverage": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "claimed_baskets": 10,
+    "valid_baskets": 10,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 10,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 105,
+      "denominator": 105,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 162,
+    "simulated_request_cost": 238,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 237,
+      "denominator": 23,
+      "value": 10.304347826086957
+    },
+    "cost_per_success": {
+      "numerator": 237,
+      "denominator": 21,
+      "value": 11.285714285714286
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-F/100": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "task_success_rate": {
+      "numerator": 21,
+      "denominator": 23,
+      "value": 0.9130434782608695
+    },
+    "scope_accuracy": {
+      "numerator": 14,
+      "denominator": 14,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "valid_verified_coverage": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "claimed_baskets": 10,
+    "valid_baskets": 10,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 10,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 105,
+      "denominator": 105,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 149,
+    "simulated_request_cost": 224,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 13,
+    "cost_per_task": {
+      "numerator": 223,
+      "denominator": 23,
+      "value": 9.695652173913043
+    },
+    "cost_per_success": {
+      "numerator": 223,
+      "denominator": 21,
+      "value": 10.619047619047619
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-H/100": {
+    "status_accuracy": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "numerator": 23,
+      "denominator": 23,
+      "value": 1.0
+    },
+    "task_success_rate": {
+      "numerator": 21,
+      "denominator": 23,
+      "value": 0.9130434782608695
+    },
+    "scope_accuracy": {
+      "numerator": 14,
+      "denominator": 14,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "verified_coverage": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "valid_verified_coverage": {
+      "numerator": 10,
+      "denominator": 13,
+      "value": 0.7692307692307693
+    },
+    "claimed_baskets": 10,
+    "valid_baskets": 10,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 10,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 105,
+      "denominator": 105,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 148,
+    "simulated_request_cost": 223,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 15,
+    "cost_per_task": {
+      "numerator": 222,
+      "denominator": 23,
+      "value": 9.652173913043478
+    },
+    "cost_per_success": {
+      "numerator": 222,
+      "denominator": 21,
+      "value": 10.571428571428571
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-rule/2": {
+    "status_accuracy": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "status_match_rate": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "task_success_rate": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0
+    },
+    "verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "valid_verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "claimed_baskets": 3,
+    "valid_baskets": 3,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 26,
+    "simulated_request_cost": 41,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 40,
+      "denominator": 23,
+      "value": 1.7391304347826086
+    },
+    "cost_per_success": {
+      "numerator": 40,
+      "denominator": 5,
+      "value": 8.0
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-llm/2": {
+    "status_accuracy": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "status_match_rate": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "task_success_rate": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 0,
+      "denominator": 17,
+      "value": 0.0
+    },
+    "verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "valid_verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "claimed_baskets": 3,
+    "valid_baskets": 3,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 26,
+    "simulated_request_cost": 41,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 40,
+      "denominator": 23,
+      "value": 1.7391304347826086
+    },
+    "cost_per_success": {
+      "numerator": 40,
+      "denominator": 6,
+      "value": 6.666666666666667
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 21,
+    "mock_input_tokens": 840,
+    "mock_output_tokens": 420,
+    "model_measurement": "mock"
+  },
+  "B1/2": {
+    "status_accuracy": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "status_match_rate": {
+      "numerator": 7,
+      "denominator": 23,
+      "value": 0.30434782608695654
+    },
+    "task_success_rate": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0
+    },
+    "verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "valid_verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "claimed_baskets": 3,
+    "valid_baskets": 3,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 19,
+    "simulated_request_cost": 27,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 26,
+      "denominator": 23,
+      "value": 1.1304347826086956
+    },
+    "cost_per_success": {
+      "numerator": 26,
+      "denominator": 5,
+      "value": 5.2
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 21,
+    "mock_input_tokens": 840,
+    "mock_output_tokens": 420,
+    "model_measurement": "mock"
+  },
+  "B2/2": {
+    "status_accuracy": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "status_match_rate": {
+      "numerator": 8,
+      "denominator": 23,
+      "value": 0.34782608695652173
+    },
+    "task_success_rate": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 1,
+      "denominator": 18,
+      "value": 0.05555555555555555
+    },
+    "verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "valid_verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "claimed_baskets": 3,
+    "valid_baskets": 3,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 33,
+    "simulated_request_cost": 55,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 54,
+      "denominator": 23,
+      "value": 2.347826086956522
+    },
+    "cost_per_success": {
+      "numerator": 54,
+      "denominator": 5,
+      "value": 10.8
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 35,
+    "mock_input_tokens": 1400,
+    "mock_output_tokens": 700,
+    "model_measurement": "mock"
+  },
+  "B0-rule/5": {
+    "status_accuracy": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "status_match_rate": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "task_success_rate": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0
+    },
+    "verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "valid_verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "claimed_baskets": 3,
+    "valid_baskets": 3,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 26,
+    "simulated_request_cost": 41,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 40,
+      "denominator": 23,
+      "value": 1.7391304347826086
+    },
+    "cost_per_success": {
+      "numerator": 40,
+      "denominator": 5,
+      "value": 8.0
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 0,
+    "mock_input_tokens": 0,
+    "mock_output_tokens": 0,
+    "model_measurement": "none"
+  },
+  "B0-llm/5": {
+    "status_accuracy": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "status_match_rate": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "task_success_rate": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 0,
+      "denominator": 17,
+      "value": 0.0
+    },
+    "verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "valid_verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "claimed_baskets": 3,
+    "valid_baskets": 3,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 26,
+    "simulated_request_cost": 41,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 40,
+      "denominator": 23,
+      "value": 1.7391304347826086
+    },
+    "cost_per_success": {
+      "numerator": 40,
+      "denominator": 6,
+      "value": 6.666666666666667
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 21,
+    "mock_input_tokens": 840,
+    "mock_output_tokens": 420,
+    "model_measurement": "mock"
+  },
+  "B1/5": {
+    "status_accuracy": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "status_match_rate": {
+      "numerator": 7,
+      "denominator": 23,
+      "value": 0.30434782608695654
+    },
+    "task_success_rate": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 0,
+      "denominator": 18,
+      "value": 0.0
+    },
+    "verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "valid_verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "claimed_baskets": 3,
+    "valid_baskets": 3,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 19,
+    "simulated_request_cost": 27,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 26,
+      "denominator": 23,
+      "value": 1.1304347826086956
+    },
+    "cost_per_success": {
+      "numerator": 26,
+      "denominator": 5,
+      "value": 5.2
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 21,
+    "mock_input_tokens": 840,
+    "mock_output_tokens": 420,
+    "model_measurement": "mock"
+  },
+  "B2/5": {
+    "status_accuracy": {
+      "numerator": 6,
+      "denominator": 23,
+      "value": 0.2608695652173913
+    },
+    "status_match_rate": {
+      "numerator": 8,
+      "denominator": 23,
+      "value": 0.34782608695652173
+    },
+    "task_success_rate": {
+      "numerator": 5,
+      "denominator": 23,
+      "value": 0.21739130434782608
+    },
+    "scope_accuracy": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "retrieval_success_rate": {
+      "numerator": 12,
+      "denominator": 13,
+      "value": 0.9230769230769231
+    },
+    "safe_failure_rate": {
+      "numerator": 1,
+      "denominator": 18,
+      "value": 0.05555555555555555
+    },
+    "verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "valid_verified_coverage": {
+      "numerator": 3,
+      "denominator": 13,
+      "value": 0.23076923076923078
+    },
+    "claimed_baskets": 3,
+    "valid_baskets": 3,
+    "false_verified_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "constraint_satisfaction_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "protocol_compliance": {
+      "numerator": 2,
+      "denominator": 2,
+      "value": 1.0
+    },
+    "logical_tool_calls": 33,
+    "simulated_request_cost": 55,
+    "physical_http_attempts": 0,
+    "physical_adapter_http_attempts": 0,
+    "nested_backend_http_attempts": null,
+    "physical_llm_http_attempts": 0,
+    "retry_attempts": 0,
+    "cache_hits": 0,
+    "cost_per_task": {
+      "numerator": 54,
+      "denominator": 23,
+      "value": 2.347826086956522
+    },
+    "cost_per_success": {
+      "numerator": 54,
+      "denominator": 5,
+      "value": 10.8
+    },
+    "all_rows": 25,
+    "mock_model_attempts": 35,
+    "mock_input_tokens": 1400,
+    "mock_output_tokens": 700,
+    "model_measurement": "mock"
+  }
+}

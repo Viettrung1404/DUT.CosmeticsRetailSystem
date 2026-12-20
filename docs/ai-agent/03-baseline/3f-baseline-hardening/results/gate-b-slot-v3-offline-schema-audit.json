@@ -1,0 +1,35 @@
+{
+  "plan_sha256": "1346f133f0f5433c09c4ae8016cd8a01acb666febccd829f6b320b5c44358469",
+  "validator": "Ajv 2020-12",
+  "physical_http_attempts": 0,
+  "findings": [
+    {
+      "probe": "strict",
+      "strict": true,
+      "exact_wire_json_schema_golden_valid": true
+    },
+    {
+      "probe": "inclusive",
+      "strict": true,
+      "exact_wire_json_schema_golden_valid": true
+    },
+    {
+      "probe": "lookup",
+      "strict": false,
+      "wire_bytes_unchanged_from_v2": true,
+      "archived_response_schema_valid": true
+    },
+    {
+      "probe": "tool",
+      "strict": false,
+      "wire_bytes_unchanged_from_v2": true,
+      "archived_response_schema_valid": true
+    },
+    {
+      "probe": "quote",
+      "strict": false,
+      "wire_bytes_unchanged_from_v2": true,
+      "archived_response_schema_valid": true
+    }
+  ]
+}

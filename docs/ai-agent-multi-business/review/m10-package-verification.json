@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "path": "docs/ai-agent-multi-business/review/glowup-m10-review.zip",
+  "entries": 37,
+  "bytes": 96406,
+  "sha256": "33def23beb051c85259a28b1b4eccf648367e8402b265741fafe173847daa184",
+  "checks": [
+    "allowlisted archive members",
+    "source and package relative links",
+    "credential and email marker scan",
+    "CRC and byte-for-byte contents",
+    "same ZIP on rerun"
+  ],
+  "audit": "docs/ai-agent-multi-business/evidence/m10-archive-audit.json"
+}

@@ -1,0 +1,469 @@
+{
+  "source": "docs/ai-agent-multi-business/evidence/m11-real-status.json",
+  "sha256": "38a64f9708cf3319c08a9ab0b2d2a570d532353fefd00a4aca320d20c3a269d8",
+  "history_checkpoint_sha256": "fb7484e21a02b37bb1f8bbc791377dd877919bcacf0d24aa0df76423d0789201",
+  "historical_model": "openai/gpt-oss-20b",
+  "historical_max_completion_tokens": 800,
+  "historical_structured": "json_schema, strict false",
+  "reasoning": "historical request omitted reasoning_effort and retained no breakdown",
+  "completed_cases": 12,
+  "failed_pilot": [
+    {
+      "id": "m11-dev-gs-v2/D1/changed/S/0",
+      "reason": "incomplete_output",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 840,
+            "output_tokens": 459
+          },
+          "provider_request_id": "req_01m8xas1rfeh3sz86bx10fw7fr",
+          "latency_ms": 1110.820200003218,
+          "request_fingerprint": "f23fb99e77e86c5cb932da04bf672cde598f2417de16e96d8f055a450ea5721c",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 200,
+          "reason": "incomplete_output",
+          "valid_schema": null,
+          "usage": {
+            "input_tokens": 962,
+            "output_tokens": 800
+          },
+          "provider_request_id": "req_01m8xas2ycexaaz8ybjrt258r7",
+          "latency_ms": 1628.2534999772906,
+          "request_fingerprint": "9e9a98d001e5ccc886c7a617aaa2d98730a13ff5b8ba927151bd7db973dae4ab",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 4,
+      "explanation": "Provider finish result did not meet completion condition. One recorded attempt reported exactly 800 output tokens."
+    },
+    {
+      "id": "m11-dev-gs-v2/D1/changed/G/0",
+      "reason": "http_400",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 840,
+            "output_tokens": 507
+          },
+          "provider_request_id": "req_01m8xatycceyrt9gr17xthpcp3",
+          "latency_ms": 1859.422799985623,
+          "request_fingerprint": "f23fb99e77e86c5cb932da04bf672cde598f2417de16e96d8f055a450ea5721c",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 400,
+          "reason": "http_400",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": "req_01m8xatzk4epkvn6vwzbrnfktc",
+          "latency_ms": 1248.1270999996923,
+          "request_fingerprint": "9e9a98d001e5ccc886c7a617aaa2d98730a13ff5b8ba927151bd7db973dae4ab",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 4,
+      "explanation": "Stopped at provider or upstream before a usable Intent; original error code body absent."
+    },
+    {
+      "id": "m11-dev-gs-v2/B2/stable/G/0",
+      "reason": "http_400",
+      "model_events": [
+        {
+          "http": 400,
+          "reason": "http_400",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": "req_01m8xawvveehtt4aqnye77byzt",
+          "latency_ms": 2907.493799983058,
+          "request_fingerprint": "49ea0515448ef1c4d2dadd3107b2a532321e48752916e729727c30c13ba6c830",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 0,
+      "explanation": "Stopped at provider or upstream before a usable Intent; original error code body absent."
+    },
+    {
+      "id": "m11-dev-gs-v2/B2/stable/S/0",
+      "reason": "invalid_structure",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": "invalid_structure",
+          "valid_schema": null,
+          "usage": {
+            "input_tokens": 854,
+            "output_tokens": 509
+          },
+          "provider_request_id": "req_01m8xayndgecxryscvd58svbne",
+          "latency_ms": 1166.3001000124495,
+          "request_fingerprint": "49ea0515448ef1c4d2dadd3107b2a532321e48752916e729727c30c13ba6c830",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 0,
+      "explanation": "HTTP response did not pass local extraction/validation; failed content absent."
+    },
+    {
+      "id": "m11-dev-gs-v2/B2/changed/S/0",
+      "reason": "invalid_structure",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": "invalid_structure",
+          "valid_schema": null,
+          "usage": {
+            "input_tokens": 854,
+            "output_tokens": 791
+          },
+          "provider_request_id": "req_01m8xayrpmesgs0s7j0mz84gkq",
+          "latency_ms": 3589.939699973911,
+          "request_fingerprint": "49ea0515448ef1c4d2dadd3107b2a532321e48752916e729727c30c13ba6c830",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 0,
+      "explanation": "HTTP response did not pass local extraction/validation; failed content absent."
+    },
+    {
+      "id": "m11-dev-gs-v2/B2/changed/G/0",
+      "reason": "http_400",
+      "model_events": [
+        {
+          "http": 400,
+          "reason": "http_400",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": "req_01m8xb0hf9exqr4dmfe8fmr0zn",
+          "latency_ms": 1408.0546000041068,
+          "request_fingerprint": "49ea0515448ef1c4d2dadd3107b2a532321e48752916e729727c30c13ba6c830",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 0,
+      "explanation": "Stopped at provider or upstream before a usable Intent; original error code body absent."
+    },
+    {
+      "id": "m11-dev-gs-v2/P1/stable/G/0",
+      "reason": "http_400",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 834,
+            "output_tokens": 614
+          },
+          "provider_request_id": "req_01m8xb2ccdezbakt95f7vatcss",
+          "latency_ms": 1226.308599987533,
+          "request_fingerprint": "9c338f6df8dbe2be3e17d8660358d542d41babf1e60bba3d2a30192414f7143e",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 400,
+          "reason": "http_400",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": "req_01m8xb2djae8z9ge9nq2v8p5fw",
+          "latency_ms": 1553.8726999948267,
+          "request_fingerprint": "bfa506d2b7370d7f08d8e8d7f2365edffc1669956fd4659b55b14ab7f7670b4c",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 0,
+      "explanation": "Stopped at provider or upstream before a usable Intent; original error code body absent."
+    },
+    {
+      "id": "m11-dev-gs-v2/P1/stable/S/0",
+      "reason": "http_400",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 834,
+            "output_tokens": 612
+          },
+          "provider_request_id": "req_01m8xb48fkev19p7pca3kq9eq7",
+          "latency_ms": 1189.0763000119478,
+          "request_fingerprint": "9c338f6df8dbe2be3e17d8660358d542d41babf1e60bba3d2a30192414f7143e",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 890,
+            "output_tokens": 741
+          },
+          "provider_request_id": "req_01m8xb49ktet2rb9qeadb8pp7c",
+          "latency_ms": 1272.9643000056967,
+          "request_fingerprint": "bfa506d2b7370d7f08d8e8d7f2365edffc1669956fd4659b55b14ab7f7670b4c",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 400,
+          "reason": "http_400",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": "req_01m8xb4awteeg8xm7k29jwcd6a",
+          "latency_ms": 1610.4400999902282,
+          "request_fingerprint": "93f953a9ff4290ad241b80587b2c32b283fd114006d355ef1315007ac3ab96e2",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 5,
+      "explanation": "Stopped at provider or upstream before a usable Intent; original error code body absent."
+    },
+    {
+      "id": "m11-dev-gs-v2/P1/changed/S/0",
+      "reason": "account_minute_budget",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 834,
+            "output_tokens": 651
+          },
+          "provider_request_id": "req_01m8xb65svexn8b6jbyhadq0jg",
+          "latency_ms": 1289.7781000065152,
+          "request_fingerprint": "9c338f6df8dbe2be3e17d8660358d542d41babf1e60bba3d2a30192414f7143e",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 942,
+            "output_tokens": 610
+          },
+          "provider_request_id": "req_01m8xb6828e1q98djdmg75b81z",
+          "latency_ms": 2229.5003999897745,
+          "request_fingerprint": "d33af0fec074b8100cef79c0b7db60fb9f9ac35ebd6a6be31736762e63f8b2da",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 953,
+            "output_tokens": 421
+          },
+          "provider_request_id": "req_01m8xb69b2evc8vkz9pq7nnmp5",
+          "latency_ms": 1644.5551000069827,
+          "request_fingerprint": "5d0f591362b6015c264046b2e41146d70c84b2e100c21165d946e30d84a6c8bf",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": null,
+          "reason": "account_minute_budget",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": null,
+          "latency_ms": 2.012500015553087,
+          "request_fingerprint": "a8a7518fa777f4be40fd4c3fa4252b2f1400bb6dffd30a484a27243eaa5ff128",
+          "dispatched": false,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 4,
+      "explanation": "Durable local admission denied before dispatch after prior planner calls within this same session."
+    },
+    {
+      "id": "m11-dev-gs-v2/P1/changed/G/0",
+      "reason": "account_minute_budget",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 834,
+            "output_tokens": 513
+          },
+          "provider_request_id": "req_01m8xb847eegdbf1c4yd274nqf",
+          "latency_ms": 1326.6029999940656,
+          "request_fingerprint": "9c338f6df8dbe2be3e17d8660358d542d41babf1e60bba3d2a30192414f7143e",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 891,
+            "output_tokens": 592
+          },
+          "provider_request_id": "req_01m8xb85eme2db78gkx45v07y5",
+          "latency_ms": 1235.3254999907222,
+          "request_fingerprint": "dcccb13e225ef2a60c8f03c08cce302373347427c36ac869f411e7edbdd942f4",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 901,
+            "output_tokens": 385
+          },
+          "provider_request_id": "req_01m8xb86ype71vj5s8ja36pnk1",
+          "latency_ms": 1587.7497000037692,
+          "request_fingerprint": "8518323ba075dffb406375223b133e828e51e35196eea2f227c67f440d52d3ab",
+          "dispatched": true,
+          "response_error_body_retained": false
+        },
+        {
+          "http": null,
+          "reason": "account_minute_budget",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": null,
+          "latency_ms": 1.8805999716278166,
+          "request_fingerprint": "a8a7518fa777f4be40fd4c3fa4252b2f1400bb6dffd30a484a27243eaa5ff128",
+          "dispatched": false,
+          "response_error_body_retained": false
+        }
+      ],
+      "tool_observations": 4,
+      "explanation": "Durable local admission denied before dispatch after prior planner calls within this same session."
+    }
+  ],
+  "failed_chat": [
+    {
+      "id": "chat/discovery/1",
+      "reason": "unrecognized_catalog_term",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 831,
+            "output_tokens": 674
+          },
+          "provider_request_id": "req_01m8xba1xge1hb2fhejyg7dty8",
+          "latency_ms": 2110.620099992957,
+          "request_fingerprint": "421a543ea450f1b61843261a36356ad43c2abc3d0cda4ca9cf9b8ea7919743ca",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "physical_http": 0,
+      "explanation": "M11 normalize_intent refused a decoded query outside exact static terms before business tools."
+    },
+    {
+      "id": "chat/discovery/2",
+      "reason": "http_400",
+      "model_events": [
+        {
+          "http": 400,
+          "reason": "http_400",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": "req_01m8xba3pzeset0ss4ckqen38b",
+          "latency_ms": 2178.010899981018,
+          "request_fingerprint": "47a42cf9c6bc4d4aced42374d799136ebdfd264f5fcb91737590a667431588df",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "physical_http": 0,
+      "explanation": "Stopped at provider or upstream before a usable Intent; original error code body absent."
+    },
+    {
+      "id": "chat/purchase/1",
+      "reason": "http_400",
+      "model_events": [
+        {
+          "http": 400,
+          "reason": "http_400",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": "req_01m8xbbykdesz8mk6jz4p4k8zs",
+          "latency_ms": 1448.5059000144247,
+          "request_fingerprint": "4bcb230017d65aa188ff770ee9538575ba557168ed1c060a6c0d60bb339f7852",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "physical_http": 0,
+      "explanation": "Stopped at provider or upstream before a usable Intent; original error code body absent."
+    },
+    {
+      "id": "chat/after_sale/1",
+      "reason": "missing_query",
+      "model_events": [
+        {
+          "http": 200,
+          "reason": null,
+          "valid_schema": true,
+          "usage": {
+            "input_tokens": 831,
+            "output_tokens": 518
+          },
+          "provider_request_id": "req_01m8xbdtyre3msq56xjrfhyfpd",
+          "latency_ms": 2453.528700018069,
+          "request_fingerprint": "d6723a3f93d423fa509d6f27e2f2ef4dde4539e0f639df610ffe9c878ad7b28d",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "physical_http": 0,
+      "explanation": "Planner decoded a missing search slot, then catalog stopped before dispatching a tool."
+    },
+    {
+      "id": "chat/after_sale/2",
+      "reason": "http_400",
+      "model_events": [
+        {
+          "http": 400,
+          "reason": "http_400",
+          "valid_schema": null,
+          "usage": null,
+          "provider_request_id": "req_01m8xbdw0nek78fj3m9w72ta1h",
+          "latency_ms": 2122.369799995795,
+          "request_fingerprint": "3da80e4aba704f79cb7035a998819cf3dae88c05dc2c7a53ca3db3916127e71f",
+          "dispatched": true,
+          "response_error_body_retained": false
+        }
+      ],
+      "physical_http": 0,
+      "explanation": "Stopped at provider or upstream before a usable Intent; original error code body absent."
+    }
+  ],
+  "note": "Per-case original 400 root cause cannot be established from missing response bodies; M12 diagnostic captures are separate observations."
+}

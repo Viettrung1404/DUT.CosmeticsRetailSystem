@@ -1,0 +1,56 @@
+{
+  "mode": "offline-replay",
+  "source": "gate-b-original-probe-controls.json",
+  "physical_http_attempts": 0,
+  "rows": [
+    {
+      "probe": "inclusive",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": false,
+      "normalized_schema_valid": false,
+      "semantic_match": null,
+      "parsed_output": null,
+      "schema_errors": [
+        {
+          "path": [
+            "hard",
+            "units"
+          ],
+          "type": "duplicate_json_member",
+          "message": "Duplicate member name"
+        }
+      ],
+      "differences": {}
+    },
+    {
+      "probe": "lookup",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": true,
+      "parsed_output": {
+        "intent": "tracking",
+        "target": "",
+        "hard": {
+          "description": "Check order status",
+          "roles": {},
+          "units": null,
+          "required": [],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "description": "Provide tracking info",
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": null
+      },
+      "schema_errors": [],
+      "differences": {}
+    }
+  ]
+}

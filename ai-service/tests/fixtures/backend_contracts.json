@@ -1,0 +1,51 @@
+{
+  "provenance": "Source-derived synthetic responses; not captured from a running server.",
+  "ids": {
+    "product": "00000000-0000-4000-8000-000000000001",
+    "variant": "00000000-0000-4000-8000-000000000002",
+    "store": "00000000-0000-4000-8000-000000000003",
+    "warehouse": "00000000-0000-4000-8000-000000000004",
+    "order": "00000000-0000-4000-8000-000000000005",
+    "coupon": "00000000-0000-4000-8000-000000000006"
+  },
+  "suggest": [
+    {"id":"00000000-0000-4000-8000-000000000001","slug":"kem-duong","name":"Kem dưỡng","price":200000}
+  ],
+  "detail": {
+    "id":"00000000-0000-4000-8000-000000000001",
+    "slug":"kem-duong",
+    "name":"Kem dưỡng",
+    "isActive":true,
+    "variants":[{"id":"00000000-0000-4000-8000-000000000002","sku":"DEMO-1","isActive":true}],
+    "ingredients":[{"ingredientName":"Glycerin","isKeyIngredient":true}]
+  },
+  "store": {"id":"00000000-0000-4000-8000-000000000003","name":"STORE A","phone":"omitted by adapter"},
+  "availability": [
+    {"id":"00000000-0000-4000-8000-000000000004","name":"Warehouse","available":50},
+    {"id":"00000000-0000-4000-8000-000000000003","name":"STORE A","available":2}
+  ],
+  "preview": {
+    "storeId":"00000000-0000-4000-8000-000000000003",
+    "subtotal":400000,
+    "lineDiscount":35000,
+    "couponDiscount":15000,
+    "discountAmount":50000,
+    "pointsDiscount":0,
+    "pointsUsed":0,
+    "shippingFee":5000,
+    "totalAmount":355000,
+    "reservation":false,
+    "couponId":"00000000-0000-4000-8000-000000000006",
+    "quoteVersion":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "calculatedAt":"2026-11-30T05:00:00.000Z",
+    "items":[{"variantId":"00000000-0000-4000-8000-000000000002","productVariantId":"00000000-0000-4000-8000-000000000002","quantity":2,"cashValue":350000}]
+  },
+  "invalid_coupon": {"valid":false,"reasonCode":"COUPON_OR_SELECTION_NOT_AVAILABLE"},
+  "tracking": {"id":"00000000-0000-4000-8000-000000000005","status":"SHIPPING","shipments":[{"status":"IN_TRANSIT","trackingCode":"omitted by adapter"}]},
+  "eligibility": {
+    "orderId":"00000000-0000-4000-8000-000000000005",
+    "isEligible":false,
+    "ineligibleReasons":["ORDER_NOT_DELIVERED"],
+    "items":[{"orderItemId":"00000000-0000-4000-8000-000000000007","productId":"00000000-0000-4000-8000-000000000001","productVariantId":"00000000-0000-4000-8000-000000000002","availableReturnQuantity":0,"isEligible":false,"ineligibleReason":"ORDER_NOT_DELIVERED","allowedRules":[]}]
+  }
+}

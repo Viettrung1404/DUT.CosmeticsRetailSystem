@@ -1,0 +1,44 @@
+[
+  {
+    "family": "D1",
+    "initial": "Tìm kem dưỡng và kiểm tra số lượng của chai này ở A.",
+    "event_at": "after_initial_read",
+    "stable": "Giữ chai đầu.",
+    "changed": "Đổi sang dung tích thứ hai tại A."
+  },
+  {
+    "family": "D2",
+    "initial": "Kiểm tra chai đầu còn bao nhiêu ở A.",
+    "event_at": "after_initial_read",
+    "stable": "Vẫn ở A.",
+    "changed": "Đổi sang cửa hàng B."
+  },
+  {
+    "family": "B1",
+    "initial": "Tính tiền hàng có mã DEMO15 cho chai đầu ở A.",
+    "event_at": "after_initial_read",
+    "stable": "Giữ một chai.",
+    "changed": "Đổi thành hai chai."
+  },
+  {
+    "family": "B2",
+    "initial": "Dùng DEMO15 và so tiền hàng một chai với ngân sách 300.000 đồng.",
+    "event_at": "after_initial_read",
+    "stable": "Giữ ngân sách 300.000 đồng.",
+    "changed": "Nâng ngân sách lên 500.000 đồng."
+  },
+  {
+    "family": "P1",
+    "initial": "Đơn đang chọn giao tới đâu?",
+    "event_at": "after_initial_read",
+    "stable": "Giữ đơn đầu.",
+    "changed": "Đổi sang đơn thứ hai được cấp quyền."
+  },
+  {
+    "family": "P2",
+    "initial": "Trong đơn đầu, dòng đầu đủ điều kiện trả không?",
+    "event_at": "after_initial_read",
+    "stable": "Giữ dòng đầu.",
+    "changed": "Đổi sang dòng thứ hai cùng đơn."
+  }
+]

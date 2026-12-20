@@ -1,0 +1,69 @@
+{
+  "scope": "offline wiring checks and mock planner plus real NestJS test only",
+  "provider_requests": 0,
+  "targeted_pytest_passed": 37,
+  "ruff": "PASS",
+  "pilot_wiring": {
+    "lang": "synthetic_schema_outputs",
+    "backend": "development_snapshot",
+    "cells": 12,
+    "complete_pairs": 6,
+    "checkpoint_resume_checked": true,
+    "physical_http": 0,
+    "mock_model_attempts": 28,
+    "max_reserved_input_single_request_in_mock": 3918
+  },
+  "isolated_test_chat": {
+    "lang": "synthetic_schema_outputs",
+    "database": "glowup_readiness_test",
+    "backend": "isolated_nest_test",
+    "actual_physical_http": 22,
+    "physical_http_by_turn": {
+      "chat/discovery/1": 4,
+      "chat/discovery/2": 2,
+      "chat/purchase/1": 12,
+      "chat/after_sale/1": 0,
+      "chat/after_sale/2": 4
+    },
+    "tools_ok_by_turn": {
+      "chat/discovery/1": [
+        "availability",
+        "detail",
+        "search"
+      ],
+      "chat/discovery/2": [
+        "availability"
+      ],
+      "chat/purchase/1": [
+        "availability",
+        "coupon",
+        "detail",
+        "preview",
+        "search",
+        "store"
+      ],
+      "chat/after_sale/1": [],
+      "chat/after_sale/2": [
+        "detail",
+        "eligibility",
+        "search",
+        "tracking"
+      ]
+    },
+    "attribute_volumes_ml": [
+      30,
+      50
+    ],
+    "turn_status": {
+      "chat/discovery/1": "complete",
+      "chat/discovery/2": "complete",
+      "chat/purchase/1": "complete",
+      "chat/after_sale/1": "needs_input",
+      "chat/after_sale/2": "complete"
+    }
+  },
+  "archive_lineage_checked": {
+    "manifests": 10,
+    "pinned_files": 123
+  }
+}

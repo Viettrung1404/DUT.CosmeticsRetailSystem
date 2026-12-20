@@ -1,0 +1,28 @@
+{
+  "blocks": [
+    [
+      "verification",
+      14
+    ],
+    [
+      "verification",
+      7
+    ],
+    [
+      "verification",
+      10
+    ],
+    [
+      "verification",
+      100
+    ]
+  ],
+  "candidate": "042e76a29e4313f5a0a6c2e90ac06cb12937c4d0c34570799a89a74f76452075",
+  "dataset": null,
+  "mode": "development-smoke",
+  "protocol": {
+    "path": "docs/ai-agent/05-experimental-evaluation/5a-readiness/protocol.json",
+    "sha256": "766c7488be122ab70bf32a729f65027347bfb8d4193ff4ec3f9952eb689a51cc"
+  },
+  "version": "phase5-execution-v1"
+}

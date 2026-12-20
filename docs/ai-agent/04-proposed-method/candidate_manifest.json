@@ -1,0 +1,1194 @@
+{
+  "archives": {
+    "4a": {
+      "path": "docs/ai-agent/04-proposed-method/4a-evidence-and-estimation/artifacts/manifest.json",
+      "sha256": "8b2ea32a5e9057203d697e53d9cbb6846558ec2cc5decda37e118733305eeb94"
+    },
+    "4b": {
+      "path": "docs/ai-agent/04-proposed-method/4b-e-static/artifacts/manifest.json",
+      "sha256": "31aa9223c552fa19d2716ca36924114af4fcbff002b5244a5616d01ded1008fa"
+    },
+    "4c": {
+      "path": "docs/ai-agent/04-proposed-method/4c-e-adaptive/artifacts/manifest.json",
+      "sha256": "44e90fd8cf34c457c979fc80acad493be59fb13f55e33ff0802816f2154ae2cf"
+    },
+    "4d": {
+      "path": "docs/ai-agent/04-proposed-method/4d-routing-and-planning/artifacts/manifest.json",
+      "sha256": "961488b6739c4c905b98e07a826af3f34a4677d25b7896cd8e47fdb075f8f2a1"
+    },
+    "4e": {
+      "path": "docs/ai-agent/04-proposed-method/4e-agent-orchestration/artifacts/manifest.json",
+      "sha256": "6a78f583614fb17534baa38e8b60f2ffacb0daabebd3b8a031876de867d79aa1"
+    }
+  },
+  "calibration": {
+    "estimator": "M1",
+    "fallback": "conditional -> operation -> global; invalid estimate or outside S0 universe: score 0, fixed cost/key",
+    "feature_version": "4a-features-v1",
+    "features": {
+      "path": "docs/ai-agent/04-proposed-method/4a-evidence-and-estimation/artifacts/feature-schema.json",
+      "sha256": "ef4757f59d1c05fc9caa56ee3d343a78f0bb74e8cb192f01c492d300d9f63f79"
+    },
+    "label_version": "4a-label-v1",
+    "manifest": {
+      "path": "docs/ai-agent/04-proposed-method/4a-evidence-and-estimation/artifacts/manifest.json",
+      "sha256": "8b2ea32a5e9057203d697e53d9cbb6846558ec2cc5decda37e118733305eeb94"
+    },
+    "model": {
+      "path": "docs/ai-agent/04-proposed-method/4a-evidence-and-estimation/artifacts/model.json",
+      "sha256": "bc896964e27ffb9172dfec9a5f380df0d62a0663c526309c5b89cef9a0357187"
+    },
+    "model_version": "4a-probability-v1",
+    "priority": "P(meaningful) * weight / estimated adapter attempts",
+    "smoothing": {
+      "base": "Beta(1,1)",
+      "conditional_pseudocount": 8,
+      "operation_pseudocount": 8
+    },
+    "splits": {
+      "train": {
+        "content_sha256": "30799b1c5681b0239a180f766d7feac79db5022c1733cab63fbc8c5103bf9eb9",
+        "families": [
+          "4a-1-alternatives-clean",
+          "4a-1-alternatives-drift",
+          "4a-1-alternatives-tight",
+          "4a-1-single-drift",
+          "4a-1-single-partial",
+          "4a-2-grid-drift",
+          "4a-2-grid-partial",
+          "4a-2-shared-clean",
+          "4a-2-single-clean",
+          "4a-2-single-drift",
+          "4a-2-single-partial",
+          "4a-2-single-tight",
+          "4a-3-grid-clean",
+          "4a-3-grid-drift",
+          "4a-3-grid-tight",
+          "4a-3-shared-clean",
+          "4a-3-shared-drift",
+          "4a-3-shared-tight",
+          "4a-3-single-clean",
+          "4a-3-single-drift",
+          "4a-3-single-partial",
+          "4a-3-single-tight",
+          "family-10",
+          "family-14",
+          "family-16",
+          "family-17",
+          "family-18",
+          "family-19",
+          "family-20",
+          "family-5",
+          "family-9",
+          "family-budget-boundary"
+        ],
+        "positive": 1677,
+        "rows": 6234
+      },
+      "validation": {
+        "content_sha256": "e1b401375550f6d5b4ae08cb3a6a99ac34103f3c6932747e0e4d3f927426ed16",
+        "families": [
+          "4a-1-alternatives-partial",
+          "4a-1-single-clean",
+          "4a-1-single-tight",
+          "4a-2-grid-clean",
+          "4a-2-grid-tight",
+          "4a-2-shared-drift",
+          "4a-2-shared-partial",
+          "4a-2-shared-tight",
+          "4a-3-grid-partial",
+          "4a-3-shared-partial",
+          "family-11",
+          "family-21",
+          "family-6",
+          "family-7",
+          "family-8"
+        ],
+        "positive": 699,
+        "rows": 2685
+      }
+    },
+    "tie_break": "descending score, ascending cost, lexical action key",
+    "weight": "1 + 0.25 * min(3, max(0, distinct_affected_baskets - 1))"
+  },
+  "candidate_sha256": "33e44707948a17d8ab526126a3382be1df92632c695cc75a163a54b711beed7e",
+  "configuration": {
+    "adapter_attempt_cap": 28,
+    "cache": "stage-local; T0 detail reuse at T1 only when TTL permits; final stock/preview always refresh; score cache off",
+    "candidate_K": 4,
+    "cost_model": "3d-adapter-fanout-v2",
+    "development_fit_mode": "leave-one-development-family-out",
+    "diagnostic_cap": 100,
+    "estimated_action_costs": {
+      "detail": 1,
+      "directory": 1,
+      "eligibility": 1,
+      "ingredients": 1,
+      "preview": 2,
+      "stock": 2,
+      "tracking": 1
+    },
+    "final_reserve": "stock per distinct SKU + one whole-basket preview; admission checks current ledger",
+    "fit_grid": {
+      "caps": [
+        7,
+        10,
+        14
+      ],
+      "diagnostic_cap": 100,
+      "max_changed": 0,
+      "min_pairs": 2,
+      "policies": [
+        "A",
+        "F",
+        "H"
+      ],
+      "sizes": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "split": "leave-one-development-family-out",
+      "tie_order": [
+        "preview",
+        "detail",
+        "ingredients"
+      ],
+      "ttl_grid": [
+        0,
+        1
+      ]
+    },
+    "fit_sha256": "a01a99e6b5fce8a0089bdc1a8a24f5536f37945e498324cf5e4f88eeaf851318",
+    "fixture_execution_budgets_override_reserve_and_deadline": true,
+    "frozen_non_development_fit": {
+      "detail": {
+        "c": 1.9545454545454546,
+        "changed": 0,
+        "cost": 86,
+        "n": 44,
+        "pairs": 44,
+        "q": 0.0,
+        "rejects": 0,
+        "ttl": 1
+      },
+      "directory": {
+        "c": 1.0,
+        "changed": 0,
+        "cost": 47,
+        "n": 47,
+        "pairs": 46,
+        "q": 0.0,
+        "rejects": 0,
+        "ttl": 1
+      },
+      "ingredients": {
+        "c": 3.0,
+        "changed": 0,
+        "cost": 12,
+        "n": 4,
+        "pairs": 4,
+        "q": 0.5,
+        "rejects": 2,
+        "ttl": 1
+      },
+      "preview": {
+        "c": 2.0,
+        "changed": 1,
+        "cost": 88,
+        "n": 44,
+        "pairs": 43,
+        "q": 0.4090909090909091,
+        "rejects": 18,
+        "ttl": 0
+      },
+      "stock": {
+        "c": 3.9148936170212765,
+        "changed": 4,
+        "cost": 184,
+        "n": 47,
+        "pairs": 47,
+        "q": 0.1276595744680851,
+        "rejects": 6,
+        "ttl": 0
+      }
+    },
+    "logical_cap_default": 14,
+    "metrics": "4-close-v1",
+    "operational_default": {
+      "mode": "router",
+      "policy": "H",
+      "repair_enabled": true,
+      "solver_enabled": true
+    },
+    "oracle": "4-close-v1",
+    "planner": "4d-finite-b0-v1",
+    "policy_versions": {
+      "A/F/H": "B0-legacy",
+      "E-adaptive": "4c-observation-rerank-v1",
+      "E-static": "4b-task-frozen-v1"
+    },
+    "primary_arms_repair": "common B0 behavior within the verification block",
+    "primary_cap": 14,
+    "primary_comparator": "H",
+    "repair_limit": 1,
+    "research_candidate": "E-adaptive",
+    "router": "4d-task-router-v1",
+    "runtime": "4e-runtime-v1",
+    "runtime_repair": "requires observed hard violation and room for stock screening plus final gate",
+    "sensitivity_caps": [
+      7,
+      10
+    ],
+    "variants": {
+      "A": "no reuse",
+      "E-adaptive": "re-score eligible observed state",
+      "E-static": "rank frozen at S0",
+      "F": "fixed TTL",
+      "H": "static rejection-per-cost plus TTL"
+    },
+    "verification_pool": "gold slots / declared C with common B0, gold-D for component diagnosis"
+  },
+  "dependencies": {
+    "langgraph": "1.2.24",
+    "lock": {
+      "path": "ai-service/uv.lock",
+      "sha256": "6c7d0a71657519463685722ddfbdece93631c46a6d8e0259f1c5bc697a7ddec3"
+    },
+    "pydantic": "2.14.4",
+    "python": [
+      3,
+      14,
+      2
+    ]
+  },
+  "development": {
+    "cases": 25,
+    "dataset": {
+      "path": "ai-service/research/datasets/development.json",
+      "sha256": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660"
+    },
+    "families": [
+      "family-1",
+      "family-10",
+      "family-11",
+      "family-12",
+      "family-13",
+      "family-14",
+      "family-15",
+      "family-16",
+      "family-17",
+      "family-18",
+      "family-19",
+      "family-2",
+      "family-20",
+      "family-21",
+      "family-22",
+      "family-23",
+      "family-24",
+      "family-3",
+      "family-5",
+      "family-6",
+      "family-7",
+      "family-8",
+      "family-9",
+      "family-budget-boundary"
+    ],
+    "fault_schedule": [
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-1",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U01"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-2",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U02"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-3",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U03"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-budget-boundary",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U04"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-5",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U05"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-6",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U06"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-7",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U07"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-8",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world2",
+          "world3"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U08"
+      },
+      {
+        "budget": {
+          "calls": 30,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 30
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-9",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U09"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-10",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U10"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-11",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world4",
+          "world5"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U11"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-12",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U12"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-13",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world6",
+          "world7"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U13"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-14",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world8",
+          "world9"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U14"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-15",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U15"
+      },
+      {
+        "budget": {
+          "calls": 30,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 30
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-16",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U16"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-17",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U17"
+      },
+      {
+        "budget": {
+          "calls": 30,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 30
+        },
+        "event": {
+          "kind": "stock_change",
+          "stage": "T1"
+        },
+        "family": "family-18",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world10"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U18"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "coupon_expiry",
+          "stage": "T1"
+        },
+        "family": "family-19",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world11",
+          "world12"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U19"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "stock_change",
+          "stage": "T1"
+        },
+        "family": "family-20",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world10"
+        ],
+        "t1_remaining_cap": 2,
+        "task": "U20"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "dependency_failure",
+          "stage": "T1"
+        },
+        "family": "family-21",
+        "faults": [
+          [],
+          [
+            {
+              "code": 504,
+              "target": "",
+              "tool": "preview"
+            }
+          ]
+        ],
+        "snapshots": [
+          "world0",
+          "world13"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U21"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-22",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U22"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-23",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U23"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-24",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U24"
+      },
+      {
+        "budget": {
+          "calls": 10,
+          "deadline_ms": 20000,
+          "input_tokens": 0,
+          "llm_attempts": 0,
+          "output_tokens": 0,
+          "physical_attempts": 0,
+          "reserve": 3,
+          "simulated": 10
+        },
+        "event": {
+          "kind": "sham",
+          "stage": "T1"
+        },
+        "family": "family-budget-boundary",
+        "faults": [
+          [],
+          []
+        ],
+        "snapshots": [
+          "world0",
+          "world1"
+        ],
+        "t1_remaining_cap": null,
+        "task": "U04-LT"
+      }
+    ],
+    "schedule_sha256": "16fbe65d73af1b81a4d9cb173da69e62c346f0a49e877440b7440e49a7aa1be9"
+  },
+  "git": {
+    "branch": "feat/be-reccommend",
+    "revision": "01aaa6c42b2e5cb60203d82a2cf9da32177d43d8",
+    "scope_note": "tracked diff includes unrelated workspace edits; inventory pins operational and research inputs including untracked paths",
+    "tracked_changed_paths": [
+      "M\t.gitignore",
+      "M\tbackend/src/core/guards/__tests__/jwt-auth.guard.spec.ts",
+      "M\tbackend/src/core/guards/jwt-auth.guard.ts",
+      "M\tbackend/src/modules/auth/application/use-cases/__tests__/logout.use-case.spec.ts",
+      "M\tbackend/src/modules/auth/application/use-cases/__tests__/refresh-token.use-case.spec.ts",
+      "M\tbackend/src/modules/auth/application/use-cases/__tests__/session-security.integration.spec.ts",
+      "M\tbackend/src/modules/auth/application/use-cases/refresh-token.use-case.ts",
+      "M\tbackend/src/modules/auth/domain/repositories/user-session.repository.interface.ts",
+      "M\tbackend/src/modules/auth/infrastructure/persistence/prisma-user-session.repository.ts",
+      "M\tbackend/src/modules/orders/application/services/__tests__/shipping-quote-checkout.spec.ts",
+      "M\tbackend/src/modules/orders/application/services/commerce-checkout.service.ts",
+      "M\tmobile/src/components/AppHeader.tsx",
+      "M\tmobile/src/screens/home/HomeScreen.tsx"
+    ],
+    "tracked_diff_from_head_sha256": "280a1f7a0228a278f961016c3f34564e6be8cbf8f1ebacffe3b4ccbcbba2a340",
+    "worktree_status": [
+      " M .gitignore",
+      " M backend/src/core/guards/__tests__/jwt-auth.guard.spec.ts",
+      " M backend/src/core/guards/jwt-auth.guard.ts",
+      " M backend/src/modules/auth/application/use-cases/__tests__/logout.use-case.spec.ts",
+      " M backend/src/modules/auth/application/use-cases/__tests__/refresh-token.use-case.spec.ts",
+      " M backend/src/modules/auth/application/use-cases/__tests__/session-security.integration.spec.ts",
+      " M backend/src/modules/auth/application/use-cases/refresh-token.use-case.ts",
+      " M backend/src/modules/auth/domain/repositories/user-session.repository.interface.ts",
+      " M backend/src/modules/auth/infrastructure/persistence/prisma-user-session.repository.ts",
+      " M backend/src/modules/orders/application/services/__tests__/shipping-quote-checkout.spec.ts",
+      " M backend/src/modules/orders/application/services/commerce-checkout.service.ts",
+      " M mobile/src/components/AppHeader.tsx",
+      " M mobile/src/screens/home/HomeScreen.tsx",
+      "?? ai-service/",
+      "?? backend/.env.test.example",
+      "?? backend/prisma/migrations/20261130120000_add_product_video_url/",
+      "?? backend/test/compose.contract.yml",
+      "?? backend/test/live-contract/",
+      "?? docs/3-planning/glowup-ai-agent-master-plan.md",
+      "?? docs/ai-agent/"
+    ]
+  },
+  "held_out": {
+    "manifest_sha256": null,
+    "reason": "no approved independent manifest fingerprint supplied to this audit",
+    "status": "sealed_unopened"
+  },
+  "parallel_gate_b_scope": "capability diagnostic sources and unwired app drafts are outside the selected runtime; historical live artifacts are locked separately",
+  "provider": {
+    "baseline_slot_rules_sha256": "cc361389e711cd08de25b06a4cd1c90c485cc7ec14428a5e47e1eab1e6ba33d0",
+    "historical_diagnostic_only": {
+      "path": "docs/ai-agent/03-baseline/3f-baseline-hardening/results/gate-b-revised-pilot.json",
+      "sha256": "874f5dc6baaa86d0ccafefc1ea0db95b7d672efced3d1bceef879717bc2faeda"
+    },
+    "historical_prompt_wire_hashes": [
+      {
+        "probe": "strict",
+        "prompt_hash": "533e5859021033b1e76f18df7bce74b1e2ff1d52baee1e640880d31ca7537bb0",
+        "schema_hash": "53dbf4b77139aada298dae012b0a576d51877e6587a22bfbda874cc4aaa08ab5",
+        "wire_hash": "3e1401f4e9fefd7e042c2f7df626cdaf11563889f1c10841f107b7eda957af43"
+      },
+      {
+        "probe": "inclusive",
+        "prompt_hash": "f3585c94910cf2b44d719266a8cef8e693905a716acf9fa01d1d082125810098",
+        "schema_hash": "53dbf4b77139aada298dae012b0a576d51877e6587a22bfbda874cc4aaa08ab5",
+        "wire_hash": "69ca8bf060f81441057700a11f676a3d41f18b000c8ef648e4c65ad51fd0b8b5"
+      },
+      {
+        "probe": "lookup",
+        "prompt_hash": "e05dad5d67fa0bed4d80b4923c65f92674abef0673ef9d3997cf485653803895",
+        "schema_hash": "53dbf4b77139aada298dae012b0a576d51877e6587a22bfbda874cc4aaa08ab5",
+        "wire_hash": "5a907117dd4ac9a2706d541e7c7d0592c83574bb0962e5f8d239be643e72fd7b"
+      },
+      {
+        "probe": "tool",
+        "prompt_hash": "6331ae6b8a3ebc48da866eaa0efa800d3ed7c3af741572b49b0bde6ccc03d082",
+        "schema_hash": "631f878722109ead9fce6660ca04dea3b18e8c7e3ab17f27d6c812dcb06312b1",
+        "wire_hash": "b0a8ef1cd8115765917c5aba2d2b4c3befd301bbfb59871692a36ed57c98f4bd"
+      },
+      {
+        "probe": "quote",
+        "prompt_hash": "0f0c534612fb4d1cc79979486f54e378f105a5c9f4d513e60d2112a04d983448",
+        "schema_hash": "631f878722109ead9fce6660ca04dea3b18e8c7e3ab17f27d6c812dcb06312b1",
+        "wire_hash": "50a88e6a587c8151f6fea14532b8246364fe7e95e3400f82758d0d98e3096ebd"
+      }
+    ],
+    "live_status": "BLOCKED",
+    "offline_llm_calls": 0,
+    "offline_model": null,
+    "offline_provider": null,
+    "readiness_source": {
+      "path": "docs/ai-agent/03-baseline/3f-baseline-hardening/results/gate-b-remediation-status.json",
+      "sha256": "39bae1e6682c643db64cfcbd12929b968eb8e2d77b372ed2bfe0c3d3c3bfc03e"
+    },
+    "runtime_public_sku_prompt_code_sha256": "7896948cc1b7f7cecea2e670d1dfe947f8b04d0333583d8d9fa25ba4cbb4ef04",
+    "runtime_slot_wire_version": "slot-wire-v3",
+    "selected_live_model": null,
+    "selected_live_provider": null,
+    "slot_wire_evidence": {
+      "offline-schema-audit": {
+        "path": "docs/ai-agent/03-baseline/3f-baseline-hardening/results/gate-b-slot-v3-offline-schema-audit.json",
+        "sha256": "88b851d9de8623956bb2860dbc891d61cbfdf98dad9ab1662637773075bd5d3c"
+      },
+      "permit-plan": {
+        "path": "docs/ai-agent/03-baseline/3f-baseline-hardening/results/gate-b-slot-v3-permit-plan.json",
+        "sha256": "1346f133f0f5433c09c4ae8016cd8a01acb666febccd829f6b320b5c44358469"
+      },
+      "status": {
+        "path": "docs/ai-agent/03-baseline/3f-baseline-hardening/results/gate-b-slot-v3-status.json",
+        "sha256": "a8cff53fc9d3b6a7f1b162a36e2286ee1620a3d2cd6a8fa7aa86c881ffe0d07d"
+      }
+    }
+  },
+  "repository_runner_source_sha256": "0d1e898f2f7b6519a68ee89c1918b6b8b3722b8f7683d8da2867c2c06563fd4d",
+  "research_lock": {
+    "development_bootstrap_reps": 2000,
+    "development_bootstrap_seed": 31,
+    "formal_thresholds": "pre-register before independent evaluation, no new thresholds from this audit",
+    "live_endpoint": "measured physical attempts by declared hops; family-paired",
+    "offline_endpoint": "simulated adapter attempts / eligible task; family-paired",
+    "primary_contrast": "H - E-adaptive",
+    "rq": "RQ4",
+    "secondary": [
+      "E-static - E-adaptive",
+      "A/F comparisons",
+      "coverage",
+      "safe failure",
+      "cost/success"
+    ],
+    "selection_basis": "keep M1 and E-adaptive research candidate; H default because E was costlier and task success lower at 10/14 on development"
+  },
+  "runtime_scope": "transitive Python modules of agent_runtime, backend_reads and backend_test_transport plus uv.lock",
+  "runtime_sha256": "529e04dd9988a3b0cfedda9e66467f680f28c3f98a85b723c1dcc30da25068be",
+  "source_files_sha256": {
+    "ai-service/app/__init__.py": "63ecf2e44c04c44ba971e077c2938aada9023c512453191eaf753703098cd848",
+    "ai-service/app/adaptive_verification.py": "622114bfdbe0440fd8cc8abb1e71c336b32516ca9984f87b9ebb59dcf737e2d3",
+    "ai-service/app/agent_runtime.py": "5e80ad104f45afda6218207cf172c4307261947b6ad472e38645716536532e23",
+    "ai-service/app/backend_contracts.py": "4b36ceb76fa2cefc7654203880fbe2fb0dfacefcfa760101dd19ec4bf2fa698f",
+    "ai-service/app/backend_reads.py": "73d06d2ac15c64027d682e5283572550fd881b1831a0b75b617fa6333ba9d781",
+    "ai-service/app/backend_test_transport.py": "7763e77cd85a35a5df21753e5ebd48d461742b31195508f3cd3a5075ae0ba1ca",
+    "ai-service/app/deterministic.py": "46ab3671fe4180e9750c5d6b9ecfbfaa18e0864f63f19cee77352ca282efbaf0",
+    "ai-service/app/evidence_state.py": "7fd8c30608f40b7035e37c746e901359a48096efbfd20b413bab4de628bd0846",
+    "ai-service/app/execution_contract.py": "3708c91d89452a86b3280474446c1ca6c3341ca49870a966986483dfbb55a7dd",
+    "ai-service/app/executor.py": "f8a22a8e6eeffee1f28f654db9cb35a590b97d8a2e22d0173022400a4521e522",
+    "ai-service/app/llm_gateway.py": "87c6b351369be99e3d06ac44d8c448dd7dad5f736f275c2a4134e352fb5b3201",
+    "ai-service/app/models.py": "ba6c1f5584e23df47cf9984fd30dac5b9622fcfba0fc4689047a3cd0df633b7c",
+    "ai-service/app/routing_planning.py": "6bc850feb9dd7dda45ee92058227fa96679072661728f0b078e8a690560161a8",
+    "ai-service/app/run_store.py": "fc9ed0e1e7108183ff6e904a000c0ed9babc3bc0641310432f29e84ca955693a",
+    "ai-service/app/slot_wire.py": "4c21ddd5fa00fc9a95c6eb5bb12945ed98be317b7eab2d458fe12073ee64bf77",
+    "ai-service/app/static_verification.py": "7ccae5ef7d5ab2f888c7deed2b50011d66492fbc4e30c2ebb7253cae078eef07",
+    "ai-service/app/verification_utility.py": "7f7cb2ad2fda57a3f7fdd6ae30bc354351e854da69a847f9ec7756c4bda708d2",
+    "ai-service/pyproject.toml": "6258150e2370323850f12bd02ee61deccee8420c8f28d5f10fccaf679f27346f",
+    "ai-service/research/__init__.py": "86e13e12f9a4deb99d16fc920e84d7b9ec6404a65a39e7eab88e56fe8b177a6e",
+    "ai-service/research/dataset.py": "6cd699fea7fe6168ce6968bd512544d2e7a7c262ffaa2544f486e79b88c3f186",
+    "ai-service/research/datasets/development.json": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660",
+    "ai-service/research/environment.py": "b0360715b3037cb4a3e55d0dfebbddf831023372f45284b76d8fae20d3e3a0cd",
+    "ai-service/research/evaluation.py": "4f0815a889488f9897a09a2d35c6e16de93f08a48b121525b536f9ad695132db",
+    "ai-service/research/live_contract_validation.py": "527edddac371c41983cdf97204f13187e984efe4e55c22f250777eb6c8637c9f",
+    "ai-service/research/llm_baselines.py": "1c78d8f22631dcd93e20208509e273efd76da8b05d6c4281a653926ac9981d73",
+    "ai-service/research/oracle.py": "08c37ffd2f6d5ba2576dbba1d54df6846314cd230b2724a8060dde1d80c78769",
+    "ai-service/research/phase3b.py": "4378ffba0b457ba7aefc55e18c06b33b788d58577b7e92e1b514384fd2c59d34",
+    "ai-service/research/phase3c.py": "fd2508b878700d23d206bb5d32b2615b831d521cf14098e4c269ae22f97aab30",
+    "ai-service/research/phase3d.py": "af1923aea41ca5247a22ed0616f47031fa601a795009a62ba5dbc8abf53e776d",
+    "ai-service/research/phase3e.py": "2daaa211e3b3d270d0737f9a6c1e2dc35038e6d531fb646565bb24997b2d7da6",
+    "ai-service/research/phase3f.py": "7510e071fbe48fd2896bfcc8b90924a60b0d52e38e50f703f14f0262978b8ecc",
+    "ai-service/research/phase4_close.py": "32946c149f0662493b3c8101af24479a9068dc08e078ca34381f5b716e44d6b2",
+    "ai-service/research/phase4a.py": "b7283beddc33f82ecd3646c9f04222ca4261d6247f35d50aa20edbaf98f6bf10",
+    "ai-service/research/phase4b.py": "6ffc251d4a24c4b40947babd4973311c64dbba0853f88c8a79fa4c9290b6362f",
+    "ai-service/research/phase4c.py": "3d1d8379538d2637e740a8153ab960000b5e048ca56046c6839894073a50c720",
+    "ai-service/research/phase4d.py": "9a82b814e88d251779a220fb3a84fe3e8c0b8d0fa94cf60d3b87e350ca3451d0",
+    "ai-service/research/phase4e.py": "fc9f8393045aedf2a7b0f5c30575e303d32bd75543acb647c801aaaa2becc6a8",
+    "ai-service/research/rule_catalog.py": "9d7d4c2f42710b397ec4c7acb23faf98620d544403f533f6d9439d74ab0830a3",
+    "ai-service/research/runner.py": "991223dd5f612dae34f813cd2f146c75cfebb5319102a65753e50bf88e03b2a0",
+    "ai-service/scripts/export_schema.py": "430c95a66b7374bc1030168aae6324589aea4cb10ed52835b56ecee11b20ceac",
+    "ai-service/scripts/plot_phase3e.py": "a9aa3caf31c51137bd4fefb26942e96d36625bbf613a17796c6619e11b81cca0",
+    "ai-service/tests/conftest.py": "3f1c9070b1c0e539802cc89c9d8a444948ba7cad701df10cdba726cddf09bc32",
+    "ai-service/tests/fixtures/backend_contracts.json": "b0d765ba5d0f61862a18d81b959882078579ebc347afdbaf5168f6b7aebb4d7a",
+    "ai-service/tests/test_backend_contracts.py": "50864745156bed18d451faf1b4251cdd6b30f677fe642d7983e2baece5008f95",
+    "ai-service/tests/test_contracts.py": "57c449ef10f839d8a9b2671a889320a08e41a43405e7e5f8f460de90b86fc74d",
+    "ai-service/tests/test_dataset.py": "a51cce92615bc215f362058445629a2e83b7cf8e3e78e893a7fe834b79136f25",
+    "ai-service/tests/test_deterministic.py": "bb04246f19873befe7494756aa387d8a1bd300f0c64365c615a652f20be9d6d5",
+    "ai-service/tests/test_llm_baselines.py": "ddbe75badb65c55d21b5ebd3ed5a8b6d256c55e2428d94a1d54bc924260a8bd9",
+    "ai-service/tests/test_oracle.py": "1638b9216febf2e86156f6b985aad8bdb8d76bbca2c35b795303a404cdfbcaff",
+    "ai-service/tests/test_phase4a.py": "14791266bee2c9cf8e5bb0224bf38d4a9eb17e88876c53eaaeb85b33982a7a0b",
+    "ai-service/tests/test_phase4b.py": "329c9c0d74143e7550098dc8fb1b2203c39c870736f025fa8bc8e6686d562283",
+    "ai-service/tests/test_phase4c.py": "eeb9bb234c6032dd6ca6a86ae040789fdb36b446c483fac5c3b909247abf3561",
+    "ai-service/tests/test_phase4d.py": "1e63d05702042557fc70a49e5daa7d386de3c77fe822e8735e321896d4fbcb8d",
+    "ai-service/tests/test_phase4e.py": "669a9028d3fe69357ba916d3cc2bc43ddd319e56a1f6c66663b3c899ca97d36c",
+    "ai-service/tests/test_runner.py": "a0698d6f4722c16d5f9c90ee5c6024777bd821ec8f1414c91d0df53405c97ce2",
+    "ai-service/tests/test_simulation.py": "709e9c8c6010b7acfe42a9c361c7870d0dfd30e6cda3549462c0eca90b6dfc1b",
+    "ai-service/tests/test_slot_wire.py": "7da0af6d06a3915d7cebc57f98b12e4f132fc7a7a19ab75c7a41e45749f2c378",
+    "ai-service/uv.lock": "6c7d0a71657519463685722ddfbdece93631c46a6d8e0259f1c5bc697a7ddec3",
+    "backend/prisma/migrations/20261130120000_add_product_video_url/migration.sql": "990139440e0ca6f742d13d350bc61e244f845a7f48eac2b6419a9eb7c8889f79",
+    "docs/3-planning/glowup-ai-agent-master-plan.md": "db74078ddb23c0cd834292845fedeb9631ce10da7ea951b322533c16bd40a01b",
+    "docs/ai-agent/02-literature-review/07_refined_research_questions.md": "ceec19a7a52d1b91ce8985109e8fd05281222d2f80ad1b5804ed5347e9cc5cc0",
+    "docs/ai-agent/02-literature-review/08_experimental_protocol.md": "2534975fdcd6f4b4d7e1a9de2b9ed6870584db3cf4dd2350f06c1e21df410666",
+    "docs/ai-agent/02-literature-review/09_benchmark_design_and_annotation.md": "97442bd6fe51d1ada8f5e08bdcc8ffab021e41dbdb04d8411df874f3aa0610f8"
+  },
+  "source_inventory_sha256": "d39493987b72acdeb8574fa564609ad9f89a13bfcdbdfed20baf9c6b30e2f240",
+  "tool_schema_sha256": {
+    "ExecutionBudget": "350d045a7d068dd43d529f2becce6f194dd48255a8f0e6fc89fbc01eea9a5ee4",
+    "Parsed": "53dbf4b77139aada298dae012b0a576d51877e6587a22bfbda874cc4aaa08ab5",
+    "RuntimeReply": "414b23b6df83802918e4ce2680b3f4275cdf0e3d3c622afd6dea27ce134f23f0",
+    "Selection": "6ba4c1ed161281a14f3af01e4aff1471782eda70276c866fd5ac608770bab7b0",
+    "SlotWire": "20d5cf5c9696a2990dc525ebb36ac4a76e0b2a5fe58402fa9bb5feba3af38695",
+    "ToolObservation": "e90cb1eddb776ec3dc1615b23124301553ffed7d6f789be7eccbdee972be820f",
+    "VerificationAction": "153fc207136922ed3315b69bb97d1c708ec40ecbdfb601ebdcc908a85b9f0e08"
+  },
+  "version": "phase4-candidate-v1"
+}

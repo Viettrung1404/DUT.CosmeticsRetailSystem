@@ -1,0 +1,182 @@
+{
+  "milestone": "M05",
+  "pytest_passed": 91,
+  "test_suites": {
+    "tests.test_multi_business_scope": 14,
+    "tests.test_multi_business_g": 18,
+    "tests.test_multi_business_pilot": 26,
+    "tests.test_multi_business_foundation": 20,
+    "tests.test_multi_business_claim": 13
+  },
+  "cells": 42,
+  "reused_cells": 42,
+  "identical_resume_rows": true,
+  "semantic_pairs_equal": 14,
+  "fixed_snapshot_controls": 8,
+  "arms": {
+    "G": {
+      "m04_plans": {
+        "strict_success": 12,
+        "cells": 12,
+        "cost": {
+          "actions": 74,
+          "adapter_attempts": 111,
+          "clarifications": 2,
+          "latency_ns": 18330800,
+          "logical_calls": 95,
+          "model_calls": 14,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 18261,
+          "tokens_in_reserved": 74856,
+          "tokens_out_reported": 647,
+          "tokens_out_reserved": 7000
+        },
+        "median_runtime_ns": {
+          "claim_support": 0.0,
+          "executor_and_response_including_render": 789300.0,
+          "planner": 5012200.0,
+          "tool": 1232050.0,
+          "wall": 7772550.0
+        }
+      },
+      "fault_plans": {
+        "strict_success": 2,
+        "cells": 2,
+        "cost": {
+          "actions": 18,
+          "adapter_attempts": 44,
+          "clarifications": 0,
+          "latency_ns": 5883100,
+          "logical_calls": 36,
+          "model_calls": 3,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 3622,
+          "tokens_in_reserved": 14878,
+          "tokens_out_reported": 135,
+          "tokens_out_reserved": 1500
+        },
+        "median_runtime_ns": {
+          "claim_support": 0.0,
+          "executor_and_response_including_render": 2492800.0,
+          "planner": 6744650.0,
+          "tool": 2941550.0,
+          "wall": 12179000.0
+        }
+      }
+    },
+    "S": {
+      "m04_plans": {
+        "strict_success": 12,
+        "cells": 12,
+        "cost": {
+          "actions": 74,
+          "adapter_attempts": 111,
+          "clarifications": 2,
+          "latency_ns": 16715000,
+          "logical_calls": 95,
+          "model_calls": 14,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 18261,
+          "tokens_in_reserved": 74856,
+          "tokens_out_reported": 647,
+          "tokens_out_reserved": 7000
+        },
+        "median_runtime_ns": {
+          "claim_support": 120600.0,
+          "executor_and_response_including_render": 738350.0,
+          "planner": 5040100.0,
+          "tool": 1059800.0,
+          "wall": 7634650.0
+        }
+      },
+      "fault_plans": {
+        "strict_success": 2,
+        "cells": 2,
+        "cost": {
+          "actions": 18,
+          "adapter_attempts": 44,
+          "clarifications": 0,
+          "latency_ns": 5629100,
+          "logical_calls": 36,
+          "model_calls": 3,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 3622,
+          "tokens_in_reserved": 14878,
+          "tokens_out_reported": 135,
+          "tokens_out_reserved": 1500
+        },
+        "median_runtime_ns": {
+          "claim_support": 154100.0,
+          "executor_and_response_including_render": 2371700.0,
+          "planner": 6711900.0,
+          "tool": 2814550.0,
+          "wall": 12052250.0
+        }
+      }
+    },
+    "F": {
+      "m04_plans": {
+        "strict_success": 12,
+        "cells": 12,
+        "cost": {
+          "actions": 95,
+          "adapter_attempts": 141,
+          "clarifications": 2,
+          "latency_ns": 21174600,
+          "logical_calls": 123,
+          "model_calls": 14,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 18261,
+          "tokens_in_reserved": 74856,
+          "tokens_out_reported": 647,
+          "tokens_out_reserved": 7000
+        },
+        "median_runtime_ns": {
+          "claim_support": 0.0,
+          "executor_and_response_including_render": 884100.0,
+          "planner": 5064600.0,
+          "tool": 1424500.0,
+          "wall": 7640750.0
+        }
+      },
+      "fault_plans": {
+        "strict_success": 2,
+        "cells": 2,
+        "cost": {
+          "actions": 27,
+          "adapter_attempts": 53,
+          "clarifications": 0,
+          "latency_ns": 7112800,
+          "logical_calls": 45,
+          "model_calls": 3,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 3737,
+          "tokens_in_reserved": 15336,
+          "tokens_out_reported": 135,
+          "tokens_out_reserved": 1500
+        },
+        "median_runtime_ns": {
+          "claim_support": 0.0,
+          "executor_and_response_including_render": 2910700.0,
+          "planner": 7731100.0,
+          "tool": 3556400.0,
+          "wall": 14198200.0
+        }
+      }
+    }
+  },
+  "live_model_calls": 0,
+  "live_backend_calls": 0,
+  "paid_cost": 0,
+  "human_ballots_received": 0,
+  "locked_history": {
+    "files": 34,
+    "sha256": "3e062e0b374c5265771481c82332cbfc5a07c57b22fbb262a54358e464ef61fd"
+  }
+}

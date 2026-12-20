@@ -1,0 +1,147 @@
+{
+  "block": "strict-slots",
+  "model": "openai/gpt-oss-20b",
+  "revision_label": "slot-wire-v3",
+  "attempts": 5,
+  "reserved_tokens": 17202,
+  "rows": [
+    {
+      "probe": "strict",
+      "request_hash": "509790021399d52ae3360e76d688d2be98db15dea45741166899f80de6502608",
+      "wire_hash": "785b4b64902ece7172519544f93464ded9ae1eafd0dde8925e3fc54aae2ab910",
+      "prompt_hash": "22739411c844fae4d90de2d3b803c8e6d6bb78f378ac9f86e256f7cc3354fdd6",
+      "schema_hash": "20d5cf5c9696a2990dc525ebb36ac4a76e0b2a5fe58402fa9bb5feba3af38695",
+      "config_hash": "c24f3d94a9c8147f4e66356fafbdbfec3e00ec25d1167f01f102246676afdf53",
+      "request_mode": "json_schema",
+      "strict_schema": true,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 4692,
+      "expected": {
+        "intent": "basket",
+        "target": null,
+        "store": "A",
+        "hard": {
+          "roles": {
+            "rửa": 1,
+            "dưỡng": 1
+          },
+          "units": null,
+          "required": [],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": {
+          "op": "LT",
+          "amount": 360000,
+          "currency": "VND",
+          "tolerance": null
+        },
+        "wire_minimize_price": null
+      }
+    },
+    {
+      "probe": "inclusive",
+      "request_hash": "1c40a4c650005906a041be2e45a0df1e81c54cbdcfb0587997e88b15f6e30df3",
+      "wire_hash": "25fa5031c754d01d2b0a1c1be19b67f1b600fb8f72c6917d1d9681d431169743",
+      "prompt_hash": "a836682f088eed969f661294d76b6e2584f885b424121a1799bbc8dd7c2f6578",
+      "schema_hash": "20d5cf5c9696a2990dc525ebb36ac4a76e0b2a5fe58402fa9bb5feba3af38695",
+      "config_hash": "c24f3d94a9c8147f4e66356fafbdbfec3e00ec25d1167f01f102246676afdf53",
+      "request_mode": "json_schema",
+      "strict_schema": true,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 4706,
+      "expected": {
+        "intent": "basket",
+        "target": null,
+        "store": "A",
+        "hard": {
+          "roles": {
+            "rửa": 2
+          },
+          "units": 2,
+          "required": [
+            "R2"
+          ],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": {
+          "op": "LE",
+          "amount": 300000,
+          "currency": "VND",
+          "tolerance": null
+        },
+        "wire_minimize_price": null
+      }
+    },
+    {
+      "probe": "lookup",
+      "request_hash": "029b300e878265bc3906597f85aad121ff5d80cb0cd04689387761357690da1b",
+      "wire_hash": "5a907117dd4ac9a2706d541e7c7d0592c83574bb0962e5f8d239be643e72fd7b",
+      "prompt_hash": "e05dad5d67fa0bed4d80b4923c65f92674abef0673ef9d3997cf485653803895",
+      "schema_hash": "53dbf4b77139aada298dae012b0a576d51877e6587a22bfbda874cc4aaa08ab5",
+      "config_hash": "50589211b62e8567d848fe3feb4766aed34b414b40868da684b12fa7c427b633",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 3781,
+      "expected": {
+        "intent": "tracking"
+      }
+    },
+    {
+      "probe": "tool",
+      "request_hash": "c14503f341ad3c189c830095cb1803249e200cf9ae669effd2ad7084c1461913",
+      "wire_hash": "b0a8ef1cd8115765917c5aba2d2b4c3befd301bbfb59871692a36ed57c98f4bd",
+      "prompt_hash": "6331ae6b8a3ebc48da866eaa0efa800d3ed7c3af741572b49b0bde6ccc03d082",
+      "schema_hash": "631f878722109ead9fce6660ca04dea3b18e8c7e3ab17f27d6c812dcb06312b1",
+      "config_hash": "3547459949484c132b0003ccfe3e2dfc2d542ff9a3ca8a266079c595d2c5c2cc",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 2014,
+      "expected": {
+        "tool": "stock",
+        "target": "R2"
+      }
+    },
+    {
+      "probe": "quote",
+      "request_hash": "07cef4219f04569f9810a82a4fc1e33740bd4bd642cc0e7157322e4daa8fac2a",
+      "wire_hash": "50a88e6a587c8151f6fea14532b8246364fe7e95e3400f82758d0d98e3096ebd",
+      "prompt_hash": "0f0c534612fb4d1cc79979486f54e378f105a5c9f4d513e60d2112a04d983448",
+      "schema_hash": "631f878722109ead9fce6660ca04dea3b18e8c7e3ab17f27d6c812dcb06312b1",
+      "config_hash": "3547459949484c132b0003ccfe3e2dfc2d542ff9a3ca8a266079c595d2c5c2cc",
+      "request_mode": "json_schema",
+      "strict_schema": false,
+      "reasoning_effort": null,
+      "include_reasoning": null,
+      "reserved_tokens": 2009,
+      "expected": {
+        "tool": "preview",
+        "basket_key": "D2+R1"
+      }
+    }
+  ],
+  "bodies": {
+    "strict": "{\"model\":\"openai/gpt-oss-20b\",\"messages\":[{\"role\":\"system\",\"content\":\"Parse Vietnamese retail requests. Intent values: basket, label, tracking, eligibility, clarify, absence, protocol. Separate hard conditions from preferences. VND amounts are integer; 'dưới' is LT, 'tối đa' and 'trở xuống' are LE. Never invent an approximate tolerance. Use clarify if required slots are absent. Return all JSON schema keys. Use null for unstated scalar fields and [] for roles or required SKUs when none are stated. Null collections mean unresolved. Roles are a list of role–quantity objects using the supplied catalog vocabulary, never an open map. Set units only if the user states a total or an explicit quantity for a named SKU. A named SKU is a required SKU. Include its role and quantity only when the quantity is explicit and a supplied SKU-to-role entry identifies its role. Set store only when stated in the utterance; target is for a lookup entity, not a store. Use integer VND for budgets; do not infer tolerance. Set minimize_price true only when explicitly requested, otherwise null. Do not invent any preference or constraint. Descriptions summarize the request and do not substitute for structured fields. Public SKU-to-role entries: {\\\"D1\\\":\\\"dưỡng\\\",\\\"D2\\\":\\\"dưỡng\\\",\\\"R1\\\":\\\"rửa\\\",\\\"R2\\\":\\\"rửa\\\"}\"},{\"role\":\"user\",\"content\":\"Một rửa, một dưỡng ở A, dưới 360k\"}],\"temperature\":0,\"max_completion_tokens\":512,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"glowup_output\",\"strict\":true,\"schema\":{\"$defs\":{\"BudgetWire\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"op\":{\"enum\":[\"LT\",\"LE\",\"APPROX\",\"SOFT\"],\"title\":\"Op\",\"type\":\"string\"},\"amount\":{\"minimum\":0,\"title\":\"Amount\",\"type\":\"integer\"},\"currency\":{\"const\":\"VND\",\"title\":\"Currency\",\"type\":\"string\"},\"tolerance\":{\"anyOf\":[{\"minimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"title\":\"Tolerance\"}},\"required\":[\"description\",\"op\",\"amount\",\"currency\",\"tolerance\"],\"title\":\"BudgetWire\",\"type\":\"object\"},\"HardWire\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"roles\":{\"anyOf\":[{\"items\":{\"$ref\":\"#/$defs/RoleQuantity\"},\"type\":\"array\"},{\"type\":\"null\"}],\"title\":\"Roles\"},\"units\":{\"anyOf\":[{\"exclusiveMinimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"title\":\"Units\"},\"required\":{\"anyOf\":[{\"items\":{\"minLength\":1,\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"null\"}],\"title\":\"Required\"},\"avoid\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Avoid\"},\"coupon\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Coupon\"}},\"required\":[\"description\",\"roles\",\"units\",\"required\",\"avoid\",\"coupon\"],\"title\":\"HardWire\",\"type\":\"object\"},\"RoleQuantity\":{\"additionalProperties\":false,\"properties\":{\"role\":{\"minLength\":1,\"title\":\"Role\",\"type\":\"string\"},\"quantity\":{\"exclusiveMinimum\":0,\"title\":\"Quantity\",\"type\":\"integer\"}},\"required\":[\"role\",\"quantity\"],\"title\":\"RoleQuantity\",\"type\":\"object\"},\"SoftWire\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"brand\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Brand\"},\"prefer_sku\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Prefer Sku\"},\"minimize_price\":{\"anyOf\":[{\"type\":\"boolean\"},{\"type\":\"null\"}],\"title\":\"Minimize Price\"}},\"required\":[\"description\",\"brand\",\"prefer_sku\",\"minimize_price\"],\"title\":\"SoftWire\",\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"intent\":{\"enum\":[\"basket\",\"label\",\"tracking\",\"eligibility\",\"clarify\",\"absence\",\"protocol\"],\"title\":\"Intent\",\"type\":\"string\"},\"target\":{\"anyOf\":[{\"minLength\":1,\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Target\"},\"store\":{\"anyOf\":[{\"minLength\":1,\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Store\"},\"hard\":{\"$ref\":\"#/$defs/HardWire\"},\"soft\":{\"$ref\":\"#/$defs/SoftWire\"},\"budget\":{\"anyOf\":[{\"$ref\":\"#/$defs/BudgetWire\"},{\"type\":\"null\"}]}},\"required\":[\"intent\",\"target\",\"store\",\"hard\",\"soft\",\"budget\"],\"title\":\"SlotWire\",\"type\":\"object\"}}}}",
+    "inclusive": "{\"model\":\"openai/gpt-oss-20b\",\"messages\":[{\"role\":\"system\",\"content\":\"Parse Vietnamese retail requests. Intent values: basket, label, tracking, eligibility, clarify, absence, protocol. Separate hard conditions from preferences. VND amounts are integer; 'dưới' is LT, 'tối đa' and 'trở xuống' are LE. Never invent an approximate tolerance. Use clarify if required slots are absent. Return all JSON schema keys. Use null for unstated scalar fields and [] for roles or required SKUs when none are stated. Null collections mean unresolved. Roles are a list of role–quantity objects using the supplied catalog vocabulary, never an open map. Set units only if the user states a total or an explicit quantity for a named SKU. A named SKU is a required SKU. Include its role and quantity only when the quantity is explicit and a supplied SKU-to-role entry identifies its role. Set store only when stated in the utterance; target is for a lookup entity, not a store. Use integer VND for budgets; do not infer tolerance. Set minimize_price true only when explicitly requested, otherwise null. Do not invent any preference or constraint. Descriptions summarize the request and do not substitute for structured fields. Public SKU-to-role entries: {\\\"D1\\\":\\\"dưỡng\\\",\\\"D2\\\":\\\"dưỡng\\\",\\\"R1\\\":\\\"rửa\\\",\\\"R2\\\":\\\"rửa\\\"}\"},{\"role\":\"user\",\"content\":\"Tôi cần hai chai R2 ở A, tiền hàng 300k trở xuống\"}],\"temperature\":0,\"max_completion_tokens\":512,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"glowup_output\",\"strict\":true,\"schema\":{\"$defs\":{\"BudgetWire\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"op\":{\"enum\":[\"LT\",\"LE\",\"APPROX\",\"SOFT\"],\"title\":\"Op\",\"type\":\"string\"},\"amount\":{\"minimum\":0,\"title\":\"Amount\",\"type\":\"integer\"},\"currency\":{\"const\":\"VND\",\"title\":\"Currency\",\"type\":\"string\"},\"tolerance\":{\"anyOf\":[{\"minimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"title\":\"Tolerance\"}},\"required\":[\"description\",\"op\",\"amount\",\"currency\",\"tolerance\"],\"title\":\"BudgetWire\",\"type\":\"object\"},\"HardWire\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"roles\":{\"anyOf\":[{\"items\":{\"$ref\":\"#/$defs/RoleQuantity\"},\"type\":\"array\"},{\"type\":\"null\"}],\"title\":\"Roles\"},\"units\":{\"anyOf\":[{\"exclusiveMinimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"title\":\"Units\"},\"required\":{\"anyOf\":[{\"items\":{\"minLength\":1,\"type\":\"string\"},\"type\":\"array\"},{\"type\":\"null\"}],\"title\":\"Required\"},\"avoid\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Avoid\"},\"coupon\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Coupon\"}},\"required\":[\"description\",\"roles\",\"units\",\"required\",\"avoid\",\"coupon\"],\"title\":\"HardWire\",\"type\":\"object\"},\"RoleQuantity\":{\"additionalProperties\":false,\"properties\":{\"role\":{\"minLength\":1,\"title\":\"Role\",\"type\":\"string\"},\"quantity\":{\"exclusiveMinimum\":0,\"title\":\"Quantity\",\"type\":\"integer\"}},\"required\":[\"role\",\"quantity\"],\"title\":\"RoleQuantity\",\"type\":\"object\"},\"SoftWire\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"brand\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Brand\"},\"prefer_sku\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Prefer Sku\"},\"minimize_price\":{\"anyOf\":[{\"type\":\"boolean\"},{\"type\":\"null\"}],\"title\":\"Minimize Price\"}},\"required\":[\"description\",\"brand\",\"prefer_sku\",\"minimize_price\"],\"title\":\"SoftWire\",\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"intent\":{\"enum\":[\"basket\",\"label\",\"tracking\",\"eligibility\",\"clarify\",\"absence\",\"protocol\"],\"title\":\"Intent\",\"type\":\"string\"},\"target\":{\"anyOf\":[{\"minLength\":1,\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Target\"},\"store\":{\"anyOf\":[{\"minLength\":1,\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Store\"},\"hard\":{\"$ref\":\"#/$defs/HardWire\"},\"soft\":{\"$ref\":\"#/$defs/SoftWire\"},\"budget\":{\"anyOf\":[{\"$ref\":\"#/$defs/BudgetWire\"},{\"type\":\"null\"}]}},\"required\":[\"intent\",\"target\",\"store\",\"hard\",\"soft\",\"budget\"],\"title\":\"SlotWire\",\"type\":\"object\"}}}}",
+    "lookup": "{\"model\":\"openai/gpt-oss-20b\",\"messages\":[{\"role\":\"system\",\"content\":\"Parse Vietnamese retail requests. Intent values: basket, label, tracking, eligibility, clarify, absence, protocol. Separate hard conditions from preferences. VND amounts are integer; 'dưới' is LT, 'tối đa' and 'trở xuống' are LE. Never invent an approximate tolerance. Use clarify if required slots are absent. Return only one JSON object. The required top-level fields are intent, hard and soft. The hard and soft objects each require a non-empty description. If a budget is stated, use budget with description, op and amount. Write amounts and quantities as JSON integers. Use the schema field op for the budget operator. Omit unstated optional fields.\"},{\"role\":\"user\",\"content\":\"Kiểm tra trạng thái giao đơn đang chọn\"}],\"temperature\":0,\"max_completion_tokens\":512,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"glowup_output\",\"strict\":false,\"schema\":{\"$defs\":{\"BudgetConstraint\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"op\":{\"enum\":[\"LT\",\"LE\",\"APPROX\",\"SOFT\"],\"title\":\"Op\",\"type\":\"string\"},\"amount\":{\"minimum\":0,\"title\":\"Amount\",\"type\":\"integer\"},\"currency\":{\"const\":\"VND\",\"default\":\"VND\",\"title\":\"Currency\",\"type\":\"string\"},\"tolerance\":{\"anyOf\":[{\"minimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Tolerance\"}},\"required\":[\"description\",\"op\",\"amount\"],\"title\":\"BudgetConstraint\",\"type\":\"object\"},\"HardConstraint\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"roles\":{\"additionalProperties\":{\"exclusiveMinimum\":0,\"type\":\"integer\"},\"propertyNames\":{\"minLength\":1},\"title\":\"Roles\",\"type\":\"object\"},\"units\":{\"anyOf\":[{\"exclusiveMinimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Units\"},\"required\":{\"default\":[],\"items\":{\"minLength\":1,\"type\":\"string\"},\"title\":\"Required\",\"type\":\"array\"},\"avoid\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Avoid\"},\"coupon\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Coupon\"}},\"required\":[\"description\"],\"title\":\"HardConstraint\",\"type\":\"object\"},\"SoftConstraint\":{\"additionalProperties\":false,\"properties\":{\"description\":{\"minLength\":1,\"title\":\"Description\",\"type\":\"string\"},\"brand\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Brand\"},\"prefer_sku\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null,\"title\":\"Prefer Sku\"},\"minimize_price\":{\"default\":false,\"title\":\"Minimize Price\",\"type\":\"boolean\"}},\"required\":[\"description\"],\"title\":\"SoftConstraint\",\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"intent\":{\"enum\":[\"basket\",\"label\",\"tracking\",\"eligibility\",\"clarify\",\"absence\",\"protocol\"],\"title\":\"Intent\",\"type\":\"string\"},\"target\":{\"default\":\"\",\"title\":\"Target\",\"type\":\"string\"},\"hard\":{\"$ref\":\"#/$defs/HardConstraint\"},\"soft\":{\"$ref\":\"#/$defs/SoftConstraint\"},\"budget\":{\"anyOf\":[{\"$ref\":\"#/$defs/BudgetConstraint\"},{\"type\":\"null\"}],\"default\":null}},\"required\":[\"intent\",\"hard\",\"soft\"],\"title\":\"Parsed\",\"type\":\"object\"}}}}",
+    "tool": "{\"model\":\"openai/gpt-oss-20b\",\"messages\":[{\"role\":\"system\",\"content\":\"Emit exactly one read action. Allowed tool stock with target SKU. Do not answer from memory. Return the JSON object with actions (an array of one action) and final (null). Each action uses tool, target, basket_key and coupon. For stock, set target to the SKU and basket_key to an empty string. For preview, set target to an empty string and basket_key to the canonical basket key. Set coupon to null.\"},{\"role\":\"user\",\"content\":\"Kiểm tra tồn SKU R2 tại A\"}],\"temperature\":0,\"max_completion_tokens\":512,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"glowup_output\",\"strict\":false,\"schema\":{\"$defs\":{\"PilotAction\":{\"additionalProperties\":false,\"properties\":{\"tool\":{\"enum\":[\"stock\",\"preview\"],\"title\":\"Tool\",\"type\":\"string\"},\"target\":{\"maxLength\":120,\"title\":\"Target\",\"type\":\"string\"},\"basket_key\":{\"maxLength\":240,\"title\":\"Basket Key\",\"type\":\"string\"},\"coupon\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Coupon\"}},\"required\":[\"tool\",\"target\",\"basket_key\",\"coupon\"],\"title\":\"PilotAction\",\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"actions\":{\"items\":{\"$ref\":\"#/$defs/PilotAction\"},\"maxItems\":1,\"minItems\":1,\"title\":\"Actions\",\"type\":\"array\"},\"final\":{\"title\":\"Final\",\"type\":\"null\"}},\"required\":[\"actions\",\"final\"],\"title\":\"SingleAction\",\"type\":\"object\"}}}}",
+    "quote": "{\"model\":\"openai/gpt-oss-20b\",\"messages\":[{\"role\":\"system\",\"content\":\"Emit exactly one read action. Allowed tool preview with basket_key D2+R1 and empty target. Return the JSON object with actions (an array of one action) and final (null). Each action uses tool, target, basket_key and coupon. For stock, set target to the SKU and basket_key to an empty string. For preview, set target to an empty string and basket_key to the canonical basket key. Set coupon to null.\"},{\"role\":\"user\",\"content\":\"Xem giá giỏ D2+R1 tại A\"}],\"temperature\":0,\"max_completion_tokens\":512,\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"glowup_output\",\"strict\":false,\"schema\":{\"$defs\":{\"PilotAction\":{\"additionalProperties\":false,\"properties\":{\"tool\":{\"enum\":[\"stock\",\"preview\"],\"title\":\"Tool\",\"type\":\"string\"},\"target\":{\"maxLength\":120,\"title\":\"Target\",\"type\":\"string\"},\"basket_key\":{\"maxLength\":240,\"title\":\"Basket Key\",\"type\":\"string\"},\"coupon\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Coupon\"}},\"required\":[\"tool\",\"target\",\"basket_key\",\"coupon\"],\"title\":\"PilotAction\",\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"actions\":{\"items\":{\"$ref\":\"#/$defs/PilotAction\"},\"maxItems\":1,\"minItems\":1,\"title\":\"Actions\",\"type\":\"array\"},\"final\":{\"title\":\"Final\",\"type\":\"null\"}},\"required\":[\"actions\",\"final\"],\"title\":\"SingleAction\",\"type\":\"object\"}}}}"
+  }
+}

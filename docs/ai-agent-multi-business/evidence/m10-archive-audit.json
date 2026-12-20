@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "scope": "archive checksum and recount; no new dispatch",
+  "source_sha256": {
+    "docs/ai-agent-multi-business/evidence/m03-reference-traces.json": "d1239e1b35424a77a36ac2c70a413fdbec948ef31ff21edc9721f41623f0c3c1",
+    "docs/ai-agent-multi-business/evidence/m04-g-initial-v1.json": "2037260348dd4fd1ed35e01af66a2e2bca4c2c402778c6b839d1649131bec43e",
+    "docs/ai-agent-multi-business/evidence/m04-g-mock-traces.json": "56cead9f17c8892cfdb12acabd99254f5ea6b1bb96d7cf530a4cbfcfc9dafda5",
+    "docs/ai-agent-multi-business/evidence/m04-initial-plans.json": "80a3235b8858b1aeabada23e9ddce2888f45fde753ed76943c15970652ae1061",
+    "docs/ai-agent-multi-business/evidence/m05-replay-traces.json": "36d3d1dc529781761b117649cc35b17d0b939d880228f7ad1cf3f7de07ff079f",
+    "docs/ai-agent-multi-business/evidence/m05-scope-diagnostics.json": "f7f6ecb60162eea72afdde4c234a00cdbed57c9393e64051a7ba623e8aae4d8c",
+    "docs/ai-agent-multi-business/evidence/m06-six-family-pilot.json": "ad01d45b867f5f2a069ba01e423f9c37f50b9bedd696d98c3592b9d5f707776f",
+    "docs/ai-agent-multi-business/evidence/m08-evaluation-results.json": "cb57f0f262436d6d56650914898f8590ce5fcebf84d3b8adae35bf771598bc60",
+    "docs/ai-agent-multi-business/evidence/m09-integration-checks-v2.json": "90dc251a6b835ab15e5325b0ebda44174bd3f2f385b73925bc7a85f188a00b91",
+    "docs/ai-agent-multi-business/evidence/m09-browser-checks.json": "565716c02a3c957c92dc53b277c510d2cd46d919110922c706097dbaedb5d4ad"
+  },
+  "historical_ledger_events_verified": 27,
+  "paired_families": 6,
+  "paired_variants": 12,
+  "reported_rows": 30,
+  "archive_base_replay_rows": 36,
+  "diagnostic_plan_fault_rows": 6,
+  "structured_controls": 8,
+  "excluded_stable_F_rows": 6,
+  "missing_pilot_cells": 0,
+  "reference_strict": 12,
+  "family_effects_pp": {
+    "B1": 0,
+    "B2": 0,
+    "D1": 0,
+    "D2": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "paired_S_minus_G_pp": 0,
+  "ci95_pp": null,
+  "formal_execution": {
+    "status": "NOT_RUN",
+    "freeze": "NOT_STARTED",
+    "families_scheduled": 0,
+    "cells_scheduled": 0,
+    "cells_completed": 0,
+    "missing_cell_ids": [],
+    "coverage": null,
+    "ci95_pp": null,
+    "provider_calls": 0,
+    "physical_backend_http": 0,
+    "paid_vnd": 0,
+    "attempt_ledger": null
+  },
+  "cost_by_arm": {
+    "G": {
+      "cells": 12,
+      "strict": 12,
+      "logical_calls": 95,
+      "adapter_attempts": 111,
+      "physical_http": 0,
+      "model_calls": 14,
+      "tokens_in_reserved": 74856,
+      "tokens_out_reserved": 7000,
+      "tokens_in_reported": 18261,
+      "tokens_out_reported": 647,
+      "retries": 0
+    },
+    "S": {
+      "cells": 12,
+      "strict": 12,
+      "logical_calls": 95,
+      "adapter_attempts": 111,
+      "physical_http": 0,
+      "model_calls": 14,
+      "tokens_in_reserved": 74856,
+      "tokens_out_reserved": 7000,
+      "tokens_in_reported": 18261,
+      "tokens_out_reported": 647,
+      "retries": 0
+    },
+    "F": {
+      "cells": 6,
+      "strict": 6,
+      "logical_calls": 82,
+      "adapter_attempts": 94,
+      "physical_http": 0,
+      "model_calls": 7,
+      "tokens_in_reserved": 37194,
+      "tokens_out_reserved": 3500,
+      "tokens_in_reported": 9072,
+      "tokens_out_reported": 325,
+      "retries": 0
+    }
+  },
+  "changed_G": {
+    "cells": 6,
+    "strict": 6,
+    "logical_calls": 54,
+    "adapter_attempts": 64,
+    "physical_http": 0,
+    "model_calls": 7,
+    "tokens_in_reserved": 37194,
+    "tokens_out_reserved": 3500,
+    "tokens_in_reported": 9072,
+    "tokens_out_reported": 325,
+    "retries": 0
+  },
+  "F_minus_G_on_changed": {
+    "logical_calls": 28,
+    "adapter_attempts": 30
+  },
+  "S_median_support_ns": 120600.0,
+  "unknown_claims": {
+    "D2/changed/F": [
+      [
+        "stock",
+        "store_not_returned"
+      ]
+    ],
+    "D2/changed/G": [
+      [
+        "stock",
+        "store_not_returned"
+      ]
+    ],
+    "D2/changed/S": [
+      [
+        "stock",
+        "store_not_returned"
+      ]
+    ]
+  },
+  "access_denials_in_reported_cells": 0,
+  "M04_mock_v1": {
+    "strict": 5,
+    "mock_calls": 19
+  },
+  "M04_mock_v2": {
+    "strict": 12,
+    "mock_calls": 26,
+    "initial_plan_calls_excluded_per_replay_arm": 12
+  },
+  "M09": {
+    "language": "mock",
+    "nest_test_smoke_http": 22,
+    "browser_turns_per_backend": 6
+  }
+}

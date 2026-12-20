@@ -1,0 +1,254 @@
+{
+  "mode": "source-and-mock",
+  "live_backend_verification": "NOT_RUN",
+  "physical_http_attempts": 0,
+  "openapi_hash": "6d3263d16b9368449826698bc3ac1782b6bab91c05bd3bf26fa2c870b446453d",
+  "fixture_hash": "b0d765ba5d0f61862a18d81b959882078579ebc347afdbaf5168f6b7aebb4d7a",
+  "adapter_hash": "4b36ceb76fa2cefc7654203880fbe2fb0dfacefcfa760101dd19ec4bf2fa698f",
+  "routes": [
+    {
+      "name": "search_writes_history",
+      "method": "GET",
+      "path": "/api/v1/customer/products/search",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "search_suggest",
+      "method": "GET",
+      "path": "/api/v1/customer/products/suggest",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "product_detail",
+      "method": "GET",
+      "path": "/api/v1/customer/products/{slug}",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "store_directory",
+      "method": "GET",
+      "path": "/api/v1/stores",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "store_detail",
+      "method": "GET",
+      "path": "/api/v1/stores/{id}",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "stock",
+      "method": "GET",
+      "path": "/api/v1/customer/products/{id}/availability",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "preview",
+      "method": "POST",
+      "path": "/api/v1/orders/preview",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "guest_preview",
+      "method": "POST",
+      "path": "/api/v1/guest/orders/preview",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "coupon",
+      "method": "POST",
+      "path": "/api/v1/coupons/validate",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "tracking",
+      "method": "GET",
+      "path": "/api/v1/orders/{id}/tracking",
+      "listed_in_openapi": true
+    },
+    {
+      "name": "return_eligibility",
+      "method": "GET",
+      "path": "/api/v1/orders/{orderId}/return-eligibility",
+      "listed_in_openapi": false
+    },
+    {
+      "name": "return_eligibility_alias",
+      "method": "GET",
+      "path": "/api/v1/customers/me/orders/{orderId}/return-eligibility",
+      "listed_in_openapi": false
+    }
+  ],
+  "cost_comparison": [
+    {
+      "case": "search",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 1,
+      "adapter_trace": [
+        {
+          "operation": "customer",
+          "method": "GET",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "detail",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 1,
+      "adapter_trace": [
+        {
+          "operation": "customer",
+          "method": "GET",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "store_detail",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 1,
+      "adapter_trace": [
+        {
+          "operation": "stores",
+          "method": "GET",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "stock",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 2,
+      "adapter_trace": [
+        {
+          "operation": "stores",
+          "method": "GET",
+          "http_status": 200
+        },
+        {
+          "operation": "customer",
+          "method": "GET",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "preview",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 2,
+      "adapter_trace": [
+        {
+          "operation": "stores",
+          "method": "GET",
+          "http_status": 200
+        },
+        {
+          "operation": "orders",
+          "method": "POST",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "coupon_invalid_or_selection",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 1,
+      "adapter_trace": [
+        {
+          "operation": "coupons",
+          "method": "POST",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "tracking",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 1,
+      "adapter_trace": [
+        {
+          "operation": "orders",
+          "method": "GET",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "return_eligibility",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 1,
+      "adapter_trace": [
+        {
+          "operation": "orders",
+          "method": "GET",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "preview_warehouse",
+      "simulator_hops_reference": 1,
+      "adapter_attempts_mock": 1,
+      "adapter_trace": [
+        {
+          "operation": "stores",
+          "method": "GET",
+          "http_status": 404
+        }
+      ],
+      "outcome": "not_found",
+      "backend_outbound_http_attempts": null
+    },
+    {
+      "case": "one_variant_directory_stock_preview",
+      "simulator_hops_reference": 3,
+      "adapter_attempts_mock": 5,
+      "adapter_trace": [
+        {
+          "operation": "stores",
+          "method": "GET",
+          "http_status": 200
+        },
+        {
+          "operation": "stores",
+          "method": "GET",
+          "http_status": 200
+        },
+        {
+          "operation": "customer",
+          "method": "GET",
+          "http_status": 200
+        },
+        {
+          "operation": "stores",
+          "method": "GET",
+          "http_status": 200
+        },
+        {
+          "operation": "orders",
+          "method": "POST",
+          "http_status": 200
+        }
+      ],
+      "outcome": "projected",
+      "backend_outbound_http_attempts": null
+    }
+  ]
+}

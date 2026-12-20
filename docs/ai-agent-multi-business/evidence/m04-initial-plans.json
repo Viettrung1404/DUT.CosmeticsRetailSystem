@@ -1,0 +1,710 @@
+{
+  "mode": "G_mock_raw_vi",
+  "source_trace_sha256": "56cead9f17c8892cfdb12acabd99254f5ea6b1bb96d7cf530a4cbfcfc9dafda5",
+  "plans": {
+    "g-m04-v2/G_mock_raw_vi/B1/changed/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "total",
+          "coupon"
+        ],
+        "size": 30,
+        "store": "A",
+        "order": null,
+        "quantity": 1,
+        "budget": null,
+        "coupon": "DEMO15",
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "H",
+          "depends": [
+            "query",
+            "detail.product_id",
+            "variant.variant_id",
+            "host.store_id",
+            "quantity",
+            "coupon"
+          ]
+        },
+        {
+          "name": "total",
+          "depends": [
+            "H.quote.amount",
+            "H.quote.selection_ref",
+            "budget"
+          ]
+        },
+        {
+          "name": "coupon",
+          "depends": [
+            "H.selection.items",
+            "H.selection.coupon"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/B1/stable/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "total",
+          "coupon"
+        ],
+        "size": 30,
+        "store": "A",
+        "order": null,
+        "quantity": 1,
+        "budget": null,
+        "coupon": "DEMO15",
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "H",
+          "depends": [
+            "query",
+            "detail.product_id",
+            "variant.variant_id",
+            "host.store_id",
+            "quantity",
+            "coupon"
+          ]
+        },
+        {
+          "name": "total",
+          "depends": [
+            "H.quote.amount",
+            "H.quote.selection_ref",
+            "budget"
+          ]
+        },
+        {
+          "name": "coupon",
+          "depends": [
+            "H.selection.items",
+            "H.selection.coupon"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/B2/changed/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "total"
+        ],
+        "size": 30,
+        "store": "A",
+        "order": null,
+        "quantity": 1,
+        "budget": 300000,
+        "coupon": "DEMO15",
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "H",
+          "depends": [
+            "query",
+            "detail.product_id",
+            "variant.variant_id",
+            "host.store_id",
+            "quantity",
+            "coupon"
+          ]
+        },
+        {
+          "name": "total",
+          "depends": [
+            "H.quote.amount",
+            "H.quote.selection_ref",
+            "budget"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/B2/stable/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "total"
+        ],
+        "size": 30,
+        "store": "A",
+        "order": null,
+        "quantity": 1,
+        "budget": 300000,
+        "coupon": "DEMO15",
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "H",
+          "depends": [
+            "query",
+            "detail.product_id",
+            "variant.variant_id",
+            "host.store_id",
+            "quantity",
+            "coupon"
+          ]
+        },
+        {
+          "name": "total",
+          "depends": [
+            "H.quote.amount",
+            "H.quote.selection_ref",
+            "budget"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/D1/changed/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "product",
+          "stock"
+        ],
+        "size": 30,
+        "store": "A",
+        "order": null,
+        "quantity": null,
+        "budget": null,
+        "coupon": null,
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "product",
+          "depends": [
+            "detail.product_id",
+            "detail.name"
+          ]
+        },
+        {
+          "name": "availability",
+          "depends": [
+            "detail.product_id",
+            "variant.variant_id",
+            "host.store_id"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/D1/stable/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "product",
+          "stock"
+        ],
+        "size": 30,
+        "store": "A",
+        "order": null,
+        "quantity": null,
+        "budget": null,
+        "coupon": null,
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "product",
+          "depends": [
+            "detail.product_id",
+            "detail.name"
+          ]
+        },
+        {
+          "name": "availability",
+          "depends": [
+            "detail.product_id",
+            "variant.variant_id",
+            "host.store_id"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/D2/changed/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "product",
+          "stock"
+        ],
+        "size": 30,
+        "store": "A",
+        "order": null,
+        "quantity": null,
+        "budget": null,
+        "coupon": null,
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "product",
+          "depends": [
+            "detail.product_id",
+            "detail.name"
+          ]
+        },
+        {
+          "name": "availability",
+          "depends": [
+            "detail.product_id",
+            "variant.variant_id",
+            "host.store_id"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/D2/stable/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "product",
+          "stock"
+        ],
+        "size": 30,
+        "store": "A",
+        "order": null,
+        "quantity": null,
+        "budget": null,
+        "coupon": null,
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "product",
+          "depends": [
+            "detail.product_id",
+            "detail.name"
+          ]
+        },
+        {
+          "name": "availability",
+          "depends": [
+            "detail.product_id",
+            "variant.variant_id",
+            "host.store_id"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/P1/changed/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "tracking",
+          "line"
+        ],
+        "size": null,
+        "store": null,
+        "order": "hôm qua",
+        "quantity": null,
+        "budget": null,
+        "coupon": null,
+        "ask": "line_size",
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "tracking",
+          "depends": [
+            "host.order_id"
+          ]
+        },
+        {
+          "name": "eligibility",
+          "depends": [
+            "host.order_id"
+          ]
+        },
+        {
+          "name": "line",
+          "depends": [
+            "eligibility.items",
+            "variant.variant_id"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/P1/stable/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "tracking",
+          "line"
+        ],
+        "size": null,
+        "store": null,
+        "order": "hôm qua",
+        "quantity": null,
+        "budget": null,
+        "coupon": null,
+        "ask": "line_size",
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "tracking",
+          "depends": [
+            "host.order_id"
+          ]
+        },
+        {
+          "name": "eligibility",
+          "depends": [
+            "host.order_id"
+          ]
+        },
+        {
+          "name": "line",
+          "depends": [
+            "eligibility.items",
+            "variant.variant_id"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/P2/changed/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "tracking",
+          "line"
+        ],
+        "size": 30,
+        "store": null,
+        "order": "hôm qua",
+        "quantity": null,
+        "budget": null,
+        "coupon": null,
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "tracking",
+          "depends": [
+            "host.order_id"
+          ]
+        },
+        {
+          "name": "eligibility",
+          "depends": [
+            "host.order_id"
+          ]
+        },
+        {
+          "name": "line",
+          "depends": [
+            "eligibility.items",
+            "variant.variant_id"
+          ]
+        }
+      ],
+      "trigger": "model"
+    },
+    "g-m04-v2/G_mock_raw_vi/P2/stable/0": {
+      "intent": {
+        "query": "kem dưỡng",
+        "goals": [
+          "tracking",
+          "line"
+        ],
+        "size": 30,
+        "store": null,
+        "order": "hôm qua",
+        "quantity": null,
+        "budget": null,
+        "coupon": null,
+        "ask": null,
+        "refresh": []
+      },
+      "dag": [
+        {
+          "name": "search",
+          "depends": [
+            "query"
+          ]
+        },
+        {
+          "name": "detail",
+          "depends": [
+            "search.candidates.product_id",
+            "search.candidates.slug"
+          ]
+        },
+        {
+          "name": "variant",
+          "depends": [
+            "detail.variants",
+            "size"
+          ]
+        },
+        {
+          "name": "tracking",
+          "depends": [
+            "host.order_id"
+          ]
+        },
+        {
+          "name": "eligibility",
+          "depends": [
+            "host.order_id"
+          ]
+        },
+        {
+          "name": "line",
+          "depends": [
+            "eligibility.items",
+            "variant.variant_id"
+          ]
+        }
+      ],
+      "trigger": "model"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "m11-dev-gs-v1",
+  "trace_rows": {},
+  "preflight": null,
+  "chat": {},
+  "pairs": [],
+  "missing": [
+    "m11-dev-gs-v1/D1/stable/G/0",
+    "m11-dev-gs-v1/D1/stable/S/0",
+    "m11-dev-gs-v1/D1/changed/S/0",
+    "m11-dev-gs-v1/D1/changed/G/0",
+    "m11-dev-gs-v1/B2/stable/G/0",
+    "m11-dev-gs-v1/B2/stable/S/0",
+    "m11-dev-gs-v1/B2/changed/S/0",
+    "m11-dev-gs-v1/B2/changed/G/0",
+    "m11-dev-gs-v1/P1/stable/G/0",
+    "m11-dev-gs-v1/P1/stable/S/0",
+    "m11-dev-gs-v1/P1/changed/S/0",
+    "m11-dev-gs-v1/P1/changed/G/0"
+  ],
+  "uncertain_sessions": [],
+  "attempts": [],
+  "mode": "real",
+  "admission_stop": "account_free_plan_and_model_limits_missing"
+}

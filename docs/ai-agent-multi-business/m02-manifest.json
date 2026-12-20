@@ -1,0 +1,72 @@
+{
+  "milestone": "M02",
+  "date": "2026-12-03",
+  "parent": {
+    "path": "docs/ai-agent-multi-business/m01-manifest.json",
+    "sha256": "1c2bd26d80670df2f97d322baf555cbc43a5030e131d2f7e643daf91184e609a"
+  },
+  "superseded_parent_files": [
+    {
+      "path": "ai-service/app/backend_test_transport.py",
+      "reason": "Optional hook counts physical HTTP after loopback authorization and validation."
+    }
+  ],
+  "files": [
+    {
+      "path": "ai-service/app/backend_test_transport.py",
+      "sha256": "b51eb5e72cab45d4dcf99703f037d935b00871d31d4841d169aaac05be9bbc89"
+    },
+    {
+      "path": "ai-service/app/multi_business/state.py",
+      "sha256": "43a5a35bef94cc2957ba7b09a2495fb8c05c6477bf7508e381d4793aeff6ac97"
+    },
+    {
+      "path": "ai-service/app/multi_business/tools.py",
+      "sha256": "eca576c879890c694501ab4afb2f2142796fa065334bac1fb12e84e54b1b0852"
+    },
+    {
+      "path": "ai-service/app/multi_business/workflows.py",
+      "sha256": "aa8dd631bdac2da4aad6a6b68f1348559f75fe131e256b24a47d902f27a33d6e"
+    },
+    {
+      "path": "ai-service/research/multi_business/claims.py",
+      "sha256": "49a4375e60bb53da93a271475f6a638456d9c63a1369faa2addd115212ef42d4"
+    },
+    {
+      "path": "ai-service/research/multi_business/development/public.json",
+      "sha256": "338fc1db9d6f1265e2dfe096234ac7757da6436d5b570ff85930983a76462e5c"
+    },
+    {
+      "path": "ai-service/research/multi_business/development/reference.json",
+      "sha256": "d0cce346de1b1588f11ee3abd4b849ce0b9ffc626b9645171c5170a180de6b7f"
+    },
+    {
+      "path": "ai-service/research/multi_business/reference.py",
+      "sha256": "c3ae817db97387774f7c303a9b6a764f88a09d9992417e92f3e46df6c5b64253"
+    },
+    {
+      "path": "ai-service/research/multi_business/scoring.py",
+      "sha256": "adc76186e52a8cc3c6d1c106bf7df7e14b554620a74d36ac1bb058ec30253a03"
+    },
+    {
+      "path": "ai-service/tests/fixtures/backend_contracts.json",
+      "sha256": "b0d765ba5d0f61862a18d81b959882078579ebc347afdbaf5168f6b7aebb4d7a"
+    },
+    {
+      "path": "ai-service/tests/test_multi_business_foundation.py",
+      "sha256": "4328f142ab980106cb84efcba939b6251346cf816c81d042669e514538b2169a"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/03_adapter_contracts.md",
+      "sha256": "f22675f8af8138ab71dbde71d61b512c966bd81f20dae90c901f9e24573318f3"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m02-checks.json",
+      "sha256": "ef4e5128ddec402afcddb82e04ec78803e13135b02785eb08fa23c912aed2729"
+    },
+    {
+      "path": "docs/ai-agent/05-experimental-evaluation/5a-readiness/frozen-comparators.json",
+      "sha256": "9c3f974f2fc4545ea769b8b310e7c0013fec98f1d2a94bf5a556f391dd9b6fde"
+    }
+  ]
+}

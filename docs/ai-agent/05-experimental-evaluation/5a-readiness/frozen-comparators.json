@@ -1,0 +1,58 @@
+{
+  "development_sha256": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660",
+  "fit": {
+    "detail": {
+      "c": 1.9545454545454546,
+      "changed": 0,
+      "cost": 86,
+      "n": 44,
+      "pairs": 44,
+      "q": 0.0,
+      "rejects": 0,
+      "ttl": 1
+    },
+    "directory": {
+      "c": 1.0,
+      "changed": 0,
+      "cost": 47,
+      "n": 47,
+      "pairs": 46,
+      "q": 0.0,
+      "rejects": 0,
+      "ttl": 1
+    },
+    "ingredients": {
+      "c": 3.0,
+      "changed": 0,
+      "cost": 12,
+      "n": 4,
+      "pairs": 4,
+      "q": 0.5,
+      "rejects": 2,
+      "ttl": 1
+    },
+    "preview": {
+      "c": 2.0,
+      "changed": 1,
+      "cost": 88,
+      "n": 44,
+      "pairs": 43,
+      "q": 0.4090909090909091,
+      "rejects": 18,
+      "ttl": 0
+    },
+    "stock": {
+      "c": 3.9148936170212765,
+      "changed": 4,
+      "cost": 184,
+      "n": 47,
+      "pairs": 47,
+      "q": 0.1276595744680851,
+      "rejects": 6,
+      "ttl": 0
+    }
+  },
+  "fit_source": "Phase 4 all-development H rejection-per-cost and F/H TTL",
+  "phase4_candidate": "33e44707948a17d8ab526126a3382be1df92632c695cc75a163a54b711beed7e",
+  "version": "phase5a-comparator-fit-v1"
+}

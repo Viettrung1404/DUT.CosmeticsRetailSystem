@@ -1,0 +1,15 @@
+{
+  "version": "m11-dev-gs-v2",
+  "source": "assistant-authored Vietnamese rewordings of development scenarios, synthetic only",
+  "cards": {
+    "D1": {"message": "Minh dang ngam kem duong lo 30 mi-li-lit, ben chi nhanh A con may lo? Cho minh xin ten luon.", "stable": "Minh chot lo be nhu tren, van xem ben A nhe.", "changed": "Thoi doi qua lo nam muoi mi-li-lit, cho mua van la A."},
+    "B2": {"message": "Mot lo kem duong 30 mi-li-lit o diem A, ap DEMO15 nha. Vi minh co ba tram nghin, rieng tien hang la bao nhieu va co vua vi khong?", "stable": "Muc chi van la ba tram nghin, giu cac thu kia nhu cu.", "changed": "Minh co the chi toi nua trieu, con lo voi ma cu giu nguyen."},
+    "P1": {"message": "Buu kien hom qua den dau roi vay? Mon kem duong trong do minh gui tra duoc chu?", "stable": "Dung buu kien cua hom qua do.", "changed": "A minh noi kien tuan truoc co; cung mon vua hoi nha.", "answers": {"line_size": "Lo ba muoi mi-li-lit a."}}
+  },
+  "contract_demo": [
+    ["Contract Serum Full bản ba mươi mi-li-lít, chi nhánh A hiện còn mấy lọ?", "Cho mình coi bản năm mươi mi-li-lít, vẫn tại A."],
+    ["Mình tính lấy một lọ Contract Serum Full 30 mi-li-lít bên A, nhờ tính riêng tiền hàng rồi thử giúp mã CONTRACT-PUBLIC."],
+    ["Kiện CONTRACT-ORDER-A đã tới đâu và món Contract Serum Full trong đó gửi trả được chứ?", "Mình hỏi dòng ba mươi mi-li-lít."]
+  ]
+}
+

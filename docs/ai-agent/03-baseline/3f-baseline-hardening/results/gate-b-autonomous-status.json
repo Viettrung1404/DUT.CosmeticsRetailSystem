@@ -1,0 +1,85 @@
+{
+  "status": "blocked",
+  "recorded_utc": "2026-12-02T05:56:13.416139+00:00",
+  "blocker": "standing_diagnostic_attempts_exhausted",
+  "held_out_loaded": false,
+  "billing_changed": false,
+  "current_revision": "slot-wire-v3-low-catalog-budget-slots-actions",
+  "live_qualification": {
+    "passed": 3,
+    "total": 5,
+    "new_live_slot_attempts": 2,
+    "slot_differences": {
+      "strict": {
+        "hard.roles.rửa": {
+          "actual": null,
+          "expected": 1
+        },
+        "hard.roles.dưỡng": {
+          "actual": null,
+          "expected": 1
+        },
+        "hard.roles.R1": {
+          "actual": 1,
+          "expected": null
+        },
+        "hard.roles.D1": {
+          "actual": 1,
+          "expected": null
+        }
+      },
+      "inclusive": {
+        "store": {
+          "actual": null,
+          "expected": "A"
+        }
+      }
+    },
+    "slots_source": "gate-b-autonomous-07-budget-slots.json",
+    "slots_sha256": "5e44e172a676b94d13dfc2a5bd2221b5d6cf370b96e788d35674c5965e40a8d9",
+    "controls_source": "gate-b-autonomous-06-action-hint.json",
+    "controls_sha256": "04ad385d1086fc5c742b42ec5cc66a7a33876018fb87e4d8c8deb81bcf1706cc",
+    "reused_exact_control_wire_hashes": {
+      "lookup": "5a907117dd4ac9a2706d541e7c7d0592c83574bb0962e5f8d239be643e72fd7b",
+      "tool": "b0a8ef1cd8115765917c5aba2d2b4c3befd301bbfb59871692a36ed57c98f4bd",
+      "quote": "50a88e6a587c8151f6fea14532b8246364fe7e95e3400f82758d0d98e3096ebd"
+    }
+  },
+  "backend": {
+    "contract_passed": 35,
+    "contract_total": 35,
+    "reused": true
+  },
+  "development": {
+    "current_revision": "not_dispatched_capability_gate",
+    "previous_completed_cases": 100,
+    "previous_attempts": 56,
+    "previous_artifact": "gate-b-autonomous-development.json"
+  },
+  "b2": {
+    "offline_adaptive": "pass",
+    "live_adaptive": "unverified",
+    "live_preview_through_b2": "unverified"
+  },
+  "diagnostic": {
+    "attempts": 30,
+    "attempt_limit": 30,
+    "reserved_tokens": 127608,
+    "token_reserve_limit": 150000,
+    "provider_tokens_known": 32360
+  },
+  "task": {
+    "attempts": 86,
+    "reserved_tokens": 505919,
+    "token_reserve_limit": 2000000,
+    "provider_tokens_known": 124491
+  },
+  "last_observed_rate_limits": {
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-remaining-requests": "993",
+    "x-ratelimit-reset-requests": "10m4.8s",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-tokens": "6695",
+    "x-ratelimit-reset-tokens": "9.787s"
+  }
+}

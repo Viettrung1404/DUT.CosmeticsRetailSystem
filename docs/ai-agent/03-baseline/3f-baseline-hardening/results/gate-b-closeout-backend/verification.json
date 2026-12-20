@@ -1,0 +1,85 @@
+{
+  "scores": {
+    "nest": 35,
+    "phase3f": 21,
+    "handoff": 21,
+    "authPreviousSourceMatch": {
+      "backend/docs/api/nextjs-expo-handoff.md": {
+        "matches": true
+      },
+      "backend/prisma/schema.prisma": {
+        "matches": true
+      },
+      "backend/src/core/guards/jwt-auth.guard.ts": {
+        "matches": true
+      },
+      "backend/src/core/guards/__tests__/jwt-auth.guard.spec.ts": {
+        "matches": true
+      },
+      "backend/src/infrastructure/database/prisma.service.ts": {
+        "matches": true
+      },
+      "backend/src/modules/auth/application/use-cases/logout.use-case.ts": {
+        "matches": true
+      },
+      "backend/src/modules/auth/application/use-cases/refresh-token.use-case.ts": {
+        "matches": true
+      },
+      "backend/src/modules/auth/infrastructure/persistence/prisma-user-session.repository.ts": {
+        "matches": true
+      },
+      "backend/src/modules/auth/domain/repositories/user-session.repository.interface.ts": {
+        "matches": true
+      },
+      "backend/src/modules/auth/application/use-cases/__tests__/logout.use-case.spec.ts": {
+        "matches": true
+      },
+      "backend/src/modules/auth/application/use-cases/__tests__/refresh-token.use-case.spec.ts": {
+        "matches": true
+      },
+      "backend/src/modules/auth/application/use-cases/__tests__/session-security.integration.spec.ts": {
+        "matches": true
+      },
+      "backend/test/compose.readiness.yml": {
+        "matches": true
+      },
+      "backend/test/compose.contract.yml": {
+        "matches": true
+      },
+      "backend/test/live-contract/auth-revocation.cjs": {
+        "matches": true
+      },
+      "backend/test/live-contract/run.cjs": {
+        "matches": true
+      },
+      "backend/test/live-contract/environment.cjs": {
+        "matches": true
+      },
+      "backend/test/live-contract/server.ts": {
+        "matches": true
+      },
+      "backend/test/live-contract/validate.cjs": {
+        "matches": false
+      },
+      "backend/test/live-contract/deny-egress.cjs": {
+        "matches": true
+      }
+    },
+    "authCurrent": [
+      {
+        "label": "previous B bearer after rotation",
+        "status": 401
+      },
+      {
+        "label": "revoked B bearer",
+        "status": 401
+      }
+    ]
+  },
+  "sourceSha256": {
+    "backend/test/live-contract/validate.cjs": "8a0dc3dca986d9fae223f5b2add4721b494a08dc74480ef4b8ff522dc23f8a05",
+    "backend/src/core/guards/jwt-auth.guard.ts": "471775b72b682186ae121058f6cec65e8665754addc6a0c7921e3d0ffb855d3e",
+    "backend/src/modules/auth/application/use-cases/refresh-token.use-case.ts": "7ec328097b24191248818b96f21051be2b13710f777287bbb2e82764f3c5eb2b",
+    "backend/src/modules/auth/infrastructure/persistence/prisma-user-session.repository.ts": "244d6d19a3feff7e23667518e8ecfe35c898d02fcdb79f3ec31cc38cd714f207"
+  }
+}

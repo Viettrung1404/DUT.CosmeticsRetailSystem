@@ -1,0 +1,2914 @@
+{
+  "A/10": {
+    "algorithm_runtime_ns": 6049500,
+    "algorithm_runtime_p50_ns": 266300,
+    "algorithm_runtime_p95_ns": 527400,
+    "cache_hits": 0,
+    "claimed_baskets": 4,
+    "constraint_satisfaction_rate": {
+      "denominator": 43,
+      "numerator": 43,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 15,
+      "numerator": 152,
+      "value": 10.133333333333333
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 152,
+      "value": 6.608695652173913
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 4,
+      "value": 0.23529411764705882
+    },
+    "false_verified_rate": {
+      "denominator": 4,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 109,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 6,
+        "verified": 8
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 9,
+      "numerator": 9,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 8,
+      "numerator": 8,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 4,
+      "value": 0.3076923076923077
+    },
+    "simulated_request_cost": 153,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 17,
+      "value": 0.7391304347826086
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 15,
+      "value": 0.6521739130434783
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 7,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 8
+    },
+    "valid_baskets": 4,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 4,
+      "value": 0.3076923076923077
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 4,
+      "value": 0.3076923076923077
+    }
+  },
+  "A/100": {
+    "algorithm_runtime_ns": 8715800,
+    "algorithm_runtime_p50_ns": 283700,
+    "algorithm_runtime_p95_ns": 887500,
+    "cache_hits": 0,
+    "claimed_baskets": 10,
+    "constraint_satisfaction_rate": {
+      "denominator": 105,
+      "numerator": 105,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 21,
+      "numerator": 237,
+      "value": 11.285714285714286
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 237,
+      "value": 10.304347826086957
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 10,
+      "value": 0.5882352941176471
+    },
+    "false_verified_rate": {
+      "denominator": 10,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 162,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 1,
+      "value": 0.5
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "verified": 14
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "simulated_request_cost": 238,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 21,
+      "value": 0.9130434782608695
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 1,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 14
+    },
+    "valid_baskets": 10,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    }
+  },
+  "A/14": {
+    "algorithm_runtime_ns": 8133100,
+    "algorithm_runtime_p50_ns": 257300,
+    "algorithm_runtime_p95_ns": 737500,
+    "cache_hits": 0,
+    "claimed_baskets": 6,
+    "constraint_satisfaction_rate": {
+      "denominator": 64,
+      "numerator": 64,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 17,
+      "numerator": 188,
+      "value": 11.058823529411764
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 188,
+      "value": 8.173913043478262
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 6,
+      "value": 0.35294117647058826
+    },
+    "false_verified_rate": {
+      "denominator": 6,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 133,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 4,
+        "verified": 10
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 7,
+      "numerator": 7,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 10,
+      "numerator": 10,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 6,
+      "value": 0.46153846153846156
+    },
+    "simulated_request_cost": 189,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 19,
+      "value": 0.8260869565217391
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 17,
+      "value": 0.7391304347826086
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 5,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 10
+    },
+    "valid_baskets": 6,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 6,
+      "value": 0.46153846153846156
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 6,
+      "value": 0.46153846153846156
+    }
+  },
+  "A/7": {
+    "algorithm_runtime_ns": 5845100,
+    "algorithm_runtime_p50_ns": 231000,
+    "algorithm_runtime_p95_ns": 580100,
+    "cache_hits": 0,
+    "claimed_baskets": 1,
+    "constraint_satisfaction_rate": {
+      "denominator": 10,
+      "numerator": 10,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 10,
+      "numerator": 91,
+      "value": 9.1
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 91,
+      "value": 3.9565217391304346
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 1,
+      "value": 0.058823529411764705
+    },
+    "false_verified_rate": {
+      "denominator": 1,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 25,
+    "initial_simulated_attempts": 31,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 70,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "budget_exhausted": 2,
+        "proven_infeasible_in_domain": 1
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 9,
+        "verified": 5
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "simulated_request_cost": 92,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 12,
+      "value": 0.5217391304347826
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 10,
+      "value": 0.43478260869565216
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 12,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 1,
+      "unavailable": 1,
+      "verified": 5
+    },
+    "valid_baskets": 1,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    }
+  },
+  "E-adaptive/10": {
+    "algorithm_runtime_ns": 325887400,
+    "algorithm_runtime_p50_ns": 7061800,
+    "algorithm_runtime_p95_ns": 39297500,
+    "cache_hits": 0,
+    "claimed_baskets": 3,
+    "constraint_satisfaction_rate": {
+      "denominator": 34,
+      "numerator": 34,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 14,
+      "numerator": 159,
+      "value": 11.357142857142858
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 159,
+      "value": 6.913043478260869
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 3,
+      "value": 0.17647058823529413
+    },
+    "false_verified_rate": {
+      "denominator": 3,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 109,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "ranking": {
+      "candidate_offers": 387,
+      "conditional_under_8": {
+        "denominator": 387,
+        "numerator": 0
+      },
+      "decision_rank_ns": {
+        "n": 48,
+        "p50": 742700,
+        "p95": 1234400
+      },
+      "decisions": 48,
+      "decisions_with_changed_survivor_score": 10,
+      "fallback_selections": {},
+      "init_rank_ns": {
+        "n": 16,
+        "p50": 1480700,
+        "p95": 3650400
+      },
+      "sum_rank_ns_including_init": 58321200,
+      "support_by_offer": {
+        "conditional": 387
+      },
+      "survivor_order_changes": 8
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 7,
+        "verified": 7
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 10,
+      "numerator": 10,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 7,
+      "numerator": 7,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 3,
+      "value": 0.23076923076923078
+    },
+    "simulated_request_cost": 160,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 16,
+      "value": 0.6956521739130435
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 14,
+      "value": 0.6086956521739131
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 8,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 7
+    },
+    "valid_baskets": 3,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 3,
+      "value": 0.23076923076923078
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 3,
+      "value": 0.23076923076923078
+    }
+  },
+  "E-adaptive/100": {
+    "algorithm_runtime_ns": 421402400,
+    "algorithm_runtime_p50_ns": 7675400,
+    "algorithm_runtime_p95_ns": 59777000,
+    "cache_hits": 2,
+    "claimed_baskets": 10,
+    "constraint_satisfaction_rate": {
+      "denominator": 105,
+      "numerator": 105,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 21,
+      "numerator": 239,
+      "value": 11.380952380952381
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 239,
+      "value": 10.391304347826088
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 10,
+      "value": 0.5882352941176471
+    },
+    "false_verified_rate": {
+      "denominator": 10,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 157,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "ranking": {
+      "candidate_offers": 492,
+      "conditional_under_8": {
+        "denominator": 492,
+        "numerator": 0
+      },
+      "decision_rank_ns": {
+        "n": 67,
+        "p50": 691500,
+        "p95": 1558800
+      },
+      "decisions": 67,
+      "decisions_with_changed_survivor_score": 12,
+      "fallback_selections": {},
+      "init_rank_ns": {
+        "n": 16,
+        "p50": 1548000,
+        "p95": 2172800
+      },
+      "sum_rank_ns_including_init": 70593800,
+      "support_by_offer": {
+        "conditional": 492
+      },
+      "survivor_order_changes": 10
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 1,
+      "value": 0.5
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "verified": 14
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "simulated_request_cost": 240,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 21,
+      "value": 0.9130434782608695
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 1,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 14
+    },
+    "valid_baskets": 10,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    }
+  },
+  "E-adaptive/14": {
+    "algorithm_runtime_ns": 379649000,
+    "algorithm_runtime_p50_ns": 6677900,
+    "algorithm_runtime_p95_ns": 52398600,
+    "cache_hits": 1,
+    "claimed_baskets": 7,
+    "constraint_satisfaction_rate": {
+      "denominator": 73,
+      "numerator": 73,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 18,
+      "numerator": 215,
+      "value": 11.944444444444445
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 215,
+      "value": 9.347826086956522
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 7,
+      "value": 0.4117647058823529
+    },
+    "false_verified_rate": {
+      "denominator": 7,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 144,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "ranking": {
+      "candidate_offers": 485,
+      "conditional_under_8": {
+        "denominator": 485,
+        "numerator": 0
+      },
+      "decision_rank_ns": {
+        "n": 65,
+        "p50": 650600,
+        "p95": 1131300
+      },
+      "decisions": 65,
+      "decisions_with_changed_survivor_score": 12,
+      "fallback_selections": {},
+      "init_rank_ns": {
+        "n": 16,
+        "p50": 1371300,
+        "p95": 1871500
+      },
+      "sum_rank_ns_including_init": 61212800,
+      "support_by_offer": {
+        "conditional": 485
+      },
+      "survivor_order_changes": 10
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 3,
+        "verified": 11
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 6,
+      "numerator": 6,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 11,
+      "numerator": 11,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 7,
+      "value": 0.5384615384615384
+    },
+    "simulated_request_cost": 216,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 20,
+      "value": 0.8695652173913043
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 18,
+      "value": 0.782608695652174
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 4,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 11
+    },
+    "valid_baskets": 7,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 7,
+      "value": 0.5384615384615384
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 7,
+      "value": 0.5384615384615384
+    }
+  },
+  "E-adaptive/7": {
+    "algorithm_runtime_ns": 178239300,
+    "algorithm_runtime_p50_ns": 3447300,
+    "algorithm_runtime_p95_ns": 22184100,
+    "cache_hits": 0,
+    "claimed_baskets": 1,
+    "constraint_satisfaction_rate": {
+      "denominator": 10,
+      "numerator": 10,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 10,
+      "numerator": 94,
+      "value": 9.4
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 94,
+      "value": 4.086956521739131
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 1,
+      "value": 0.058823529411764705
+    },
+    "false_verified_rate": {
+      "denominator": 1,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 25,
+    "initial_simulated_attempts": 31,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 70,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "ranking": {
+      "candidate_offers": 179,
+      "conditional_under_8": {
+        "denominator": 179,
+        "numerator": 0
+      },
+      "decision_rank_ns": {
+        "n": 20,
+        "p50": 926300,
+        "p95": 1381700
+      },
+      "decisions": 20,
+      "decisions_with_changed_survivor_score": 5,
+      "fallback_selections": {},
+      "init_rank_ns": {
+        "n": 15,
+        "p50": 1484600,
+        "p95": 4335700
+      },
+      "sum_rank_ns_including_init": 40421800,
+      "support_by_offer": {
+        "conditional": 179
+      },
+      "survivor_order_changes": 4
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "budget_exhausted": 2,
+        "proven_infeasible_in_domain": 1
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 9,
+        "verified": 5
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "simulated_request_cost": 95,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 12,
+      "value": 0.5217391304347826
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 10,
+      "value": 0.43478260869565216
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 12,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 1,
+      "unavailable": 1,
+      "verified": 5
+    },
+    "valid_baskets": 1,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    }
+  },
+  "E-static/10": {
+    "algorithm_runtime_ns": 277493200,
+    "algorithm_runtime_p50_ns": 5219300,
+    "algorithm_runtime_p95_ns": 40670900,
+    "cache_hits": 0,
+    "claimed_baskets": 3,
+    "constraint_satisfaction_rate": {
+      "denominator": 34,
+      "numerator": 34,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 14,
+      "numerator": 159,
+      "value": 11.357142857142858
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 159,
+      "value": 6.913043478260869
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 3,
+      "value": 0.17647058823529413
+    },
+    "false_verified_rate": {
+      "denominator": 3,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 109,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "ranking": {
+      "candidate_offers": 388,
+      "conditional_under_8": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "decision_rank_ns": {
+        "n": 48,
+        "p50": 18100,
+        "p95": 41100
+      },
+      "decisions": 48,
+      "decisions_with_changed_survivor_score": 0,
+      "fallback_selections": {},
+      "init_rank_ns": {
+        "n": 16,
+        "p50": 1431500,
+        "p95": 3306600
+      },
+      "sum_rank_ns_including_init": 23423100,
+      "support_by_offer": {},
+      "survivor_order_changes": 0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 7,
+        "verified": 7
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 10,
+      "numerator": 10,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 7,
+      "numerator": 7,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 3,
+      "value": 0.23076923076923078
+    },
+    "simulated_request_cost": 160,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 16,
+      "value": 0.6956521739130435
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 14,
+      "value": 0.6086956521739131
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 8,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 7
+    },
+    "valid_baskets": 3,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 3,
+      "value": 0.23076923076923078
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 3,
+      "value": 0.23076923076923078
+    }
+  },
+  "E-static/100": {
+    "algorithm_runtime_ns": 332273600,
+    "algorithm_runtime_p50_ns": 6011900,
+    "algorithm_runtime_p95_ns": 44751300,
+    "cache_hits": 1,
+    "claimed_baskets": 10,
+    "constraint_satisfaction_rate": {
+      "denominator": 105,
+      "numerator": 105,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 21,
+      "numerator": 242,
+      "value": 11.523809523809524
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 242,
+      "value": 10.521739130434783
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 10,
+      "value": 0.5882352941176471
+    },
+    "false_verified_rate": {
+      "denominator": 10,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 159,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "ranking": {
+      "candidate_offers": 500,
+      "conditional_under_8": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "decision_rank_ns": {
+        "n": 68,
+        "p50": 15800,
+        "p95": 22400
+      },
+      "decisions": 68,
+      "decisions_with_changed_survivor_score": 0,
+      "fallback_selections": {},
+      "init_rank_ns": {
+        "n": 16,
+        "p50": 1561400,
+        "p95": 1908000
+      },
+      "sum_rank_ns_including_init": 20903400,
+      "support_by_offer": {},
+      "survivor_order_changes": 0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 1,
+      "value": 0.5
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "verified": 14
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "simulated_request_cost": 243,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 21,
+      "value": 0.9130434782608695
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 1,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 14
+    },
+    "valid_baskets": 10,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    }
+  },
+  "E-static/14": {
+    "algorithm_runtime_ns": 323372700,
+    "algorithm_runtime_p50_ns": 5872700,
+    "algorithm_runtime_p95_ns": 42917600,
+    "cache_hits": 1,
+    "claimed_baskets": 7,
+    "constraint_satisfaction_rate": {
+      "denominator": 73,
+      "numerator": 73,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 18,
+      "numerator": 216,
+      "value": 12.0
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 216,
+      "value": 9.391304347826088
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 7,
+      "value": 0.4117647058823529
+    },
+    "false_verified_rate": {
+      "denominator": 7,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 145,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "ranking": {
+      "candidate_offers": 492,
+      "conditional_under_8": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "decision_rank_ns": {
+        "n": 66,
+        "p50": 16000,
+        "p95": 26200
+      },
+      "decisions": 66,
+      "decisions_with_changed_survivor_score": 0,
+      "fallback_selections": {},
+      "init_rank_ns": {
+        "n": 16,
+        "p50": 1542300,
+        "p95": 2458700
+      },
+      "sum_rank_ns_including_init": 21116300,
+      "support_by_offer": {},
+      "survivor_order_changes": 0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 3,
+        "verified": 11
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 6,
+      "numerator": 6,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 11,
+      "numerator": 11,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 7,
+      "value": 0.5384615384615384
+    },
+    "simulated_request_cost": 217,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 20,
+      "value": 0.8695652173913043
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 18,
+      "value": 0.782608695652174
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 4,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 11
+    },
+    "valid_baskets": 7,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 7,
+      "value": 0.5384615384615384
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 7,
+      "value": 0.5384615384615384
+    }
+  },
+  "E-static/7": {
+    "algorithm_runtime_ns": 141555000,
+    "algorithm_runtime_p50_ns": 3696100,
+    "algorithm_runtime_p95_ns": 19002400,
+    "cache_hits": 0,
+    "claimed_baskets": 1,
+    "constraint_satisfaction_rate": {
+      "denominator": 10,
+      "numerator": 10,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 10,
+      "numerator": 94,
+      "value": 9.4
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 94,
+      "value": 4.086956521739131
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 1,
+      "value": 0.058823529411764705
+    },
+    "false_verified_rate": {
+      "denominator": 1,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 25,
+    "initial_simulated_attempts": 31,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 70,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "ranking": {
+      "candidate_offers": 179,
+      "conditional_under_8": {
+        "denominator": 0,
+        "numerator": 0
+      },
+      "decision_rank_ns": {
+        "n": 20,
+        "p50": 17600,
+        "p95": 23000
+      },
+      "decisions": 20,
+      "decisions_with_changed_survivor_score": 0,
+      "fallback_selections": {},
+      "init_rank_ns": {
+        "n": 15,
+        "p50": 1425100,
+        "p95": 2430200
+      },
+      "sum_rank_ns_including_init": 18315800,
+      "support_by_offer": {},
+      "survivor_order_changes": 0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "budget_exhausted": 2,
+        "proven_infeasible_in_domain": 1
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 9,
+        "verified": 5
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "simulated_request_cost": 95,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 12,
+      "value": 0.5217391304347826
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 10,
+      "value": 0.43478260869565216
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 12,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 1,
+      "unavailable": 1,
+      "verified": 5
+    },
+    "valid_baskets": 1,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    }
+  },
+  "F/10": {
+    "algorithm_runtime_ns": 13324500,
+    "algorithm_runtime_p50_ns": 325600,
+    "algorithm_runtime_p95_ns": 1073300,
+    "cache_hits": 3,
+    "claimed_baskets": 5,
+    "constraint_satisfaction_rate": {
+      "denominator": 54,
+      "numerator": 54,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 16,
+      "numerator": 158,
+      "value": 9.875
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 158,
+      "value": 6.869565217391305
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 5,
+      "value": 0.29411764705882354
+    },
+    "false_verified_rate": {
+      "denominator": 5,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 112,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 5,
+        "verified": 9
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 8,
+      "numerator": 8,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 9,
+      "numerator": 9,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 5,
+      "value": 0.38461538461538464
+    },
+    "simulated_request_cost": 159,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 18,
+      "value": 0.782608695652174
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 16,
+      "value": 0.6956521739130435
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 6,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 9
+    },
+    "valid_baskets": 5,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 5,
+      "value": 0.38461538461538464
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 5,
+      "value": 0.38461538461538464
+    }
+  },
+  "F/100": {
+    "algorithm_runtime_ns": 8510800,
+    "algorithm_runtime_p50_ns": 258400,
+    "algorithm_runtime_p95_ns": 854700,
+    "cache_hits": 13,
+    "claimed_baskets": 10,
+    "constraint_satisfaction_rate": {
+      "denominator": 105,
+      "numerator": 105,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 21,
+      "numerator": 223,
+      "value": 10.619047619047619
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 223,
+      "value": 9.695652173913043
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 10,
+      "value": 0.5882352941176471
+    },
+    "false_verified_rate": {
+      "denominator": 10,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 149,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 1,
+      "value": 0.5
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "verified": 14
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "simulated_request_cost": 224,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 21,
+      "value": 0.9130434782608695
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 1,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 14
+    },
+    "valid_baskets": 10,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    }
+  },
+  "F/14": {
+    "algorithm_runtime_ns": 11473900,
+    "algorithm_runtime_p50_ns": 374100,
+    "algorithm_runtime_p95_ns": 1263800,
+    "cache_hits": 12,
+    "claimed_baskets": 8,
+    "constraint_satisfaction_rate": {
+      "denominator": 83,
+      "numerator": 83,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 19,
+      "numerator": 206,
+      "value": 10.842105263157896
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 206,
+      "value": 8.956521739130435
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 8,
+      "value": 0.47058823529411764
+    },
+    "false_verified_rate": {
+      "denominator": 8,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 139,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 2,
+        "verified": 12
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 5,
+      "numerator": 5,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 12,
+      "numerator": 12,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 8,
+      "value": 0.6153846153846154
+    },
+    "simulated_request_cost": 207,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 21,
+      "value": 0.9130434782608695
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 19,
+      "value": 0.8260869565217391
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 3,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 12
+    },
+    "valid_baskets": 8,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 8,
+      "value": 0.6153846153846154
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 8,
+      "value": 0.6153846153846154
+    }
+  },
+  "F/7": {
+    "algorithm_runtime_ns": 5925300,
+    "algorithm_runtime_p50_ns": 249200,
+    "algorithm_runtime_p95_ns": 488400,
+    "cache_hits": 0,
+    "claimed_baskets": 1,
+    "constraint_satisfaction_rate": {
+      "denominator": 10,
+      "numerator": 10,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 10,
+      "numerator": 91,
+      "value": 9.1
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 91,
+      "value": 3.9565217391304346
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 1,
+      "value": 0.058823529411764705
+    },
+    "false_verified_rate": {
+      "denominator": 1,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 25,
+    "initial_simulated_attempts": 31,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 70,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "budget_exhausted": 2,
+        "proven_infeasible_in_domain": 1
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 9,
+        "verified": 5
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "simulated_request_cost": 92,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 12,
+      "value": 0.5217391304347826
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 10,
+      "value": 0.43478260869565216
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 12,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 1,
+      "unavailable": 1,
+      "verified": 5
+    },
+    "valid_baskets": 1,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    }
+  },
+  "H/10": {
+    "algorithm_runtime_ns": 7702100,
+    "algorithm_runtime_p50_ns": 333600,
+    "algorithm_runtime_p95_ns": 708400,
+    "cache_hits": 3,
+    "claimed_baskets": 5,
+    "constraint_satisfaction_rate": {
+      "denominator": 54,
+      "numerator": 54,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 16,
+      "numerator": 158,
+      "value": 9.875
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 158,
+      "value": 6.869565217391305
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 5,
+      "value": 0.29411764705882354
+    },
+    "false_verified_rate": {
+      "denominator": 5,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 112,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 5,
+        "verified": 9
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 8,
+      "numerator": 8,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 9,
+      "numerator": 9,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 5,
+      "value": 0.38461538461538464
+    },
+    "simulated_request_cost": 159,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 18,
+      "value": 0.782608695652174
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 16,
+      "value": 0.6956521739130435
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 6,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 9
+    },
+    "valid_baskets": 5,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 5,
+      "value": 0.38461538461538464
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 5,
+      "value": 0.38461538461538464
+    }
+  },
+  "H/100": {
+    "algorithm_runtime_ns": 10000100,
+    "algorithm_runtime_p50_ns": 283100,
+    "algorithm_runtime_p95_ns": 1083300,
+    "cache_hits": 15,
+    "claimed_baskets": 10,
+    "constraint_satisfaction_rate": {
+      "denominator": 105,
+      "numerator": 105,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 21,
+      "numerator": 222,
+      "value": 10.571428571428571
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 222,
+      "value": 9.652173913043478
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 10,
+      "value": 0.5882352941176471
+    },
+    "false_verified_rate": {
+      "denominator": 10,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 148,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 1,
+      "value": 0.5
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "verified": 14
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "simulated_request_cost": 223,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 21,
+      "value": 0.9130434782608695
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 1,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 14
+    },
+    "valid_baskets": 10,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 10,
+      "value": 0.7692307692307693
+    }
+  },
+  "H/14": {
+    "algorithm_runtime_ns": 9116400,
+    "algorithm_runtime_p50_ns": 292200,
+    "algorithm_runtime_p95_ns": 850300,
+    "cache_hits": 12,
+    "claimed_baskets": 8,
+    "constraint_satisfaction_rate": {
+      "denominator": 83,
+      "numerator": 83,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 19,
+      "numerator": 206,
+      "value": 10.842105263157896
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 206,
+      "value": 8.956521739130435
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 8,
+      "value": 0.47058823529411764
+    },
+    "false_verified_rate": {
+      "denominator": 8,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 26,
+    "initial_simulated_attempts": 32,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 139,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "proven_infeasible_in_domain": 3
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 2,
+        "verified": 12
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 5,
+      "numerator": 5,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 12,
+      "numerator": 12,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 8,
+      "value": 0.6153846153846154
+    },
+    "simulated_request_cost": 207,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 21,
+      "value": 0.9130434782608695
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 19,
+      "value": 0.8260869565217391
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 3,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 3,
+      "unavailable": 1,
+      "verified": 12
+    },
+    "valid_baskets": 8,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 8,
+      "value": 0.6153846153846154
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 8,
+      "value": 0.6153846153846154
+    }
+  },
+  "H/7": {
+    "algorithm_runtime_ns": 5636800,
+    "algorithm_runtime_p50_ns": 269400,
+    "algorithm_runtime_p95_ns": 446600,
+    "cache_hits": 0,
+    "claimed_baskets": 1,
+    "constraint_satisfaction_rate": {
+      "denominator": 10,
+      "numerator": 10,
+      "value": 1.0
+    },
+    "cost_per_success": {
+      "denominator": 10,
+      "numerator": 91,
+      "value": 9.1
+    },
+    "cost_per_task": {
+      "denominator": 23,
+      "numerator": 91,
+      "value": 3.9565217391304346
+    },
+    "coverage_all_basket_tasks": {
+      "denominator": 17,
+      "numerator": 1,
+      "value": 0.058823529411764705
+    },
+    "false_verified_rate": {
+      "denominator": 1,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "initial_logical_calls": 25,
+    "initial_simulated_attempts": 31,
+    "late_fallback_offer_events": 0,
+    "late_fallback_selected": 0,
+    "llm_attempts": 0,
+    "logical_tool_calls": 70,
+    "missing_estimate_actions": 0,
+    "nested_backend_http_attempts": null,
+    "physical_adapter_http_attempts": 0,
+    "physical_http_attempts": 0,
+    "physical_llm_http_attempts": 0,
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "recovery_rate": {
+      "denominator": 2,
+      "numerator": 0,
+      "value": 0.0
+    },
+    "reference_status_confusion": {
+      "budget_exhausted": {
+        "budget_exhausted": 1
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 2
+      },
+      "needs_input": {
+        "needs_input": 1
+      },
+      "no_match_within_candidates": {
+        "no_match_within_candidates": 1
+      },
+      "proven_infeasible_in_domain": {
+        "budget_exhausted": 2,
+        "proven_infeasible_in_domain": 1
+      },
+      "unavailable": {
+        "unavailable": 1
+      },
+      "verified": {
+        "budget_exhausted": 9,
+        "verified": 5
+      }
+    },
+    "retrieval_success_rate": {
+      "denominator": 13,
+      "numerator": 12,
+      "value": 0.9230769230769231
+    },
+    "retry_attempts": 0,
+    "safe_failure_rate": {
+      "denominator": 14,
+      "numerator": 14,
+      "value": 1.0
+    },
+    "scope_accuracy": {
+      "denominator": 3,
+      "numerator": 3,
+      "value": 1.0
+    },
+    "shopping_goal_success_rate": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "simulated_request_cost": 92,
+    "status_accuracy": {
+      "denominator": 23,
+      "numerator": 23,
+      "value": 1.0
+    },
+    "status_match_rate": {
+      "denominator": 23,
+      "numerator": 12,
+      "value": 0.5217391304347826
+    },
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 10,
+      "value": 0.43478260869565216
+    },
+    "terminations": {
+      "403": 1,
+      "budget_exhausted": 12,
+      "insufficient_evidence": 2,
+      "needs_input": 1,
+      "no_match_within_candidates": 1,
+      "out_of_scope": 1,
+      "proven_infeasible_in_domain": 1,
+      "unavailable": 1,
+      "verified": 5
+    },
+    "valid_baskets": 1,
+    "valid_verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 1,
+      "value": 0.07692307692307693
+    }
+  }
+}

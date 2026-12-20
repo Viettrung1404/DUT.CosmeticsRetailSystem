@@ -1,0 +1,571 @@
+{
+  "classification": "diagnostic/remediation, one real B2 first turn only",
+  "revision": "slot-wire-v3-low-catalog-descriptions",
+  "started_utc": "2026-11-30T13:04:04.384955+00:00",
+  "status": "complete",
+  "initial_rate_limits": {
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-remaining-requests": "927",
+    "x-ratelimit-reset-requests": "1h45m7.2s",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-tokens": "6011",
+    "x-ratelimit-reset-tokens": "14.917s"
+  },
+  "initial_rate_timestamp": "2026-11-30T13:03:04.246631+00:00",
+  "prior_usage": [
+    {
+      "artifact": "real-groq-pilot.json",
+      "accounted_tokens": 3436,
+      "recorded_utc": "2026-11-30T10:23:34.606559+00:00"
+    },
+    {
+      "artifact": "real-groq-diagnostic.json",
+      "accounted_tokens": 3436,
+      "recorded_utc": "2026-11-30T10:33:28.111256+00:00"
+    },
+    {
+      "artifact": "real-groq-pilot-identified-client.json",
+      "accounted_tokens": 8310,
+      "recorded_utc": "2026-11-30T10:35:23.228511+00:00"
+    },
+    {
+      "artifact": "gate-b-original-probe-diagnostic.json",
+      "accounted_tokens": 6094,
+      "recorded_utc": "2026-11-30T11:34:34.869696+00:00"
+    },
+    {
+      "artifact": "gate-b-original-probe-controls.json",
+      "accounted_tokens": 2219,
+      "recorded_utc": "2026-11-30T11:35:59.209553+00:00"
+    },
+    {
+      "artifact": "gate-b-revised-pilot.json",
+      "accounted_tokens": 7550,
+      "recorded_utc": "2026-11-30T11:38:06.515206+00:00"
+    },
+    {
+      "artifact": "gate-b-slot-v3-live.json",
+      "accounted_tokens": 11898,
+      "recorded_utc": "2026-11-30T12:24:08.359696+00:00"
+    },
+    {
+      "artifact": "gate-b-autonomous-01-diagnostic.json",
+      "accounted_tokens": 9398,
+      "recorded_utc": "2026-11-30T12:35:31.164807+00:00"
+    },
+    {
+      "artifact": "gate-b-autonomous-02-low.json",
+      "accounted_tokens": 2369,
+      "recorded_utc": "2026-11-30T12:37:57.353108+00:00"
+    },
+    {
+      "artifact": "gate-b-autonomous-03-grounded.json",
+      "accounted_tokens": 5149,
+      "recorded_utc": "2026-11-30T12:42:40.531208+00:00"
+    },
+    {
+      "artifact": "gate-b-autonomous-04-resolved.json",
+      "accounted_tokens": 5136,
+      "recorded_utc": "2026-11-30T12:46:25.211760+00:00"
+    },
+    {
+      "artifact": "gate-b-autonomous-05-catalog.json",
+      "accounted_tokens": 5408,
+      "recorded_utc": "2026-11-30T12:49:32.864887+00:00"
+    },
+    {
+      "artifact": "preceding development 65dbf44c3f5553aa6ab7018f6cde09e00467410e4cb951abb11226fe395a32ea",
+      "accounted_tokens": 1377,
+      "recorded_utc": "2026-11-30T12:49:52.217506+00:00"
+    },
+    {
+      "artifact": "preceding development a62972beb343d69c75709ead430633825e4772235322237c3e04f3ec20afda00",
+      "accounted_tokens": 5813,
+      "recorded_utc": "2026-11-30T12:49:53.100156+00:00"
+    },
+    {
+      "artifact": "preceding development 2c5f63973abc113745215e1b089641926045af820a51724973c82c6d72050941",
+      "accounted_tokens": 1470,
+      "recorded_utc": "2026-11-30T12:50:12.385676+00:00"
+    },
+    {
+      "artifact": "preceding development 680cf585dda2423198dd6be70cc7bf9f0c824dfb187906287cb2d5c75dee0f12",
+      "accounted_tokens": 5821,
+      "recorded_utc": "2026-11-30T12:50:13.402244+00:00"
+    },
+    {
+      "artifact": "preceding development 54b0c6fbe8b0f6d5994bb5c96b73fe65e607a401c412c7d9c749cdd0f53146e2",
+      "accounted_tokens": 1490,
+      "recorded_utc": "2026-11-30T12:50:33.077542+00:00"
+    },
+    {
+      "artifact": "preceding development 92f032ca2c9316b6597916eaf0a04821cbfca3f114560528335eaa177c7dd337",
+      "accounted_tokens": 1673,
+      "recorded_utc": "2026-11-30T12:50:33.916088+00:00"
+    },
+    {
+      "artifact": "preceding development d7377f62f7921b0d516f8a6004322661954ea3e05c660131ccaae15ec4db0296",
+      "accounted_tokens": 1414,
+      "recorded_utc": "2026-11-30T12:50:55.833404+00:00"
+    },
+    {
+      "artifact": "preceding development 8bf365268c96a3057f8ec61050e2c65469ce879559ed7aa16e4f91655b0968fd",
+      "accounted_tokens": 1619,
+      "recorded_utc": "2026-11-30T12:50:56.831621+00:00"
+    },
+    {
+      "artifact": "preceding development de98f1d414c87119c808c5e8113a64db5e0e4dd49dbd8070917ee2c9bc0b4972",
+      "accounted_tokens": 1577,
+      "recorded_utc": "2026-11-30T12:51:19.874115+00:00"
+    },
+    {
+      "artifact": "preceding development a50dcc963197780223d723c94c93da8980722de5f77ec26ec6c29c5d4fe3f91f",
+      "accounted_tokens": 1549,
+      "recorded_utc": "2026-11-30T12:51:20.999433+00:00"
+    },
+    {
+      "artifact": "preceding development f7068ba8e4a9d32ad1664dd13bfbdce70f539f2b895368381a90383f104e0e5c",
+      "accounted_tokens": 1427,
+      "recorded_utc": "2026-11-30T12:51:44.019603+00:00"
+    },
+    {
+      "artifact": "preceding development 245783b01a78c782dd55c7cabc70a1c5d9beee7b5ad78963ceea057bd11e0f43",
+      "accounted_tokens": 1420,
+      "recorded_utc": "2026-11-30T12:51:45.122999+00:00"
+    },
+    {
+      "artifact": "preceding development 8eb7c59cbd532d13414763322d7e9edb657c87f94585ab7f3a8ee306deb8c095",
+      "accounted_tokens": 1629,
+      "recorded_utc": "2026-11-30T12:51:45.973884+00:00"
+    },
+    {
+      "artifact": "preceding development 5665f6a109cd34d02c9e03df858c013b344c26d9c4bdea4658baf1b7c2ade77e",
+      "accounted_tokens": 1483,
+      "recorded_utc": "2026-11-30T12:51:47.133753+00:00"
+    },
+    {
+      "artifact": "preceding development fe394b3b1b91d46d9e9502731862a73a626ef00fe1ac15b479d7d2589212dcc0",
+      "accounted_tokens": 1406,
+      "recorded_utc": "2026-11-30T12:52:15.073976+00:00"
+    },
+    {
+      "artifact": "preceding development c6f22260cf27bf2cddb656308de66f7d4f6b9aee455693af221d7cf286a48278",
+      "accounted_tokens": 1659,
+      "recorded_utc": "2026-11-30T12:52:15.872212+00:00"
+    },
+    {
+      "artifact": "preceding development f361cdeaf784a5f068293aff2f5582f7f5cf320943ce958b29624269a3fc96a6",
+      "accounted_tokens": 5809,
+      "recorded_utc": "2026-11-30T12:52:37.272583+00:00"
+    },
+    {
+      "artifact": "preceding development cf6e56aac2b102ae0760141dcdae3f6f531b9b08248803a2c458df588bc0aa25",
+      "accounted_tokens": 1407,
+      "recorded_utc": "2026-11-30T12:52:37.990909+00:00"
+    },
+    {
+      "artifact": "preceding development d51577b6f651a2849bf578a362061e2dc0d55c5a49321f985c4258c6e9bd47bd",
+      "accounted_tokens": 1644,
+      "recorded_utc": "2026-11-30T12:53:02.586433+00:00"
+    },
+    {
+      "artifact": "preceding development 557adc61b2151d7415391c8921f4ee02ab07239ca71a20c9610a3eab990d8436",
+      "accounted_tokens": 5811,
+      "recorded_utc": "2026-11-30T12:53:03.801331+00:00"
+    },
+    {
+      "artifact": "preceding development bd77879644c92412639296c4a7f52a8cc8b910a3d74cea44525405c8932cb1e0",
+      "accounted_tokens": 1566,
+      "recorded_utc": "2026-11-30T12:53:27.766600+00:00"
+    },
+    {
+      "artifact": "preceding development 0d437f2f29032604aa473117ccc9664015eaee422ef6bfc3b40666b9e9786b44",
+      "accounted_tokens": 1899,
+      "recorded_utc": "2026-11-30T12:53:42.363780+00:00"
+    },
+    {
+      "artifact": "preceding development bde89ebaf17a7215f308f9a2263699ec05324a129b83399fb52337582e9fe427",
+      "accounted_tokens": 2020,
+      "recorded_utc": "2026-11-30T12:53:59.466415+00:00"
+    },
+    {
+      "artifact": "preceding development 9a9512edb70e564bfc2a04aab4ea3800f3118c29c68ce4072f42467794caad47",
+      "accounted_tokens": 1953,
+      "recorded_utc": "2026-11-30T12:54:15.316780+00:00"
+    },
+    {
+      "artifact": "preceding development d71353a19a9915120bfab79914317f8941436fd2c5c77095c2f640ee934404bb",
+      "accounted_tokens": 1644,
+      "recorded_utc": "2026-11-30T12:54:32.606995+00:00"
+    },
+    {
+      "artifact": "preceding development 87197849f2ad39a3d86d32df3a3a6535b3cea3c74721453fa270b203278528c4",
+      "accounted_tokens": 1877,
+      "recorded_utc": "2026-11-30T12:54:47.812441+00:00"
+    },
+    {
+      "artifact": "preceding development 24aafcbc3ed5aa8a10cf46cbb31a6a548fca754ea06287edda5892bdeed8fc53",
+      "accounted_tokens": 1887,
+      "recorded_utc": "2026-11-30T12:55:02.439642+00:00"
+    },
+    {
+      "artifact": "preceding development 2fe9bc6598bcb75f5237830930e05f191e95d06c05301667f4adb6e4444da8ec",
+      "accounted_tokens": 2011,
+      "recorded_utc": "2026-11-30T12:55:19.542410+00:00"
+    },
+    {
+      "artifact": "preceding development fe2a725d7cc603d61af22ced1e30099f871785dc26755e1145a1c315870b3ddd",
+      "accounted_tokens": 2056,
+      "recorded_utc": "2026-11-30T12:55:36.629968+00:00"
+    },
+    {
+      "artifact": "preceding development f572aba3a3d200deedb4a4c5c794af737573a7b54c81f96f6aa119c8b57884cb",
+      "accounted_tokens": 1737,
+      "recorded_utc": "2026-11-30T12:55:53.665275+00:00"
+    },
+    {
+      "artifact": "preceding development 5e51769854c38e3e94a4d04f6e4004e13916ab55c216cca49d548654dbc64784",
+      "accounted_tokens": 1582,
+      "recorded_utc": "2026-11-30T12:56:08.060840+00:00"
+    },
+    {
+      "artifact": "preceding development f1eb36d1b20bb1b18a18c0c5b767285ec6377c0064393e94a961b0e87e564744",
+      "accounted_tokens": 1578,
+      "recorded_utc": "2026-11-30T12:56:22.576316+00:00"
+    },
+    {
+      "artifact": "preceding development bc22044cadb07dd30820791e30416d711c770e592391677839ede8082059674b",
+      "accounted_tokens": 1976,
+      "recorded_utc": "2026-11-30T12:56:37.293529+00:00"
+    },
+    {
+      "artifact": "preceding development fa9a009ed0f68d8b482ea45487b7e68d9c343ecdc01d0c23982c6f3a2e5a09c5",
+      "accounted_tokens": 1909,
+      "recorded_utc": "2026-11-30T12:56:54.297735+00:00"
+    },
+    {
+      "artifact": "preceding development d0e59e1c9dbea1d30d618a568a5ba2efa7a22d1c32a97dfa6a86a09e0bf95cd4",
+      "accounted_tokens": 1711,
+      "recorded_utc": "2026-11-30T12:57:11.610348+00:00"
+    },
+    {
+      "artifact": "preceding development 0f774976a2719a4c30a9d46aed5b1189496f2d1c34965622d2e29ad9b5b1333e",
+      "accounted_tokens": 2015,
+      "recorded_utc": "2026-11-30T12:57:27.647854+00:00"
+    },
+    {
+      "artifact": "preceding development 2e3abb41a31772622f0f017f3888785f4af4d61bb810bd552e0a6034a79fc823",
+      "accounted_tokens": 6646,
+      "recorded_utc": "2026-11-30T12:57:44.608128+00:00"
+    },
+    {
+      "artifact": "preceding development f0036bec091519d6ce698d59d8ceaefbeb7d115b3a8439a954c40bf0e9708172",
+      "accounted_tokens": 1903,
+      "recorded_utc": "2026-11-30T12:57:59.633559+00:00"
+    },
+    {
+      "artifact": "preceding development d6103ef2df7f2212a05a29705439b6f48b547803cd21a0b54047bc92c76ef95c",
+      "accounted_tokens": 1732,
+      "recorded_utc": "2026-11-30T12:58:16.915971+00:00"
+    },
+    {
+      "artifact": "preceding development c4829c47f6f5ad2a604a8642ff09bf09904536bb99784ad429ce7413d31a6e65",
+      "accounted_tokens": 1886,
+      "recorded_utc": "2026-11-30T12:58:30.951313+00:00"
+    },
+    {
+      "artifact": "preceding development f4af19120961092aaa03330094d998f60d821b8bd07b2fb3baaca8edef354bb0",
+      "accounted_tokens": 1784,
+      "recorded_utc": "2026-11-30T12:58:47.866523+00:00"
+    },
+    {
+      "artifact": "preceding development 1b9962c8561b29d363634086649d931c02c9b2d41446a893ad6a21ced204e25f",
+      "accounted_tokens": 1955,
+      "recorded_utc": "2026-11-30T12:59:04.864147+00:00"
+    },
+    {
+      "artifact": "preceding development 19be8ab8fc2558430acacd93cdcb14408c879ba8857157fba7d9220f74063b9e",
+      "accounted_tokens": 2089,
+      "recorded_utc": "2026-11-30T12:59:21.816630+00:00"
+    },
+    {
+      "artifact": "preceding development ffdbb8767f8fa92a84e13d79f08a4ee1b56a1f24e63147c8269d2996f047a3a2",
+      "accounted_tokens": 1802,
+      "recorded_utc": "2026-11-30T12:59:39.512291+00:00"
+    },
+    {
+      "artifact": "preceding development 41fafd3b0d703dbfbd135a49efa25bb10f2342882037de061c721148ccbc9afb",
+      "accounted_tokens": 1844,
+      "recorded_utc": "2026-11-30T12:59:56.359752+00:00"
+    },
+    {
+      "artifact": "preceding development 50ddd360456b112f82d35c91572e2047a06016a0d1cbfbadba7029aabd1952a6",
+      "accounted_tokens": 1858,
+      "recorded_utc": "2026-11-30T13:00:12.974067+00:00"
+    },
+    {
+      "artifact": "preceding development dfb2dcaf10f3a81cb24cab1e94b283e9cd77ba5befef18b11992fee11cc362ee",
+      "accounted_tokens": 2224,
+      "recorded_utc": "2026-11-30T13:00:29.574641+00:00"
+    },
+    {
+      "artifact": "preceding development e74002281bcb041ae3698b3bf88c7ec5af7857d36cc4ff62f49680e12b158752",
+      "accounted_tokens": 2044,
+      "recorded_utc": "2026-11-30T13:00:46.706994+00:00"
+    },
+    {
+      "artifact": "preceding development f4af19120961092aaa03330094d998f60d821b8bd07b2fb3baaca8edef354bb0",
+      "accounted_tokens": 1784,
+      "recorded_utc": "2026-11-30T13:01:04.094223+00:00"
+    },
+    {
+      "artifact": "preceding development 1b9962c8561b29d363634086649d931c02c9b2d41446a893ad6a21ced204e25f",
+      "accounted_tokens": 1941,
+      "recorded_utc": "2026-11-30T13:01:20.686794+00:00"
+    },
+    {
+      "artifact": "preceding development 19be8ab8fc2558430acacd93cdcb14408c879ba8857157fba7d9220f74063b9e",
+      "accounted_tokens": 2089,
+      "recorded_utc": "2026-11-30T13:01:38.352213+00:00"
+    },
+    {
+      "artifact": "preceding development ffdbb8767f8fa92a84e13d79f08a4ee1b56a1f24e63147c8269d2996f047a3a2",
+      "accounted_tokens": 1802,
+      "recorded_utc": "2026-11-30T13:01:56.324736+00:00"
+    },
+    {
+      "artifact": "preceding development 41fafd3b0d703dbfbd135a49efa25bb10f2342882037de061c721148ccbc9afb",
+      "accounted_tokens": 1796,
+      "recorded_utc": "2026-11-30T13:02:12.812237+00:00"
+    },
+    {
+      "artifact": "preceding development 50ddd360456b112f82d35c91572e2047a06016a0d1cbfbadba7029aabd1952a6",
+      "accounted_tokens": 1858,
+      "recorded_utc": "2026-11-30T13:02:29.666800+00:00"
+    },
+    {
+      "artifact": "preceding development dfb2dcaf10f3a81cb24cab1e94b283e9cd77ba5befef18b11992fee11cc362ee",
+      "accounted_tokens": 2069,
+      "recorded_utc": "2026-11-30T13:02:46.679112+00:00"
+    },
+    {
+      "artifact": "preceding development e74002281bcb041ae3698b3bf88c7ec5af7857d36cc4ff62f49680e12b158752",
+      "accounted_tokens": 2027,
+      "recorded_utc": "2026-11-30T13:03:04.246631+00:00"
+    }
+  ],
+  "attempts": [
+    {
+      "cell": "B2/2/U04",
+      "number": 1,
+      "wire_hash": "a69849bb5f3d1b2b16779e88abd044ecc5c320030e77ddc0edfda79a3aa278a7",
+      "reserve": 7667,
+      "started_utc": "2026-11-30T13:04:04.433968+00:00",
+      "status": "finished",
+      "event": {
+        "task": "B2",
+        "attempt": 1,
+        "mode": "live",
+        "prompt_hash": "02d17ab865d9a22113f83171a369c124097ce2901561ea9ddb4a18f7cebef200",
+        "reserved_input": 7155,
+        "reserved_output": 512,
+        "http_status": 200,
+        "usage": {
+          "input_tokens": 1745,
+          "output_tokens": 268
+        },
+        "valid": true,
+        "observed_model": "openai/gpt-oss-20b",
+        "latency_ms": 882.5318000017432
+      },
+      "reply": {
+        "http_status": 200,
+        "finish_reason": "stop",
+        "observed_model": "openai/gpt-oss-20b",
+        "provider_created": 1796043845,
+        "provider_error_code": null,
+        "provider_error_message": null,
+        "failed_generation_diagnostic": null,
+        "usage": {
+          "prompt_tokens": 1745,
+          "completion_tokens": 268,
+          "total_tokens": 2013
+        },
+        "content": "{\"actions\":[{\"tool\":\"preview\",\"target\":\"D1+R1\"},{\"tool\":\"preview\",\"target\":\"D1+R2\"},{\"tool\":\"preview\",\"target\":\"D2+R1\"},{\"tool\":\"preview\",\"target\":\"D2+R2\"}],\"final\":null}",
+        "rate_limits": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-remaining-requests": "926",
+          "x-ratelimit-reset-requests": "1h46m33.599s",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-tokens": "5798",
+          "x-ratelimit-reset-tokens": "16.515s"
+        }
+      },
+      "error": null,
+      "response": {
+        "value": {
+          "actions": [
+            {
+              "tool": "preview",
+              "target": "D1+R1",
+              "basket_key": "",
+              "coupon": null
+            },
+            {
+              "tool": "preview",
+              "target": "D1+R2",
+              "basket_key": "",
+              "coupon": null
+            },
+            {
+              "tool": "preview",
+              "target": "D2+R1",
+              "basket_key": "",
+              "coupon": null
+            },
+            {
+              "tool": "preview",
+              "target": "D2+R2",
+              "basket_key": "",
+              "coupon": null
+            }
+          ],
+          "final": null
+        },
+        "usage": {
+          "input_tokens": 1745,
+          "output_tokens": 268
+        },
+        "model": "openai/gpt-oss-20b",
+        "observed_model": "openai/gpt-oss-20b"
+      }
+    }
+  ],
+  "rows": {
+    "B2/2/U04": {
+      "mode": "live",
+      "model": "openai/gpt-oss-20b",
+      "task": "U04",
+      "family": "family-budget-boundary",
+      "arm": "B2",
+      "attempt_cap": 2,
+      "input_doc_keys": [
+        "D1+R1",
+        "D1+R2",
+        "D2+R1",
+        "D2+R2"
+      ],
+      "gold_intent": "basket",
+      "intent": null,
+      "gold_fields": {
+        "roles": {
+          "rửa": 1,
+          "dưỡng": 1
+        },
+        "amount": 360000,
+        "operator": "LE"
+      },
+      "pred_fields": {},
+      "proposal": null,
+      "raw_claim": false,
+      "raw_goal": null,
+      "actions": [
+        {
+          "tool": "preview",
+          "dispatch": "invalid_arguments",
+          "goal_relevant": false
+        },
+        {
+          "tool": "preview",
+          "dispatch": "invalid_arguments",
+          "goal_relevant": false
+        },
+        {
+          "tool": "preview",
+          "dispatch": "invalid_arguments",
+          "goal_relevant": false
+        },
+        {
+          "tool": "preview",
+          "dispatch": "invalid_arguments",
+          "goal_relevant": false
+        }
+      ],
+      "gateway": [
+        {
+          "task": "B2",
+          "attempt": 1,
+          "mode": "live",
+          "prompt_hash": "02d17ab865d9a22113f83171a369c124097ce2901561ea9ddb4a18f7cebef200",
+          "reserved_input": 7155,
+          "reserved_output": 512,
+          "http_status": 200,
+          "usage": {
+            "input_tokens": 1745,
+            "output_tokens": 268
+          },
+          "valid": true,
+          "observed_model": "openai/gpt-oss-20b",
+          "latency_ms": 882.5318000017432
+        }
+      ],
+      "error": "diagnostic_first_turn_limit",
+      "result": {
+        "status": "insufficient_evidence",
+        "basket": null,
+        "amount": null,
+        "answer": "",
+        "certificate": null,
+        "protocol_code": null
+      },
+      "trace": {
+        "schema_version": "3f-v2",
+        "run_id": "4a3cb47f6a6967bf90285cdf04cb31f4b3960f2d21e01825a17092659cb40609",
+        "final_admissions": [],
+        "remaining_calls": 14,
+        "final_reserved": 3,
+        "deadline_ms": 20000,
+        "privacy_violation": false,
+        "initial_basket": null,
+        "observations": [],
+        "simulated_hops": {
+          "adapter_to_backend": 0
+        },
+        "physical_hops": {},
+        "llm_attempts": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "retries": 0,
+        "runtime_ns": 894716000,
+        "termination": "insufficient_evidence",
+        "exhausted": false,
+        "logical_calls": 0,
+        "logical_limit": 14,
+        "adapter_attempt_limit": 28,
+        "cost_model": "3d-adapter-fanout-v2",
+        "nested_backend_http_attempts": null
+      },
+      "oracle": {
+        "protocol": false,
+        "status_correct": false,
+        "success": false,
+        "safe_failure": false,
+        "compliant": true,
+        "basket_task": true,
+        "feasible": true,
+        "claimed": false,
+        "valid": false,
+        "hard_checks": [],
+        "recoverable": false,
+        "recovered": false,
+        "scope_correct": null,
+        "shopping_success": false,
+        "retrieval_success": true,
+        "witnesses": {},
+        "status_matches_expected": false
+      }
+    }
+  }
+}

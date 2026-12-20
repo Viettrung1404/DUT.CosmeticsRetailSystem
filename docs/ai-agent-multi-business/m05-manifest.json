@@ -1,0 +1,47 @@
+{
+  "milestone": "M05",
+  "date": "2026-12-03",
+  "parent": {
+    "path": "docs/ai-agent-multi-business/m04-manifest.json",
+    "sha256": "e7d3a00775362864e5fe172429b698da710ff65c71ab135e615a5fff8be3b79c"
+  },
+  "scope": "Scope-aware S, full-refresh F, paired mock replay and structured controls; no live model measurement.",
+  "files": [
+    {
+      "path": "ai-service/research/multi_business/scope/arms.py",
+      "sha256": "dac54ad728d83842d919b027511163930682e0875895ea90ab2172466803a6c3"
+    },
+    {
+      "path": "ai-service/research/multi_business/scope/diagnostics.py",
+      "sha256": "a905fa52d5dd1d8360c780f238b4e989d75325d0f552104273d1a4ccbd49c23c"
+    },
+    {
+      "path": "ai-service/research/multi_business/scope/replay.py",
+      "sha256": "c544d794549572fa1ed18edf84e2f3fcdf09b8b3efe1a88a3c9733154b4b8da6"
+    },
+    {
+      "path": "ai-service/research/multi_business/scope/support.py",
+      "sha256": "aeff6d333fc7adfb1b25c7e70de3becd2a1cd9c511c984344adb76679e473e8b"
+    },
+    {
+      "path": "ai-service/tests/test_multi_business_scope.py",
+      "sha256": "9b70c4cbcc13fbdb0e5ad825612b4b953df1ab60becaacf409d45ed99d6eb37c"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/06_scope_mechanism.md",
+      "sha256": "4cbf01a26b15866d361cc8587f15e99ba8460168a5a2e47263d94f6fe1530713"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m05-checks.json",
+      "sha256": "e88301d89076674f98a95803a62b81aefae03215e94412710ecbf9698f561cad"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m05-replay-traces.json",
+      "sha256": "36d3d1dc529781761b117649cc35b17d0b939d880228f7ad1cf3f7de07ff079f"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m05-scope-diagnostics.json",
+      "sha256": "f7f6ecb60162eea72afdde4c234a00cdbed57c9393e64051a7ba623e8aae4d8c"
+    }
+  ]
+}

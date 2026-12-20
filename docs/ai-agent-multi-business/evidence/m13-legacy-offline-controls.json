@@ -1,0 +1,1614 @@
+{
+  "source": "m12-real-trace.json",
+  "nest": {
+    "absent_catalog": {
+      "mode": "archived_model_slots_on_isolated_nest",
+      "turns": [
+        {
+          "text": "Mình tra thử lọ Aurora Velvet 30 ml ở cửa hàng A, còn cái nào không bạn?",
+          "response": {
+            "status": "not_found",
+            "answer": "Mình chưa tìm thấy sản phẩm này trong catalog."
+          },
+          "reply": null,
+          "reason": "empty_candidates",
+          "metrics": {
+            "logical_calls": 1,
+            "adapter_attempts": 1,
+            "physical_backend_http": 1,
+            "latency_ms": 52.5012
+          },
+          "plans": [
+            {
+              "query": "Aurora Velvet",
+              "goals": [
+                "product",
+                "stock"
+              ],
+              "size": 30,
+              "store": "A",
+              "order": null,
+              "quantity": null,
+              "budget": null,
+              "coupon": null,
+              "ask": null,
+              "refresh": []
+            }
+          ],
+          "contexts": [
+            {
+              "at": "2026-12-03T08:00:31.171163+00:00",
+              "request": {
+                "model": "openai/gpt-oss-20b",
+                "temperature": 0,
+                "reasoning_effort": "low",
+                "max_completion_tokens": 650,
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "Extract shopping intent from Vietnamese (with/without accents). JSON only.\ngoals: product=identify; stock=explicit inventory question; total=merchandise quote or comparison to budget; coupon=verdict on validity only if explicitly asked, applying a code is not a request for the verdict; tracking=order delivery; line=return eligibility for a line.\nDo not add stock merely because a shop or quantity is mentioned. Do not add product merely because a name is mentioned; it belongs in query.\nquery is the COMPLETE catalog name or complete product type, preserve accents. Keep every meaningful word in a product type, omit packaging, volume and locations. size in ml, quantity is count, budget in VND. 'nửa triệu' = 500000. Map Vietnamese number words to integers, including a short answer to questioned_slot. Keep prior goals and slots unless the customer replaces them. Null means unspecified. clear_coupon true only when removing the code.\nStore/order use the customer-facing alias from labels when matched; if an explicit unknown order is mentioned retain its text. Never emit IDs or inferred inventory. For unspecified size, null. A reply to a question only updates that slot. Reuse the same product/size if only the order changes."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"turn\":\"Mình tra thử lọ Aurora Velvet 30 ml ở cửa hàng A, còn cái nào không bạn?\",\"active\":{},\"labels\":{\"stores\":[\"A\",\"B\"],\"orders\":[\"CONTRACT-ORDER-A\"]}}"
+                  }
+                ],
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "glowup_intent",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "goals": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "product",
+                              "stock",
+                              "total",
+                              "coupon",
+                              "tracking",
+                              "line"
+                            ]
+                          }
+                        },
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "store": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "coupon": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "order": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "size": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "quantity": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "budget": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "clear_coupon": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "goals",
+                        "query",
+                        "size",
+                        "store",
+                        "quantity",
+                        "coupon",
+                        "budget",
+                        "order",
+                        "clear_coupon"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "repair": false,
+              "decoded": {
+                "goals": [
+                  "stock"
+                ],
+                "query": "Aurora Velvet",
+                "size": 30,
+                "store": "A",
+                "quantity": null,
+                "coupon": null,
+                "budget": null,
+                "order": null,
+                "clear_coupon": false
+              },
+              "applied_plans": [
+                {
+                  "query": "Aurora Velvet",
+                  "goals": [
+                    "product",
+                    "stock"
+                  ],
+                  "size": 30,
+                  "store": "A",
+                  "order": null,
+                  "quantity": null,
+                  "budget": null,
+                  "coupon": null,
+                  "ask": null,
+                  "refresh": []
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "observation_id": "863edb6a-4974-469b-9123-8f006d0e4251",
+              "tool": "search",
+              "goal": "chat",
+              "revision": 0,
+              "observed_at": "2026-12-03T08:00:31.223384+00:00",
+              "source_revision": null,
+              "payload_hash": "0a7aa0e799d22a2da5f6ce155910d6adbe372d82d64536b2af4e1acd8855188e",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"limit\":4,\"query\":\"Aurora Velvet\"}",
+              "projection_json": "{\"candidates\":[],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"Aurora Velvet\"}}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/suggest",
+                  200,
+                  "5a56cb395e93736e546151d5926442c8bccfc349a1613a6ba47c08ab3cbbdf38"
+                ]
+              ],
+              "latency_ns": 51618600,
+              "retry_of": null
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "issues": []
+    },
+    "quote_budget_coupon": {
+      "mode": "archived_model_slots_on_isolated_nest",
+      "turns": [
+        {
+          "text": "Mình để dành 95 nghìn. Một lọ Contract Serum Full 30 ml tại B nếu áp CONTRACT-PUBLIC thì tiền sản phẩm có vừa ngân sách không? Mã này dùng được chứ?",
+          "response": {
+            "status": "complete",
+            "answer": "Tiền hàng là 90.000 đồng. Trong ngân sách. Mã CONTRACT-PUBLIC được chấp nhận."
+          },
+          "reply": {
+            "schema_version": "glowup-claims-v1",
+            "answer": "Tiền hàng là 90.000 đồng. Trong ngân sách. Mã CONTRACT-PUBLIC được chấp nhận.",
+            "claims": [
+              {
+                "goal_id": "total",
+                "status": "known",
+                "evidence_refs": [
+                  "0529048f-961c-4421-a1ac-50c7d56ee10f"
+                ],
+                "reason": null,
+                "predicate": "merchandise_total_vnd",
+                "principal_ref": "customer-test",
+                "store_id": "c0710000-0000-4000-8000-000000000011",
+                "selection_ref": "8f8665347589d5ed0532de8320bd4bef6876d398ac520f7f39dd49ce2f862dd6",
+                "value": 90000
+              },
+              {
+                "goal_id": "coupon",
+                "status": "known",
+                "evidence_refs": [
+                  "5b1c459c-9842-407b-bbe8-4cf9726f113a"
+                ],
+                "reason": null,
+                "predicate": "coupon_accepted",
+                "principal_ref": "customer-test",
+                "selection_ref": "8f8665347589d5ed0532de8320bd4bef6876d398ac520f7f39dd49ce2f862dd6",
+                "coupon_code": "CONTRACT-PUBLIC",
+                "value": true
+              }
+            ]
+          },
+          "reason": null,
+          "metrics": {
+            "logical_calls": 10,
+            "adapter_attempts": 12,
+            "physical_backend_http": 12,
+            "latency_ms": 568.0605
+          },
+          "plans": [
+            {
+              "query": "Contract Serum Full",
+              "goals": [
+                "total",
+                "coupon"
+              ],
+              "size": 30,
+              "store": "B",
+              "order": null,
+              "quantity": 1,
+              "budget": 95000,
+              "coupon": "CONTRACT-PUBLIC",
+              "ask": null,
+              "refresh": []
+            }
+          ],
+          "contexts": [
+            {
+              "at": "2026-12-03T08:00:31.260812+00:00",
+              "request": {
+                "model": "openai/gpt-oss-20b",
+                "temperature": 0,
+                "reasoning_effort": "low",
+                "max_completion_tokens": 650,
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "Extract shopping intent from Vietnamese (with/without accents). JSON only.\ngoals: product=identify; stock=explicit inventory question; total=merchandise quote or comparison to budget; coupon=verdict on validity only if explicitly asked, applying a code is not a request for the verdict; tracking=order delivery; line=return eligibility for a line.\nDo not add stock merely because a shop or quantity is mentioned. Do not add product merely because a name is mentioned; it belongs in query.\nquery is the COMPLETE catalog name or complete product type, preserve accents. Keep every meaningful word in a product type, omit packaging, volume and locations. size in ml, quantity is count, budget in VND. 'nửa triệu' = 500000. Map Vietnamese number words to integers, including a short answer to questioned_slot. Keep prior goals and slots unless the customer replaces them. Null means unspecified. clear_coupon true only when removing the code.\nStore/order use the customer-facing alias from labels when matched; if an explicit unknown order is mentioned retain its text. Never emit IDs or inferred inventory. For unspecified size, null. A reply to a question only updates that slot. Reuse the same product/size if only the order changes."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"turn\":\"Mình để dành 95 nghìn. Một lọ Contract Serum Full 30 ml tại B nếu áp CONTRACT-PUBLIC thì tiền sản phẩm có vừa ngân sách không? Mã này dùng được chứ?\",\"active\":{},\"labels\":{\"stores\":[\"A\",\"B\"],\"orders\":[\"CONTRACT-ORDER-A\"]}}"
+                  }
+                ],
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "glowup_intent",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "goals": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "product",
+                              "stock",
+                              "total",
+                              "coupon",
+                              "tracking",
+                              "line"
+                            ]
+                          }
+                        },
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "store": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "coupon": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "order": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "size": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "quantity": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "budget": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "clear_coupon": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "goals",
+                        "query",
+                        "size",
+                        "store",
+                        "quantity",
+                        "coupon",
+                        "budget",
+                        "order",
+                        "clear_coupon"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "repair": false,
+              "decoded": {
+                "goals": [
+                  "product",
+                  "total",
+                  "coupon"
+                ],
+                "query": "Contract Serum Full 30 ml",
+                "size": 30,
+                "store": "B",
+                "quantity": 1,
+                "coupon": null,
+                "budget": 95000,
+                "order": null,
+                "clear_coupon": false
+              },
+              "applied_plans": [
+                {
+                  "query": "Contract Serum Full",
+                  "goals": [
+                    "total",
+                    "coupon"
+                  ],
+                  "size": 30,
+                  "store": "B",
+                  "order": null,
+                  "quantity": 1,
+                  "budget": 95000,
+                  "coupon": "CONTRACT-PUBLIC",
+                  "ask": null,
+                  "refresh": []
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "observation_id": "df3fb755-f55c-4080-a718-317b3ac2edab",
+              "tool": "search",
+              "goal": "chat",
+              "revision": 0,
+              "observed_at": "2026-12-03T08:00:31.297482+00:00",
+              "source_revision": null,
+              "payload_hash": "1f38f6ff8b3e79f90b92f3ab0c7c9766b059475f9a61ab5c069a37ec14c59d9b",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"limit\":4,\"query\":\"Contract Serum Full\"}",
+              "projection_json": "{\"candidates\":[{\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"Contract Serum Full\"}}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/suggest",
+                  200,
+                  "352cc6e617251276f5f1555143190e1069e73e3a6bb907da57071fedcd5a34b5"
+                ]
+              ],
+              "latency_ns": 36047100,
+              "retry_of": null
+            },
+            {
+              "observation_id": "461f6783-62db-4c61-bf80-db244f59b631",
+              "tool": "detail",
+              "goal": "chat",
+              "revision": 0,
+              "observed_at": "2026-12-03T08:00:31.336079+00:00",
+              "source_revision": null,
+              "payload_hash": "14588d59f1d4b909c65637d8c10612a856ec97fa071339c4c0835a2260cc9b18",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\"}",
+              "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[\"Aqua\",\"Glycerin\",\"Niacinamide\"],\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\",\"variants\":[{\"active\":true,\"sku\":\"CONTRACT-FULL-30\",\"variant_id\":\"c0710000-0000-4000-8000-000000000040\",\"volume_ml\":30},{\"active\":true,\"sku\":\"CONTRACT-FULL-50\",\"variant_id\":\"c0710000-0000-4000-8000-000000000041\",\"volume_ml\":50}]}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/contract-serum-full",
+                  200,
+                  "e308502b0fb934c0ac4a366f6f5ce37da93674831e5a4d512a694950bd557cc4"
+                ]
+              ],
+              "latency_ns": 38504400,
+              "retry_of": null
+            },
+            {
+              "observation_id": "e6907bcd-947b-474a-b481-128bc2580aff",
+              "tool": "search",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:31.363594+00:00",
+              "source_revision": null,
+              "payload_hash": "1f38f6ff8b3e79f90b92f3ab0c7c9766b059475f9a61ab5c069a37ec14c59d9b",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"limit\":4,\"query\":\"Contract Serum Full\"}",
+              "projection_json": "{\"candidates\":[{\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"Contract Serum Full\"}}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/suggest",
+                  200,
+                  "165b2b276f3a1ae27d171f329b2138b545b86b9ea23c823ceed57eaafeeeae90"
+                ]
+              ],
+              "latency_ns": 27340500,
+              "retry_of": null
+            },
+            {
+              "observation_id": "cf75d2f1-c9e7-40e7-9184-360f3991f693",
+              "tool": "detail",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:31.392684+00:00",
+              "source_revision": null,
+              "payload_hash": "14588d59f1d4b909c65637d8c10612a856ec97fa071339c4c0835a2260cc9b18",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\"}",
+              "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[\"Aqua\",\"Glycerin\",\"Niacinamide\"],\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\",\"variants\":[{\"active\":true,\"sku\":\"CONTRACT-FULL-30\",\"variant_id\":\"c0710000-0000-4000-8000-000000000040\",\"volume_ml\":30},{\"active\":true,\"sku\":\"CONTRACT-FULL-50\",\"variant_id\":\"c0710000-0000-4000-8000-000000000041\",\"volume_ml\":50}]}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/contract-serum-full",
+                  200,
+                  "8d864b128519e8f23f7e91896eddc2780976fc058403a6eca623c098231eda2a"
+                ]
+              ],
+              "latency_ns": 29060100,
+              "retry_of": null
+            },
+            {
+              "observation_id": "b3d4c48d-c802-4b6f-affb-9efb2b5bce83",
+              "tool": "store",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:31.427998+00:00",
+              "source_revision": null,
+              "payload_hash": "ffff6e32c3023d45d29ff0f4d5a18845858196a1d5a74687749cac741dda861c",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"store_id\":\"c0710000-0000-4000-8000-000000000011\"}",
+              "projection_json": "{\"name\":\"Contract west\",\"store_id\":\"c0710000-0000-4000-8000-000000000011\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/stores/c0710000-0000-4000-8000-000000000011",
+                  200,
+                  "e29c42ac4dabc8e5489a83238d6b77d1312cb142975bafb9d1731012a3f17cc5"
+                ]
+              ],
+              "latency_ns": 35002500,
+              "retry_of": null
+            },
+            {
+              "observation_id": "8a533bb5-4f00-4c65-82b8-4ed3ed18cdb2",
+              "tool": "store",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:31.490244+00:00",
+              "source_revision": null,
+              "payload_hash": "ffff6e32c3023d45d29ff0f4d5a18845858196a1d5a74687749cac741dda861c",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"store_id\":\"c0710000-0000-4000-8000-000000000011\"}",
+              "projection_json": "{\"name\":\"Contract west\",\"store_id\":\"c0710000-0000-4000-8000-000000000011\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/stores/c0710000-0000-4000-8000-000000000011",
+                  200,
+                  "a08816fc139422e13e7bf4063bb6b748cc5b20baba79f35668f45034e1c53271"
+                ]
+              ],
+              "latency_ns": 61992400,
+              "retry_of": null
+            },
+            {
+              "observation_id": "ff2db2c2-ee53-43fc-9eee-4dd8469b6b20",
+              "tool": "detail",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:31.553006+00:00",
+              "source_revision": null,
+              "payload_hash": "14588d59f1d4b909c65637d8c10612a856ec97fa071339c4c0835a2260cc9b18",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\",\"variant_id\":\"c0710000-0000-4000-8000-000000000040\"}",
+              "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[\"Aqua\",\"Glycerin\",\"Niacinamide\"],\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\",\"variants\":[{\"active\":true,\"sku\":\"CONTRACT-FULL-30\",\"variant_id\":\"c0710000-0000-4000-8000-000000000040\",\"volume_ml\":30},{\"active\":true,\"sku\":\"CONTRACT-FULL-50\",\"variant_id\":\"c0710000-0000-4000-8000-000000000041\",\"volume_ml\":50}]}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/contract-serum-full",
+                  200,
+                  "01bfa6e5a554529fc664d6cf96999ee77c041d519638fe887ea0aedb9a22c956"
+                ]
+              ],
+              "latency_ns": 62416400,
+              "retry_of": null
+            },
+            {
+              "observation_id": "e7e71b2e-29a8-4a18-bc75-9b20053a4ca1",
+              "tool": "availability",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:31.645719+00:00",
+              "source_revision": null,
+              "payload_hash": "f732911d2f3acf2a5d8e2c82f4f5b70c0fbd09eb4403af6fca32938936bb00c9",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"store_id\":\"c0710000-0000-4000-8000-000000000011\",\"variant_id\":\"c0710000-0000-4000-8000-000000000040\"}",
+              "projection_json": "{\"available\":3,\"directory_store_id\":\"c0710000-0000-4000-8000-000000000011\",\"store_id\":\"c0710000-0000-4000-8000-000000000011\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/stores/c0710000-0000-4000-8000-000000000011",
+                  200,
+                  "9ecb4629c8801bdfedb84440d81b881626e2e572e5119a7407f2ec0a01ba64b8"
+                ],
+                [
+                  "GET",
+                  "/api/v1/customer/products/c0710000-0000-4000-8000-000000000030/availability",
+                  200,
+                  "9ede6770a0b1212159e394e3c620dc1510606a00db09673e67db96e30bb4bd81"
+                ]
+              ],
+              "latency_ns": 92395600,
+              "retry_of": null
+            },
+            {
+              "observation_id": "0529048f-961c-4421-a1ac-50c7d56ee10f",
+              "tool": "preview",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:31.768117+00:00",
+              "source_revision": "3c31d4c7e6b59b83b01980b1da588229cd20c779c1460e4c0c5c44254ef65246",
+              "payload_hash": "d0d817112d2d87a544f2c54d5ea142befb17d974462e2eac7860d5ad4f050bdc",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"selection\":{\"coupon\":\"CONTRACT-PUBLIC\",\"items\":[{\"quantity\":1,\"variantId\":\"c0710000-0000-4000-8000-000000000040\"}],\"usePoints\":0},\"selection_ref\":\"8f8665347589d5ed0532de8320bd4bef6876d398ac520f7f39dd49ce2f862dd6\",\"store_id\":\"c0710000-0000-4000-8000-000000000011\"}",
+              "projection_json": "{\"amount\":90000,\"calculated_at\":\"2026-12-03T08:00:31.752000+00:00\",\"coupon_id\":\"c0710000-0000-4000-8000-000000000051\",\"items\":[{\"quantity\":1,\"variant_id\":\"c0710000-0000-4000-8000-000000000040\"}],\"store_id\":\"c0710000-0000-4000-8000-000000000011\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/stores/c0710000-0000-4000-8000-000000000011",
+                  200,
+                  "54e350a75905c095db167e4009982802d6414079873ee3527f765b309daa059c"
+                ],
+                [
+                  "POST",
+                  "/api/v1/orders/preview",
+                  200,
+                  "233cca04fe38c62e5627f36233e635adf9f7afc76b1a5a07bab035675e835ff9"
+                ]
+              ],
+              "latency_ns": 122162100,
+              "retry_of": null
+            },
+            {
+              "observation_id": "5b1c459c-9842-407b-bbe8-4cf9726f113a",
+              "tool": "coupon",
+              "goal": "chat",
+              "revision": 2,
+              "observed_at": "2026-12-03T08:00:31.828553+00:00",
+              "source_revision": null,
+              "payload_hash": "c5d25d5dca46abbca01ed4925ff530eb35f07ace82e392f2443d9ce7acefba32",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"selection\":{\"coupon\":\"CONTRACT-PUBLIC\",\"items\":[{\"quantity\":1,\"variantId\":\"c0710000-0000-4000-8000-000000000040\"}],\"usePoints\":0},\"selection_ref\":\"8f8665347589d5ed0532de8320bd4bef6876d398ac520f7f39dd49ce2f862dd6\"}",
+              "projection_json": "{\"coupon_id\":\"c0710000-0000-4000-8000-000000000051\",\"items\":[{\"quantity\":1,\"variant_id\":\"c0710000-0000-4000-8000-000000000040\"}],\"reason\":\"accepted_by_pricing\",\"valid\":true}",
+              "receipts": [
+                [
+                  "POST",
+                  "/api/v1/coupons/validate",
+                  200,
+                  "da01a61ce2785600312946c3fb8b5451aa7d99065329c496ee3e3a769861b823"
+                ]
+              ],
+              "latency_ns": 59992800,
+              "retry_of": null
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "issues": []
+    },
+    "quote_missing_quantity": {
+      "mode": "archived_model_slots_on_isolated_nest",
+      "turns": [
+        {
+          "text": "Bao tong tien hang cho Contract Serum Full 50 ml tai A nhe.",
+          "response": {
+            "status": "needs_input",
+            "answer": "Bạn muốn tính tiền cho bao nhiêu chai?"
+          },
+          "reply": {
+            "schema_version": "glowup-claims-v1",
+            "answer": "Bạn muốn tính tiền cho bao nhiêu chai?",
+            "claims": []
+          },
+          "reason": null,
+          "metrics": {
+            "logical_calls": 0,
+            "adapter_attempts": 0,
+            "physical_backend_http": 0,
+            "latency_ms": 0.4905
+          },
+          "plans": [
+            {
+              "query": "Contract Serum Full",
+              "goals": [
+                "total"
+              ],
+              "size": 50,
+              "store": "A",
+              "order": null,
+              "quantity": null,
+              "budget": null,
+              "coupon": null,
+              "ask": "quantity",
+              "refresh": []
+            }
+          ],
+          "contexts": [
+            {
+              "at": "2026-12-03T08:00:31.858700+00:00",
+              "request": {
+                "model": "openai/gpt-oss-20b",
+                "temperature": 0,
+                "reasoning_effort": "low",
+                "max_completion_tokens": 650,
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "Extract shopping intent from Vietnamese (with/without accents). JSON only.\ngoals: product=identify; stock=explicit inventory question; total=merchandise quote or comparison to budget; coupon=verdict on validity only if explicitly asked, applying a code is not a request for the verdict; tracking=order delivery; line=return eligibility for a line.\nDo not add stock merely because a shop or quantity is mentioned. Do not add product merely because a name is mentioned; it belongs in query.\nquery is the COMPLETE catalog name or complete product type, preserve accents. Keep every meaningful word in a product type, omit packaging, volume and locations. size in ml, quantity is count, budget in VND. 'nửa triệu' = 500000. Map Vietnamese number words to integers, including a short answer to questioned_slot. Keep prior goals and slots unless the customer replaces them. Null means unspecified. clear_coupon true only when removing the code.\nStore/order use the customer-facing alias from labels when matched; if an explicit unknown order is mentioned retain its text. Never emit IDs or inferred inventory. For unspecified size, null. A reply to a question only updates that slot. Reuse the same product/size if only the order changes."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"turn\":\"Bao tong tien hang cho Contract Serum Full 50 ml tai A nhe.\",\"active\":{},\"labels\":{\"stores\":[\"A\",\"B\"],\"orders\":[\"CONTRACT-ORDER-A\"]}}"
+                  }
+                ],
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "glowup_intent",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "goals": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "product",
+                              "stock",
+                              "total",
+                              "coupon",
+                              "tracking",
+                              "line"
+                            ]
+                          }
+                        },
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "store": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "coupon": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "order": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "size": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "quantity": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "budget": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "clear_coupon": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "goals",
+                        "query",
+                        "size",
+                        "store",
+                        "quantity",
+                        "coupon",
+                        "budget",
+                        "order",
+                        "clear_coupon"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "repair": false,
+              "decoded": {
+                "goals": [
+                  "total"
+                ],
+                "query": "Contract Serum Full 50 ml",
+                "size": 50,
+                "store": "A",
+                "quantity": null,
+                "coupon": null,
+                "budget": null,
+                "order": "CONTRACT-ORDER-A",
+                "clear_coupon": false
+              },
+              "applied_plans": [
+                {
+                  "query": "Contract Serum Full",
+                  "goals": [
+                    "total"
+                  ],
+                  "size": 50,
+                  "store": "A",
+                  "order": null,
+                  "quantity": null,
+                  "budget": null,
+                  "coupon": null,
+                  "ask": "quantity",
+                  "refresh": []
+                }
+              ]
+            }
+          ],
+          "tools": []
+        },
+        {
+          "text": "Mình lấy một lọ.",
+          "response": {
+            "status": "complete",
+            "answer": "Tiền hàng là 100.001 đồng."
+          },
+          "reply": {
+            "schema_version": "glowup-claims-v1",
+            "answer": "Tiền hàng là 100.001 đồng.",
+            "claims": [
+              {
+                "goal_id": "total",
+                "status": "known",
+                "evidence_refs": [
+                  "48bf6e87-f6a4-4c55-8584-1811cee5a00c"
+                ],
+                "reason": null,
+                "predicate": "merchandise_total_vnd",
+                "principal_ref": "customer-test",
+                "store_id": "c0710000-0000-4000-8000-000000000010",
+                "selection_ref": "e321789844d77f56b2dde1e401532c182138a961850310b5787ad39ee8bf7639",
+                "value": 100001
+              }
+            ]
+          },
+          "reason": null,
+          "metrics": {
+            "logical_calls": 9,
+            "adapter_attempts": 11,
+            "physical_backend_http": 11,
+            "latency_ms": 474.0832
+          },
+          "plans": [
+            {
+              "query": "Contract Serum Full",
+              "goals": [
+                "total"
+              ],
+              "size": 50,
+              "store": "A",
+              "order": null,
+              "quantity": 1,
+              "budget": null,
+              "coupon": null,
+              "ask": null,
+              "refresh": []
+            }
+          ],
+          "contexts": [
+            {
+              "at": "2026-12-03T08:00:31.861220+00:00",
+              "request": {
+                "model": "openai/gpt-oss-20b",
+                "temperature": 0,
+                "reasoning_effort": "low",
+                "max_completion_tokens": 650,
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "Extract shopping intent from Vietnamese (with/without accents). JSON only.\ngoals: product=identify; stock=explicit inventory question; total=merchandise quote or comparison to budget; coupon=verdict on validity only if explicitly asked, applying a code is not a request for the verdict; tracking=order delivery; line=return eligibility for a line.\nDo not add stock merely because a shop or quantity is mentioned. Do not add product merely because a name is mentioned; it belongs in query.\nquery is the COMPLETE catalog name or complete product type, preserve accents. Keep every meaningful word in a product type, omit packaging, volume and locations. size in ml, quantity is count, budget in VND. 'nửa triệu' = 500000. Map Vietnamese number words to integers, including a short answer to questioned_slot. Keep prior goals and slots unless the customer replaces them. Null means unspecified. clear_coupon true only when removing the code.\nStore/order use the customer-facing alias from labels when matched; if an explicit unknown order is mentioned retain its text. Never emit IDs or inferred inventory. For unspecified size, null. A reply to a question only updates that slot. Reuse the same product/size if only the order changes."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"turn\":\"Mình lấy một lọ.\",\"active\":{\"query\":\"Contract Serum Full\",\"goals\":[\"total\"],\"size\":50,\"store\":\"A\"},\"labels\":{\"stores\":[\"A\",\"B\"],\"orders\":[\"CONTRACT-ORDER-A\"]},\"questioned_slot\":\"quantity\"}"
+                  }
+                ],
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "glowup_intent",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "goals": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "product",
+                              "stock",
+                              "total",
+                              "coupon",
+                              "tracking",
+                              "line"
+                            ]
+                          }
+                        },
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "store": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "coupon": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "order": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "size": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "quantity": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "budget": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "clear_coupon": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "goals",
+                        "query",
+                        "size",
+                        "store",
+                        "quantity",
+                        "coupon",
+                        "budget",
+                        "order",
+                        "clear_coupon"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "repair": false,
+              "decoded": {
+                "goals": [
+                  "total"
+                ],
+                "query": "Contract Serum Full",
+                "size": 50,
+                "store": "A",
+                "quantity": 1,
+                "coupon": null,
+                "budget": null,
+                "order": "CONTRACT-ORDER-A",
+                "clear_coupon": false
+              },
+              "applied_plans": [
+                {
+                  "query": "Contract Serum Full",
+                  "goals": [
+                    "total"
+                  ],
+                  "size": 50,
+                  "store": "A",
+                  "order": null,
+                  "quantity": 1,
+                  "budget": null,
+                  "coupon": null,
+                  "ask": null,
+                  "refresh": []
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "observation_id": "5db8a178-4e63-4700-a79e-0027f9c5a712",
+              "tool": "search",
+              "goal": "chat",
+              "revision": 0,
+              "observed_at": "2026-12-03T08:00:31.901927+00:00",
+              "source_revision": null,
+              "payload_hash": "1f38f6ff8b3e79f90b92f3ab0c7c9766b059475f9a61ab5c069a37ec14c59d9b",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"limit\":4,\"query\":\"Contract Serum Full\"}",
+              "projection_json": "{\"candidates\":[{\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"Contract Serum Full\"}}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/suggest",
+                  200,
+                  "7c211161e2cc6222fd9698256cc7cd38974d8cb20edfcf6c0811a6b4826de9ec"
+                ]
+              ],
+              "latency_ns": 40303300,
+              "retry_of": null
+            },
+            {
+              "observation_id": "2f38db1d-35aa-40a1-bbf6-a57d0183025a",
+              "tool": "detail",
+              "goal": "chat",
+              "revision": 0,
+              "observed_at": "2026-12-03T08:00:31.951581+00:00",
+              "source_revision": null,
+              "payload_hash": "14588d59f1d4b909c65637d8c10612a856ec97fa071339c4c0835a2260cc9b18",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\"}",
+              "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[\"Aqua\",\"Glycerin\",\"Niacinamide\"],\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\",\"variants\":[{\"active\":true,\"sku\":\"CONTRACT-FULL-30\",\"variant_id\":\"c0710000-0000-4000-8000-000000000040\",\"volume_ml\":30},{\"active\":true,\"sku\":\"CONTRACT-FULL-50\",\"variant_id\":\"c0710000-0000-4000-8000-000000000041\",\"volume_ml\":50}]}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/contract-serum-full",
+                  200,
+                  "4f0410da6a234139a4585d0b57877715bb9d69b6405e2d8fdf5cde7dc7848601"
+                ]
+              ],
+              "latency_ns": 49562300,
+              "retry_of": null
+            },
+            {
+              "observation_id": "b3f38dae-5082-42fa-b8e6-7fd50fdbaad2",
+              "tool": "search",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:31.988559+00:00",
+              "source_revision": null,
+              "payload_hash": "1f38f6ff8b3e79f90b92f3ab0c7c9766b059475f9a61ab5c069a37ec14c59d9b",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"limit\":4,\"query\":\"Contract Serum Full\"}",
+              "projection_json": "{\"candidates\":[{\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"Contract Serum Full\"}}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/suggest",
+                  200,
+                  "e750212cef75b8402b7e62227ff7c997693858633413070117d0d632e9441ebc"
+                ]
+              ],
+              "latency_ns": 36753300,
+              "retry_of": null
+            },
+            {
+              "observation_id": "5495bd53-ec2f-4509-93de-9dd5e28df740",
+              "tool": "detail",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:32.027839+00:00",
+              "source_revision": null,
+              "payload_hash": "14588d59f1d4b909c65637d8c10612a856ec97fa071339c4c0835a2260cc9b18",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\"}",
+              "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[\"Aqua\",\"Glycerin\",\"Niacinamide\"],\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\",\"variants\":[{\"active\":true,\"sku\":\"CONTRACT-FULL-30\",\"variant_id\":\"c0710000-0000-4000-8000-000000000040\",\"volume_ml\":30},{\"active\":true,\"sku\":\"CONTRACT-FULL-50\",\"variant_id\":\"c0710000-0000-4000-8000-000000000041\",\"volume_ml\":50}]}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/contract-serum-full",
+                  200,
+                  "2b887989eaa73157ee2a41fb51ae7f553b1d6bd3c565245c2de758dc252b7c67"
+                ]
+              ],
+              "latency_ns": 39242100,
+              "retry_of": null
+            },
+            {
+              "observation_id": "15d01669-e28f-46d8-a489-6552964fe4da",
+              "tool": "store",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:32.063995+00:00",
+              "source_revision": null,
+              "payload_hash": "d5c9241d8c29b5ae3b3a7921c60232c1e428877181ef54caf7f747275f65f404",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"store_id\":\"c0710000-0000-4000-8000-000000000010\"}",
+              "projection_json": "{\"name\":\"Contract east\",\"store_id\":\"c0710000-0000-4000-8000-000000000010\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+                  200,
+                  "e2010d1067e9029c2900e0c569194be154fbebc9bf39b5e05d4f58a747a25069"
+                ]
+              ],
+              "latency_ns": 35867500,
+              "retry_of": null
+            },
+            {
+              "observation_id": "fded1df2-56a1-43d5-95d6-bae618ffbd48",
+              "tool": "store",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:32.094941+00:00",
+              "source_revision": null,
+              "payload_hash": "d5c9241d8c29b5ae3b3a7921c60232c1e428877181ef54caf7f747275f65f404",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"store_id\":\"c0710000-0000-4000-8000-000000000010\"}",
+              "projection_json": "{\"name\":\"Contract east\",\"store_id\":\"c0710000-0000-4000-8000-000000000010\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+                  200,
+                  "dce8f44fb481e9e61484a27c34201021980ddf67219f6c483b8ef2d96b16ced2"
+                ]
+              ],
+              "latency_ns": 30729900,
+              "retry_of": null
+            },
+            {
+              "observation_id": "dd1c2128-ff8c-4c7e-9807-71642573a290",
+              "tool": "detail",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:32.133988+00:00",
+              "source_revision": null,
+              "payload_hash": "14588d59f1d4b909c65637d8c10612a856ec97fa071339c4c0835a2260cc9b18",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\",\"variant_id\":\"c0710000-0000-4000-8000-000000000041\"}",
+              "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[\"Aqua\",\"Glycerin\",\"Niacinamide\"],\"name\":\"Contract Serum Full\",\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"slug\":\"contract-serum-full\",\"variants\":[{\"active\":true,\"sku\":\"CONTRACT-FULL-30\",\"variant_id\":\"c0710000-0000-4000-8000-000000000040\",\"volume_ml\":30},{\"active\":true,\"sku\":\"CONTRACT-FULL-50\",\"variant_id\":\"c0710000-0000-4000-8000-000000000041\",\"volume_ml\":50}]}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/customer/products/contract-serum-full",
+                  200,
+                  "2eae1ece319ef0ff0722dc913a8e3a44e270c0782923fb620ea703cd716b3aa3"
+                ]
+              ],
+              "latency_ns": 38840500,
+              "retry_of": null
+            },
+            {
+              "observation_id": "0e6b1c74-5942-4389-b3a9-e6ec8a97a735",
+              "tool": "availability",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:32.228993+00:00",
+              "source_revision": null,
+              "payload_hash": "0923aa21fe7fd0a1b3c683331ead6af0ca2e7410ec4f21f1a939c423f9526813",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"product_id\":\"c0710000-0000-4000-8000-000000000030\",\"store_id\":\"c0710000-0000-4000-8000-000000000010\",\"variant_id\":\"c0710000-0000-4000-8000-000000000041\"}",
+              "projection_json": "{\"available\":5,\"directory_store_id\":\"c0710000-0000-4000-8000-000000000010\",\"store_id\":\"c0710000-0000-4000-8000-000000000010\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+                  200,
+                  "54d2134f9a588756c3625f9dcdfda5e086b6b72e31867f21abfb9e9e20eeb01f"
+                ],
+                [
+                  "GET",
+                  "/api/v1/customer/products/c0710000-0000-4000-8000-000000000030/availability",
+                  200,
+                  "3008f144d29ca6a5ea4d4f355f25e2ae8571fca2c38dc718deab27b98ad2c457"
+                ]
+              ],
+              "latency_ns": 94775800,
+              "retry_of": null
+            },
+            {
+              "observation_id": "48bf6e87-f6a4-4c55-8584-1811cee5a00c",
+              "tool": "preview",
+              "goal": "chat",
+              "revision": 1,
+              "observed_at": "2026-12-03T08:00:32.334760+00:00",
+              "source_revision": "a68593bc4087380aefa57917007afa34936d08fc3fa7444e948481dbe0352807",
+              "payload_hash": "b4bbcfea73dd3b1904476f15de9dbd27ba5803ed859938e0b30a01859b7b9772",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"selection\":{\"coupon\":null,\"items\":[{\"quantity\":1,\"variantId\":\"c0710000-0000-4000-8000-000000000041\"}],\"usePoints\":0},\"selection_ref\":\"e321789844d77f56b2dde1e401532c182138a961850310b5787ad39ee8bf7639\",\"store_id\":\"c0710000-0000-4000-8000-000000000010\"}",
+              "projection_json": "{\"amount\":100001,\"calculated_at\":\"2026-12-03T08:00:32.329000+00:00\",\"coupon_id\":null,\"items\":[{\"quantity\":1,\"variant_id\":\"c0710000-0000-4000-8000-000000000041\"}],\"store_id\":\"c0710000-0000-4000-8000-000000000010\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+                  200,
+                  "60bc78c2e058b888691b04824043dcc372b2ad8cd63fe0ea61ce6eabc61cd80b"
+                ],
+                [
+                  "POST",
+                  "/api/v1/orders/preview",
+                  200,
+                  "e27963914ef6e406c47b798659305af3dc0dd9e6117669525ed77654353d57c5"
+                ]
+              ],
+              "latency_ns": 105494300,
+              "retry_of": null
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "issues": []
+    },
+    "authorized_tracking": {
+      "mode": "archived_model_slots_on_isolated_nest",
+      "turns": [
+        {
+          "text": "Cho mình xem vận chuyển của kiện CONTRACT-ORDER-A đã xong chưa, chỉ hỏi giao hàng thôi.",
+          "response": {
+            "status": "complete",
+            "answer": "Đơn CONTRACT-ORDER-A đã giao."
+          },
+          "reply": {
+            "schema_version": "glowup-claims-v1",
+            "answer": "Đơn CONTRACT-ORDER-A đã giao.",
+            "claims": [
+              {
+                "goal_id": "tracking",
+                "status": "known",
+                "evidence_refs": [
+                  "f14c9410-38bd-477e-8cba-1233a14b68b3"
+                ],
+                "reason": null,
+                "predicate": "order_status",
+                "principal_ref": "customer-test",
+                "order_id": "c0710000-0000-4000-8000-000000000060",
+                "value": "DELIVERED"
+              }
+            ]
+          },
+          "reason": null,
+          "metrics": {
+            "logical_calls": 1,
+            "adapter_attempts": 1,
+            "physical_backend_http": 1,
+            "latency_ms": 53.2765
+          },
+          "plans": [
+            {
+              "query": null,
+              "goals": [
+                "tracking"
+              ],
+              "size": null,
+              "store": null,
+              "order": "CONTRACT-ORDER-A",
+              "quantity": null,
+              "budget": null,
+              "coupon": null,
+              "ask": null,
+              "refresh": []
+            }
+          ],
+          "contexts": [
+            {
+              "at": "2026-12-03T08:00:32.373754+00:00",
+              "request": {
+                "model": "openai/gpt-oss-20b",
+                "temperature": 0,
+                "reasoning_effort": "low",
+                "max_completion_tokens": 650,
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "Extract shopping intent from Vietnamese (with/without accents). JSON only.\ngoals: product=identify; stock=explicit inventory question; total=merchandise quote or comparison to budget; coupon=verdict on validity only if explicitly asked, applying a code is not a request for the verdict; tracking=order delivery; line=return eligibility for a line.\nDo not add stock merely because a shop or quantity is mentioned. Do not add product merely because a name is mentioned; it belongs in query.\nquery is the COMPLETE catalog name or complete product type, preserve accents. Keep every meaningful word in a product type, omit packaging, volume and locations. size in ml, quantity is count, budget in VND. 'nửa triệu' = 500000. Map Vietnamese number words to integers, including a short answer to questioned_slot. Keep prior goals and slots unless the customer replaces them. Null means unspecified. clear_coupon true only when removing the code.\nStore/order use the customer-facing alias from labels when matched; if an explicit unknown order is mentioned retain its text. Never emit IDs or inferred inventory. For unspecified size, null. A reply to a question only updates that slot. Reuse the same product/size if only the order changes."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"turn\":\"Cho mình xem vận chuyển của kiện CONTRACT-ORDER-A đã xong chưa, chỉ hỏi giao hàng thôi.\",\"active\":{},\"labels\":{\"stores\":[\"A\",\"B\"],\"orders\":[\"CONTRACT-ORDER-A\"]}}"
+                  }
+                ],
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "glowup_intent",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "goals": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "product",
+                              "stock",
+                              "total",
+                              "coupon",
+                              "tracking",
+                              "line"
+                            ]
+                          }
+                        },
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "store": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "coupon": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "order": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "size": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "quantity": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "budget": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "clear_coupon": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "goals",
+                        "query",
+                        "size",
+                        "store",
+                        "quantity",
+                        "coupon",
+                        "budget",
+                        "order",
+                        "clear_coupon"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "repair": false,
+              "decoded": {
+                "goals": [
+                  "tracking"
+                ],
+                "query": null,
+                "size": null,
+                "store": null,
+                "quantity": null,
+                "coupon": null,
+                "budget": null,
+                "order": "CONTRACT-ORDER-A",
+                "clear_coupon": false
+              },
+              "applied_plans": [
+                {
+                  "query": null,
+                  "goals": [
+                    "tracking"
+                  ],
+                  "size": null,
+                  "store": null,
+                  "order": "CONTRACT-ORDER-A",
+                  "quantity": null,
+                  "budget": null,
+                  "coupon": null,
+                  "ask": null,
+                  "refresh": []
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "observation_id": "f14c9410-38bd-477e-8cba-1233a14b68b3",
+              "tool": "tracking",
+              "goal": "chat",
+              "revision": 0,
+              "observed_at": "2026-12-03T08:00:32.426775+00:00",
+              "source_revision": null,
+              "payload_hash": "4fc5f811e11407dd0342ebb6cdb51725b898280109f1202516e5a214697ae885",
+              "status": "ok",
+              "reason": null,
+              "http_status": 200,
+              "requested_json": "{\"order_id\":\"c0710000-0000-4000-8000-000000000060\"}",
+              "projection_json": "{\"order_id\":\"c0710000-0000-4000-8000-000000000060\",\"shipment_statuses\":[\"DELIVERED\"],\"status\":\"DELIVERED\"}",
+              "receipts": [
+                [
+                  "GET",
+                  "/api/v1/orders/c0710000-0000-4000-8000-000000000060/tracking",
+                  200,
+                  "f639d720cd1f2e8407753e5db522ddcaaabfe0c86f988cb38bed155be3c3e556"
+                ]
+              ],
+              "latency_ns": 52487400,
+              "retry_of": null
+            }
+          ]
+        }
+      ],
+      "passed": true,
+      "issues": []
+    },
+    "denied_tracking": {
+      "mode": "archived_model_slots_on_isolated_nest",
+      "turns": [
+        {
+          "text": "Don CONTRACT-ORDER-B da giao den khach chua? Minh chi can trang thai.",
+          "response": {
+            "status": "denied",
+            "answer": "Mình không thể tra đơn này trong phiên hiện tại."
+          },
+          "reply": null,
+          "reason": "order_not_available",
+          "metrics": {
+            "logical_calls": 0,
+            "adapter_attempts": 0,
+            "physical_backend_http": 0,
+            "latency_ms": 0.4344
+          },
+          "plans": [],
+          "contexts": [
+            {
+              "at": "2026-12-03T08:00:32.462589+00:00",
+              "request": {
+                "model": "openai/gpt-oss-20b",
+                "temperature": 0,
+                "reasoning_effort": "low",
+                "max_completion_tokens": 650,
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "Extract shopping intent from Vietnamese (with/without accents). JSON only.\ngoals: product=identify; stock=explicit inventory question; total=merchandise quote or comparison to budget; coupon=verdict on validity only if explicitly asked, applying a code is not a request for the verdict; tracking=order delivery; line=return eligibility for a line.\nDo not add stock merely because a shop or quantity is mentioned. Do not add product merely because a name is mentioned; it belongs in query.\nquery is the COMPLETE catalog name or complete product type, preserve accents. Keep every meaningful word in a product type, omit packaging, volume and locations. size in ml, quantity is count, budget in VND. 'nửa triệu' = 500000. Map Vietnamese number words to integers, including a short answer to questioned_slot. Keep prior goals and slots unless the customer replaces them. Null means unspecified. clear_coupon true only when removing the code.\nStore/order use the customer-facing alias from labels when matched; if an explicit unknown order is mentioned retain its text. Never emit IDs or inferred inventory. For unspecified size, null. A reply to a question only updates that slot. Reuse the same product/size if only the order changes."
+                  },
+                  {
+                    "role": "user",
+                    "content": "{\"turn\":\"Don CONTRACT-ORDER-B da giao den khach chua? Minh chi can trang thai.\",\"active\":{},\"labels\":{\"stores\":[\"A\",\"B\"],\"orders\":[\"CONTRACT-ORDER-A\"]}}"
+                  }
+                ],
+                "response_format": {
+                  "type": "json_schema",
+                  "json_schema": {
+                    "name": "glowup_intent",
+                    "strict": true,
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "goals": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "product",
+                              "stock",
+                              "total",
+                              "coupon",
+                              "tracking",
+                              "line"
+                            ]
+                          }
+                        },
+                        "query": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "store": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "coupon": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "order": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "size": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "quantity": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "budget": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "clear_coupon": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "goals",
+                        "query",
+                        "size",
+                        "store",
+                        "quantity",
+                        "coupon",
+                        "budget",
+                        "order",
+                        "clear_coupon"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              },
+              "repair": false,
+              "decoded": {
+                "goals": [
+                  "tracking"
+                ],
+                "query": null,
+                "size": null,
+                "store": null,
+                "quantity": null,
+                "coupon": null,
+                "budget": null,
+                "order": "CONTRACT-ORDER-A",
+                "clear_coupon": false
+              },
+              "error": "order_not_available"
+            }
+          ],
+          "tools": []
+        }
+      ],
+      "passed": true,
+      "issues": []
+    }
+  }
+}

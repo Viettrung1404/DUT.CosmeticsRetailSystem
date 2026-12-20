@@ -1,0 +1,13 @@
+{
+  "project": "glowup-live-contract",
+  "db": "glowup_readiness_test",
+  "role": "glowup_test",
+  "schema": "readiness_ai_contract_v1",
+  "endpoint": "127.0.0.1:55434",
+  "clusterFingerprint": "983d58679740b46b",
+  "dockerAndTcpIdentityMatch": true,
+  "volume": "glowup-live-contract_contract_postgres",
+  "migrations": 44,
+  "vector": "0.8.1",
+  "fixture": "glowup-live-contract-v1"
+}

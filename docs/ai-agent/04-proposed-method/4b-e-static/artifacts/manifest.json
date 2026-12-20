@@ -1,0 +1,59 @@
+{
+  "4a_fit_overlap": [
+    "family-10",
+    "family-14",
+    "family-16",
+    "family-17",
+    "family-18",
+    "family-19",
+    "family-20",
+    "family-5",
+    "family-9",
+    "family-budget-boundary"
+  ],
+  "4a_validation_overlap": [
+    "family-11",
+    "family-21",
+    "family-6",
+    "family-7",
+    "family-8"
+  ],
+  "artifacts_sha256": {
+    "paired-h-e-static.json": "e1c2672137653cac11b47959545414c5339a945aac0628e39f5de93e51a7bb8f",
+    "runs.jsonl.gz": "cba49c14de618643ddadff310ce8444a01392185a880aef61ca913bf8e73d30b",
+    "scorecard.json": "3568962974537c1be50ad05ccfacdf70cf41fd643f39028731df3e33e95087db"
+  },
+  "block_hash": "e9badc48114737b5fc1cd4b2eb1cd66534a33b95ebed3d3a35508791eaae7116",
+  "comparator": "H",
+  "cost_model": "3d-adapter-fanout-v2",
+  "dataset_sha256": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660",
+  "diagnostic_cap": 100,
+  "estimator": "M1",
+  "estimator_version": "4a-probability-v1",
+  "families": 24,
+  "feature_schema_sha256": "ef4757f59d1c05fc9caa56ee3d343a78f0bb74e8cb192f01c492d300d9f63f79",
+  "feature_version": "4a-features-v1",
+  "fit_configuration_sha256": "a01a99e6b5fce8a0089bdc1a8a24f5536f37945e498324cf5e4f88eeaf851318",
+  "late_fallback": "zero, fixed adapter cost, key",
+  "main_caps": [
+    7,
+    10,
+    14
+  ],
+  "metric_version": "4a-v1",
+  "model_sha256": "bc896964e27ffb9172dfec9a5f380df0d62a0663c526309c5b89cef9a0357187",
+  "oracle_version": "4a-v1",
+  "policy_arms": [
+    "A",
+    "F",
+    "H",
+    "E-static"
+  ],
+  "policy_version": "4b-task-frozen-v1",
+  "runs": 400,
+  "score_freeze": "post-B0-initialization T0, whole task",
+  "slots_and_pool": "gold slots, declared C",
+  "source_sha256": "ceb77502dd0d6d1f4078f2b896d2345d56cf250e54d6d67720d93fc921b43fbc",
+  "split": "development",
+  "tasks": 25
+}

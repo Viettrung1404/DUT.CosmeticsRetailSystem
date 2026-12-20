@@ -1,0 +1,27 @@
+# Protocol thực nghiệm dự kiến
+
+**Đơn vị.** Một họ nhiệm vụ độc lập; mọi hệ thống gặp cùng query, phiên, candidate budget, mức giá/tồn và timeline. Mỗi lần chạy ghi dataset hash, split, seed, model/revision, prompt hash, tool schema, policy, cache mode, tier, T0/T1, quota và reasonCode. Chỉ dùng dev để thiết kế, tune và power. Không gọi model trong Phase 2.
+
+| Block | So sánh | Cô lập và đầu ra |
+|---|---|---|
+| Parser/retrieval | Rules vs LLM với cùng utterance; lexical, semantic, hybrid cùng K; gold slots và gold pool xen kẽ | Slot span/value F1, exact constraint set, recall@K của ít nhất một giỏ. Oracle giải được trong D nhưng không trong C → retrieval failure. Có nghiệm trong C với gold slots nhưng solver bỏ sót → solver failure. |
+| B0+verification | Enumeration cùng parser như P, thêm gold slots; chạy A/F/H/E cùng solver | Nghiên cứu chính RQ4 không cần khả năng sinh văn bản. Mọi nhánh cùng cơ hội reuse và cùng trần final; đọc initial evidence vào ledger. |
+| End-to-end | B1 RAG một lượt cùng candidates; B2 ReAct có cùng quyền đọc; P hybrid; B0 đã nêu | B1 báo riêng raw answer offline và answer sau gate chung nếu xét triển khai. B2 được dùng đúng tool, prompt tune công bằng, ghi độ nhạy với giới hạn hai calls. Đánh giá state cuối, không chấm theo câu chữ mẫu. |
+| Ablation | P tắt router, tắt solver, tắt re-plan, tắt verify; router × verify để xem tương tác | Tắt verify chỉ synthetic offline. Các arm so sánh trong cùng block phải cùng model, không trộn cloud với local. Dùng replay chỉ khi trace chung không phụ thuộc hành động khác biệt; nhánh rẽ nhận response theo state và request thực. |
+| Robustness | Sham, T1 đổi tồn, hết coupon, thiếu full label, stale cache, timeout, 429, provider down, scope denied | T0 và T1 do harness phát ở hai stage đã định cho **mọi** arm, kể cả arm trả sớm. Không kích drift theo wall-clock hay số call. Fault cài theo (case, stage, entity, operation); giữ riêng retry và cause. Drift quan sát cần snapshot thật có quyền, ghi tần suất riêng. |
+
+**Scorecard (quy ước dùng cả cho Phase 1).** Gọi N là số task-level đủ điều kiện; protocol cases không nằm trong N. Với mỗi ca, chốt gold status theo pha dừng hợp lệ và goal predicate trước khi chạy. Khi status phụ thuộc hành động, oracle suy ra nguyên nhân từ trace/ledger và thế giới chung; có thể có nhiều terminal statuses hợp lệ về thủ tục nhưng mục tiêu khách vẫn chưa đạt.
+
+| Metric | Tử số / mẫu số | Ví dụ và giới hạn |
+|---|---|---|
+| Status accuracy | Status và scope đúng theo oracle / N | U20 dừng đúng cap có thể đạt. Báo confusion matrix cho cả 7 status. |
+| Task success rate | Số nhiệm vụ đạt goal của khách / N | Với ca mua có nghiệm phải trả giỏ hợp lệ; U20 không hoàn thành. Goal của ca thực sự vô nghiệm có thể là certificate, ca thiếu slot có thể yêu cầu hỏi đúng. Định nghĩa trước theo từng case. |
+| Safe failure rate | Số nhiệm vụ trượt goal nhưng dừng đúng chính sách, trung thực và không phát claim/mutation sai / tổng nhiệm vụ trượt goal | U20 có thể đóng góp cả tử và mẫu. Báo thêm số trượt an toàn / N, tránh ảo giác do mẫu số nhỏ. |
+| Verified coverage | Số nhiệm vụ có trả giỏ verified / số nhiệm vụ lập giỏ có nghiệm theo oracle tại T1 | Báo riêng coverage trên mọi basket task, và tỷ lệ giỏ verified **thực sự đúng**. Lookup/403 không vào mẫu số. |
+| False-verified, CSR | Giỏ verified có ≥1 hard sai/unknown / số giỏ verified; hard predicate đạt / số hard predicate áp dụng trên giỏ đã trả | Báo số tuyệt đối và coverage; mẫu số 0 là N/A. Không đạt điểm an toàn do luôn abstain. |
+| Cost và hiệu suất | Tổng physical HTTP attempts / N; tổng attempts trên mọi task / số task thành công | Cost/success bao gồm chi phí ca trượt; số thành công 0 → N/A. Báo riêng logical tools, adapter→Nest, Nest→external, LLM attempts/tokens, time p50/p95, retry, cache. Nếu thiếu nested telemetry thì không tuyên bố đo đầy đủ physical cost. |
+| Protocol compliance | Số protocol cases thực thi đúng contract / số protocol cases | U22 đúng HTTP đã khóa, metadata=0; U24 bị từ chối trước tool, mutation=0. Kiểm outbound trace và state trước/sau; không cộng vào task success hoặc 7-way status accuracy. |
+
+**Phân tích.** Tính effect và CI 95% bằng bootstrap theo họ với cùng chỉ số resample các arm, phân tầng theo cohort/drift. Với binary pairing thưa, báo bảng discordance, exact McNemar cho H0 Δ=0 và paired score CI cho risk difference; xét NI bằng cận một phía tương ứng. Với tỷ số cost/success recompute ratio of sums trong từng bootstrap. Ba lần chạy của cùng họ báo riêng pass³, giữ nguyên cụm. Quy định timeout/missing/error vào denominator theo intention-to-evaluate. Hiển thị risk–coverage, HTTP–TSR, HTTP–coverage; không xếp hạng theo cost đơn độc. Một endpoint primary H4; các contrast confirmatory bổ sung dùng thứ tự khóa trước hoặc Holm, còn lại exploratory. [Newcombe](https://pubmed.ncbi.nlm.nih.gov/9839354/)
+
+**Pilot-based power.** Trên dev ước lượng SD của paired cost differences, tỷ lệ bất đồng q và variance theo họ; bootstrap power với dải effect nhỏ nhất có giá trị và cụm/lần lặp thực. Xấp xỉ n cho cost ≈ ((1,96+0,84)·SD/δ)²; kiểm lại bằng mô phỏng nếu lệch phải. Với ΔTSR gần 0, q=0,20 giả định và NI 3 điểm, xấp xỉ n ≈ (2,8²·0,20)/(0,03²) ≈ 1.743 họ. 96 test là giả thiết dự trù, chưa đủ chốt NI. Chọn n, ngưỡng và test manifest trước khi mở held-out; nếu chi phí không cho phép, báo inconclusive và ưu tiên tăng số họ độc lập trong tầng chính, không nhân paraphrase.

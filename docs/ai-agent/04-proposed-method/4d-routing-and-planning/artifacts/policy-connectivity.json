@@ -1,0 +1,37 @@
+{
+  "artifact_hashes": {
+    "paired-router.json": "274d7ab2f9877503cc4c311a8588eb3979ffc04f8787d4d74e28c4b6072d6507",
+    "runs.jsonl.gz": "b5f64810b43199326ffe43da95cd5ab9c80d5ac18e264aaf8648c896b22a8e11",
+    "scorecard.json": "8df33fcef231a6806b41ecdb60429d780718b459cb510732511ba291914faa5d"
+  },
+  "block": "5f7829d80ef68771638c543a421b6a1fb3421b084abb106b075eeb3b4e813d73",
+  "gold_router_14": {
+    "protocol_compliance": {
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "simulated_request_cost": 216,
+    "task_success_rate": {
+      "denominator": 23,
+      "numerator": 18,
+      "value": 0.782608695652174
+    },
+    "verified_coverage": {
+      "denominator": 13,
+      "numerator": 7,
+      "value": 0.5384615384615384
+    }
+  },
+  "regression_4c_fields_checked": [
+    "result",
+    "oracle",
+    "dispatch-stage/action/code/payload",
+    "logical calls",
+    "simulated attempts",
+    "selection trace"
+  ],
+  "regression_4c_rows_match": 500,
+  "rows": 217,
+  "verification_policy": "E-adaptive"
+}

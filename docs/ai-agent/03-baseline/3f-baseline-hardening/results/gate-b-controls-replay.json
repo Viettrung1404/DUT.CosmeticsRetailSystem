@@ -1,0 +1,73 @@
+{
+  "mode": "offline-replay",
+  "source": "gate-b-original-probe-controls.json",
+  "physical_http_attempts": 0,
+  "rows": [
+    {
+      "probe": "inclusive",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": true,
+      "parsed_output": {
+        "intent": "basket",
+        "target": "A",
+        "hard": {
+          "description": "two R2 at location A",
+          "roles": {},
+          "units": 2,
+          "required": [
+            "R2"
+          ],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "description": "minimize price",
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": true
+        },
+        "budget": {
+          "description": "price <= 300k",
+          "op": "LE",
+          "amount": 300000,
+          "currency": "VND",
+          "tolerance": null
+        }
+      },
+      "schema_errors": [],
+      "differences": {}
+    },
+    {
+      "probe": "lookup",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": true,
+      "parsed_output": {
+        "intent": "tracking",
+        "target": "",
+        "hard": {
+          "description": "Check order status",
+          "roles": {},
+          "units": null,
+          "required": [],
+          "avoid": null,
+          "coupon": null
+        },
+        "soft": {
+          "description": "Provide tracking info",
+          "brand": null,
+          "prefer_sku": null,
+          "minimize_price": false
+        },
+        "budget": null
+      },
+      "schema_errors": [],
+      "differences": {}
+    }
+  ]
+}

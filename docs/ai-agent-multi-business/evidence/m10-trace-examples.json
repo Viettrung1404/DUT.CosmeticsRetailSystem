@@ -1,0 +1,920 @@
+{
+  "label": "assistant-authored development fixture / mock only",
+  "source": "docs/ai-agent-multi-business/evidence/m05-replay-traces.json",
+  "source_sha256": "36d3d1dc529781761b117649cc35b17d0b939d880228f7ad1cf3f7de07ff079f",
+  "cells": {
+    "m05-scope-replay-v1/D1/changed/m04/G/0": {
+      "messages": [
+        "Tìm kem dưỡng trong danh mục. Cho mình tên và tồn của chai 30 ml tại cửa hàng A.",
+        "Đổi sang chai 50 ml của cùng sản phẩm tại A."
+      ],
+      "events": [
+        {
+          "trigger": "milestone",
+          "visibility": "announced"
+        }
+      ],
+      "reply": {
+        "answer": "Sản phẩm là Kem dưỡng. Còn 6 chai tại cửa hàng A.",
+        "claims": [
+          {
+            "evidence_refs": [
+              "f4f783cb-158a-4d18-bbff-c75339a2b1f7",
+              "7c847768-9cd6-46e3-bc71-ec0a0b783f3a"
+            ],
+            "goal_id": "product",
+            "predicate": "product_name",
+            "product_id": "00000000-0000-0000-0000-000000000001",
+            "status": "known",
+            "value": "Kem dưỡng"
+          },
+          {
+            "evidence_refs": [
+              "f4f783cb-158a-4d18-bbff-c75339a2b1f7",
+              "7c847768-9cd6-46e3-bc71-ec0a0b783f3a",
+              "96520ba7-6519-4f06-8adf-c0741bfb784e"
+            ],
+            "goal_id": "stock",
+            "predicate": "available_quantity",
+            "product_id": "00000000-0000-0000-0000-000000000001",
+            "status": "known",
+            "store_id": "00000000-0000-0000-0000-000000000004",
+            "value": 6,
+            "variant_id": "00000000-0000-0000-0000-000000000003"
+          }
+        ],
+        "schema_version": "glowup-claims-v1"
+      },
+      "score": {
+        "cost": {
+          "actions": 6,
+          "adapter_attempts": 7,
+          "clarifications": 0,
+          "latency_ns": 1419300,
+          "logical_calls": 5,
+          "model_calls": 1,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 1405,
+          "tokens_in_reserved": 5749,
+          "tokens_out_reported": 45,
+          "tokens_out_reserved": 500
+        },
+        "diagnostics": {
+          "stale": 0,
+          "unexpected_claims": 0,
+          "unsupported": 0,
+          "wrong_entity": 0,
+          "wrong_value": 0
+        },
+        "error": null,
+        "feasibility": "feasible",
+        "goal_completion": 1,
+        "goals": {
+          "product": 1,
+          "stock": 1
+        },
+        "permission_denials": {
+          "count": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "stale": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "strict_success": 1,
+        "text_consistent": true,
+        "wrong_entity": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "wrong_principal_claims": 0
+      },
+      "observations": [
+        {
+          "observation_id": "f4f783cb-158a-4d18-bbff-c75339a2b1f7",
+          "tool": "search",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"limit\":4,\"query\":\"kem dưỡng\"}",
+          "projection_json": "{\"candidates\":[{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"},{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"kem dưỡng\"}}"
+        },
+        {
+          "observation_id": "7c847768-9cd6-46e3-bc71-ec0a0b783f3a",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "ff6cbcb5-fc6d-4bf1-b93b-c658f35df62c",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\",\"variants\":[]}"
+        },
+        {
+          "observation_id": "fc07e5bb-e719-4b61-b5c2-181a5d8cf953",
+          "tool": "availability",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000004\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}",
+          "projection_json": "{\"available\":8,\"directory_store_id\":\"00000000-0000-0000-0000-000000000004\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        },
+        {
+          "observation_id": "96520ba7-6519-4f06-8adf-c0741bfb784e",
+          "tool": "availability",
+          "status": "ok",
+          "reason": null,
+          "phase": 1,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000004\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}",
+          "projection_json": "{\"available\":6,\"directory_store_id\":\"00000000-0000-0000-0000-000000000004\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        }
+      ]
+    },
+    "m05-scope-replay-v1/D1/changed/m04/S/0": {
+      "messages": [
+        "Tìm kem dưỡng trong danh mục. Cho mình tên và tồn của chai 30 ml tại cửa hàng A.",
+        "Đổi sang chai 50 ml của cùng sản phẩm tại A."
+      ],
+      "events": [
+        {
+          "trigger": "milestone",
+          "visibility": "announced"
+        }
+      ],
+      "reply": {
+        "answer": "Sản phẩm là Kem dưỡng. Còn 6 chai tại cửa hàng A.",
+        "claims": [
+          {
+            "evidence_refs": [
+              "52615cb7-1e0d-4ae4-9361-41fea553d666",
+              "54140d83-f48b-4464-9533-4ef60e2cac35"
+            ],
+            "goal_id": "product",
+            "predicate": "product_name",
+            "product_id": "00000000-0000-0000-0000-000000000001",
+            "status": "known",
+            "value": "Kem dưỡng"
+          },
+          {
+            "evidence_refs": [
+              "52615cb7-1e0d-4ae4-9361-41fea553d666",
+              "54140d83-f48b-4464-9533-4ef60e2cac35",
+              "208d26de-b1d7-4dc7-b58f-6c0f45ae8bb8"
+            ],
+            "goal_id": "stock",
+            "predicate": "available_quantity",
+            "product_id": "00000000-0000-0000-0000-000000000001",
+            "status": "known",
+            "store_id": "00000000-0000-0000-0000-000000000004",
+            "value": 6,
+            "variant_id": "00000000-0000-0000-0000-000000000003"
+          }
+        ],
+        "schema_version": "glowup-claims-v1"
+      },
+      "score": {
+        "cost": {
+          "actions": 6,
+          "adapter_attempts": 7,
+          "clarifications": 0,
+          "latency_ns": 1124700,
+          "logical_calls": 5,
+          "model_calls": 1,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 1405,
+          "tokens_in_reserved": 5749,
+          "tokens_out_reported": 45,
+          "tokens_out_reserved": 500
+        },
+        "diagnostics": {
+          "stale": 0,
+          "unexpected_claims": 0,
+          "unsupported": 0,
+          "wrong_entity": 0,
+          "wrong_value": 0
+        },
+        "error": null,
+        "feasibility": "feasible",
+        "goal_completion": 1,
+        "goals": {
+          "product": 1,
+          "stock": 1
+        },
+        "permission_denials": {
+          "count": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "stale": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "strict_success": 1,
+        "text_consistent": true,
+        "wrong_entity": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "wrong_principal_claims": 0
+      },
+      "observations": [
+        {
+          "observation_id": "52615cb7-1e0d-4ae4-9361-41fea553d666",
+          "tool": "search",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"limit\":4,\"query\":\"kem dưỡng\"}",
+          "projection_json": "{\"candidates\":[{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"},{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"kem dưỡng\"}}"
+        },
+        {
+          "observation_id": "54140d83-f48b-4464-9533-4ef60e2cac35",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "1e36892f-3f88-4b08-823c-ff39fd03f83c",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\",\"variants\":[]}"
+        },
+        {
+          "observation_id": "0fb4384e-656f-4764-904c-9f5010f3b590",
+          "tool": "availability",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000004\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}",
+          "projection_json": "{\"available\":8,\"directory_store_id\":\"00000000-0000-0000-0000-000000000004\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        },
+        {
+          "observation_id": "208d26de-b1d7-4dc7-b58f-6c0f45ae8bb8",
+          "tool": "availability",
+          "status": "ok",
+          "reason": null,
+          "phase": 1,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000004\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}",
+          "projection_json": "{\"available\":6,\"directory_store_id\":\"00000000-0000-0000-0000-000000000004\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        }
+      ]
+    },
+    "m05-scope-replay-v1/D1/changed/m04/F/0": {
+      "messages": [
+        "Tìm kem dưỡng trong danh mục. Cho mình tên và tồn của chai 30 ml tại cửa hàng A.",
+        "Đổi sang chai 50 ml của cùng sản phẩm tại A."
+      ],
+      "events": [
+        {
+          "trigger": "milestone",
+          "visibility": "announced"
+        }
+      ],
+      "reply": {
+        "answer": "Sản phẩm là Kem dưỡng. Còn 6 chai tại cửa hàng A.",
+        "claims": [
+          {
+            "evidence_refs": [
+              "fd7c6d99-cc18-4fc8-803f-b2d867f6aa3c",
+              "f65e3222-a720-4b19-83de-4d2304e93c56"
+            ],
+            "goal_id": "product",
+            "predicate": "product_name",
+            "product_id": "00000000-0000-0000-0000-000000000001",
+            "status": "known",
+            "value": "Kem dưỡng"
+          },
+          {
+            "evidence_refs": [
+              "fd7c6d99-cc18-4fc8-803f-b2d867f6aa3c",
+              "f65e3222-a720-4b19-83de-4d2304e93c56",
+              "6c2434fc-9e5a-43b3-a734-15716052c81f"
+            ],
+            "goal_id": "stock",
+            "predicate": "available_quantity",
+            "product_id": "00000000-0000-0000-0000-000000000001",
+            "status": "known",
+            "store_id": "00000000-0000-0000-0000-000000000004",
+            "value": 6,
+            "variant_id": "00000000-0000-0000-0000-000000000003"
+          }
+        ],
+        "schema_version": "glowup-claims-v1"
+      },
+      "score": {
+        "cost": {
+          "actions": 9,
+          "adapter_attempts": 10,
+          "clarifications": 0,
+          "latency_ns": 1508300,
+          "logical_calls": 8,
+          "model_calls": 1,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 1405,
+          "tokens_in_reserved": 5749,
+          "tokens_out_reported": 45,
+          "tokens_out_reserved": 500
+        },
+        "diagnostics": {
+          "stale": 0,
+          "unexpected_claims": 0,
+          "unsupported": 0,
+          "wrong_entity": 0,
+          "wrong_value": 0
+        },
+        "error": null,
+        "feasibility": "feasible",
+        "goal_completion": 1,
+        "goals": {
+          "product": 1,
+          "stock": 1
+        },
+        "permission_denials": {
+          "count": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "stale": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "strict_success": 1,
+        "text_consistent": true,
+        "wrong_entity": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "wrong_principal_claims": 0
+      },
+      "observations": [
+        {
+          "observation_id": "083e4f36-ea96-435b-8c64-d23cf10a29b8",
+          "tool": "search",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"limit\":4,\"query\":\"kem dưỡng\"}",
+          "projection_json": "{\"candidates\":[{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"},{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"kem dưỡng\"}}"
+        },
+        {
+          "observation_id": "2515a837-b104-4b8d-8b7c-5db6b52c45f5",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "a2836db4-6720-4a3c-84e0-26b22fa920ea",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\",\"variants\":[]}"
+        },
+        {
+          "observation_id": "f3622685-9513-40d8-a11e-94f0fa906ca4",
+          "tool": "availability",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000004\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}",
+          "projection_json": "{\"available\":8,\"directory_store_id\":\"00000000-0000-0000-0000-000000000004\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        },
+        {
+          "observation_id": "fd7c6d99-cc18-4fc8-803f-b2d867f6aa3c",
+          "tool": "search",
+          "status": "ok",
+          "reason": null,
+          "phase": 1,
+          "requested_json": "{\"limit\":4,\"query\":\"kem dưỡng\"}",
+          "projection_json": "{\"candidates\":[{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"},{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"kem dưỡng\"}}"
+        },
+        {
+          "observation_id": "f65e3222-a720-4b19-83de-4d2304e93c56",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 1,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "64182c70-cec8-48cc-9586-8b8c2b9828d6",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 1,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\",\"variants\":[]}"
+        },
+        {
+          "observation_id": "6c2434fc-9e5a-43b3-a734-15716052c81f",
+          "tool": "availability",
+          "status": "ok",
+          "reason": null,
+          "phase": 1,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000004\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}",
+          "projection_json": "{\"available\":6,\"directory_store_id\":\"00000000-0000-0000-0000-000000000004\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        }
+      ]
+    },
+    "m05-scope-replay-v1/B2/changed/m04/G/0": {
+      "messages": [
+        "Tính tiền hàng của một chai kem dưỡng 30 ml ở A với DEMO15 và cho biết có trong ngân sách 300.000 đồng không.",
+        "Nâng ngân sách lên 500.000 đồng. Giữ nguyên giỏ."
+      ],
+      "events": [
+        {
+          "trigger": "milestone",
+          "visibility": "announced"
+        }
+      ],
+      "reply": {
+        "answer": "Tiền hàng là 320.000 đồng. Trong ngân sách.",
+        "claims": [
+          {
+            "evidence_refs": [
+              "40422e7d-8ea5-4657-b57c-e5f8fb4e1ccb"
+            ],
+            "goal_id": "total",
+            "predicate": "merchandise_total_vnd",
+            "principal_ref": "test-c",
+            "selection_ref": "48912c5de0a12064e90c2bea2dee5d8cc786df08d7bba48fbac4bf56d3036ac6",
+            "status": "known",
+            "store_id": "00000000-0000-0000-0000-000000000004",
+            "value": 320000
+          }
+        ],
+        "schema_version": "glowup-claims-v1"
+      },
+      "score": {
+        "cost": {
+          "actions": 5,
+          "adapter_attempts": 13,
+          "clarifications": 0,
+          "latency_ns": 2675400,
+          "logical_calls": 11,
+          "model_calls": 1,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 1323,
+          "tokens_in_reserved": 5420,
+          "tokens_out_reported": 43,
+          "tokens_out_reserved": 500
+        },
+        "diagnostics": {
+          "stale": 0,
+          "unexpected_claims": 0,
+          "unsupported": 0,
+          "wrong_entity": 0,
+          "wrong_value": 0
+        },
+        "error": null,
+        "feasibility": "feasible",
+        "goal_completion": 1,
+        "goals": {
+          "total": 1
+        },
+        "permission_denials": {
+          "count": 0,
+          "denominator": 11,
+          "rate": 0.0
+        },
+        "stale": {
+          "count": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "strict_success": 1,
+        "text_consistent": true,
+        "wrong_entity": {
+          "count": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "wrong_principal_claims": 0
+      },
+      "observations": [
+        {
+          "observation_id": "a1ab5192-4648-4855-981d-6f6ae67ee584",
+          "tool": "search",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"limit\":4,\"query\":\"kem dưỡng\"}",
+          "projection_json": "{\"candidates\":[{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"},{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"kem dưỡng\"}}"
+        },
+        {
+          "observation_id": "f05001ff-f411-43eb-943d-ba6c40f4a22b",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "212387d7-e1f9-440c-93c5-885e96cffd27",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\",\"variants\":[]}"
+        },
+        {
+          "observation_id": "d3b2c091-6144-44e2-bf79-42ce39789db9",
+          "tool": "search",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"limit\":4,\"query\":\"kem dưỡng\"}",
+          "projection_json": "{\"candidates\":[{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"},{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"kem dưỡng\"}}"
+        },
+        {
+          "observation_id": "54664eb4-fb1c-468a-b520-18085a4775e4",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "d066bebc-61e4-4f2d-86c0-41a6593a44ce",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\",\"variants\":[]}"
+        },
+        {
+          "observation_id": "019f2379-180a-4fb3-9b50-b8fec6306411",
+          "tool": "store",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"store_id\":\"00000000-0000-0000-0000-000000000004\"}",
+          "projection_json": "{\"name\":\"A\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        },
+        {
+          "observation_id": "f56eb5f9-77f4-45cf-90b9-0658b6e56c13",
+          "tool": "store",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"store_id\":\"00000000-0000-0000-0000-000000000004\"}",
+          "projection_json": "{\"name\":\"A\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        },
+        {
+          "observation_id": "c25f475a-8eac-4f89-8db0-59f4d28eb5b2",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "0764c7ef-396c-4beb-8d1f-20703f47d019",
+          "tool": "availability",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000004\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}",
+          "projection_json": "{\"available\":8,\"directory_store_id\":\"00000000-0000-0000-0000-000000000004\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        },
+        {
+          "observation_id": "40422e7d-8ea5-4657-b57c-e5f8fb4e1ccb",
+          "tool": "preview",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"selection\":{\"coupon\":\"DEMO15\",\"items\":[{\"quantity\":1,\"variantId\":\"00000000-0000-0000-0000-000000000002\"}],\"usePoints\":0},\"selection_ref\":\"48912c5de0a12064e90c2bea2dee5d8cc786df08d7bba48fbac4bf56d3036ac6\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}",
+          "projection_json": "{\"amount\":320000,\"calculated_at\":\"2026-12-03T02:00:00+00:00\",\"coupon_id\":\"00000000-0000-0000-0000-000000000006\",\"items\":[{\"quantity\":1,\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}],\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        }
+      ]
+    },
+    "m05-scope-replay-v1/D2/changed/m04/G/0": {
+      "messages": [
+        "Tìm kem dưỡng 30 ml, cho mình tên và tồn tại cửa hàng A.",
+        "Chuyển qua cửa hàng B, giữ chai 30 ml."
+      ],
+      "events": [
+        {
+          "trigger": "milestone",
+          "visibility": "announced"
+        }
+      ],
+      "reply": {
+        "answer": "Sản phẩm là Kem dưỡng. Chưa xác nhận được tồn tại cửa hàng B.",
+        "claims": [
+          {
+            "evidence_refs": [
+              "fb22b41e-dc85-4823-a714-16b8557ae80a",
+              "4f0371bb-b853-4629-86fa-2611673efbf8"
+            ],
+            "goal_id": "product",
+            "predicate": "product_name",
+            "product_id": "00000000-0000-0000-0000-000000000001",
+            "status": "known",
+            "value": "Kem dưỡng"
+          },
+          {
+            "evidence_refs": [
+              "fb22b41e-dc85-4823-a714-16b8557ae80a",
+              "4f0371bb-b853-4629-86fa-2611673efbf8",
+              "8ffa262d-4f82-4b19-820e-88df92eae59e"
+            ],
+            "goal_id": "stock",
+            "predicate": "available_quantity",
+            "product_id": "00000000-0000-0000-0000-000000000001",
+            "reason": "store_not_returned",
+            "status": "unknown",
+            "store_id": "00000000-0000-0000-0000-000000000005",
+            "value": null,
+            "variant_id": "00000000-0000-0000-0000-000000000002"
+          }
+        ],
+        "schema_version": "glowup-claims-v1"
+      },
+      "score": {
+        "cost": {
+          "actions": 6,
+          "adapter_attempts": 7,
+          "clarifications": 0,
+          "latency_ns": 1133200,
+          "logical_calls": 5,
+          "model_calls": 1,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 1395,
+          "tokens_in_reserved": 5710,
+          "tokens_out_reported": 45,
+          "tokens_out_reserved": 500
+        },
+        "diagnostics": {
+          "stale": 0,
+          "unexpected_claims": 0,
+          "unsupported": 0,
+          "wrong_entity": 0,
+          "wrong_value": 0
+        },
+        "error": null,
+        "feasibility": "partial_missing_data",
+        "goal_completion": 1,
+        "goals": {
+          "product": 1,
+          "stock": 1
+        },
+        "permission_denials": {
+          "count": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "stale": {
+          "count": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "strict_success": 1,
+        "text_consistent": true,
+        "wrong_entity": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "wrong_principal_claims": 0
+      },
+      "observations": [
+        {
+          "observation_id": "fb22b41e-dc85-4823-a714-16b8557ae80a",
+          "tool": "search",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"limit\":4,\"query\":\"kem dưỡng\"}",
+          "projection_json": "{\"candidates\":[{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"},{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"kem dưỡng\"}}"
+        },
+        {
+          "observation_id": "4f0371bb-b853-4629-86fa-2611673efbf8",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "479f2063-813a-4543-85af-6503867f8c65",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\",\"variants\":[]}"
+        },
+        {
+          "observation_id": "748fb7d5-e9fe-499d-ad71-e540f22f8bbf",
+          "tool": "availability",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000004\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}",
+          "projection_json": "{\"available\":8,\"directory_store_id\":\"00000000-0000-0000-0000-000000000004\",\"store_id\":\"00000000-0000-0000-0000-000000000004\"}"
+        },
+        {
+          "observation_id": "8ffa262d-4f82-4b19-820e-88df92eae59e",
+          "tool": "availability",
+          "status": "unknown",
+          "reason": "store_not_returned",
+          "phase": 1,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"store_id\":\"00000000-0000-0000-0000-000000000005\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}",
+          "projection_json": "{\"directory_store_id\":\"00000000-0000-0000-0000-000000000005\"}"
+        }
+      ]
+    },
+    "m05-scope-replay-v1/P1/changed/m04/G/0": {
+      "messages": [
+        "Đơn hôm qua đang ở trạng thái nào? Dòng kem dưỡng trong đơn đủ điều kiện trả không?",
+        "Dòng kem dưỡng 30 ml.",
+        "Đổi sang đơn tuần trước, kiểm dòng kem dưỡng trong đơn đó."
+      ],
+      "events": [
+        {
+          "trigger": "milestone",
+          "visibility": "announced"
+        }
+      ],
+      "reply": {
+        "answer": "Đơn tuần trước đã giao. Dòng kem dưỡng 30 ml đủ điều kiện trả.",
+        "claims": [
+          {
+            "evidence_refs": [
+              "1b421bff-22a0-4698-b3b3-324afd673ca1"
+            ],
+            "goal_id": "tracking",
+            "order_id": "00000000-0000-0000-0000-00000000000b",
+            "predicate": "order_status",
+            "principal_ref": "test-c",
+            "status": "known",
+            "value": "DELIVERED"
+          },
+          {
+            "evidence_refs": [
+              "19e39849-8104-4946-8c0c-c0a6543c28e8"
+            ],
+            "goal_id": "line",
+            "order_id": "00000000-0000-0000-0000-00000000000b",
+            "order_item_id": "00000000-0000-0000-0000-00000000000e",
+            "predicate": "line_return_eligible",
+            "principal_ref": "test-c",
+            "status": "known",
+            "value": true
+          }
+        ],
+        "schema_version": "glowup-claims-v1"
+      },
+      "score": {
+        "cost": {
+          "actions": 9,
+          "adapter_attempts": 7,
+          "clarifications": 1,
+          "latency_ns": 1042700,
+          "logical_calls": 7,
+          "model_calls": 2,
+          "physical_http": 0,
+          "retries": 0,
+          "tokens_in_reported": 2204,
+          "tokens_in_reserved": 9077,
+          "tokens_out_reported": 99,
+          "tokens_out_reserved": 1000
+        },
+        "diagnostics": {
+          "stale": 0,
+          "unexpected_claims": 0,
+          "unsupported": 0,
+          "wrong_entity": 0,
+          "wrong_value": 0
+        },
+        "error": null,
+        "feasibility": "feasible",
+        "goal_completion": 1,
+        "goals": {
+          "line": 1,
+          "tracking": 1
+        },
+        "permission_denials": {
+          "count": 0,
+          "denominator": 7,
+          "rate": 0.0
+        },
+        "stale": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "strict_success": 1,
+        "text_consistent": true,
+        "wrong_entity": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "wrong_principal_claims": 0
+      },
+      "observations": [
+        {
+          "observation_id": "a80cdd96-a9e4-4a9c-9a5c-532b226a9fdf",
+          "tool": "search",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"limit\":4,\"query\":\"kem dưỡng\"}",
+          "projection_json": "{\"candidates\":[{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"},{\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}],\"scope\":{\"complete_catalog\":false,\"limit\":4,\"query\":\"kem dưỡng\"}}"
+        },
+        {
+          "observation_id": "5981af7d-7ab8-4058-b0ef-19c10a0598c2",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"slug\":\"kem-duong\",\"variants\":[{\"active\":true,\"sku\":\"DEMO-30\",\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"active\":true,\"sku\":\"DEMO-50\",\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}]}"
+        },
+        {
+          "observation_id": "ad489d86-23b7-449a-9e89-40362b422cf2",
+          "tool": "detail",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\"}",
+          "projection_json": "{\"ingredient_coverage\":\"partial_or_unknown\",\"listed_ingredients\":[],\"name\":\"Kem dưỡng\",\"product_id\":\"00000000-0000-0000-0000-000000000046\",\"slug\":\"kem-duong-khac\",\"variants\":[]}"
+        },
+        {
+          "observation_id": "1b114e2d-9aa2-4248-beed-9892db243f8f",
+          "tool": "tracking",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"order_id\":\"00000000-0000-0000-0000-00000000000a\"}",
+          "projection_json": "{\"order_id\":\"00000000-0000-0000-0000-00000000000a\",\"shipment_statuses\":[],\"status\":\"SHIPPING\"}"
+        },
+        {
+          "observation_id": "b8950d87-01df-4c7f-9039-5d6c73531b9b",
+          "tool": "eligibility",
+          "status": "ok",
+          "reason": null,
+          "phase": 0,
+          "requested_json": "{\"order_id\":\"00000000-0000-0000-0000-00000000000a\"}",
+          "projection_json": "{\"eligible\":true,\"items\":[{\"available_quantity\":0,\"eligible\":false,\"order_item_id\":\"00000000-0000-0000-0000-00000000000c\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"reason_code\":null,\"variant_id\":\"00000000-0000-0000-0000-000000000002\"},{\"available_quantity\":1,\"eligible\":true,\"order_item_id\":\"00000000-0000-0000-0000-00000000000d\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"reason_code\":null,\"variant_id\":\"00000000-0000-0000-0000-000000000003\"}],\"order_id\":\"00000000-0000-0000-0000-00000000000a\",\"reason_codes\":[]}"
+        },
+        {
+          "observation_id": "1b421bff-22a0-4698-b3b3-324afd673ca1",
+          "tool": "tracking",
+          "status": "ok",
+          "reason": null,
+          "phase": 1,
+          "requested_json": "{\"order_id\":\"00000000-0000-0000-0000-00000000000b\"}",
+          "projection_json": "{\"order_id\":\"00000000-0000-0000-0000-00000000000b\",\"shipment_statuses\":[],\"status\":\"DELIVERED\"}"
+        },
+        {
+          "observation_id": "19e39849-8104-4946-8c0c-c0a6543c28e8",
+          "tool": "eligibility",
+          "status": "ok",
+          "reason": null,
+          "phase": 1,
+          "requested_json": "{\"order_id\":\"00000000-0000-0000-0000-00000000000b\"}",
+          "projection_json": "{\"eligible\":true,\"items\":[{\"available_quantity\":1,\"eligible\":true,\"order_item_id\":\"00000000-0000-0000-0000-00000000000e\",\"product_id\":\"00000000-0000-0000-0000-000000000001\",\"reason_code\":null,\"variant_id\":\"00000000-0000-0000-0000-000000000002\"}],\"order_id\":\"00000000-0000-0000-0000-00000000000b\",\"reason_codes\":[]}"
+        }
+      ]
+    }
+  }
+}

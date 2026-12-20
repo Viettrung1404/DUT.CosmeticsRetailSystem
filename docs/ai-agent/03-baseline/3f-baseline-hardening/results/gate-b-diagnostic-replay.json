@@ -1,0 +1,84 @@
+{
+  "mode": "offline-replay",
+  "source": "gate-b-original-probe-diagnostic.json",
+  "physical_http_attempts": 0,
+  "rows": [
+    {
+      "probe": "strict",
+      "replay_error": "http_400",
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": null,
+      "normalized_schema_valid": null,
+      "semantic_match": null,
+      "parsed_output": null,
+      "schema_errors": [],
+      "differences": {}
+    },
+    {
+      "probe": "tool",
+      "replay_error": "invalid_structure",
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": false,
+      "normalized_schema_valid": false,
+      "semantic_match": null,
+      "parsed_output": null,
+      "schema_errors": [
+        {
+          "path": [
+            "basket_key"
+          ],
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted"
+        },
+        {
+          "path": [
+            "coupon"
+          ],
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted"
+        },
+        {
+          "path": [
+            "target"
+          ],
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted"
+        },
+        {
+          "path": [
+            "tool"
+          ],
+          "type": "extra_forbidden",
+          "message": "Extra inputs are not permitted"
+        }
+      ],
+      "differences": {}
+    },
+    {
+      "probe": "quote",
+      "replay_error": null,
+      "matches_recorded_gateway_error": true,
+      "raw_schema_valid": true,
+      "normalized_schema_valid": true,
+      "semantic_match": false,
+      "parsed_output": {
+        "actions": [
+          {
+            "tool": "basket_price",
+            "target": "",
+            "basket_key": "D2+R1",
+            "coupon": null
+          }
+        ],
+        "final": null
+      },
+      "schema_errors": [],
+      "differences": {
+        "tool": {
+          "actual": "basket_price",
+          "expected": "preview"
+        }
+      }
+    }
+  ]
+}

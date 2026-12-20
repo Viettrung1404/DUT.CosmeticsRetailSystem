@@ -1,0 +1,641 @@
+{
+  "mode": "isolated-live-nestjs",
+  "fixture": "glowup-live-contract-v1",
+  "origin": "http://127.0.0.1:3101",
+  "cluster": {
+    "project": "glowup-live-contract",
+    "db": "glowup_readiness_test",
+    "role": "glowup_test",
+    "schema": "readiness_ai_contract_v1",
+    "endpoint": "127.0.0.1:55434",
+    "clusterFingerprint": "983d58679740b46b",
+    "dockerAndTcpIdentityMatch": true,
+    "volume": "glowup-live-contract_contract_postgres"
+  },
+  "server": {
+    "scheduledJobs": 0,
+    "redis": "in-process fallback",
+    "search": "PostgreSQL lexical fallback",
+    "nodeTcpEgress": "denied",
+    "allowedHttpRoutes": "auth, probes and commerce reads"
+  },
+  "cost_model": "3d-adapter-fanout-v2",
+  "cases": [
+    {
+      "case": "search",
+      "pass": true,
+      "result": [
+        {
+          "product_id": "c0710000-0000-4000-8000-000000000030",
+          "slug": "contract-serum-full",
+          "name": "Contract Serum Full"
+        },
+        {
+          "product_id": "c0710000-0000-4000-8000-000000000031",
+          "slug": "contract-serum-partial",
+          "name": "Contract Serum Partial"
+        },
+        {
+          "product_id": "c0710000-0000-4000-8000-000000000032",
+          "slug": "contract-serum-missing",
+          "name": "Contract Serum Missing"
+        }
+      ],
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 46.2872,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/customer/products/suggest",
+          "status": 200,
+          "error": null,
+          "ms": 45.8258
+        }
+      ]
+    },
+    {
+      "case": "full_manifest_evidence_detail",
+      "pass": true,
+      "result": {
+        "product_id": "c0710000-0000-4000-8000-000000000030",
+        "slug": "contract-serum-full",
+        "name": "Contract Serum Full",
+        "variants": [
+          {
+            "variant_id": "c0710000-0000-4000-8000-000000000040",
+            "sku": "CONTRACT-FULL-30",
+            "active": true
+          },
+          {
+            "variant_id": "c0710000-0000-4000-8000-000000000041",
+            "sku": "CONTRACT-FULL-50",
+            "active": true
+          }
+        ],
+        "listed_ingredients": [
+          "Aqua",
+          "Glycerin",
+          "Niacinamide"
+        ],
+        "ingredient_coverage": "partial_or_unknown"
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 46.9924,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/customer/products/contract-serum-full",
+          "status": 200,
+          "error": null,
+          "ms": 46.5564
+        }
+      ]
+    },
+    {
+      "case": "partial_detail",
+      "pass": true,
+      "result": {
+        "product_id": "c0710000-0000-4000-8000-000000000031",
+        "slug": "contract-serum-partial",
+        "name": "Contract Serum Partial",
+        "variants": [
+          {
+            "variant_id": "c0710000-0000-4000-8000-000000000042",
+            "sku": "CONTRACT-PARTIAL-30",
+            "active": true
+          }
+        ],
+        "listed_ingredients": [
+          "Panthenol"
+        ],
+        "ingredient_coverage": "partial_or_unknown"
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 42.2386,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/customer/products/contract-serum-partial",
+          "status": 200,
+          "error": null,
+          "ms": 41.9415
+        }
+      ]
+    },
+    {
+      "case": "store_directory",
+      "pass": true,
+      "result": [
+        {
+          "store_id": "c0710000-0000-4000-8000-000000000010",
+          "name": "Contract east",
+          "kind": "STORE"
+        },
+        {
+          "store_id": "c0710000-0000-4000-8000-000000000011",
+          "name": "Contract west",
+          "kind": "STORE"
+        }
+      ],
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 41.1106,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores",
+          "status": 200,
+          "error": null,
+          "ms": 40.7916
+        }
+      ]
+    },
+    {
+      "case": "warehouse_directory",
+      "pass": true,
+      "result": null,
+      "error": "not_found",
+      "status": 404,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 37.9118,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000012",
+          "status": 404,
+          "error": null,
+          "ms": 37.8302
+        }
+      ]
+    },
+    {
+      "case": "stock_at_store",
+      "pass": true,
+      "result": {
+        "product_id": "c0710000-0000-4000-8000-000000000030",
+        "variant_id": "c0710000-0000-4000-8000-000000000041",
+        "store_id": "c0710000-0000-4000-8000-000000000010",
+        "available": 5,
+        "evidence": "reported"
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 2,
+      "physical_adapter_attempts": 2,
+      "elapsed_ms": 89.622,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+          "status": 200,
+          "error": null,
+          "ms": 40.5122
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/customer/products/c0710000-0000-4000-8000-000000000030/availability",
+          "status": 200,
+          "error": null,
+          "ms": 48.3074
+        }
+      ]
+    },
+    {
+      "case": "stock_explicit_zero",
+      "pass": true,
+      "result": {
+        "product_id": "c0710000-0000-4000-8000-000000000031",
+        "variant_id": "c0710000-0000-4000-8000-000000000042",
+        "store_id": "c0710000-0000-4000-8000-000000000010",
+        "available": 0,
+        "evidence": "reported_zero_row_indeterminate"
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 2,
+      "physical_adapter_attempts": 2,
+      "elapsed_ms": 64.6512,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+          "status": 200,
+          "error": null,
+          "ms": 32.6027
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/customer/products/c0710000-0000-4000-8000-000000000031/availability",
+          "status": 200,
+          "error": null,
+          "ms": 31.4145
+        }
+      ]
+    },
+    {
+      "case": "stock_missing_row",
+      "pass": true,
+      "result": {
+        "product_id": "c0710000-0000-4000-8000-000000000032",
+        "variant_id": "c0710000-0000-4000-8000-000000000043",
+        "store_id": "c0710000-0000-4000-8000-000000000010",
+        "available": 0,
+        "evidence": "reported_zero_row_indeterminate"
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 2,
+      "physical_adapter_attempts": 2,
+      "elapsed_ms": 82.6048,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+          "status": 200,
+          "error": null,
+          "ms": 29.853
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/customer/products/c0710000-0000-4000-8000-000000000032/availability",
+          "status": 200,
+          "error": null,
+          "ms": 52.2105
+        }
+      ]
+    },
+    {
+      "case": "wrong_product_variant_pair",
+      "pass": true,
+      "result": null,
+      "error": "not_found",
+      "status": 404,
+      "simulated_adapter_estimate": 2,
+      "physical_adapter_attempts": 2,
+      "elapsed_ms": 65.1968,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+          "status": 200,
+          "error": null,
+          "ms": 34.5607
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/customer/products/c0710000-0000-4000-8000-000000000031/availability",
+          "status": 404,
+          "error": null,
+          "ms": 30.3496
+        }
+      ]
+    },
+    {
+      "case": "guest_store_preview",
+      "pass": true,
+      "result": null,
+      "error": "guest_store_preview_unsupported",
+      "status": 401,
+      "simulated_adapter_estimate": 0,
+      "physical_adapter_attempts": 0,
+      "elapsed_ms": 0.0054,
+      "requests": []
+    },
+    {
+      "case": "preview",
+      "pass": true,
+      "result": {
+        "store_id": "c0710000-0000-4000-8000-000000000010",
+        "items": [
+          {
+            "variant_id": "c0710000-0000-4000-8000-000000000041",
+            "quantity": 1
+          }
+        ],
+        "coupon": null,
+        "amount": 100001,
+        "currency": "VND",
+        "points_used": 0,
+        "version": "a68593bc4087380aefa57917007afa34936d08fc3fa7444e948481dbe0352807",
+        "calculated_at": "2026-11-30T12:23:14.127000+00:00",
+        "reserved": false
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 2,
+      "physical_adapter_attempts": 2,
+      "elapsed_ms": 78.5179,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+          "status": 200,
+          "error": null,
+          "ms": 32.2634
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/orders/preview",
+          "status": 200,
+          "error": null,
+          "ms": 45.7364
+        }
+      ]
+    },
+    {
+      "case": "preview_distinct_store",
+      "pass": true,
+      "result": {
+        "store_id": "c0710000-0000-4000-8000-000000000011",
+        "items": [
+          {
+            "variant_id": "c0710000-0000-4000-8000-000000000041",
+            "quantity": 1
+          }
+        ],
+        "coupon": null,
+        "amount": 100001,
+        "currency": "VND",
+        "points_used": 0,
+        "version": "a68593bc4087380aefa57917007afa34936d08fc3fa7444e948481dbe0352807",
+        "calculated_at": "2026-11-30T12:23:14.225000+00:00",
+        "reserved": false
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 2,
+      "physical_adapter_attempts": 2,
+      "elapsed_ms": 96.1558,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000011",
+          "status": 200,
+          "error": null,
+          "ms": 31.3005
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/orders/preview",
+          "status": 200,
+          "error": null,
+          "ms": 64.4413
+        }
+      ]
+    },
+    {
+      "case": "preview_warehouse_blocked",
+      "pass": true,
+      "result": null,
+      "error": "not_found",
+      "status": 404,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 50.4152,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000012",
+          "status": 404,
+          "error": null,
+          "ms": 50.2742
+        }
+      ]
+    },
+    {
+      "case": "preview_coupon",
+      "pass": true,
+      "result": {
+        "store_id": "c0710000-0000-4000-8000-000000000010",
+        "items": [
+          {
+            "variant_id": "c0710000-0000-4000-8000-000000000041",
+            "quantity": 1
+          }
+        ],
+        "coupon": "CONTRACT-PUBLIC",
+        "amount": 90001,
+        "currency": "VND",
+        "points_used": 0,
+        "version": "2fdc2dfb0e56a839f44ac6675bee8ee37d4db2ceaf244b00dc06ab356dab50d8",
+        "calculated_at": "2026-11-30T12:23:14.363000+00:00",
+        "reserved": false
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 2,
+      "physical_adapter_attempts": 2,
+      "elapsed_ms": 88.0528,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/stores/c0710000-0000-4000-8000-000000000010",
+          "status": 200,
+          "error": null,
+          "ms": 45.6517
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/orders/preview",
+          "status": 200,
+          "error": null,
+          "ms": 41.9439
+        }
+      ]
+    },
+    {
+      "case": "coupon_eligible",
+      "pass": true,
+      "result": {
+        "valid": true,
+        "reason": "accepted_by_pricing",
+        "store_verified": false
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 41.0729,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/v1/coupons/validate",
+          "status": 200,
+          "error": null,
+          "ms": 40.8673
+        }
+      ]
+    },
+    {
+      "case": "coupon_expired",
+      "pass": true,
+      "result": {
+        "valid": false,
+        "reason": "coupon_or_selection_not_available",
+        "store_verified": false
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 39.8853,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/v1/coupons/validate",
+          "status": 200,
+          "error": null,
+          "ms": 39.7529
+        }
+      ]
+    },
+    {
+      "case": "tracking_owned",
+      "pass": true,
+      "result": {
+        "order_id": "c0710000-0000-4000-8000-000000000060",
+        "status": "DELIVERED",
+        "shipment_statuses": [
+          "DELIVERED"
+        ]
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 54.385,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000060/tracking",
+          "status": 200,
+          "error": null,
+          "ms": 54.2513
+        }
+      ]
+    },
+    {
+      "case": "return_eligibility_owned",
+      "pass": true,
+      "result": {
+        "order_id": "c0710000-0000-4000-8000-000000000060",
+        "eligible": true,
+        "reason_codes": [],
+        "items": [
+          {
+            "order_item_id": "c0710000-0000-4000-8000-000000000062",
+            "product_id": "c0710000-0000-4000-8000-000000000030",
+            "variant_id": "c0710000-0000-4000-8000-000000000040",
+            "available_quantity": 2,
+            "eligible": true,
+            "reason_code": null
+          }
+        ]
+      },
+      "error": null,
+      "status": null,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 64.1933,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000060/return-eligibility",
+          "status": 200,
+          "error": null,
+          "ms": 63.9972
+        }
+      ]
+    },
+    {
+      "case": "tracking_wrong_owner",
+      "pass": true,
+      "result": null,
+      "error": "not_found",
+      "status": 404,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 43.8769,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000061/tracking",
+          "status": 404,
+          "error": null,
+          "ms": 43.8408
+        }
+      ]
+    },
+    {
+      "case": "return_wrong_owner",
+      "pass": true,
+      "result": null,
+      "error": "forbidden",
+      "status": 403,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 64.8214,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000061/return-eligibility",
+          "status": 403,
+          "error": null,
+          "ms": 64.7892
+        }
+      ]
+    },
+    {
+      "case": "tracking_invalid_token",
+      "pass": true,
+      "result": null,
+      "error": "unauthorized",
+      "status": 401,
+      "simulated_adapter_estimate": 1,
+      "physical_adapter_attempts": 1,
+      "elapsed_ms": 36.6439,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/c0710000-0000-4000-8000-000000000060/tracking",
+          "status": 401,
+          "error": null,
+          "ms": 36.6109
+        }
+      ]
+    }
+  ],
+  "physical_adapter_attempts": 27,
+  "successful_and_failed_http_p50_ms": 41.9415,
+  "successful_and_failed_http_p95_ms": 64.4413,
+  "business_counts_before": {
+    "orders": 2,
+    "reservations": 0,
+    "coupon_usages": 0,
+    "payments": 0,
+    "outbox": 0
+  },
+  "business_counts_after": {
+    "orders": 2,
+    "reservations": 0,
+    "coupon_usages": 0,
+    "payments": 0,
+    "outbox": 0
+  },
+  "auth_and_health_excluded": true,
+  "nested_backend_external": null,
+  "passed": 21,
+  "total": 21
+}

@@ -1,0 +1,63 @@
+{
+  "milestone": "M03",
+  "date": "2026-12-03",
+  "parent": {
+    "path": "docs/ai-agent-multi-business/m02-manifest.json",
+    "sha256": "f45932c6d53fd0feea2610e4447c24133a8046ddaae66463a226c840ffa89621"
+  },
+  "scope": "Development reference replay and scorer. Parent pinned inputs unchanged.",
+  "files": [
+    {
+      "path": "ai-service/research/multi_business/pilot/fixtures/h_fit.json",
+      "sha256": "4b8e662c81db7c981e09319505ad77e7cecc584862f898e8956e56d587a9e22f"
+    },
+    {
+      "path": "ai-service/research/multi_business/pilot/fixtures/public.json",
+      "sha256": "896bd5808ffcf8c0f48782238bba4412c1b78597997a0320ed9c42097a8407bd"
+    },
+    {
+      "path": "ai-service/research/multi_business/pilot/fixtures/worlds.json",
+      "sha256": "c07e7edab909e28c3455aabf85911264c6881164c4c60476d87bf170c4c5bd58"
+    },
+    {
+      "path": "ai-service/research/multi_business/pilot/judge.py",
+      "sha256": "570a85478ecd8bc24f3b9a2bc6f30c267272aa70a262921ac34e0214b3db608e"
+    },
+    {
+      "path": "ai-service/research/multi_business/pilot/plan.py",
+      "sha256": "3c4a47141e011544de3fa9649c955e92cb72d4cf7331c8de037f17a5fd5af5db"
+    },
+    {
+      "path": "ai-service/research/multi_business/pilot/presentation.py",
+      "sha256": "d660f9623ef29e11723b58de0ca1e8d3fe74d359466c803638f8ea4c7d29bee9"
+    },
+    {
+      "path": "ai-service/research/multi_business/pilot/run.py",
+      "sha256": "5a1113926ec639c4dd1fcf9aae1d2da2e1b71a38f12baf1a7d7e1ddd6cfaaba0"
+    },
+    {
+      "path": "ai-service/research/multi_business/pilot/session.py",
+      "sha256": "18abb35d835788e2e144726416b7ffcee2f61de5b8df7e444e1741b0b3ea5b4a"
+    },
+    {
+      "path": "ai-service/research/multi_business/pilot/world.py",
+      "sha256": "c1476b2b86d103d0baafd9414cc7b237396512a6c2f3462a3b4e58ebf59e4ddb"
+    },
+    {
+      "path": "ai-service/tests/test_multi_business_pilot.py",
+      "sha256": "bf6390bbdcb262a86af4feb5aa2423b782445223da9a71374f116582b809487b"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/04_harness_and_scoring.md",
+      "sha256": "082ff3d8187aed4f6f849647feb187627fb58997c55becdf54652b11af97b780"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m03-checks.json",
+      "sha256": "cc026edc00590d32683388dfb2b36c576fe5925eb619e9e7589670f2aaaf3c50"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m03-reference-traces.json",
+      "sha256": "d1239e1b35424a77a36ac2c70a413fdbec948ef31ff21edc9721f41623f0c3c1"
+    }
+  ]
+}

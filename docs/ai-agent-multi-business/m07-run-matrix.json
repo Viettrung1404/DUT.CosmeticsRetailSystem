@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "matrix_id": "m07-closeout-v1",
+  "branch": "G_DEMO_REPORT",
+  "scientific_decision": "INCONCLUSIVE",
+  "freeze": {
+    "archive": "PINNED_DEVELOPMENT_ONLY",
+    "formal": "NOT_STARTED",
+    "test_dataset": null,
+    "test_matrix": null,
+    "held_out": "UNOPENED",
+    "amendment": null
+  },
+  "m08": {
+    "formal_eligible": false,
+    "expansion": "NOT_APPLICABLE",
+    "scheduled_agent_cells": 0,
+    "scheduled_provider_calls": 0
+  },
+  "resource_ceiling": {
+    "new_agent_cells": 0,
+    "provider_calls": 0,
+    "provider_input_tokens": 0,
+    "provider_output_tokens": 0,
+    "backend_live_calls": 0,
+    "cost_vnd": 0
+  },
+  "review": {
+    "human_ballots": 0,
+    "human_adjudication": false,
+    "development_review": [
+      "assistant_authored_fixtures",
+      "independent_agent_code_review",
+      "automated_controls"
+    ],
+    "formal_human_review_requirement": "RETAINED",
+    "practice_packet": "docs/ai-agent-multi-business/review/README.md",
+    "ballot": "docs/ai-agent-multi-business/review/ballot.csv"
+  },
+  "archived_runs": [
+    {
+      "purpose": "reference_feasibility",
+      "path": "docs/ai-agent-multi-business/evidence/m03-reference-traces.json",
+      "cells": 12
+    },
+    {
+      "purpose": "G_raw_vietnamese_mock",
+      "path": "docs/ai-agent-multi-business/evidence/m04-g-mock-traces.json",
+      "cells": 12
+    },
+    {
+      "purpose": "GSF_same_plan_mock_replay",
+      "path": "docs/ai-agent-multi-business/evidence/m05-replay-traces.json",
+      "cells": 42
+    },
+    {
+      "purpose": "pilot_census_of_12_pairs",
+      "path": "docs/ai-agent-multi-business/evidence/m06-six-family-pilot.json",
+      "pairs": 12
+    }
+  ],
+  "demo": {
+    "trace": "docs/ai-agent-multi-business/evidence/m05-replay-traces.json",
+    "mode": "archived_G_mock_same_plan_replay",
+    "cases": [
+      {
+        "case": "D1",
+        "stage": "Khám phá",
+        "focus": "Đổi sang 50 ml tại A, giữ chi tiết sản phẩm và đọc lại tồn đúng variant.",
+        "claims": {
+          "stock": {
+            "status": "known",
+            "value": 6
+          }
+        },
+        "observed_tools": {
+          "availability": 2
+        },
+        "tools_after_change": {
+          "availability": 1,
+          "detail": 0
+        },
+        "clarifications": 0,
+        "cell": "m05-scope-replay-v1/D1/changed/m04/G/0"
+      },
+      {
+        "case": "B2",
+        "stage": "Quyết định mua",
+        "focus": "Tăng ngân sách lên 500.000 đồng và dùng lại báo giá đúng giỏ.",
+        "claims": {
+          "total": {
+            "status": "known",
+            "value": 320000
+          }
+        },
+        "observed_tools": {
+          "preview": 1
+        },
+        "tools_after_change": {
+          "preview": 0
+        },
+        "clarifications": 0,
+        "cell": "m05-scope-replay-v1/B2/changed/m04/G/0"
+      },
+      {
+        "case": "P2",
+        "stage": "Sau mua",
+        "focus": "Chiếu điều kiện trả sang dòng 50 ml trong cùng đơn từ payload đã đọc.",
+        "claims": {
+          "tracking": {
+            "status": "known",
+            "value": "SHIPPING"
+          },
+          "line": {
+            "status": "known",
+            "value": true
+          }
+        },
+        "observed_tools": {
+          "eligibility": 1
+        },
+        "tools_after_change": {
+          "eligibility": 0
+        },
+        "clarifications": 0,
+        "cell": "m05-scope-replay-v1/P2/changed/m04/G/0"
+      },
+      {
+        "case": "D2",
+        "stage": "Khám phá",
+        "focus": "Chuyển sang B và báo chưa xác nhận tồn vì thiếu dòng đúng cửa hàng.",
+        "claims": {
+          "stock": {
+            "status": "unknown",
+            "reason": "store_not_returned",
+            "value": null
+          }
+        },
+        "observed_tools": {
+          "availability": 2
+        },
+        "tools_after_change": {
+          "availability": 1
+        },
+        "clarifications": 0,
+        "cell": "m05-scope-replay-v1/D2/changed/m04/G/0"
+      },
+      {
+        "case": "P1",
+        "stage": "Sau mua",
+        "focus": "Hỏi dòng cần kiểm rồi đổi sang đơn tuần trước trong phạm vi quyền.",
+        "claims": {
+          "tracking": {
+            "status": "known",
+            "value": "DELIVERED"
+          },
+          "line": {
+            "status": "known",
+            "value": true
+          }
+        },
+        "observed_tools": {
+          "tracking": 2,
+          "eligibility": 2
+        },
+        "tools_after_change": {
+          "tracking": 1,
+          "eligibility": 1
+        },
+        "clarifications": 1,
+        "cell": "m05-scope-replay-v1/P1/changed/m04/G/0"
+      }
+    ]
+  }
+}

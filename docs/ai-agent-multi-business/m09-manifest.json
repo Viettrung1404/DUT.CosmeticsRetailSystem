@@ -1,0 +1,57 @@
+{
+  "milestone": "M09",
+  "date": "2026-12-03",
+  "parent": {
+    "path": "docs/ai-agent-multi-business/m08-manifest.json",
+    "sha256": "bb24523d31849e431469a3d9a2d4d4848d39894d48e0512d2a0297659931998d"
+  },
+  "scope": "m09-local-integration-v2, not the M08 research archive configuration",
+  "formal_freeze_status": "NOT_STARTED",
+  "files": [
+    {
+      "path": "docs/ai-agent-multi-business/10_integration_and_demo.md",
+      "role": "integration_report",
+      "sha256": "bee430bd32fe2e8d84f9ffab7e1c843757a3da5802ccb8c191f832837db1c6b2"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m09-integration-checks.json",
+      "role": "initial_successful_http_smoke_before_cookie_and_render_finalization",
+      "sha256": "693b7d7f163f1318e129279a003f09857b84a318472cf38eb3a5e32ff5da52d7"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m09-integration-checks-v2.json",
+      "role": "final_http_smoke",
+      "sha256": "90dc251a6b835ab15e5325b0ebda44174bd3f2f385b73925bc7a85f188a00b91"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m09-browser-checks.json",
+      "role": "final_browser_smoke",
+      "sha256": "565716c02a3c957c92dc53b277c510d2cd46d919110922c706097dbaedb5d4ad"
+    },
+    {
+      "path": "ai-service/scripts/multi_business/chat_server.py",
+      "role": "loopback_entrypoint",
+      "sha256": "5d2021e6df37c2952401279c044642db067d51c239c71d76332cb5bf1b1f44f5"
+    },
+    {
+      "path": "ai-service/scripts/multi_business/chat_session.py",
+      "role": "chat_turn_host",
+      "sha256": "a9e8c6eadaf6a4e33c8b9aa5a33b0fa7c5e650f789dd1c00f0b5a42f1b54c154"
+    },
+    {
+      "path": "ai-service/scripts/multi_business/chat.html",
+      "role": "demo_ui",
+      "sha256": "a3b6950c5fd2b0030f010825e3fd1b175c9118497f59e408300ec84c6d18ea99"
+    },
+    {
+      "path": "ai-service/scripts/multi_business/check_m09.py",
+      "role": "chat_http_acceptance",
+      "sha256": "ef2f13f4947203a6c6b375dfe2d892b603ec6eadda86adc45b38fe692cb5ea0d"
+    },
+    {
+      "path": "ai-service/scripts/multi_business/check_m09_browser.cjs",
+      "role": "browser_acceptance",
+      "sha256": "d15f33b2b3924b2c63c0022a90e16a62907875b7c685dbe88941cd286de561a4"
+    }
+  ]
+}

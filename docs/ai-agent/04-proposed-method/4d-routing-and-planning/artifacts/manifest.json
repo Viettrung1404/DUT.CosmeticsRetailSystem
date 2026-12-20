@@ -1,0 +1,36 @@
+{
+  "K": 4,
+  "beautybert": "disabled; no verified capability",
+  "block": "a492f7ece51d0d30d3b634c5f149a3585cc9761cd27095fdc860045a73488a07",
+  "branches": [
+    "router",
+    "always-planning"
+  ],
+  "caps": [
+    14,
+    100
+  ],
+  "cost_model": "3d-adapter-fanout-v2",
+  "data": "synthetic-development-only",
+  "dataset_sha256": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660",
+  "families": 24,
+  "fit_sha256": "a01a99e6b5fce8a0089bdc1a8a24f5536f37945e498324cf5e4f88eeaf851318",
+  "model_sha256": null,
+  "network": "offline simulator; zero providers",
+  "oracle": "4a-v1",
+  "parsers": [
+    "gold-replay",
+    "local-rule"
+  ],
+  "planner": "4d-finite-b0-v1",
+  "planner_policy": "H",
+  "privacy_boundary": "mutation refusal and trusted order scope before parser",
+  "router": "4d-task-router-v1",
+  "runs": 217,
+  "sha256": {
+    "paired-router.json": "274d7ab2f9877503cc4c311a8588eb3979ffc04f8787d4d74e28c4b6072d6507",
+    "runs.jsonl.gz": "070a83d2ac9243bf57fe07ab02f034e9da10189926edee1052c30746b0e34d8d",
+    "scorecard.json": "614730a66edcd1ed5c7bc3be372917a63ff9b660377e311dfd8792dd9c81cc48"
+  },
+  "source_sha256": "bb2e224fc9e40b3dc7d8764089fa4b63e5daa56064ac7d08b72cf53f220c8673"
+}

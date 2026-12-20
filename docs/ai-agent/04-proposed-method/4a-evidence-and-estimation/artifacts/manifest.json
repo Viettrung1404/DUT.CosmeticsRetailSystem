@@ -1,0 +1,102 @@
+{
+  "base_cases": 25,
+  "base_families": 24,
+  "calibration_sha256_uncompressed": "2b0aeacea260ed13f9c88a7cd14f2d67a6d6888091692f956a7d572b6aca0e29",
+  "cost": "3d-adapter-fanout-v2",
+  "development_sha256": "5f7cac8d741613d78f638a8e7a4364ebf9e7ed5073393eb4efad2d674925d660",
+  "excluded_original_cases": {
+    "U01": "label",
+    "U02": "tracking",
+    "U03": "eligibility",
+    "U12": "clarify",
+    "U13": "absence",
+    "U22": "protocol",
+    "U23": "label",
+    "U24": "protocol"
+  },
+  "features": "4a-features-v1",
+  "generator": "4a-generator-v1",
+  "labels": "4a-label-v1",
+  "labels_definition": "any(newly_ready, violation, pruned, order_changed); resolved_groups auxiliary",
+  "seed": 401,
+  "sha256": {
+    "calibration.jsonl.gz": "11399e00cb97549089885767f9e9772798246dfa9e103522090e6119a4d3ae9e",
+    "evaluation.json": "0f9cb831b73b6752436623e5b9d68b4745df8ccb3110824627bb3a60d262f4d5",
+    "feature-schema.json": "ef4757f59d1c05fc9caa56ee3d343a78f0bb74e8cb192f01c492d300d9f63f79",
+    "model.json": "bc896964e27ffb9172dfec9a5f380df0d62a0663c526309c5b89cef9a0357187",
+    "synthetic-scenarios.json": "960aa30ba595013b9fc589fce35ec1ddae23f57f8c1071f07cea63c40c0f222d"
+  },
+  "source_sha256": "b3509a6c5079df890415994cdcd65cd8ee51b06da518e77f38764657b405c321",
+  "splits": {
+    "train": {
+      "families": [
+        "4a-1-alternatives-clean",
+        "4a-1-alternatives-drift",
+        "4a-1-alternatives-tight",
+        "4a-1-single-drift",
+        "4a-1-single-partial",
+        "4a-2-grid-drift",
+        "4a-2-grid-partial",
+        "4a-2-shared-clean",
+        "4a-2-single-clean",
+        "4a-2-single-drift",
+        "4a-2-single-partial",
+        "4a-2-single-tight",
+        "4a-3-grid-clean",
+        "4a-3-grid-drift",
+        "4a-3-grid-tight",
+        "4a-3-shared-clean",
+        "4a-3-shared-drift",
+        "4a-3-shared-tight",
+        "4a-3-single-clean",
+        "4a-3-single-drift",
+        "4a-3-single-partial",
+        "4a-3-single-tight",
+        "family-10",
+        "family-14",
+        "family-16",
+        "family-17",
+        "family-18",
+        "family-19",
+        "family-20",
+        "family-5",
+        "family-9",
+        "family-budget-boundary"
+      ],
+      "positive": 1677,
+      "rows": 6234,
+      "rows_by_source": {
+        "4a-generator-v1": 3970,
+        "seed-dev-1": 2264
+      }
+    },
+    "validation": {
+      "families": [
+        "4a-1-alternatives-partial",
+        "4a-1-single-clean",
+        "4a-1-single-tight",
+        "4a-2-grid-clean",
+        "4a-2-grid-tight",
+        "4a-2-shared-drift",
+        "4a-2-shared-partial",
+        "4a-2-shared-tight",
+        "4a-3-grid-partial",
+        "4a-3-shared-partial",
+        "family-11",
+        "family-21",
+        "family-6",
+        "family-7",
+        "family-8"
+      ],
+      "positive": 699,
+      "rows": 2685,
+      "rows_by_source": {
+        "4a-generator-v1": 1984,
+        "seed-dev-1": 701
+      }
+    }
+  },
+  "state": "4a-state-v1",
+  "synthetic_cases": 36,
+  "synthetic_families": 32
+}

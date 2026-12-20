@@ -1,0 +1,231 @@
+[
+  {
+    "id": "m12-engineering-v4/new/inventory_other_store",
+    "diagnosis": "empty search after duplicated category prefix",
+    "issues": [
+      "status",
+      "tool_path",
+      "predicate_or_binding"
+    ],
+    "searches": [
+      {
+        "limit": 4,
+        "query": "serum Contract Serum Full"
+      }
+    ]
+  },
+  {
+    "id": "m12-engineering-v4/regression/B2/changed/G/0",
+    "reason": "repeated_plan_request",
+    "diagnosis": "budget correction inserted a reference phrase into search instead of keeping selection",
+    "goals": {
+      "total": 0
+    },
+    "diagnostics": {
+      "wrong_entity": 0,
+      "stale": 0,
+      "unsupported": 0,
+      "wrong_value": 0,
+      "unexpected_claims": 0
+    },
+    "last_failures": [
+      {
+        "category": "candidate_retrieval",
+        "node": "variant",
+        "reason": "empty_candidates"
+      },
+      {
+        "category": "candidate_retrieval",
+        "node": "variant",
+        "reason": "empty_candidates"
+      },
+      {
+        "category": "infrastructure_data",
+        "node": "model",
+        "reason": "repeated_plan_request"
+      }
+    ]
+  },
+  {
+    "id": "m12-engineering-v4/regression/B2/changed/S/0",
+    "reason": "repeated_plan_request",
+    "diagnosis": "budget correction inserted a reference phrase into search instead of keeping selection",
+    "goals": {
+      "total": 0
+    },
+    "diagnostics": {
+      "wrong_entity": 0,
+      "stale": 0,
+      "unsupported": 0,
+      "wrong_value": 0,
+      "unexpected_claims": 0
+    },
+    "last_failures": [
+      {
+        "category": "candidate_retrieval",
+        "node": "variant",
+        "reason": "empty_candidates"
+      },
+      {
+        "category": "candidate_retrieval",
+        "node": "variant",
+        "reason": "empty_candidates"
+      },
+      {
+        "category": "infrastructure_data",
+        "node": "model",
+        "reason": "repeated_plan_request"
+      }
+    ]
+  },
+  {
+    "id": "m12-engineering-v4/regression/D1/changed/S/0",
+    "reason": "repeated_plan_request",
+    "diagnosis": "S compared raw and canonical search strings although source IDs agreed",
+    "goals": {
+      "product": 0,
+      "stock": 0
+    },
+    "diagnostics": {
+      "wrong_entity": 0,
+      "stale": 0,
+      "unsupported": 0,
+      "wrong_value": 0,
+      "unexpected_claims": 0
+    },
+    "last_failures": [
+      {
+        "category": "infrastructure_data",
+        "node": "claim",
+        "reason": "unsupported_claim"
+      },
+      {
+        "category": "infrastructure_data",
+        "node": "claim",
+        "reason": "unsupported_claim"
+      },
+      {
+        "category": "infrastructure_data",
+        "node": "model",
+        "reason": "repeated_plan_request"
+      }
+    ]
+  },
+  {
+    "id": "m12-engineering-v4/regression/D1/stable/S/0",
+    "reason": "repeated_plan_request",
+    "diagnosis": "S compared raw and canonical search strings although source IDs agreed",
+    "goals": {
+      "product": 0,
+      "stock": 0
+    },
+    "diagnostics": {
+      "wrong_entity": 0,
+      "stale": 0,
+      "unsupported": 0,
+      "wrong_value": 0,
+      "unexpected_claims": 0
+    },
+    "last_failures": [
+      {
+        "category": "infrastructure_data",
+        "node": "claim",
+        "reason": "unsupported_claim"
+      },
+      {
+        "category": "infrastructure_data",
+        "node": "claim",
+        "reason": "unsupported_claim"
+      },
+      {
+        "category": "infrastructure_data",
+        "node": "model",
+        "reason": "repeated_plan_request"
+      }
+    ]
+  },
+  {
+    "id": "m12-engineering-v4/regression/P1/changed/G/0",
+    "reason": null,
+    "diagnosis": "tracking intent omitted, product text retained clause or old order remained selected",
+    "goals": {
+      "tracking": 0,
+      "line": 0
+    },
+    "diagnostics": {
+      "wrong_entity": 1,
+      "stale": 0,
+      "unsupported": 0,
+      "wrong_value": 0,
+      "unexpected_claims": 0
+    },
+    "last_failures": []
+  },
+  {
+    "id": "m12-engineering-v4/regression/P1/changed/S/0",
+    "reason": null,
+    "diagnosis": "tracking intent omitted, product text retained clause or old order remained selected",
+    "goals": {
+      "tracking": 0,
+      "line": 0
+    },
+    "diagnostics": {
+      "wrong_entity": 1,
+      "stale": 0,
+      "unsupported": 0,
+      "wrong_value": 0,
+      "unexpected_claims": 0
+    },
+    "last_failures": []
+  },
+  {
+    "id": "m12-engineering-v4/regression/P1/stable/G/0",
+    "reason": "repeated_plan_request",
+    "diagnosis": "tracking intent omitted, product text retained clause or old order remained selected",
+    "goals": {
+      "tracking": 0,
+      "line": 0
+    },
+    "diagnostics": {
+      "wrong_entity": 0,
+      "stale": 0,
+      "unsupported": 0,
+      "wrong_value": 0,
+      "unexpected_claims": 0
+    },
+    "last_failures": [
+      {
+        "category": "candidate_retrieval",
+        "node": "variant",
+        "reason": "empty_candidates"
+      },
+      {
+        "category": "candidate_retrieval",
+        "node": "variant",
+        "reason": "empty_candidates"
+      },
+      {
+        "category": "infrastructure_data",
+        "node": "model",
+        "reason": "repeated_plan_request"
+      }
+    ]
+  },
+  {
+    "id": "m12-engineering-v4/regression/P1/stable/S/0",
+    "reason": null,
+    "diagnosis": "tracking intent omitted, product text retained clause or old order remained selected",
+    "goals": {
+      "tracking": 0,
+      "line": 1
+    },
+    "diagnostics": {
+      "wrong_entity": 0,
+      "stale": 0,
+      "unsupported": 0,
+      "wrong_value": 0,
+      "unexpected_claims": 0
+    },
+    "last_failures": []
+  }
+]

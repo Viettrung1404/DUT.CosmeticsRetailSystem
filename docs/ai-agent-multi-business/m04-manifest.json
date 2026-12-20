@@ -1,0 +1,51 @@
+{
+  "milestone": "M04",
+  "date": "2026-12-03",
+  "parent": {
+    "path": "docs/ai-agent-multi-business/m03-manifest.json",
+    "sha256": "16042f51da63e06f1b2c5a7722679387c0b850c3d003193e9d0985776811823c"
+  },
+  "scope": "G raw Vietnamese mock fixture; real-model behavior unmeasured.",
+  "files": [
+    {
+      "path": "ai-service/research/multi_business/baselines/g_model.py",
+      "sha256": "6c77f67ac09e4b987acdbc462a059c423273aeece4dfdae8dcbd938751b9907a"
+    },
+    {
+      "path": "ai-service/research/multi_business/baselines/g_plan.py",
+      "sha256": "86fa0cf65c1655435297044f7f6393ab725ea61568f2faa9c5e0e4aa245fc2c9"
+    },
+    {
+      "path": "ai-service/research/multi_business/baselines/g_run.py",
+      "sha256": "5a3d175cc11820b9cea2badd37d824ada22544b36587a206528ba96a80533f9e"
+    },
+    {
+      "path": "ai-service/research/multi_business/baselines/g.py",
+      "sha256": "f26c3ec92626fab11794c9c14151018bede3fdc9139dccdb52e29078f66d2fb3"
+    },
+    {
+      "path": "ai-service/tests/test_multi_business_g.py",
+      "sha256": "866268260e80f7e35df755783cfc5291df9df677df7694435d186c8bf14795db"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/05_g_baseline_and_failures.md",
+      "sha256": "89c5863e4ea07d4e1dd6c1f3e511a3618880c80b439b695a3301febbb00eede7"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m04-checks.json",
+      "sha256": "a20bbc5545ca2ce2f56eac300ad2b4e7869c658ad4f4641f62c3f3bd31ed87e9"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m04-g-initial-v1.json",
+      "sha256": "2037260348dd4fd1ed35e01af66a2e2bca4c2c402778c6b839d1649131bec43e"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m04-g-mock-traces.json",
+      "sha256": "56cead9f17c8892cfdb12acabd99254f5ea6b1bb96d7cf530a4cbfcfc9dafda5"
+    },
+    {
+      "path": "docs/ai-agent-multi-business/evidence/m04-initial-plans.json",
+      "sha256": "80a3235b8858b1aeabada23e9ddce2888f45fde753ed76943c15970652ae1061"
+    }
+  ]
+}

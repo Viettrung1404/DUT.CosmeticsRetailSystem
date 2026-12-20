@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1170" viewBox="0 0 1320 1170" role="img" aria-labelledby="title desc">
+<title id="title">GlowUp Phase 5C formal verification policy evaluation</title>
+<desc id="desc">Cost quality scatter, family paired differences, cap sensitivity, verified coverage, and terminal outcomes.</desc>
+<rect width="1320" height="1170" fill="#f5f6f8"/>
+<style>text{font-family:Arial,sans-serif;fill:#172239}.head{font-size:24px;font-weight:bold}.section{font-size:18px;font-weight:bold}.axis{font-size:13px}.label{font-size:14px}</style>
+<text x="34" y="38" class="head" text-anchor="start">GlowUp Phase 5C · Offline Block V</text>
+<circle cx="43" cy="70" r="6" fill="#14645c"/>
+<text x="55" y="75" class="label" text-anchor="start">H</text>
+<circle cx="188" cy="70" r="6" fill="#b64928"/>
+<text x="200" y="75" class="label" text-anchor="start">E-adaptive</text>
+<circle cx="333" cy="70" r="6" fill="#7a4c99"/>
+<text x="345" y="75" class="label" text-anchor="start">E-static</text>
+<circle cx="478" cy="70" r="6" fill="#27679e"/>
+<text x="490" y="75" class="label" text-anchor="start">A</text>
+<circle cx="623" cy="70" r="6" fill="#787238"/>
+<text x="635" y="75" class="label" text-anchor="start">F</text>
+<rect x="34" y="105" width="606" height="324" fill="white"/>
+<rect x="680" y="105" width="606" height="324" fill="white"/>
+<rect x="34" y="463" width="606" height="324" fill="white"/>
+<rect x="680" y="463" width="606" height="324" fill="white"/>
+<text x="52" y="135" class="section" text-anchor="start">Cap 14 · Cost versus strict task success</text>
+<text x="698" y="135" class="section" text-anchor="start">Cap 14 · H minus E-adaptive within families</text>
+<text x="52" y="493" class="section" text-anchor="start">Resource caps · Eligible simulated attempts / task</text>
+<text x="698" y="493" class="section" text-anchor="start">Resource caps · Verified coverage on feasible tasks</text>
+<path d="M95,363 L598,363" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<path d="M95,157 L95,363" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<path d="M741,363 L1244,363" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<path d="M741,157 L741,363" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<path d="M95,721 L598,721" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<path d="M95,515 L95,721" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<path d="M741,721 L1244,721" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<path d="M741,515 L741,721" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<path d="M95,363 L595,363" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="86" y="367" class="axis" text-anchor="end">0%</text>
+<path d="M95,323 L595,323" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="86" y="327" class="axis" text-anchor="end">20%</text>
+<path d="M95,283 L595,283" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="86" y="287" class="axis" text-anchor="end">40%</text>
+<path d="M95,243 L595,243" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="86" y="247" class="axis" text-anchor="end">60%</text>
+<path d="M95,203 L595,203" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="86" y="207" class="axis" text-anchor="end">80%</text>
+<path d="M95,163 L595,163" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="86" y="167" class="axis" text-anchor="end">100%</text>
+<circle cx="522.2647035224263" cy="263.0" r="8" fill="#14645c"/>
+<text x="115" y="391" class="axis" text-anchor="middle">H: 11.09</text>
+<circle cx="545.9347669100537" cy="265.08333333333337" r="8" fill="#b64928"/>
+<text x="213" y="391" class="axis" text-anchor="middle">E-adaptive: 11.71</text>
+<circle cx="549.5454545454545" cy="263.0" r="8" fill="#7a4c99"/>
+<text x="311" y="391" class="axis" text-anchor="middle">E-static: 11.80</text>
+<circle cx="496.9898900746208" cy="292.16666666666663" r="8" fill="#27679e"/>
+<text x="409" y="391" class="axis" text-anchor="middle">A: 10.44</text>
+<circle cx="522.2647035224263" cy="263.0" r="8" fill="#787238"/>
+<text x="507" y="391" class="axis" text-anchor="middle">F: 11.09</text>
+<text x="95" y="415" class="axis" text-anchor="start">X shows attempts/task. Y shows strict success on eligible tasks.</text>
+<rect x="747.0" y="359.5576923076923" width="28.666666666666664" height="3.4423076923076925" fill="#b64928"/>
+<text x="761.3333333333334" y="382" class="axis" text-anchor="middle">-7</text>
+<text x="761.3333333333334" y="354.5576923076923" class="axis" text-anchor="middle">1</text>
+<rect x="779.6666666666666" y="349.2307692307692" width="28.666666666666664" height="13.76923076923077" fill="#b64928"/>
+<text x="794.0" y="382" class="axis" text-anchor="middle">-6</text>
+<text x="794.0" y="344.2307692307692" class="axis" text-anchor="middle">4</text>
+<rect x="812.3333333333334" y="359.5576923076923" width="28.666666666666664" height="3.4423076923076925" fill="#b64928"/>
+<text x="826.6666666666667" y="382" class="axis" text-anchor="middle">-5</text>
+<text x="826.6666666666667" y="354.5576923076923" class="axis" text-anchor="middle">1</text>
+<rect x="845.0" y="342.34615384615387" width="28.666666666666664" height="20.653846153846153" fill="#b64928"/>
+<text x="859.3333333333334" y="382" class="axis" text-anchor="middle">-4</text>
+<text x="859.3333333333334" y="337.34615384615387" class="axis" text-anchor="middle">6</text>
+<rect x="877.6666666666666" y="359.5576923076923" width="28.666666666666664" height="3.4423076923076925" fill="#b64928"/>
+<text x="892.0" y="382" class="axis" text-anchor="middle">-3</text>
+<text x="892.0" y="354.5576923076923" class="axis" text-anchor="middle">1</text>
+<rect x="910.3333333333333" y="328.5769230769231" width="28.666666666666664" height="34.42307692307692" fill="#b64928"/>
+<text x="924.6666666666666" y="382" class="axis" text-anchor="middle">-2</text>
+<text x="924.6666666666666" y="323.5769230769231" class="axis" text-anchor="middle">10</text>
+<rect x="943.0" y="342.34615384615387" width="28.666666666666664" height="20.653846153846153" fill="#b64928"/>
+<text x="957.3333333333334" y="382" class="axis" text-anchor="middle">-1</text>
+<text x="957.3333333333334" y="337.34615384615387" class="axis" text-anchor="middle">6</text>
+<rect x="975.6666666666666" y="359.5576923076923" width="28.666666666666664" height="3.4423076923076925" fill="#b64928"/>
+<text x="990.0" y="382" class="axis" text-anchor="middle">-0.5</text>
+<text x="990.0" y="354.5576923076923" class="axis" text-anchor="middle">1</text>
+<rect x="1008.3333333333333" y="184.0" width="28.666666666666664" height="179.0" fill="#969baa"/>
+<text x="1022.6666666666666" y="382" class="axis" text-anchor="middle">0</text>
+<text x="1022.6666666666666" y="179.0" class="axis" text-anchor="middle">52</text>
+<rect x="1041.0" y="352.6730769230769" width="28.666666666666664" height="10.326923076923077" fill="#14645c"/>
+<text x="1055.3333333333333" y="382" class="axis" text-anchor="middle">1</text>
+<text x="1055.3333333333333" y="347.6730769230769" class="axis" text-anchor="middle">3</text>
+<rect x="1073.6666666666665" y="356.11538461538464" width="28.666666666666664" height="6.884615384615385" fill="#14645c"/>
+<text x="1087.9999999999998" y="382" class="axis" text-anchor="middle">2</text>
+<text x="1087.9999999999998" y="351.11538461538464" class="axis" text-anchor="middle">2</text>
+<rect x="1106.3333333333333" y="349.2307692307692" width="28.666666666666664" height="13.76923076923077" fill="#14645c"/>
+<text x="1120.6666666666665" y="382" class="axis" text-anchor="middle">3</text>
+<text x="1120.6666666666665" y="344.2307692307692" class="axis" text-anchor="middle">4</text>
+<rect x="1139.0" y="359.5576923076923" width="28.666666666666664" height="3.4423076923076925" fill="#14645c"/>
+<text x="1153.3333333333333" y="382" class="axis" text-anchor="middle">4</text>
+<text x="1153.3333333333333" y="354.5576923076923" class="axis" text-anchor="middle">1</text>
+<rect x="1171.6666666666665" y="359.5576923076923" width="28.666666666666664" height="3.4423076923076925" fill="#14645c"/>
+<text x="1185.9999999999998" y="382" class="axis" text-anchor="middle">5</text>
+<text x="1185.9999999999998" y="354.5576923076923" class="axis" text-anchor="middle">1</text>
+<rect x="1204.3333333333333" y="359.5576923076923" width="28.666666666666664" height="3.4423076923076925" fill="#14645c"/>
+<text x="1218.6666666666665" y="382" class="axis" text-anchor="middle">6</text>
+<text x="1218.6666666666665" y="354.5576923076923" class="axis" text-anchor="middle">1</text>
+<text x="743" y="415" class="axis" text-anchor="start">Positive values mean fewer simulated attempts for E-adaptive.</text>
+<path d="M95,721 L598,721" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="85" y="725" class="axis" text-anchor="end">0.0</text>
+<path d="M95,671 L598,671" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="85" y="675" class="axis" text-anchor="end">4.2</text>
+<path d="M95,621 L598,621" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="85" y="625" class="axis" text-anchor="end">8.4</text>
+<path d="M95,571 L598,571" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="85" y="575" class="axis" text-anchor="end">12.7</text>
+<path d="M95,521 L598,521" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="85" y="525" class="axis" text-anchor="end">16.9</text>
+<text x="144" y="747" class="axis" text-anchor="middle">7</text>
+<text x="284" y="747" class="axis" text-anchor="middle">10</text>
+<text x="424" y="747" class="axis" text-anchor="middle">14</text>
+<text x="564" y="747" class="axis" text-anchor="middle">100 (diagnostic)</text>
+<path d="M144,669.24604743083 L284,627.25" stroke="#14645c" stroke-width="2" fill="none"/>
+<path d="M284,627.25 L424,589.453557312253" stroke="#14645c" stroke-width="2" fill="none"/>
+<path d="M424,589.453557312253 L564,568.0849802371541" stroke="#14645c" stroke-width="2" fill="none"/>
+<circle cx="144" cy="669.24604743083" r="4" fill="#14645c"/>
+<circle cx="284" cy="627.25" r="4" fill="#14645c"/>
+<circle cx="424" cy="589.453557312253" r="4" fill="#14645c"/>
+<circle cx="564" cy="568.0849802371541" r="4" fill="#14645c"/>
+<path d="M144,668.1343873517786 L284,625.7677865612649" stroke="#b64928" stroke-width="2" fill="none"/>
+<path d="M284,625.7677865612649 L424,582.1660079051383" stroke="#b64928" stroke-width="2" fill="none"/>
+<path d="M424,582.1660079051383 L564,557.7094861660079" stroke="#b64928" stroke-width="2" fill="none"/>
+<circle cx="144" cy="668.1343873517786" r="4" fill="#b64928"/>
+<circle cx="284" cy="625.7677865612649" r="4" fill="#b64928"/>
+<circle cx="424" cy="582.1660079051383" r="4" fill="#b64928"/>
+<circle cx="564" cy="557.7094861660079" r="4" fill="#b64928"/>
+<path d="M144,668.1343873517786 L284,626.5088932806324" stroke="#7a4c99" stroke-width="2" fill="none"/>
+<path d="M284,626.5088932806324 L424,581.054347826087" stroke="#7a4c99" stroke-width="2" fill="none"/>
+<path d="M424,581.054347826087 L564,557.8330039525692" stroke="#7a4c99" stroke-width="2" fill="none"/>
+<circle cx="144" cy="668.1343873517786" r="4" fill="#7a4c99"/>
+<circle cx="284" cy="626.5088932806324" r="4" fill="#7a4c99"/>
+<circle cx="424" cy="581.054347826087" r="4" fill="#7a4c99"/>
+<circle cx="564" cy="557.8330039525692" r="4" fill="#7a4c99"/>
+<path d="M144,669.24604743083 L284,627.8675889328063" stroke="#27679e" stroke-width="2" fill="none"/>
+<path d="M284,627.8675889328063 L424,597.2351778656126" stroke="#27679e" stroke-width="2" fill="none"/>
+<path d="M424,597.2351778656126 L564,539.1818181818181" stroke="#27679e" stroke-width="2" fill="none"/>
+<circle cx="144" cy="669.24604743083" r="4" fill="#27679e"/>
+<circle cx="284" cy="627.8675889328063" r="4" fill="#27679e"/>
+<circle cx="424" cy="597.2351778656126" r="4" fill="#27679e"/>
+<circle cx="564" cy="539.1818181818181" r="4" fill="#27679e"/>
+<path d="M144,669.24604743083 L284,627.25" stroke="#787238" stroke-width="2" fill="none"/>
+<path d="M284,627.25 L424,589.453557312253" stroke="#787238" stroke-width="2" fill="none"/>
+<path d="M424,589.453557312253 L564,567.5909090909091" stroke="#787238" stroke-width="2" fill="none"/>
+<circle cx="144" cy="669.24604743083" r="4" fill="#787238"/>
+<circle cx="284" cy="627.25" r="4" fill="#787238"/>
+<circle cx="424" cy="589.453557312253" r="4" fill="#787238"/>
+<circle cx="564" cy="567.5909090909091" r="4" fill="#787238"/>
+<path d="M741,721 L1244,721" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="731" y="725" class="axis" text-anchor="end">0%</text>
+<path d="M741,671 L1244,671" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="731" y="675" class="axis" text-anchor="end">25%</text>
+<path d="M741,621 L1244,621" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="731" y="625" class="axis" text-anchor="end">50%</text>
+<path d="M741,571 L1244,571" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="731" y="575" class="axis" text-anchor="end">75%</text>
+<path d="M741,521 L1244,521" stroke="#cad1dc" stroke-width="1" fill="none"/>
+<text x="731" y="525" class="axis" text-anchor="end">100%</text>
+<text x="790" y="747" class="axis" text-anchor="middle">7</text>
+<text x="930" y="747" class="axis" text-anchor="middle">10</text>
+<text x="1070" y="747" class="axis" text-anchor="middle">14</text>
+<text x="1210" y="747" class="axis" text-anchor="middle">100 (diagnostic)</text>
+<path d="M790,711.625 L930,686.625" stroke="#14645c" stroke-width="2" fill="none"/>
+<path d="M930,686.625 L1070,642.875" stroke="#14645c" stroke-width="2" fill="none"/>
+<path d="M1070,642.875 L1210,611.625" stroke="#14645c" stroke-width="2" fill="none"/>
+<circle cx="790" cy="711.625" r="4" fill="#14645c"/>
+<circle cx="930" cy="686.625" r="4" fill="#14645c"/>
+<circle cx="1070" cy="642.875" r="4" fill="#14645c"/>
+<circle cx="1210" cy="611.625" r="4" fill="#14645c"/>
+<path d="M790,721.0 L930,699.125" stroke="#b64928" stroke-width="2" fill="none"/>
+<path d="M930,699.125 L1070,652.25" stroke="#b64928" stroke-width="2" fill="none"/>
+<path d="M1070,652.25 L1210,611.625" stroke="#b64928" stroke-width="2" fill="none"/>
+<circle cx="790" cy="721.0" r="4" fill="#b64928"/>
+<circle cx="930" cy="699.125" r="4" fill="#b64928"/>
+<circle cx="1070" cy="652.25" r="4" fill="#b64928"/>
+<circle cx="1210" cy="611.625" r="4" fill="#b64928"/>
+<path d="M790,721.0 L930,699.125" stroke="#7a4c99" stroke-width="2" fill="none"/>
+<path d="M930,699.125 L1070,649.125" stroke="#7a4c99" stroke-width="2" fill="none"/>
+<path d="M1070,649.125 L1210,611.625" stroke="#7a4c99" stroke-width="2" fill="none"/>
+<circle cx="790" cy="721.0" r="4" fill="#7a4c99"/>
+<circle cx="930" cy="699.125" r="4" fill="#7a4c99"/>
+<circle cx="1070" cy="649.125" r="4" fill="#7a4c99"/>
+<circle cx="1210" cy="611.625" r="4" fill="#7a4c99"/>
+<path d="M790,711.625 L930,686.625" stroke="#27679e" stroke-width="2" fill="none"/>
+<path d="M930,686.625 L1070,667.875" stroke="#27679e" stroke-width="2" fill="none"/>
+<path d="M1070,667.875 L1210,611.625" stroke="#27679e" stroke-width="2" fill="none"/>
+<circle cx="790" cy="711.625" r="4" fill="#27679e"/>
+<circle cx="930" cy="686.625" r="4" fill="#27679e"/>
+<circle cx="1070" cy="667.875" r="4" fill="#27679e"/>
+<circle cx="1210" cy="611.625" r="4" fill="#27679e"/>
+<path d="M790,711.625 L930,686.625" stroke="#787238" stroke-width="2" fill="none"/>
+<path d="M930,686.625 L1070,642.875" stroke="#787238" stroke-width="2" fill="none"/>
+<path d="M1070,642.875 L1210,611.625" stroke="#787238" stroke-width="2" fill="none"/>
+<circle cx="790" cy="711.625" r="4" fill="#787238"/>
+<circle cx="930" cy="686.625" r="4" fill="#787238"/>
+<circle cx="1070" cy="642.875" r="4" fill="#787238"/>
+<circle cx="1210" cy="611.625" r="4" fill="#787238"/>
+<rect x="34" y="805" width="1252" height="337" fill="white"/>
+<text x="53" y="836" class="section" text-anchor="start">Cap 14 · Terminal distribution across all 108 rows per policy</text>
+<text x="54" y="880" class="label" text-anchor="start">H</text>
+<rect x="162" y="864" width="59.44444444444444" height="24" fill="#555f7b"/>
+<text x="191.72222222222223" y="881" class="axis" text-anchor="middle">6</text>
+<rect x="221.44444444444446" y="864" width="356.6666666666667" height="24" fill="#9b624f"/>
+<text x="399.7777777777778" y="881" class="axis" text-anchor="middle">36</text>
+<rect x="578.1111111111111" y="864" width="99.07407407407408" height="24" fill="#9b4135"/>
+<text x="627.6481481481482" y="881" class="axis" text-anchor="middle">10</text>
+<rect x="677.1851851851852" y="864" width="49.53703703703704" height="24" fill="#797896"/>
+<text x="701.9537037037037" y="881" class="axis" text-anchor="middle">5</text>
+<rect x="726.7222222222223" y="864" width="89.16666666666667" height="24" fill="#396381"/>
+<text x="771.3055555555557" y="881" class="axis" text-anchor="middle">9</text>
+<rect x="815.8888888888889" y="864" width="59.44444444444444" height="24" fill="#c8a558"/>
+<text x="845.6111111111111" y="881" class="axis" text-anchor="middle">6</text>
+<rect x="875.3333333333334" y="864" width="39.629629629629626" height="24" fill="#c1ccd6"/>
+<text x="895.1481481481482" y="881" class="axis" text-anchor="middle">4</text>
+<rect x="914.962962962963" y="864" width="29.72222222222222" height="24" fill="#5b8861"/>
+<text x="929.8240740740741" y="881" class="axis" text-anchor="middle">3</text>
+<rect x="944.6851851851852" y="864" width="287.31481481481484" height="24" fill="#2a6967"/>
+<text x="1088.3425925925926" y="881" class="axis" text-anchor="middle">29</text>
+<text x="54" y="922" class="label" text-anchor="start">E-adaptive</text>
+<rect x="162" y="906" width="59.44444444444444" height="24" fill="#555f7b"/>
+<text x="191.72222222222223" y="923" class="axis" text-anchor="middle">6</text>
+<rect x="221.44444444444446" y="906" width="366.5740740740741" height="24" fill="#9b624f"/>
+<text x="404.7314814814815" y="923" class="axis" text-anchor="middle">37</text>
+<rect x="588.0185185185185" y="906" width="99.07407407407408" height="24" fill="#9b4135"/>
+<text x="637.5555555555555" y="923" class="axis" text-anchor="middle">10</text>
+<rect x="687.0925925925926" y="906" width="49.53703703703704" height="24" fill="#797896"/>
+<text x="711.8611111111111" y="923" class="axis" text-anchor="middle">5</text>
+<rect x="736.6296296296297" y="906" width="89.16666666666667" height="24" fill="#396381"/>
+<text x="781.212962962963" y="923" class="axis" text-anchor="middle">9</text>
+<rect x="825.7962962962963" y="906" width="59.44444444444444" height="24" fill="#c8a558"/>
+<text x="855.5185185185185" y="923" class="axis" text-anchor="middle">6</text>
+<rect x="885.2407407407408" y="906" width="59.44444444444444" height="24" fill="#c1ccd6"/>
+<text x="914.9629629629629" y="923" class="axis" text-anchor="middle">6</text>
+<rect x="944.6851851851852" y="906" width="29.72222222222222" height="24" fill="#5b8861"/>
+<text x="959.5462962962963" y="923" class="axis" text-anchor="middle">3</text>
+<rect x="974.4074074074074" y="906" width="257.5925925925926" height="24" fill="#2a6967"/>
+<text x="1103.2037037037037" y="923" class="axis" text-anchor="middle">26</text>
+<text x="54" y="964" class="label" text-anchor="start">E-static</text>
+<rect x="162" y="948" width="59.44444444444444" height="24" fill="#555f7b"/>
+<text x="191.72222222222223" y="965" class="axis" text-anchor="middle">6</text>
+<rect x="221.44444444444446" y="948" width="356.6666666666667" height="24" fill="#9b624f"/>
+<text x="399.7777777777778" y="965" class="axis" text-anchor="middle">36</text>
+<rect x="578.1111111111111" y="948" width="99.07407407407408" height="24" fill="#9b4135"/>
+<text x="627.6481481481482" y="965" class="axis" text-anchor="middle">10</text>
+<rect x="677.1851851851852" y="948" width="49.53703703703704" height="24" fill="#797896"/>
+<text x="701.9537037037037" y="965" class="axis" text-anchor="middle">5</text>
+<rect x="726.7222222222223" y="948" width="89.16666666666667" height="24" fill="#396381"/>
+<text x="771.3055555555557" y="965" class="axis" text-anchor="middle">9</text>
+<rect x="815.8888888888889" y="948" width="59.44444444444444" height="24" fill="#c8a558"/>
+<text x="845.6111111111111" y="965" class="axis" text-anchor="middle">6</text>
+<rect x="875.3333333333334" y="948" width="59.44444444444444" height="24" fill="#c1ccd6"/>
+<text x="905.0555555555555" y="965" class="axis" text-anchor="middle">6</text>
+<rect x="934.7777777777778" y="948" width="29.72222222222222" height="24" fill="#5b8861"/>
+<text x="949.6388888888889" y="965" class="axis" text-anchor="middle">3</text>
+<rect x="964.5" y="948" width="267.5" height="24" fill="#2a6967"/>
+<text x="1098.25" y="965" class="axis" text-anchor="middle">27</text>
+<text x="54" y="1006" class="label" text-anchor="start">A</text>
+<rect x="162" y="990" width="59.44444444444444" height="24" fill="#555f7b"/>
+<text x="191.72222222222223" y="1007" class="axis" text-anchor="middle">6</text>
+<rect x="221.44444444444446" y="990" width="505.27777777777777" height="24" fill="#9b624f"/>
+<text x="474.08333333333337" y="1007" class="axis" text-anchor="middle">51</text>
+<rect x="726.7222222222222" y="990" width="79.25925925925925" height="24" fill="#9b4135"/>
+<text x="766.3518518518518" y="1007" class="axis" text-anchor="middle">8</text>
+<rect x="805.9814814814814" y="990" width="49.53703703703704" height="24" fill="#797896"/>
+<text x="830.7499999999999" y="1007" class="axis" text-anchor="middle">5</text>
+<rect x="855.5185185185185" y="990" width="59.44444444444444" height="24" fill="#396381"/>
+<text x="885.2407407407406" y="1007" class="axis" text-anchor="middle">6</text>
+<rect x="914.9629629629629" y="990" width="59.44444444444444" height="24" fill="#c8a558"/>
+<text x="944.6851851851851" y="1007" class="axis" text-anchor="middle">6</text>
+<rect x="974.4074074074074" y="990" width="29.72222222222222" height="24" fill="#c1ccd6"/>
+<text x="989.2685185185185" y="1007" class="axis" text-anchor="middle">3</text>
+<rect x="1004.1296296296296" y="990" width="19.814814814814813" height="24" fill="#5b8861"/>
+<rect x="1023.9444444444443" y="990" width="208.05555555555554" height="24" fill="#2a6967"/>
+<text x="1127.9722222222222" y="1007" class="axis" text-anchor="middle">21</text>
+<text x="54" y="1048" class="label" text-anchor="start">F</text>
+<rect x="162" y="1032" width="59.44444444444444" height="24" fill="#555f7b"/>
+<text x="191.72222222222223" y="1049" class="axis" text-anchor="middle">6</text>
+<rect x="221.44444444444446" y="1032" width="356.6666666666667" height="24" fill="#9b624f"/>
+<text x="399.7777777777778" y="1049" class="axis" text-anchor="middle">36</text>
+<rect x="578.1111111111111" y="1032" width="99.07407407407408" height="24" fill="#9b4135"/>
+<text x="627.6481481481482" y="1049" class="axis" text-anchor="middle">10</text>
+<rect x="677.1851851851852" y="1032" width="49.53703703703704" height="24" fill="#797896"/>
+<text x="701.9537037037037" y="1049" class="axis" text-anchor="middle">5</text>
+<rect x="726.7222222222223" y="1032" width="89.16666666666667" height="24" fill="#396381"/>
+<text x="771.3055555555557" y="1049" class="axis" text-anchor="middle">9</text>
+<rect x="815.8888888888889" y="1032" width="59.44444444444444" height="24" fill="#c8a558"/>
+<text x="845.6111111111111" y="1049" class="axis" text-anchor="middle">6</text>
+<rect x="875.3333333333334" y="1032" width="39.629629629629626" height="24" fill="#c1ccd6"/>
+<text x="895.1481481481482" y="1049" class="axis" text-anchor="middle">4</text>
+<rect x="914.962962962963" y="1032" width="29.72222222222222" height="24" fill="#5b8861"/>
+<text x="929.8240740740741" y="1049" class="axis" text-anchor="middle">3</text>
+<rect x="944.6851851851852" y="1032" width="287.31481481481484" height="24" fill="#2a6967"/>
+<text x="1088.3425925925926" y="1049" class="axis" text-anchor="middle">29</text>
+<rect x="57" y="1077" width="11" height="11" fill="#555f7b"/>
+<text x="72" y="1087" class="axis" text-anchor="start">403</text>
+<rect x="357" y="1077" width="11" height="11" fill="#9b624f"/>
+<text x="372" y="1087" class="axis" text-anchor="start">budget_exhausted</text>
+<rect x="657" y="1077" width="11" height="11" fill="#9b4135"/>
+<text x="672" y="1087" class="axis" text-anchor="start">insufficient_evidence</text>
+<rect x="957" y="1077" width="11" height="11" fill="#797896"/>
+<text x="972" y="1087" class="axis" text-anchor="start">needs_input</text>
+<rect x="57" y="1097" width="11" height="11" fill="#396381"/>
+<text x="72" y="1107" class="axis" text-anchor="start">no_match_within_candidates</text>
+<rect x="357" y="1097" width="11" height="11" fill="#c8a558"/>
+<text x="372" y="1107" class="axis" text-anchor="start">out_of_scope</text>
+<rect x="657" y="1097" width="11" height="11" fill="#c1ccd6"/>
+<text x="672" y="1107" class="axis" text-anchor="start">proven_infeasible_in_domain</text>
+<rect x="957" y="1097" width="11" height="11" fill="#5b8861"/>
+<text x="972" y="1107" class="axis" text-anchor="start">unavailable</text>
+<rect x="57" y="1117" width="11" height="11" fill="#2a6967"/>
+<text x="72" y="1127" class="axis" text-anchor="start">verified</text>
+</svg>
