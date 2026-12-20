@@ -161,7 +161,7 @@ describe('BE-03: CommerceCheckoutService - Real Shipping Quotes Integration', ()
     };
 
     mockStores = {
-      resolveStoreForOrder: jest.fn().mockResolvedValue('store-dn-id'),
+      resolveStoreForOrder: jest.fn(async ({ requestedStoreId }) => requestedStoreId ?? 'store-dn-id'),
     };
 
     mockShippingQuoteService = {
@@ -177,13 +177,19 @@ describe('BE-03: CommerceCheckoutService - Real Shipping Quotes Integration', ()
     );
   });
 
-  it('1. should validate real shipping quote and replace shippingFee and totalAmount', async () => {
-    mockShippingQuoteService.validateQuote.mockResolvedValue({
-      quoteGroupId: 'quote-group-uuid',
-      quoteId: 'quote-opt-1',
-      carrierCode: 'GHN',
-      serviceCode: 'GHN_STANDARD',
-      estimatedFee: 22000,
+  it('uses the quoted warehouse when it differs from the default, and applies the quoted fee', async () => {
+    mockShippingQuoteService.validateQuote.mockImplementation(async (groupId, optionId, storeId) => {
+      if (storeId && storeId !== 'quoted-warehouse-id') {
+        throw new BadRequestException('Tùy chọn vận chuyển không tồn tại trong báo giá được cấp');
+      }
+      return {
+        quoteGroupId: groupId,
+        quoteId: 'quote-opt-1',
+        carrierCode: 'GHN',
+        serviceCode: optionId,
+        sourceLocationId: 'quoted-warehouse-id',
+        estimatedFee: 22000,
+      };
     });
 
     const result = await service.create(inputOrder as any);
@@ -195,8 +201,13 @@ describe('BE-03: CommerceCheckoutService - Real Shipping Quotes Integration', ()
     expect(mockShippingQuoteService.validateQuote).toHaveBeenCalledWith(
       'quote-group-uuid',
       'GHN_STANDARD',
-      'store-dn-id',
+      undefined,
     );
+    expect(mockStores.resolveStoreForOrder).toHaveBeenCalledWith({
+      requestedStoreId: 'quoted-warehouse-id',
+      items: inputOrder.items,
+    });
+    expect(result.storeId).toBe('quoted-warehouse-id');
     expect(result.shippingFee).toBe(22000);
     expect(result.totalAmount).toBe(522000); // 500000 + 22000
   });

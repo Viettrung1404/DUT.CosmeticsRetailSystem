@@ -101,12 +101,16 @@ export class PrismaUserSessionRepository implements IUserSessionRepository {
     });
   }
 
-  async consume(id: string): Promise<boolean> {
-    const result = await this.prisma.userSession.updateMany({
-      where: { id, isRevoked: false, expiresAt: { gt: new Date() } },
-      data: { isRevoked: true },
+  async consume(id: string, userId: string, refreshToken: string): Promise<boolean> {
+    return this.prisma.transaction(async (tx) => {
+      // Match logout and password changes: lock the user before writing sessions.
+      await tx.$queryRaw`SELECT id FROM users WHERE id=${userId}::uuid FOR UPDATE`;
+      const result = await tx.userSession.updateMany({
+        where: { id, userId, refreshToken, isRevoked: false, expiresAt: { gt: new Date() } },
+        data: { isRevoked: true },
+      });
+      return result.count === 1;
     });
-    return result.count === 1;
   }
 
   async revokeAllByUserId(userId: string): Promise<void> {

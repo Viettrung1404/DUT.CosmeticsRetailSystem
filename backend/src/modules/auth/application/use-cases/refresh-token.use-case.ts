@@ -62,7 +62,7 @@ export class RefreshTokenUseCase {
 
     // 7. Token Rotation: Revoke old session and persist new session in atomic transaction
     const replacement = await this.unitOfWork.runInTransaction(async () => {
-      if (!(await this.sessionRepo.consume(session.id)))
+      if (!(await this.sessionRepo.consume(session.id, session.userId, oldRefreshToken)))
         throw new UnauthorizedException('REFRESH_TOKEN_ALREADY_USED');
       return this.sessionRepo.create({
         userId: user.id!,

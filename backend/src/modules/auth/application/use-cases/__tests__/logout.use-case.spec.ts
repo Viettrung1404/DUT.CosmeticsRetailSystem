@@ -52,4 +52,17 @@ describe('LogoutUseCase', () => {
     expect(result.message).toContain('thành công');
     expect(sessionRepo.revokeById).not.toHaveBeenCalled();
   });
+
+  it('propagates a failed revocation instead of reporting successful logout', async () => {
+    sessionRepo.findByRefreshToken.mockResolvedValue({
+      id: 'session-1',
+      userId: 'user-1',
+      refreshToken: 'active-token',
+      isRevoked: false,
+      expiresAt: new Date(Date.now() + 100000),
+    });
+    sessionRepo.revokeById.mockRejectedValue(new Error('DB unavailable'));
+
+    await expect(useCase.execute('active-token')).rejects.toThrow('DB unavailable');
+  });
 });

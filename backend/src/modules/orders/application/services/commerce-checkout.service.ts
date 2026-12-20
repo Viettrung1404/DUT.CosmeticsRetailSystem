@@ -546,13 +546,6 @@ export class CommerceCheckoutService {
     let finalTotalAmount = quote.totalAmount;
     let validatedQuote: ValidatedShippingQuote | undefined;
 
-    const resolvedStoreId =
-      input.storeId ||
-      (await this.stores.resolveStoreForOrder({
-        requestedStoreId: input.storeId,
-        items: selection.items,
-      }));
-
     if (input.quoteGroupId) {
       if (!input.shippingOptionId) {
         throw new BadRequestException(
@@ -563,7 +556,7 @@ export class CommerceCheckoutService {
         validatedQuote = await this.shippingQuoteService.validateQuote(
           input.quoteGroupId,
           input.shippingOptionId,
-          resolvedStoreId,
+          input.storeId,
         );
         finalShippingFee = applyCarrierShippingBenefit(validatedQuote.estimatedFee, quote.shippingFee);
         const discountAmount =
@@ -575,7 +568,12 @@ export class CommerceCheckoutService {
       }
     }
 
-    const storeId = validatedQuote?.sourceLocationId || resolvedStoreId;
+    const storeId =
+      input.storeId ||
+      (await this.stores.resolveStoreForOrder({
+        requestedStoreId: validatedQuote?.sourceLocationId,
+        items: selection.items,
+      }));
 
     validatePaymentAmount(paymentMethod, finalTotalAmount);
     const variantIds = selection.items.map((i) => i.variantId);

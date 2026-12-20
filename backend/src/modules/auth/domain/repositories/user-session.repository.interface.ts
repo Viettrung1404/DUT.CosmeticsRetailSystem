@@ -19,7 +19,7 @@ export interface IUserSessionRepository {
   } | null>;
 
   revokeById(id: string): Promise<void>;
-  consume(id: string): Promise<boolean>;
+  consume(id: string, userId: string, refreshToken: string): Promise<boolean>;
 
   rotateActive(
     oldToken: string,

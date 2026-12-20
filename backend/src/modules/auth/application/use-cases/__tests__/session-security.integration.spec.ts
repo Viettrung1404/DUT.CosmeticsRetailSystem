@@ -1,4 +1,7 @@
 import { PrismaService } from '@infrastructure/database/prisma.service';
+import { ConfigService } from '@nestjs/config';
+import { UnauthorizedException } from '@nestjs/common';
+import { GetUserEffectivePermissionsUseCase } from '@modules/permissions/application/use-cases/get-user-effective-permissions.use-case';
 import { randomUUID, createHash } from 'crypto';
 import { BcryptService } from '../../../infrastructure/adapters/bcrypt.service';
 import { PrismaUserSessionRepository } from '../../../infrastructure/persistence/prisma-user-session.repository';
@@ -6,6 +9,9 @@ import { ChangePasswordUseCase } from '../change-password.use-case';
 import { ResetPasswordUseCase } from '../reset-password.use-case';
 import { PrismaUserRepository } from '../../../infrastructure/persistence/prisma-user.repository';
 import { PrismaVerificationTokenRepository } from '../../../infrastructure/persistence/prisma-verification-token.repository';
+import { JwtTokenService } from '../../../infrastructure/adapters/jwt.service';
+import { LogoutUseCase } from '../logout.use-case';
+import { RefreshTokenUseCase } from '../refresh-token.use-case';
 const integration = process.env.TEST_DATABASE_URL ? describe : describe.skip;
 integration('Password and session transactions', () => {
   let db: PrismaService;
@@ -124,6 +130,37 @@ integration('Password and session transactions', () => {
     expect(results.filter(Boolean)).toHaveLength(1);
     expect(results.find(Boolean)?.id).toBe(current.id);
     expect(await sessions.findByRefreshToken(old)).toBeNull();
+  });
+  it('rejects an in-flight HTTP refresh flow when logout commits after its initial read', async () => {
+    const refreshToken = randomUUID();
+    const session = await sessions.create({
+      userId: user.id,
+      refreshToken,
+      expiresAt: new Date(Date.now() + 100000),
+    });
+    const logout = new LogoutUseCase(sessions);
+    const permissions = {
+      execute: jest.fn(async () => {
+        await logout.execute(refreshToken);
+        return [];
+      }),
+    };
+    const refresh = new RefreshTokenUseCase(
+      new PrismaUserRepository(db),
+      sessions,
+      db,
+      new JwtTokenService(new ConfigService()),
+      permissions as unknown as GetUserEffectivePermissionsUseCase,
+    );
+
+    await expect(refresh.execute(refreshToken)).rejects.toThrow(
+      new UnauthorizedException('REFRESH_TOKEN_ALREADY_USED'),
+    );
+    expect(permissions.execute).toHaveBeenCalledWith(user.id);
+    expect(await db.userSession.findMany({
+      where: { userId: user.id },
+      select: { id: true, isRevoked: true },
+    })).toEqual([{ id: session.id, isRevoked: true }]);
   });
   it('concurrent refresh cannot leave another session active after password change', async () => {
     const own = await sessions.create({

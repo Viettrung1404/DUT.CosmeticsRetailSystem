@@ -83,6 +83,30 @@ describe('JwtAuthGuard live account/session authorization', () => {
     db.userSession.findFirst.mockResolvedValue(null);
     await expect(guard.canActivate(context(token()))).rejects.toThrow(UnauthorizedException);
   });
+  it('rejects a previously accepted bearer as soon as the session is revoked', async () => {
+    const bearer = token();
+    await expect(guard.canActivate(context(bearer))).resolves.toBe(true);
+    db.userSession.findFirst.mockResolvedValue(null);
+    await expect(guard.canActivate(context(bearer))).rejects.toThrow(UnauthorizedException);
+    expect(db.userSession.findFirst).toHaveBeenCalledTimes(2);
+  });
+  it('fails closed with 503 if the session store fails after a successful check', async () => {
+    const bearer = token();
+    await expect(guard.canActivate(context(bearer))).resolves.toBe(true);
+    db.userSession.findFirst.mockRejectedValue(new Error('DB unavailable'));
+
+    const protectedRequest = context(bearer);
+    await expect(guard.canActivate(protectedRequest)).rejects.toMatchObject({
+      response: { code: 'AUTH_DEPENDENCY_UNAVAILABLE' },
+      status: 503,
+    });
+    expect(protectedRequest.switchToHttp().getRequest().user).toBeUndefined();
+
+    reflector.getAllAndOverride.mockReturnValue(true);
+    const publicRequest = context(bearer);
+    await expect(guard.canActivate(publicRequest)).resolves.toBe(true);
+    expect(publicRequest.switchToHttp().getRequest().user).toBeUndefined();
+  });
   it('accepts the sid claim and normalizes both session claim names', async () => {
     const ctx = context(token({ sessionId: undefined, sid: 'session-1' }));
     await expect(guard.canActivate(ctx)).resolves.toBe(true);

@@ -82,7 +82,7 @@ describe('RefreshTokenUseCase', () => {
     useCase = module.get<RefreshTokenUseCase>(RefreshTokenUseCase);
   });
 
-  it('rotates the refresh token while retaining the same sid', async () => {
+  it('revokes the old session and issues access bound to the replacement sid', async () => {
     sessionRepo.findByRefreshToken.mockResolvedValue({
       id: 'session-1',
       userId: 'user-1',
@@ -110,8 +110,11 @@ describe('RefreshTokenUseCase', () => {
 
     expect(result.accessToken).toBe('new-access-token');
     expect(result.refreshToken).toBe('new-refresh-token');
-    expect(sessionRepo.consume).toHaveBeenCalledWith('session-1');
+    expect(sessionRepo.consume).toHaveBeenCalledWith('session-1', 'user-1', 'valid-old-token');
     expect(sessionRepo.create).toHaveBeenCalled();
+    expect(jwtService.generateAccessToken).toHaveBeenCalledWith(
+      expect.objectContaining({ sessionId: 'new-session-id', sid: 'new-session-id' }),
+    );
     expect(getPermissionsUseCase.execute).toHaveBeenCalledWith('user-1');
   });
 
