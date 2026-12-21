@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-20",
+  "model": "@cf/baai/bge-reranker-base",
+  "before": 270,
+  "samples": [
+    {
+      "id": "brand-1",
+      "q": "Tẩy trang THE FACE SHOP",
+      "ids": [
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "1b177e69-0430-51ec-a002-3cc60ae76671",
+        "45739394-c6bc-52bf-a865-716b4b885f58"
+      ],
+      "scores": [
+        0.996190309524536,
+        0.9967142343521118,
+        0.0017073675990104675,
+        0.0025509123224765062,
+        0.0014381353976204991
+      ],
+      "ms": 536.6731999999997,
+      "cacheMs": 0.6772000000000844,
+      "order": [
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "1b177e69-0430-51ec-a002-3cc60ae76671",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "45739394-c6bc-52bf-a865-716b4b885f58"
+      ],
+      "before": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "after": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-6",
+      "q": "môi khô nứt vào mùa lạnh",
+      "ids": [
+        "18019eb2-c49c-5a5e-a245-1b805ce03705",
+        "c64080e5-af79-50c3-a67c-eb8afece086f",
+        "4ef0a588-5f96-5b01-ad2e-d0fdd27e49a7",
+        "0f936477-d4fa-5184-a7f3-6321d36860bd",
+        "50905f0d-7811-55d7-a5a1-1d23b180509b"
+      ],
+      "scores": [
+        0.13753245770931244,
+        0.049497053027153015,
+        0.00003975192521465942,
+        0.0000534913269802928,
+        0.00003734356869244948
+      ],
+      "ms": 320.7347,
+      "cacheMs": 0.08220000000028449,
+      "order": [
+        "18019eb2-c49c-5a5e-a245-1b805ce03705",
+        "c64080e5-af79-50c3-a67c-eb8afece086f",
+        "0f936477-d4fa-5184-a7f3-6321d36860bd",
+        "4ef0a588-5f96-5b01-ad2e-d0fdd27e49a7",
+        "50905f0d-7811-55d7-a5a1-1d23b180509b"
+      ],
+      "before": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "after": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "multi-9",
+      "q": "serum cấp ẩm da khô tối đa 500.000đ",
+      "ids": [
+        "2e2de114-be7d-5b11-a0c7-b6a7f634128e",
+        "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+        "a9ce7bf0-6571-5e5a-a153-fe2c2acfa3e2",
+        "389c2848-c141-59b4-ad0a-cfca41cd0f57",
+        "2edf644a-0bf9-5a98-ae4f-e9d1eca2653a"
+      ],
+      "scores": [
+        0.03514484688639641,
+        0.007785655092447996,
+        0.035611413419246674,
+        0.006168995052576065,
+        0.0021322614047676325
+      ],
+      "ms": 265.1777000000002,
+      "cacheMs": 0.12299999999959255,
+      "order": [
+        "a9ce7bf0-6571-5e5a-a153-fe2c2acfa3e2",
+        "2e2de114-be7d-5b11-a0c7-b6a7f634128e",
+        "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+        "389c2848-c141-59b4-ad0a-cfca41cd0f57",
+        "2edf644a-0bf9-5a98-ae4f-e9d1eca2653a"
+      ],
+      "before": {
+        "ndcg": 0.9510021574306292,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "after": {
+        "ndcg": 0.9510021574306292,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "multi-13",
+      "q": "sữa rửa mặt da dầu từ 100k đến 300k",
+      "ids": [
+        "ab11ff09-8486-5fd7-abfc-ab5704375d77",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "b6e74e6d-df84-5bcd-a223-f1d97347511e",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "b830e191-24e7-5e38-afe7-d60c1056f322"
+      ],
+      "scores": [
+        0.0067449891939759254,
+        0.015365341678261755,
+        0.016593176871538162,
+        0.0032224843744188547,
+        0.0031974869780242443
+      ],
+      "ms": 318.0538000000006,
+      "cacheMs": 0.2528999999994994,
+      "order": [
+        "b6e74e6d-df84-5bcd-a223-f1d97347511e",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "ab11ff09-8486-5fd7-abfc-ab5704375d77",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "b830e191-24e7-5e38-afe7-d60c1056f322"
+      ],
+      "before": {
+        "ndcg": 0.9877638873824053,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "after": {
+        "ndcg": 0.9877638873824053,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      }
+    }
+  ],
+  "reservedAfter": 570
+}

@@ -1,0 +1,354 @@
+{
+  "configuration": "75c88871dc4ebcebf5bc8c0fc4217c3d9a5b11621ac85836474f478519122f0b",
+  "review": "AI-only-held",
+  "humanReviewers": 0,
+  "queries": 150,
+  "scored": 118,
+  "judgments": 2372,
+  "hashes": {
+    "pool.json": "822a1c894c79e16aeb5b0cc63daa1577c64b19713264235ad58e4fe90615071a",
+    "labels.json": "202e886999d5e6b4b98a6019578826109880192519d90c941e20bd3da76e9455",
+    "raw.jsonl": "4eaab9a809596bc5ce8eac2042423c91a734b7f76921cb3e1e840164c733e1a3",
+    "metrics.json": "ddde5c3b0deba5fd0446982253ae4de26b09d41036c00fea5b19640e37c3aeb4",
+    "scores.json": "e040a531b03f54d62b0654d9f5fa160e1d0dbadfa92e80af44e740d329469ec9",
+    "query-vectors.json": "39751dea46ef37035b3934ecbaaefc93ef5b66c146a90fc6fe9ea9aa2994fa81"
+  },
+  "judgeHash": "1ec56de8d20fee752b6c540bcb37ff2d03f01ed1f12fd885931037a9b6cdaff9",
+  "empty": [
+    {
+      "id": "ingredient-11",
+      "q": "Salicylic Acid",
+      "group": "ingredient",
+      "positive": [
+        "2988b44e-bb90-5e67-a150-cdcc711fe0e9",
+        "269fdc03-872a-5a95-a37f-2e72d8d4f96d",
+        "9b6f1c96-4c4f-5312-a0ff-5ec4638e66b1",
+        "24a71148-5f2a-5bde-ade7-e7b033d6636f",
+        "cd9bdc05-65d1-515c-a136-20b9cfa8c76f",
+        "7fe9e377-87ab-5cdd-aeb6-0eb2ea55e574"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "ingredient-13",
+      "q": "sản phẩm có chứa Salicylic Acid",
+      "group": "ingredient",
+      "positive": [
+        "24a71148-5f2a-5bde-ade7-e7b033d6636f",
+        "2988b44e-bb90-5e67-a150-cdcc711fe0e9",
+        "7fe9e377-87ab-5cdd-aeb6-0eb2ea55e574",
+        "9b6f1c96-4c4f-5312-a0ff-5ec4638e66b1",
+        "269fdc03-872a-5a95-a37f-2e72d8d4f96d",
+        "cd9bdc05-65d1-515c-a136-20b9cfa8c76f"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "ingredient-26",
+      "q": "Centella Asiatica",
+      "group": "ingredient",
+      "positive": [
+        "0b41671a-3675-5adf-a83c-01106936a25a",
+        "616ec5bd-0dab-520e-a2d6-7b7df27ee6fa",
+        "b816a176-4d2b-51be-a251-423ced265081",
+        "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003",
+        "3ccb66dc-b261-5148-a220-6b4995234409"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "ingredient-28",
+      "q": "sản phẩm có chứa Centella Asiatica",
+      "group": "ingredient",
+      "positive": [
+        "45739394-c6bc-52bf-a865-716b4b885f58",
+        "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003",
+        "b816a176-4d2b-51be-a251-423ced265081",
+        "0b41671a-3675-5adf-a83c-01106936a25a",
+        "ab7d34d9-e7e5-5485-aaac-1a681beaa738",
+        "3ccb66dc-b261-5148-a220-6b4995234409"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-26",
+      "q": "che quầng thâm dưới mắt",
+      "group": "needs",
+      "positive": [
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-27",
+      "q": "mình cần giải pháp cho việc che quầng thâm dưới mắt",
+      "group": "needs",
+      "positive": [
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-28",
+      "q": "có sản phẩm nào cho nhu cầu che quầng thâm dưới mắt",
+      "group": "needs",
+      "positive": [
+        "4b67436b-35a5-52ca-a5f8-7f78c4a1f59e",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-29",
+      "q": "tư vấn giúp mình về che quầng thâm dưới mắt",
+      "group": "needs",
+      "positive": [
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-30",
+      "q": "nên mua gì để xử lý tình trạng che quầng thâm dưới mắt",
+      "group": "needs",
+      "positive": [
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "4b67436b-35a5-52ca-a5f8-7f78c4a1f59e"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-31",
+      "q": "giữ lớp nền lâu trôi",
+      "group": "needs",
+      "positive": [
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "3d70cb65-7752-5fb8-a9cf-cd87a85c3aa0",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "acece028-47cb-508b-ab4d-ff24771aeacd",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "87912b6c-fe69-5f03-a4f7-f2a04d7ac4a6",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-32",
+      "q": "mình cần giải pháp cho việc giữ lớp nền lâu trôi",
+      "group": "needs",
+      "positive": [
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "87912b6c-fe69-5f03-a4f7-f2a04d7ac4a6",
+        "3d70cb65-7752-5fb8-a9cf-cd87a85c3aa0",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "acece028-47cb-508b-ab4d-ff24771aeacd",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-33",
+      "q": "có sản phẩm nào cho nhu cầu giữ lớp nền lâu trôi",
+      "group": "needs",
+      "positive": [
+        "f28fb052-38db-560b-adff-e0de2562c902",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "87912b6c-fe69-5f03-a4f7-f2a04d7ac4a6",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "3d70cb65-7752-5fb8-a9cf-cd87a85c3aa0",
+        "6f8cecc0-f2a2-58fb-aea1-20eba33b71e7",
+        "6a33a22a-b7bc-571d-a007-607894aa9542"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-34",
+      "q": "tư vấn giúp mình về giữ lớp nền lâu trôi",
+      "group": "needs",
+      "positive": [
+        "3d70cb65-7752-5fb8-a9cf-cd87a85c3aa0",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "87912b6c-fe69-5f03-a4f7-f2a04d7ac4a6",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-35",
+      "q": "nên mua gì để xử lý tình trạng giữ lớp nền lâu trôi",
+      "group": "needs",
+      "positive": [
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "3d70cb65-7752-5fb8-a9cf-cd87a85c3aa0",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "87912b6c-fe69-5f03-a4f7-f2a04d7ac4a6",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "3a0b0ca7-a247-57b8-a17a-82c1cc3d92d7"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-36",
+      "q": "làm sạch da sau khi vận động",
+      "group": "needs",
+      "positive": [
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "b830e191-24e7-5e38-afe7-d60c1056f322",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-37",
+      "q": "mình cần giải pháp cho việc làm sạch da sau khi vận động",
+      "group": "needs",
+      "positive": [
+        "45739394-c6bc-52bf-a865-716b4b885f58",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "d0dd9cfd-c825-5aeb-ade8-2119a88666e5",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c",
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-38",
+      "q": "có sản phẩm nào cho nhu cầu làm sạch da sau khi vận động",
+      "group": "needs",
+      "positive": [
+        "45739394-c6bc-52bf-a865-716b4b885f58",
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "d0dd9cfd-c825-5aeb-ade8-2119a88666e5",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "f6eb365b-8088-57b9-a029-459964abb2da",
+        "b830e191-24e7-5e38-afe7-d60c1056f322",
+        "1b177e69-0430-51ec-a002-3cc60ae76671",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-39",
+      "q": "tư vấn giúp mình về làm sạch da sau khi vận động",
+      "group": "needs",
+      "positive": [
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "d0dd9cfd-c825-5aeb-ade8-2119a88666e5",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "needs-40",
+      "q": "nên mua gì để xử lý tình trạng làm sạch da sau khi vận động",
+      "group": "needs",
+      "positive": [
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "d0dd9cfd-c825-5aeb-ade8-2119a88666e5",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "0947275d-6653-55d0-ac52-82a079f287c8"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "typo-22",
+      "q": "kemnen bb naris da chuc nang naris ailus stress free bb cream",
+      "group": "typo",
+      "positive": [
+        "1034f3ba-b59d-5bf2-a259-769894d222ad",
+        "228f4fd9-6f51-54b8-a839-ff2418224cf6"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "typo-23",
+      "q": "ke nen bb naris da chuc nang naris ailus stress free bb cream",
+      "group": "typo",
+      "positive": [
+        "228f4fd9-6f51-54b8-a839-ff2418224cf6",
+        "1034f3ba-b59d-5bf2-a259-769894d222ad"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "typo-27",
+      "q": "butke mat nuoc k-palette day tattoo liquid eyeliner",
+      "group": "typo",
+      "positive": [
+        "233c5077-26bb-5d37-a827-01dbf6362cd2"
+      ],
+      "route": "literal"
+    },
+    {
+      "id": "typo-29",
+      "q": "but xke mat nuoc k-palette day tattoo liquid eyeliner",
+      "group": "typo",
+      "positive": [
+        "233c5077-26bb-5d37-a827-01dbf6362cd2"
+      ],
+      "route": "literal"
+    }
+  ],
+  "exactMiss": [
+    {
+      "id": "exact-17",
+      "q": "Tinh Chất Phục Hồi Tóc Olaplex No.0 Intensive Bond Building Hair Treatment",
+      "target": "0c7cdb9b-2734-5b71-a59b-4597dacedc6b",
+      "actualCategory": "Dưỡng tóc",
+      "predicted": "Serum và tinh chất"
+    }
+  ],
+  "gates": {
+    "overall": true,
+    "needs": true,
+    "exact": false,
+    "rerank": true,
+    "onlineEndToEndP95": null
+  },
+  "production": false
+}

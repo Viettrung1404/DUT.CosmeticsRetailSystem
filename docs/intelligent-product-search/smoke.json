@@ -1,0 +1,34 @@
+{
+  "snapshot": "b3361b1aa60450a6534ae751582af4e7c24f138ae5062f154162333600ac578a",
+  "queries": "ebd7df3e294b03a13808e9165016e46528f5b6b104c028788e52b796fbe78360",
+  "products": 350,
+  "fresh": 300,
+  "coverage": {
+    "toneUp": 0,
+    "fragranceFree": 0,
+    "oily": 63,
+    "light": 0,
+    "sunscreen": 19,
+    "matte": 0
+  },
+  "count": 350,
+  "tags": "keyword",
+  "smoke": 30,
+  "B0": {
+    "p50": 95,
+    "p95": 188,
+    "empty": 14
+  },
+  "M0": {
+    "p50": 204,
+    "p95": 1127,
+    "empty": 21
+  },
+  "M1": {
+    "p50": 93,
+    "p95": 202,
+    "empty": 0
+  },
+  "hints": 5,
+  "suggest": 8
+}

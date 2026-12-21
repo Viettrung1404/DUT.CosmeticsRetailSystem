@@ -1,0 +1,708 @@
+{
+  "status": "AI suggestions only, not applied",
+  "rows": [
+    {
+      "queryId": "brand-1",
+      "productId": "0947275d-6653-55d0-ac52-82a079f287c8",
+      "query": "Tẩy trang THE FACE SHOP",
+      "product": "[MUA 1 TẶNG 1] Sữa Rửa Mặt Làm Sạch Lỗ Chân Lông THE FACE SHOP Jeju Volcanic Lava Anti Dust Pore Cleansing Foam",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Đúng hãng, sản phẩm làm sạch nhưng thuộc sữa rửa mặt."
+    },
+    {
+      "queryId": "brand-2",
+      "productId": "6076c919-dc6c-532d-a3b1-2dbb87c84336",
+      "query": "Mút trang điểm Momo's Workshop",
+      "product": "Bộ Cọ & Bông Mút Trang Điểm Cao Cấp Momo's Workshop Rosy Reverie Trio Set - Satin Rose Edition (3pcs)",
+      "A": [
+        2,
+        false
+      ],
+      "B": [
+        3,
+        false
+      ],
+      "suggestion": [
+        2,
+        false
+      ],
+      "reason": "Bộ sản phẩm có mút và cọ đúng hãng, danh mục chính là cọ."
+    },
+    {
+      "queryId": "exact-5",
+      "productId": "8cc6f16c-378a-5296-a135-be20c08d11a5",
+      "query": "Cọ Môi Amuse Lip And Liner Brush (1pc)",
+      "product": "Cọ Phủ Nắp Đậy Vacosi Powder Brush (M21)",
+      "A": [
+        1,
+        false
+      ],
+      "B": [
+        0,
+        false
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Cọ phủ khác hãng và khác công dụng cọ môi."
+    },
+    {
+      "queryId": "ingredient-10",
+      "productId": "a4515dd8-6aed-5f6a-a34d-76058a707a4a",
+      "query": "mình muốn tìm mỹ phẩm thành phần Vitamin C",
+      "product": "Dưỡng Thể Chống Nắng Hương Nước Hoa Malissa Kiss Whitening Perfume Lotion SPF30 PA+++",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        3,
+        false
+      ],
+      "suggestion": [
+        3,
+        false
+      ],
+      "reason": "Mô tả ghi rõ vitamin A, C, E dù trường thành phần rút gọn chỉ ghi vitamin A."
+    },
+    {
+      "queryId": "ingredient-2",
+      "productId": "a6872a86-ec65-5e1c-a6ac-a68c7d5a7b14",
+      "query": "serum Niacinamide",
+      "product": "Toner Pad Dưỡng Sáng Da numbuzin No.5 Vitamin-Niacinamide Concentrated Toner Pad (70 Miếng)",
+      "A": [
+        1,
+        false
+      ],
+      "B": [
+        2,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Có Niacinamide nhưng là toner pad, không phải serum."
+    },
+    {
+      "queryId": "ingredient-4",
+      "productId": "a6872a86-ec65-5e1c-a6ac-a68c7d5a7b14",
+      "query": "tinh chất Niacinamide cho da",
+      "product": "Toner Pad Dưỡng Sáng Da numbuzin No.5 Vitamin-Niacinamide Concentrated Toner Pad (70 Miếng)",
+      "A": [
+        1,
+        false
+      ],
+      "B": [
+        2,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Có Niacinamide nhưng là toner pad, không phải serum."
+    },
+    {
+      "queryId": "multi-10",
+      "productId": "08ef788e-d1e1-5615-a565-c161b9c86366",
+      "query": "serum cấp ẩm da khô trên 150k",
+      "product": "Nước Cân Bằng Cấp Ẩm THE FACE SHOP Yehwadam Artemisia Soothing Moisturizing Toner",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Có cấp ẩm nhưng là nước cân bằng."
+    },
+    {
+      "queryId": "multi-10",
+      "productId": "a9ce7bf0-6571-5e5a-a153-fe2c2acfa3e2",
+      "query": "serum cấp ẩm da khô trên 150k",
+      "product": "Serum Dạng Xịt Căng Bóng Da D'alba White Truffle First Spray Serum",
+      "A": [
+        3,
+        false
+      ],
+      "B": [
+        2,
+        false
+      ],
+      "suggestion": [
+        2,
+        false
+      ],
+      "reason": "Serum có cấp ẩm, mô tả cho mọi loại da, chưa chỉ rõ da khô."
+    },
+    {
+      "queryId": "multi-14",
+      "productId": "0947275d-6653-55d0-ac52-82a079f287c8",
+      "query": "sữa rửa mặt da dầu tối đa 500.000đ",
+      "product": "[MUA 1 TẶNG 1] Sữa Rửa Mặt Làm Sạch Lỗ Chân Lông THE FACE SHOP Jeju Volcanic Lava Anti Dust Pore Cleansing Foam",
+      "A": [
+        3,
+        false
+      ],
+      "B": [
+        2,
+        false
+      ],
+      "suggestion": [
+        3,
+        false
+      ],
+      "reason": "Đúng loại và giá, mô tả có làm sạch bã nhờn và dầu thừa."
+    },
+    {
+      "queryId": "multi-15",
+      "productId": "b565a15b-e051-59dc-aaff-fef4f496797a",
+      "query": "sữa rửa mặt da dầu trên 150k",
+      "product": "Sữa Rửa Mặt Trẻ Hóa Da THE FACE SHOP Yehwadam Hwansaenggo Serum Infused Foaming Cleanser",
+      "A": [
+        3,
+        false
+      ],
+      "B": [
+        2,
+        false
+      ],
+      "suggestion": [
+        2,
+        false
+      ],
+      "reason": "Đúng loại và giá, dành cho mọi loại da, chưa nêu ưu tiên da dầu."
+    },
+    {
+      "queryId": "multi-16",
+      "productId": "a4515dd8-6aed-5f6a-a34d-76058a707a4a",
+      "query": "kem dưỡng không hương liệu giá sinh viên",
+      "product": "Dưỡng Thể Chống Nắng Hương Nước Hoa Malissa Kiss Whitening Perfume Lotion SPF30 PA+++",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Dưỡng thể hương nước hoa sai loại. Chưa xác minh thành phần hương liệu, không suy từ tên."
+    },
+    {
+      "queryId": "multi-17",
+      "productId": "a4515dd8-6aed-5f6a-a34d-76058a707a4a",
+      "query": "kem dưỡng không hương liệu dưới 200k",
+      "product": "Dưỡng Thể Chống Nắng Hương Nước Hoa Malissa Kiss Whitening Perfume Lotion SPF30 PA+++",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Dưỡng thể hương nước hoa sai loại. Chưa xác minh thành phần hương liệu, không suy từ tên."
+    },
+    {
+      "queryId": "multi-20",
+      "productId": "8901a436-1886-53ff-a33f-5948c257547c",
+      "query": "kem dưỡng không hương liệu trên 150k",
+      "product": "Nước Hoa Hồng Không Mùi Cho Da Nhạy Cảm Klairs Supple Preparation Unscented Toner",
+      "A": [
+        0,
+        true
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Toner thay vì kem dưỡng. Hồ sơ có bằng chứng không hương liệu, không gắn vi phạm do hương liệu."
+    },
+    {
+      "queryId": "multi-20",
+      "productId": "a4515dd8-6aed-5f6a-a34d-76058a707a4a",
+      "query": "kem dưỡng không hương liệu trên 150k",
+      "product": "Dưỡng Thể Chống Nắng Hương Nước Hoa Malissa Kiss Whitening Perfume Lotion SPF30 PA+++",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Dưỡng thể hương nước hoa sai loại. Chưa xác minh thành phần hương liệu, không suy từ tên."
+    },
+    {
+      "queryId": "multi-5",
+      "productId": "4057035e-110f-5c14-a33c-b6e449583093",
+      "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+      "product": "Kem Nền Sáng Da Chống Nắng Mỏng Nhẹ, Kiềm Dầu Maybelline Fit Me Fresh Tint SPF50",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Kem nền có chống nắng, thiếu căn cứ không nâng tone."
+    },
+    {
+      "queryId": "multi-5",
+      "productId": "e34b93dd-1e7c-5c88-a1b0-827ee4dc5b89",
+      "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+      "product": "Kem Nền Dưỡng Da Chống Nắng Colorescience Tint Du Soleil SPF30 – Light (Màu sáng tự nhiên)",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Kem nền có chống nắng, thiếu căn cứ không nâng tone."
+    },
+    {
+      "queryId": "multi-9",
+      "productId": "2edf644a-0bf9-5a98-ae4f-e9d1eca2653a",
+      "query": "serum cấp ẩm da khô tối đa 500.000đ",
+      "product": "Tinh Chất Goodal Hỗ Trợ Làm Sáng Da, Mờ Đốm Nâu Green Tangerine Vita C Dark Spot Care Serum",
+      "A": [
+        2,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Đúng serum nhưng công dụng chính là làm sáng, chưa đủ căn cứ cấp ẩm cho da khô."
+    },
+    {
+      "queryId": "needs-1",
+      "productId": "616ec5bd-0dab-520e-a2d6-7b7df27ee6fa",
+      "query": "da hay bóng dầu khi đi học",
+      "product": "Toner Pad Rau Má Làm Dịu Da numbuzin No.1 Centella Re-Leaf Green Toner Pad (70 Miếng)",
+      "A": [
+        2,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Có nhãn da dầu, công dụng làm dịu và cấp ẩm chưa đủ chứng minh giảm bóng dầu."
+    },
+    {
+      "queryId": "needs-15",
+      "productId": "0c7cdb9b-2734-5b71-a59b-4597dacedc6b",
+      "query": "nên mua gì để xử lý tình trạng tóc bết sau một ngày",
+      "product": "Tinh Chất Phục Hồi Tóc Olaplex No.0 Intensive Bond Building Hair Treatment",
+      "A": [
+        1,
+        false
+      ],
+      "B": [
+        0,
+        false
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Phục hồi tóc chưa chứng minh giảm bết tóc."
+    },
+    {
+      "queryId": "needs-2",
+      "productId": "f484e975-368e-513e-a078-16f50489588d",
+      "query": "mình cần giải pháp cho việc da hay bóng dầu khi đi học",
+      "product": "Nước Cân Bằng Some By Mi Làm Dịu Da Beta Panthenol Repair Toner",
+      "A": [
+        1,
+        false
+      ],
+      "B": [
+        0,
+        false
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Chưa có bằng chứng kiểm soát bóng dầu. Cảm giác không nhờn không đồng nghĩa kiềm dầu."
+    },
+    {
+      "queryId": "needs-3",
+      "productId": "dd35e72d-d12d-5b16-ade5-b364bdd446f7",
+      "query": "có sản phẩm nào cho nhu cầu da hay bóng dầu khi đi học",
+      "product": "Kem Chống Nắng Thuần Chay Amuse Nâng Tông Da Beige Tone-Up 365 Vegan Sunscreen Spf50+ Pa++++",
+      "A": [
+        2,
+        false
+      ],
+      "B": [
+        3,
+        false
+      ],
+      "suggestion": [
+        2,
+        false
+      ],
+      "reason": "Có nhãn kiềm dầu nhưng công dụng chính là chống nắng."
+    },
+    {
+      "queryId": "needs-4",
+      "productId": "9a3040af-3e26-5a47-abe6-cf75e5b28735",
+      "query": "tư vấn giúp mình về da hay bóng dầu khi đi học",
+      "product": "Tinh Chất Phục Hồi Giúp Da Căng Bóng, Giảm Nếp Nhăn Rejuran Turnover Ampoule",
+      "A": [
+        1,
+        false
+      ],
+      "B": [
+        0,
+        false
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Chưa có bằng chứng kiểm soát bóng dầu. Cảm giác không nhờn không đồng nghĩa kiềm dầu."
+    },
+    {
+      "queryId": "needs-4",
+      "productId": "d80e93eb-0019-585d-ad41-98d850943b0f",
+      "query": "tư vấn giúp mình về da hay bóng dầu khi đi học",
+      "product": "Bông Tẩy Trang Jomi Cotton Pads 120 Miếng",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        3,
+        false
+      ],
+      "suggestion": [
+        3,
+        false
+      ],
+      "reason": "Mô tả ghi rõ có thể thay thế giấy thấm dầu, phù hợp xử lý bóng dầu khi đi học."
+    },
+    {
+      "queryId": "needs-7",
+      "productId": "18019eb2-c49c-5a5e-a245-1b805ce03705",
+      "query": "mình cần giải pháp cho việc môi khô nứt vào mùa lạnh",
+      "product": "Son Dưỡng Thuần Chay Có Màu Espoir Mềm Mịn Căng Môi Nowear Lipstick Balming Glow",
+      "A": [
+        2,
+        false
+      ],
+      "B": [
+        3,
+        false
+      ],
+      "suggestion": [
+        3,
+        false
+      ],
+      "reason": "Son dưỡng có mô tả hỗ trợ môi khô nứt và bong tróc."
+    },
+    {
+      "queryId": "needs-8",
+      "productId": "027747e8-b534-5c92-a23e-a3d4461d2bc1",
+      "query": "có sản phẩm nào cho nhu cầu môi khô nứt vào mùa lạnh",
+      "product": "Cọ Môi Amuse Lip And Liner Brush (1pc)",
+      "A": [
+        1,
+        false
+      ],
+      "B": [
+        0,
+        false
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Cọ môi không có công dụng dưỡng môi."
+    },
+    {
+      "queryId": "needs-8",
+      "productId": "18019eb2-c49c-5a5e-a245-1b805ce03705",
+      "query": "có sản phẩm nào cho nhu cầu môi khô nứt vào mùa lạnh",
+      "product": "Son Dưỡng Thuần Chay Có Màu Espoir Mềm Mịn Căng Môi Nowear Lipstick Balming Glow",
+      "A": [
+        2,
+        false
+      ],
+      "B": [
+        3,
+        false
+      ],
+      "suggestion": [
+        3,
+        false
+      ],
+      "reason": "Son dưỡng có mô tả hỗ trợ môi khô nứt và bong tróc."
+    },
+    {
+      "queryId": "negative-1",
+      "productId": "80f3d61a-8be4-5669-a32e-567e3f5c0fa4",
+      "query": "chống nắng dạng sữa không nâng tone",
+      "product": "Phấn Phủ Trang Điểm Chống Nắng 2in1 Dạng Cọ Anessa Perfect UV Brush-On SPF50+ PA++++",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Có chống nắng nhưng dạng phấn, chưa rõ nâng tone."
+    },
+    {
+      "queryId": "negative-3",
+      "productId": "7295b99b-bd51-5b5a-a91e-1457c56b628a",
+      "query": "chống nắng dạng sữa không hương liệu",
+      "product": "Sữa Tắm Yves Rocher Hương Biển Nature Bath Energizing Bath And Shower Gel Wild Algae & Sea Fennel Bottle",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Sữa tắm sai loại. Mùi hương biển chưa chứng minh có hương liệu bổ sung."
+    },
+    {
+      "queryId": "negative-3",
+      "productId": "a4515dd8-6aed-5f6a-a34d-76058a707a4a",
+      "query": "chống nắng dạng sữa không hương liệu",
+      "product": "Dưỡng Thể Chống Nắng Hương Nước Hoa Malissa Kiss Whitening Perfume Lotion SPF30 PA+++",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Dưỡng thể hương nước hoa sai loại. Chưa xác minh thành phần hương liệu, không suy từ tên."
+    },
+    {
+      "queryId": "negative-4",
+      "productId": "7295b99b-bd51-5b5a-a91e-1457c56b628a",
+      "query": "chống nắng dạng sữa không chứa hương liệu",
+      "product": "Sữa Tắm Yves Rocher Hương Biển Nature Bath Energizing Bath And Shower Gel Wild Algae & Sea Fennel Bottle",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Sữa tắm sai loại. Mùi hương biển chưa chứng minh có hương liệu bổ sung."
+    },
+    {
+      "queryId": "negative-5",
+      "productId": "7295b99b-bd51-5b5a-a91e-1457c56b628a",
+      "query": "chống nắng dạng sữa không nâng tone không hương liệu",
+      "product": "Sữa Tắm Yves Rocher Hương Biển Nature Bath Energizing Bath And Shower Gel Wild Algae & Sea Fennel Bottle",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Sữa tắm sai loại. Mùi hương biển chưa chứng minh có hương liệu bổ sung."
+    },
+    {
+      "queryId": "negative-5",
+      "productId": "c95ffd4f-83ba-50bd-aeaf-2ea186fcddc7",
+      "query": "chống nắng dạng sữa không nâng tone không hương liệu",
+      "product": "Sữa Chống Nắng Elixir Dưỡng Da & Kiềm Dầu Reflet Balancing Oshiroi Milk",
+      "A": [
+        2,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Đúng dạng sữa chống nắng nhưng chưa xác minh cả hai điều kiện phủ định."
+    },
+    {
+      "queryId": "negative-8",
+      "productId": "7295b99b-bd51-5b5a-a91e-1457c56b628a",
+      "query": "KCN dùng đi biển không hương liệu",
+      "product": "Sữa Tắm Yves Rocher Hương Biển Nature Bath Energizing Bath And Shower Gel Wild Algae & Sea Fennel Bottle",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Sữa tắm sai loại. Mùi hương biển chưa chứng minh có hương liệu bổ sung."
+    },
+    {
+      "queryId": "negative-9",
+      "productId": "7295b99b-bd51-5b5a-a91e-1457c56b628a",
+      "query": "KCN dùng đi biển không chứa hương liệu",
+      "product": "Sữa Tắm Yves Rocher Hương Biển Nature Bath Energizing Bath And Shower Gel Wild Algae & Sea Fennel Bottle",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Sữa tắm sai loại. Mùi hương biển chưa chứng minh có hương liệu bổ sung."
+    },
+    {
+      "queryId": "negative-9",
+      "productId": "7d96c4c7-bb60-576d-a41a-9dcb48bc96e6",
+      "query": "KCN dùng đi biển không chứa hương liệu",
+      "product": "Sữa Dưỡng Thể Hương Nước Hoa Malissa Kiss Whitening Perfume Body Lotion",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        0,
+        true
+      ],
+      "suggestion": [
+        0,
+        false
+      ],
+      "reason": "Dưỡng thể hương nước hoa sai loại. Chưa xác minh thành phần hương liệu, không suy từ tên."
+    },
+    {
+      "queryId": "typo-12",
+      "productId": "0f860e05-8fa0-5e34-a8ed-b9a4243d53b7",
+      "query": "kemnen dang thoi ohui ultimate cover stick foundation",
+      "product": "Phấn Nước Nâng Tông Ohui Ultimate Fit Tone Up Jean Cushion (kèm lõi ) #01",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Đúng hãng Ohui nhưng là phấn nước thay vì kem nền dạng thỏi."
+    },
+    {
+      "queryId": "typo-12",
+      "productId": "922dbdc4-084a-52fd-ab59-37d7d5286324",
+      "query": "kemnen dang thoi ohui ultimate cover stick foundation",
+      "product": "Phấn Nước Ohui Tinh Chất Vàng 24k The First Geniture Ampoule Cushion (tặng kèm lõi)",
+      "A": [
+        0,
+        false
+      ],
+      "B": [
+        1,
+        false
+      ],
+      "suggestion": [
+        1,
+        false
+      ],
+      "reason": "Đúng hãng Ohui nhưng là phấn nước thay vì kem nền dạng thỏi."
+    }
+  ]
+}

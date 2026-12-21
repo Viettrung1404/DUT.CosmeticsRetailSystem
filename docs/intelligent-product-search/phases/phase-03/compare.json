@@ -1,0 +1,1697 @@
+{
+  "snapshot": "e50234db32fe1289dc7dbb216959d89c3f8e1091bf4d386441f0721cb9878a0b",
+  "products": 350,
+  "queries": 100,
+  "threshold": 0.55,
+  "V1": {
+    "vectorHash": "143c19d256345af6ab949a8c8c4182fdcd15b325cef917a6addaf1cf10de9b8b",
+    "textHash": "a7494342c279ba557c2efe12e81c53cd6cccccc77ed4d6863c90a9a87d1f2ba0",
+    "maxError": 2.6808875852601943e-7,
+    "overlapAt10": 1,
+    "ann": {
+      "vectors": 350,
+      "queries": 30,
+      "recall": 1,
+      "exact": {
+        "p50": 5.4080000000003565,
+        "p95": 6.44170000000031,
+        "plan": [
+          "Limit  (cost=15.79..15.81 rows=10 width=24) (actual time=4.714..4.743 rows=10.00 loops=1)",
+          "  Buffers: shared hit=1056 dirtied=2 written=1",
+          "  ->  Sort  (cost=15.79..16.66 rows=349 width=24) (actual time=4.709..4.726 rows=10.00 loops=1)",
+          "        Sort Method: top-N heapsort  Memory: 25kB",
+          "        Buffers: shared hit=1056 dirtied=2 written=1",
+          "        ->  Seq Scan on candidates  (cost=0.00..8.25 rows=349 width=24) (actual time=0.273..4.357 rows=349.00 loops=1)",
+          "              Filter: (id <> '004e0045-ffcd-58f6-a279-bfa1cc43dd87'::uuid)",
+          "              Rows Removed by Filter: 1",
+          "              Buffers: shared hit=1053 dirtied=2 written=1",
+          "Planning:",
+          "  Buffers: shared hit=52 read=2",
+          "Planning Time: 0.472 ms",
+          "Execution Time: 5.013 ms"
+        ]
+      },
+      "ann": {
+        "p50": 3.4429000000000087,
+        "p95": 4.238400000000183,
+        "plan": [
+          "Limit  (cost=473.57..474.09 rows=10 width=24) (actual time=1.952..2.089 rows=10.00 loops=1)",
+          "  Buffers: shared hit=304",
+          "  ->  Index Scan using ann on candidates  (cost=473.57..491.87 rows=349 width=24) (actual time=1.948..2.072 rows=10.00 loops=1)",
+          "        Filter: (id <> '004e0045-ffcd-58f6-a279-bfa1cc43dd87'::uuid)",
+          "        Rows Removed by Filter: 1",
+          "        Index Searches: 1",
+          "        Buffers: shared hit=304",
+          "Planning:",
+          "  Buffers: shared hit=1",
+          "Planning Time: 0.137 ms",
+          "Execution Time: 2.127 ms"
+        ]
+      }
+    },
+    "lookup35": {
+      "ndcg": 0.9964918661525157,
+      "mrr": 1,
+      "recall": 0.9918367346938776
+    },
+    "mrrBounds66": [
+      0.8181818181818182,
+      0.824915824915825
+    ],
+    "knownPositiveCoverage66": 0.7010076203258022,
+    "empty": 24,
+    "paired": {
+      "ndcg": 0.5841809162260834,
+      "recall": 0.7056715806715806,
+      "mrr": 0.7432432432432432,
+      "precision": 0.2540540540540539
+    }
+  },
+  "V2": {
+    "vectorHash": "84d8aa69c397ed4fc78c4e954a03401a1f33382b4e78decb194b10aa6e9f4d5b",
+    "textHash": "6f1306f309a20c17882cc5a546e403fa3c9b53c251b13fe5a30c70e7f4d54cbb",
+    "maxError": 2.7408516511950864e-7,
+    "overlapAt10": 1,
+    "ann": {
+      "vectors": 350,
+      "queries": 30,
+      "recall": 1,
+      "exact": {
+        "p50": 6.074099999999817,
+        "p95": 6.570300000000316,
+        "plan": [
+          "Limit  (cost=15.79..15.81 rows=10 width=24) (actual time=6.079..6.110 rows=10.00 loops=1)",
+          "  Buffers: shared hit=1056 dirtied=2 written=1",
+          "  ->  Sort  (cost=15.79..16.66 rows=349 width=24) (actual time=6.073..6.092 rows=10.00 loops=1)",
+          "        Sort Method: top-N heapsort  Memory: 26kB",
+          "        Buffers: shared hit=1056 dirtied=2 written=1",
+          "        ->  Seq Scan on candidates  (cost=0.00..8.25 rows=349 width=24) (actual time=0.336..5.511 rows=349.00 loops=1)",
+          "              Filter: (id <> '004e0045-ffcd-58f6-a279-bfa1cc43dd87'::uuid)",
+          "              Rows Removed by Filter: 1",
+          "              Buffers: shared hit=1053 dirtied=2 written=1",
+          "Planning:",
+          "  Buffers: shared hit=52 read=2",
+          "Planning Time: 0.597 ms",
+          "Execution Time: 6.449 ms"
+        ]
+      },
+      "ann": {
+        "p50": 4.095299999999952,
+        "p95": 4.7379000000000815,
+        "plan": [
+          "Limit  (cost=473.57..474.09 rows=10 width=24) (actual time=2.232..2.353 rows=10.00 loops=1)",
+          "  Buffers: shared hit=311",
+          "  ->  Index Scan using ann on candidates  (cost=473.57..491.87 rows=349 width=24) (actual time=2.228..2.339 rows=10.00 loops=1)",
+          "        Filter: (id <> '004e0045-ffcd-58f6-a279-bfa1cc43dd87'::uuid)",
+          "        Rows Removed by Filter: 1",
+          "        Index Searches: 1",
+          "        Buffers: shared hit=311",
+          "Planning:",
+          "  Buffers: shared hit=1",
+          "Planning Time: 0.117 ms",
+          "Execution Time: 2.390 ms"
+        ]
+      }
+    },
+    "lookup35": {
+      "ndcg": 0.9941981744138925,
+      "mrr": 1,
+      "recall": 0.9918367346938776
+    },
+    "mrrBounds66": [
+      0.8156565656565656,
+      0.8156565656565656
+    ],
+    "knownPositiveCoverage66": 0.6802896808578626,
+    "empty": 25,
+    "paired": {
+      "ndcg": 0.6447020692043574,
+      "recall": 0.737444424944425,
+      "mrr": 0.8468468468468469,
+      "precision": 0.31891891891891877
+    }
+  },
+  "covered": 54,
+  "scored": 37,
+  "missing": 111,
+  "paired": [
+    {
+      "id": "exact-2",
+      "V1": {
+        "ndcg": 0.934173919983984,
+        "mrr": 1,
+        "recall": 0.8181818181818182,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.934173919983984,
+        "mrr": 1,
+        "recall": 0.8181818181818182,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "exact-4",
+      "V1": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "exact-6",
+      "V1": {
+        "ndcg": 0.8609101556836468,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.8609101556836468,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "exact-7",
+      "V1": {
+        "ndcg": 0.961717360365862,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.9201411453235656,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "exact-9",
+      "V1": {
+        "ndcg": 0.6882702718148911,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.6397412620642697,
+        "mrr": 1,
+        "recall": 0.6666666666666666,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "exact-10",
+      "V1": {
+        "ndcg": 0.8181056854467711,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.7579397292780897,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "brand-3",
+      "V1": {
+        "ndcg": 0.8131373852546698,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.7478593576523188,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "brand-4",
+      "V1": {
+        "ndcg": 0.9621104163052887,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.9621104163052887,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "brand-6",
+      "V1": {
+        "ndcg": 0.7237527203934739,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "brand-8",
+      "V1": {
+        "ndcg": 0.8607761330035307,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.8607761330035307,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "brand-9",
+      "V1": {
+        "ndcg": 0.7343876717581462,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.7006033323632673,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "ingredient-1",
+      "V1": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "ingredient-6",
+      "V1": {
+        "ndcg": 0.3589542101716347,
+        "mrr": 1,
+        "recall": 0.125,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.46900009332067477,
+        "mrr": 1,
+        "recall": 0.1875,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "ingredient-7",
+      "V1": {
+        "ndcg": 0.9267720074211482,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.5104843558020703,
+        "mrr": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-1",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-2",
+      "V1": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.49994395822320936,
+        "mrr": 1,
+        "recall": 0.375,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-3",
+      "V1": {
+        "ndcg": 0.05451588424465393,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.4945274152067967,
+        "mrr": 0.5,
+        "recall": 0.5714285714285714,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-4",
+      "V1": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.6339404502458836,
+        "mrr": 1,
+        "recall": 0.5,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-5",
+      "V1": {
+        "ndcg": 0.06933092391188157,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.16589429017175553,
+        "mrr": 0.5,
+        "recall": 0.3333333333333333,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-6",
+      "V1": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-9",
+      "V1": {
+        "ndcg": 0.17887966308688033,
+        "mrr": 1,
+        "recall": 0.16666666666666666,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.8183925587419765,
+        "mrr": 1,
+        "recall": 0.8333333333333334,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-11",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-12",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-14",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-15",
+      "V1": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "multi-11",
+      "V1": {
+        "ndcg": 0.59412933521244,
+        "mrr": 0.5,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0.7
+      },
+      "V2": {
+        "ndcg": 0.4886889733573351,
+        "mrr": 1,
+        "recall": 0.3333333333333333,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0.6666666666666666
+      }
+    },
+    {
+      "id": "negative-6",
+      "V1": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "negative-7",
+      "V1": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "negative-8",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "negative-9",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "negative-10",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-1",
+      "V1": {
+        "ndcg": 0.8733539727487316,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.7473020605758248,
+        "mrr": 1,
+        "recall": 0.6666666666666666,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-2",
+      "V1": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.8556691603792903,
+        "mrr": 1,
+        "recall": 0.6666666666666666,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-3",
+      "V1": {
+        "ndcg": 0.8985229816300128,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.7688384052728495,
+        "mrr": 1,
+        "recall": 0.6666666666666666,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-6",
+      "V1": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-7",
+      "V1": {
+        "ndcg": 0.8176035833928883,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.8176035833928883,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-8",
+      "V1": {
+        "ndcg": 0.7523106976437837,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.7523106976437837,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-9",
+      "V1": {
+        "ndcg": 0.7523106976437837,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.7523106976437837,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-10",
+      "V1": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-11",
+      "V1": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-12",
+      "V1": {
+        "ndcg": 0.7666606678733072,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.8168944331307119,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-13",
+      "V1": {
+        "ndcg": 0.7523106976437837,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.7523106976437837,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-14",
+      "V1": {
+        "ndcg": 0.806047176046911,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.806047176046911,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-15",
+      "V1": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      },
+      "V2": {
+        "ndcg": 0.6639124204207466,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-1",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-2",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-3",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-4",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-5",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-6",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-7",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-8",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-9",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    },
+    {
+      "id": "no_match-10",
+      "V1": {
+        "noMatch": 1,
+        "violation": 0
+      },
+      "V2": {
+        "noMatch": 1,
+        "violation": 0
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "queryId": "exact-1",
+      "q": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil",
+      "productId": "ab11ff09-8486-5fd7-abfc-ab5704375d77",
+      "product": "Sữa Rửa Mặt Tạo Bọt THE FACE SHOP Thảo Mộc Herb Day 365 Master Blending Facial Foaming Cleanser"
+    },
+    {
+      "queryId": "exact-1",
+      "q": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil",
+      "productId": "0947275d-6653-55d0-ac52-82a079f287c8",
+      "product": "[MUA 1 TẶNG 1] Sữa Rửa Mặt Làm Sạch Lỗ Chân Lông THE FACE SHOP Jeju Volcanic Lava Anti Dust Pore Cleansing Foam"
+    },
+    {
+      "queryId": "exact-3",
+      "q": "Sữa Dưỡng Thể Ẩm Mịn Da Le Petit Marseillais Lotion",
+      "productId": "84220fca-e0fb-592b-a541-eef46be42c7f",
+      "product": "Nước Cân Bằng Cho Da Nhạy Cảm La Roche-Posay Soothing Lotion Sensitive Skin"
+    },
+    {
+      "queryId": "exact-5",
+      "q": "Cọ Môi Amuse Lip And Liner Brush (1pc)",
+      "productId": "29fb47e6-580a-5b07-a1bf-e664dee3e477",
+      "product": "Son Thỏi Lì Mịn Môi Naris Ailus Stressfree Lipstick"
+    },
+    {
+      "queryId": "exact-8",
+      "q": "Kẻ Mắt Nước Maybelline Có Màu, Lâu Trôi 48h Tattoo Liner Play",
+      "productId": "f89ee1c1-a861-5306-a896-cc0ebda7b85f",
+      "product": "Mascara Cong Dài Mi Maybelline Hyper Curl Waterproof"
+    },
+    {
+      "queryId": "exact-8",
+      "q": "Kẻ Mắt Nước Maybelline Có Màu, Lâu Trôi 48h Tattoo Liner Play",
+      "productId": "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+      "product": "Kem Nền Maybelline Lâu Trôi 30H Che Phủ Siêu Nhẹ Super Stay Up To 30H Lumi-Matte Foundation"
+    },
+    {
+      "queryId": "exact-8",
+      "q": "Kẻ Mắt Nước Maybelline Có Màu, Lâu Trôi 48h Tattoo Liner Play",
+      "productId": "5cdd9ed8-b387-57b5-a476-55ece1199deb",
+      "product": "Son Thỏi Lì Maybelline Sensational Ultimatte Lipstick"
+    },
+    {
+      "queryId": "brand-1",
+      "q": "Tẩy trang THE FACE SHOP",
+      "productId": "cd9bdc05-65d1-515c-a136-20b9cfa8c76f",
+      "product": "Sữa Rửa Mặt Dành Cho Da Mụn THE FACE SHOP Dr.Belmeur Amino Clear Foaming Cleanser For Acne-Prone Skin"
+    },
+    {
+      "queryId": "brand-2",
+      "q": "Mút trang điểm Momo's Workshop",
+      "productId": "2a163766-1820-5176-a0d9-6fe7ce62ba95",
+      "product": "Bông Mút Trang Điểm Cao Cấp Momo's Workshop Bento Buddies Airy Mallow Puff Trio – Garlic Crew Dry use (3pcs)"
+    },
+    {
+      "queryId": "brand-2",
+      "q": "Mút trang điểm Momo's Workshop",
+      "productId": "7cdffec3-208b-577c-aea5-3430932a1a9e",
+      "product": "Bông Phấn Trang Điểm Cao Cấp Momo's Workshop Bento Buddies Velour Smoothie Puff – Onigiri 1pcs"
+    },
+    {
+      "queryId": "brand-5",
+      "q": "Cọ trang điểm Amuse",
+      "productId": "47617410-dd38-5b97-a1e7-2d64af1f89e5",
+      "product": "Bông Mút Trang Điểm Cao Cấp Momo's Workshop Bento Buddies Geego All-Weather Puff – Carrot Crunch (2pcs)"
+    },
+    {
+      "queryId": "brand-5",
+      "q": "Cọ trang điểm Amuse",
+      "productId": "406c1e5b-b865-54b1-aa08-0924ea2b9fce",
+      "product": "Bông Mút Trang Điểm Cao Cấp Momo's Workshop Rosy Reverie Airy Mallow Puff - Rosy Cut Dry Use (2pcs)"
+    },
+    {
+      "queryId": "brand-7",
+      "q": "Kẻ mắt Maybelline",
+      "productId": "a545b9c7-80b9-5b43-a7a9-852e91ce99ba",
+      "product": "Chì Kẻ Sáp Viền Mắt Thuần Chay Amuse Under-Eye Volume Pencil"
+    },
+    {
+      "queryId": "brand-10",
+      "q": "Sữa tắm Asepso",
+      "productId": "d0dd9cfd-c825-5aeb-ade8-2119a88666e5",
+      "product": "Gel Tắm THE FACE SHOP Cung Cấp Ẩm Avocado Body Wash (Gz)"
+    },
+    {
+      "queryId": "ingredient-2",
+      "q": "serum Niacinamide",
+      "productId": "294d8f07-b9c1-5de4-a911-469c53521e6a",
+      "product": "Tinh Chất Nuôi Dưỡng Da Đầu, Ngăn Gãy Rụng, Tăng Mật Độ Tóc Obagi Nu-Cil BioStim Scalp Serum"
+    },
+    {
+      "queryId": "ingredient-3",
+      "q": "sản phẩm có chứa Niacinamide",
+      "productId": "389c2848-c141-59b4-ad0a-cfca41cd0f57",
+      "product": "Tinh Chất Vitamin Dưỡng Sáng Da numbuzin No.5 Vitamin Concentrated Serum"
+    },
+    {
+      "queryId": "ingredient-3",
+      "q": "sản phẩm có chứa Niacinamide",
+      "productId": "60edaa3b-f5fc-57a8-aab3-e73a95e923fe",
+      "product": "Tinh Chất Dưỡng Thể Sáng Khỏe Da Vaseline Healthy Bright Serum 50X Spf50+ Pa++++"
+    },
+    {
+      "queryId": "ingredient-3",
+      "q": "sản phẩm có chứa Niacinamide",
+      "productId": "5930bd8c-e9f7-579a-af6c-43d998befd19",
+      "product": "Tinh Chất Dưỡng Sáng Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Intensive Serum"
+    },
+    {
+      "queryId": "ingredient-4",
+      "q": "tinh chất Niacinamide cho da",
+      "productId": "639220be-bb68-5906-a043-40cd42c6a5ac",
+      "product": "Kem Dưỡng Làm Sáng Da Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Control Fluid"
+    },
+    {
+      "queryId": "ingredient-4",
+      "q": "tinh chất Niacinamide cho da",
+      "productId": "a9ce7bf0-6571-5e5a-a153-fe2c2acfa3e2",
+      "product": "Serum Dạng Xịt Căng Bóng Da D'alba White Truffle First Spray Serum"
+    },
+    {
+      "queryId": "ingredient-4",
+      "q": "tinh chất Niacinamide cho da",
+      "productId": "2e2de114-be7d-5b11-a0c7-b6a7f634128e",
+      "product": "Serum Dạng Xịt Cấp Ẩm, Làm Dịu Da D'alba White Truffle Vital Spray Serum"
+    },
+    {
+      "queryId": "ingredient-5",
+      "q": "mình muốn tìm mỹ phẩm thành phần Niacinamide",
+      "productId": "389c2848-c141-59b4-ad0a-cfca41cd0f57",
+      "product": "Tinh Chất Vitamin Dưỡng Sáng Da numbuzin No.5 Vitamin Concentrated Serum"
+    },
+    {
+      "queryId": "ingredient-5",
+      "q": "mình muốn tìm mỹ phẩm thành phần Niacinamide",
+      "productId": "5930bd8c-e9f7-579a-af6c-43d998befd19",
+      "product": "Tinh Chất Dưỡng Sáng Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Intensive Serum"
+    },
+    {
+      "queryId": "ingredient-5",
+      "q": "mình muốn tìm mỹ phẩm thành phần Niacinamide",
+      "productId": "f484e975-368e-513e-a078-16f50489588d",
+      "product": "Nước Cân Bằng Some By Mi Làm Dịu Da Beta Panthenol Repair Toner"
+    },
+    {
+      "queryId": "ingredient-5",
+      "q": "mình muốn tìm mỹ phẩm thành phần Niacinamide",
+      "productId": "2e2de114-be7d-5b11-a0c7-b6a7f634128e",
+      "product": "Serum Dạng Xịt Cấp Ẩm, Làm Dịu Da D'alba White Truffle Vital Spray Serum"
+    },
+    {
+      "queryId": "ingredient-5",
+      "q": "mình muốn tìm mỹ phẩm thành phần Niacinamide",
+      "productId": "2edf644a-0bf9-5a98-ae4f-e9d1eca2653a",
+      "product": "Tinh Chất Goodal Hỗ Trợ Làm Sáng Da, Mờ Đốm Nâu Green Tangerine Vita C Dark Spot Care Serum"
+    },
+    {
+      "queryId": "ingredient-5",
+      "q": "mình muốn tìm mỹ phẩm thành phần Niacinamide",
+      "productId": "6f8cecc0-f2a2-58fb-aea1-20eba33b71e7",
+      "product": "[Phiên Bản Cải Tiến] Phấn Nước Laneige Kiềm Dầu Che Khuyết Điểm Neo Cushion Matte"
+    },
+    {
+      "queryId": "ingredient-5",
+      "q": "mình muốn tìm mỹ phẩm thành phần Niacinamide",
+      "productId": "a9ce7bf0-6571-5e5a-a153-fe2c2acfa3e2",
+      "product": "Serum Dạng Xịt Căng Bóng Da D'alba White Truffle First Spray Serum"
+    },
+    {
+      "queryId": "ingredient-8",
+      "q": "sản phẩm có chứa Vitamin C",
+      "productId": "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+      "product": "[PHIÊN BẢN NÂNG CẤP] Tinh Chất Goodal Hỗ Trợ Làm Sáng Da, Mờ Thâm Green Tangerine Vita C Dark Spot Care Serum Alpha"
+    },
+    {
+      "queryId": "ingredient-8",
+      "q": "sản phẩm có chứa Vitamin C",
+      "productId": "340592a9-fc58-56d2-a88f-a83a2ee23660",
+      "product": "[PHIÊN BẢN NÂNG CẤP] Kem Dưỡng Goodal Làm Sáng Da, Mờ Thâm Green Tangerine Vita C Dark Spot Care Cream Alpha"
+    },
+    {
+      "queryId": "ingredient-8",
+      "q": "sản phẩm có chứa Vitamin C",
+      "productId": "2edf644a-0bf9-5a98-ae4f-e9d1eca2653a",
+      "product": "Tinh Chất Goodal Hỗ Trợ Làm Sáng Da, Mờ Đốm Nâu Green Tangerine Vita C Dark Spot Care Serum"
+    },
+    {
+      "queryId": "ingredient-8",
+      "q": "sản phẩm có chứa Vitamin C",
+      "productId": "2bace2ec-3cd1-577a-a0e6-030091f0b37d",
+      "product": "Tinh Chất Vi Kim Dưỡng Sáng Da Vitamin VT Vita-Light Reedle Shot 100"
+    },
+    {
+      "queryId": "ingredient-9",
+      "q": "tinh chất Vitamin C cho da",
+      "productId": "340592a9-fc58-56d2-a88f-a83a2ee23660",
+      "product": "[PHIÊN BẢN NÂNG CẤP] Kem Dưỡng Goodal Làm Sáng Da, Mờ Thâm Green Tangerine Vita C Dark Spot Care Cream Alpha"
+    },
+    {
+      "queryId": "ingredient-9",
+      "q": "tinh chất Vitamin C cho da",
+      "productId": "a6478d74-d70a-5325-a513-3424ec10d7c1",
+      "product": "[PHIÊN BẢN NÂNG CẤP] Mặt Nạ Làm Sáng Da Goodal Green Tangerine Vita C Dark Spot Care Serum Mask Alpha"
+    },
+    {
+      "queryId": "ingredient-10",
+      "q": "mình muốn tìm mỹ phẩm thành phần Vitamin C",
+      "productId": "435228ab-d82f-52e9-a962-2c7dd163e20a",
+      "product": "Son Tint Clio Bóng Lì Crystal Glam Tint"
+    },
+    {
+      "queryId": "ingredient-10",
+      "q": "mình muốn tìm mỹ phẩm thành phần Vitamin C",
+      "productId": "4b67436b-35a5-52ca-a5f8-7f78c4a1f59e",
+      "product": "[MẪU MỚI] Phấn Nước Hiệu Ứng Căng Bóng Clio Kill Cover Mesh Glow Essential Cushion SPF50+ PA++++ (15Gx2)"
+    },
+    {
+      "queryId": "needs-7",
+      "q": "mình cần giải pháp cho việc môi khô nứt vào mùa lạnh",
+      "productId": "429a51ca-93e8-5b33-acdd-6248f3ea66e1",
+      "product": "Son Dưỡng Môi Clio Có Màu Crystal Glam Balm"
+    },
+    {
+      "queryId": "needs-8",
+      "q": "có sản phẩm nào cho nhu cầu môi khô nứt vào mùa lạnh",
+      "productId": "dff18121-2cee-5d42-adaa-025ca496ab57",
+      "product": "Son Tint Ofélia Căng Mướt Môi Lolli Glow Tint"
+    },
+    {
+      "queryId": "needs-8",
+      "q": "có sản phẩm nào cho nhu cầu môi khô nứt vào mùa lạnh",
+      "productId": "2b26e166-b812-5d12-acd7-4f594e3f2d40",
+      "product": "Son Dưỡng Có Màu Ohui The First Geniture Lip Balm"
+    },
+    {
+      "queryId": "needs-10",
+      "q": "nên mua gì để xử lý tình trạng môi khô nứt vào mùa lạnh",
+      "productId": "429a51ca-93e8-5b33-acdd-6248f3ea66e1",
+      "product": "Son Dưỡng Môi Clio Có Màu Crystal Glam Balm"
+    },
+    {
+      "queryId": "needs-13",
+      "q": "có sản phẩm nào cho nhu cầu tóc bết sau một ngày",
+      "productId": "bfcb509a-58a7-5f38-ab2e-81ca87c41a9e",
+      "product": "Kem Ủ Tóc Bưởi Cocoon Pomelo Hair Mask"
+    },
+    {
+      "queryId": "multi-1",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu giá sinh viên",
+      "productId": "67876525-76f8-5154-adff-fa9cb7bcf28b",
+      "product": "Phấn Phủ Nén Naris Hiệu Ứng Làm Sáng Da Ailus Stressfree Face Powder SPF30 PA+++"
+    },
+    {
+      "queryId": "multi-1",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu giá sinh viên",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "multi-1",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu giá sinh viên",
+      "productId": "ffa212c7-5382-59bc-a0ff-501cdf8f7e70",
+      "product": "[Renew] Kem Nền THE FACE SHOP Lì Mịn Gold Collagen Ampoule Cover Cake Spf50+ Pa+++ #201 Apricot Beige"
+    },
+    {
+      "queryId": "multi-2",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu dưới 200k",
+      "productId": "ffa212c7-5382-59bc-a0ff-501cdf8f7e70",
+      "product": "[Renew] Kem Nền THE FACE SHOP Lì Mịn Gold Collagen Ampoule Cover Cake Spf50+ Pa+++ #201 Apricot Beige"
+    },
+    {
+      "queryId": "multi-2",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu dưới 200k",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "multi-2",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu dưới 200k",
+      "productId": "67876525-76f8-5154-adff-fa9cb7bcf28b",
+      "product": "Phấn Phủ Nén Naris Hiệu Ứng Làm Sáng Da Ailus Stressfree Face Powder SPF30 PA+++"
+    },
+    {
+      "queryId": "multi-3",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu từ 100k đến 300k",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "multi-3",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu từ 100k đến 300k",
+      "productId": "67876525-76f8-5154-adff-fa9cb7bcf28b",
+      "product": "Phấn Phủ Nén Naris Hiệu Ứng Làm Sáng Da Ailus Stressfree Face Powder SPF30 PA+++"
+    },
+    {
+      "queryId": "multi-4",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu tối đa 500.000đ",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "multi-5",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "multi-5",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+      "productId": "67876525-76f8-5154-adff-fa9cb7bcf28b",
+      "product": "Phấn Phủ Nén Naris Hiệu Ứng Làm Sáng Da Ailus Stressfree Face Powder SPF30 PA+++"
+    },
+    {
+      "queryId": "multi-5",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+      "productId": "ffa212c7-5382-59bc-a0ff-501cdf8f7e70",
+      "product": "[Renew] Kem Nền THE FACE SHOP Lì Mịn Gold Collagen Ampoule Cover Cake Spf50+ Pa+++ #201 Apricot Beige"
+    },
+    {
+      "queryId": "multi-6",
+      "q": "serum cấp ẩm da khô giá sinh viên",
+      "productId": "3b1ad525-4a80-57b3-a0fd-aaca1ab0a65d",
+      "product": "Mặt Nạ Cấp Ẩm Chuyên Sâu THE FACE SHOP Deeply Moisturizing Mascream Lifting Sheet Mask"
+    },
+    {
+      "queryId": "multi-6",
+      "q": "serum cấp ẩm da khô giá sinh viên",
+      "productId": "713e4b20-40d1-507e-aa79-6414b6c30ad8",
+      "product": "Kem Dưỡng Ẩm Nha Đam Nature Republic Soothing & Moisture Aloe Vera 92% Soothing Gel (Jar)"
+    },
+    {
+      "queryId": "multi-7",
+      "q": "serum cấp ẩm da khô dưới 200k",
+      "productId": "93121810-a84f-5620-a1cb-dea1730851d7",
+      "product": "Kem Dưỡng Ngày Căng Mướt Da L'oreal Paris Revitalift Hyaluronic Acid Plumping Cream Day"
+    },
+    {
+      "queryId": "multi-7",
+      "q": "serum cấp ẩm da khô dưới 200k",
+      "productId": "713e4b20-40d1-507e-aa79-6414b6c30ad8",
+      "product": "Kem Dưỡng Ẩm Nha Đam Nature Republic Soothing & Moisture Aloe Vera 92% Soothing Gel (Jar)"
+    },
+    {
+      "queryId": "multi-8",
+      "q": "serum cấp ẩm da khô từ 100k đến 300k",
+      "productId": "50922360-49c0-5c51-a6ad-30f9978bcc77",
+      "product": "Tinh Chất Vi Kim Tăng Cường Tái Tạo Da Chuyên Sâu VT Reedle Shot 300"
+    },
+    {
+      "queryId": "multi-8",
+      "q": "serum cấp ẩm da khô từ 100k đến 300k",
+      "productId": "d1d69288-3426-584f-a537-6015c6dd0b1f",
+      "product": "[MUA 1 TẶNG 1] Kem Dưỡng Ẩm Làm Dịu Da Beyond Angel Aqua Moisture Cream (150mlx2)"
+    },
+    {
+      "queryId": "multi-8",
+      "q": "serum cấp ẩm da khô từ 100k đến 300k",
+      "productId": "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003",
+      "product": "Kem Dưỡng Làm Dịu Da Skin1004 Madagascar Centella Soothing Cream"
+    },
+    {
+      "queryId": "multi-8",
+      "q": "serum cấp ẩm da khô từ 100k đến 300k",
+      "productId": "a9ce7bf0-6571-5e5a-a153-fe2c2acfa3e2",
+      "product": "Serum Dạng Xịt Căng Bóng Da D'alba White Truffle First Spray Serum"
+    },
+    {
+      "queryId": "multi-8",
+      "q": "serum cấp ẩm da khô từ 100k đến 300k",
+      "productId": "43cfcff5-398e-559a-a90e-a707155b6bb3",
+      "product": "Tinh Chất Vi Kim Hỗ Trợ Tái Tạo Và Làm Mịn Da VT Reedle Shot 100"
+    },
+    {
+      "queryId": "multi-9",
+      "q": "serum cấp ẩm da khô tối đa 500.000đ",
+      "productId": "60edaa3b-f5fc-57a8-aab3-e73a95e923fe",
+      "product": "Tinh Chất Dưỡng Thể Sáng Khỏe Da Vaseline Healthy Bright Serum 50X Spf50+ Pa++++"
+    },
+    {
+      "queryId": "multi-9",
+      "q": "serum cấp ẩm da khô tối đa 500.000đ",
+      "productId": "3b1ad525-4a80-57b3-a0fd-aaca1ab0a65d",
+      "product": "Mặt Nạ Cấp Ẩm Chuyên Sâu THE FACE SHOP Deeply Moisturizing Mascream Lifting Sheet Mask"
+    },
+    {
+      "queryId": "multi-10",
+      "q": "serum cấp ẩm da khô trên 150k",
+      "productId": "93121810-a84f-5620-a1cb-dea1730851d7",
+      "product": "Kem Dưỡng Ngày Căng Mướt Da L'oreal Paris Revitalift Hyaluronic Acid Plumping Cream Day"
+    },
+    {
+      "queryId": "multi-12",
+      "q": "sữa rửa mặt da dầu dưới 200k",
+      "productId": "e2448544-742a-57ae-a2da-69bfdfe81fe8",
+      "product": "Sữa Rửa Mặt Làm Sạch Lỗ Chân Lông THE FACE SHOP Jeju Volcanic Lava Anti Dust Pore Cleansing Foam"
+    },
+    {
+      "queryId": "multi-12",
+      "q": "sữa rửa mặt da dầu dưới 200k",
+      "productId": "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+      "product": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil"
+    },
+    {
+      "queryId": "multi-13",
+      "q": "sữa rửa mặt da dầu từ 100k đến 300k",
+      "productId": "50922360-49c0-5c51-a6ad-30f9978bcc77",
+      "product": "Tinh Chất Vi Kim Tăng Cường Tái Tạo Da Chuyên Sâu VT Reedle Shot 300"
+    },
+    {
+      "queryId": "multi-14",
+      "q": "sữa rửa mặt da dầu tối đa 500.000đ",
+      "productId": "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+      "product": "Sữa Tẩy Trang THE FACE SHOP Làm Sạch Da Rice Water Bright Facial Cleansing Lotion"
+    },
+    {
+      "queryId": "multi-14",
+      "q": "sữa rửa mặt da dầu tối đa 500.000đ",
+      "productId": "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+      "product": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil"
+    },
+    {
+      "queryId": "multi-15",
+      "q": "sữa rửa mặt da dầu trên 150k",
+      "productId": "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+      "product": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil"
+    },
+    {
+      "queryId": "multi-16",
+      "q": "kem dưỡng không hương liệu giá sinh viên",
+      "productId": "ffa212c7-5382-59bc-a0ff-501cdf8f7e70",
+      "product": "[Renew] Kem Nền THE FACE SHOP Lì Mịn Gold Collagen Ampoule Cover Cake Spf50+ Pa+++ #201 Apricot Beige"
+    },
+    {
+      "queryId": "multi-16",
+      "q": "kem dưỡng không hương liệu giá sinh viên",
+      "productId": "d388e35f-bbde-5f97-a196-c4b935492d35",
+      "product": "Kem Nền Dạng Nén THE FACE SHOP Gold Collagen Ampoule Glow Foundation"
+    },
+    {
+      "queryId": "multi-17",
+      "q": "kem dưỡng không hương liệu dưới 200k",
+      "productId": "ffa212c7-5382-59bc-a0ff-501cdf8f7e70",
+      "product": "[Renew] Kem Nền THE FACE SHOP Lì Mịn Gold Collagen Ampoule Cover Cake Spf50+ Pa+++ #201 Apricot Beige"
+    },
+    {
+      "queryId": "multi-17",
+      "q": "kem dưỡng không hương liệu dưới 200k",
+      "productId": "42e77005-b624-5533-a4b0-74603e9ab888",
+      "product": "Kem Dưỡng Ẩm Cho Da Thường Và Da Khô Cerave Moisturising Lotion For Normal To Dry Skin"
+    },
+    {
+      "queryId": "multi-17",
+      "q": "kem dưỡng không hương liệu dưới 200k",
+      "productId": "a888c142-abcd-5592-ace6-409f2ddae5b6",
+      "product": "Kem Nền Kiểm Soát Dầu Chống Thấm Nước ZA Insant Invisible Oil Control"
+    },
+    {
+      "queryId": "multi-17",
+      "q": "kem dưỡng không hương liệu dưới 200k",
+      "productId": "639220be-bb68-5906-a043-40cd42c6a5ac",
+      "product": "Kem Dưỡng Làm Sáng Da Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Control Fluid"
+    },
+    {
+      "queryId": "multi-17",
+      "q": "kem dưỡng không hương liệu dưới 200k",
+      "productId": "228f4fd9-6f51-54b8-a839-ff2418224cf6",
+      "product": "Kem Nền BB Naris Đa Chức Năng Naris Ailus Stress Free BB Cream"
+    },
+    {
+      "queryId": "multi-17",
+      "q": "kem dưỡng không hương liệu dưới 200k",
+      "productId": "1aad9cc3-6e75-5d4c-abdd-2507a226aecd",
+      "product": "Bộ Dưỡng Thể Malissa Kiss Trắng Da Hương Nước Hoa Set Body Wanderlust (Lotion + Body Mist)"
+    },
+    {
+      "queryId": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "productId": "42e77005-b624-5533-a4b0-74603e9ab888",
+      "product": "Kem Dưỡng Ẩm Cho Da Thường Và Da Khô Cerave Moisturising Lotion For Normal To Dry Skin"
+    },
+    {
+      "queryId": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "productId": "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003",
+      "product": "Kem Dưỡng Làm Dịu Da Skin1004 Madagascar Centella Soothing Cream"
+    },
+    {
+      "queryId": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "productId": "c1cc4f2e-afdd-5dbc-a1c8-d236ca720b7c",
+      "product": "Kem Dưỡng Trẻ Hóa Da Ngừa Mụn Obagi360 Retinol 1.0%"
+    },
+    {
+      "queryId": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "productId": "228f4fd9-6f51-54b8-a839-ff2418224cf6",
+      "product": "Kem Nền BB Naris Đa Chức Năng Naris Ailus Stress Free BB Cream"
+    },
+    {
+      "queryId": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "productId": "ffa212c7-5382-59bc-a0ff-501cdf8f7e70",
+      "product": "[Renew] Kem Nền THE FACE SHOP Lì Mịn Gold Collagen Ampoule Cover Cake Spf50+ Pa+++ #201 Apricot Beige"
+    },
+    {
+      "queryId": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "productId": "50922360-49c0-5c51-a6ad-30f9978bcc77",
+      "product": "Tinh Chất Vi Kim Tăng Cường Tái Tạo Da Chuyên Sâu VT Reedle Shot 300"
+    },
+    {
+      "queryId": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "productId": "2988b44e-bb90-5e67-a150-cdcc711fe0e9",
+      "product": "Kem Dưỡng Giảm Mụn, Ngừa Vết Thâm La Roche-Posay Effaclar Duo+M"
+    },
+    {
+      "queryId": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "productId": "d388e35f-bbde-5f97-a196-c4b935492d35",
+      "product": "Kem Nền Dạng Nén THE FACE SHOP Gold Collagen Ampoule Glow Foundation"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "d1d69288-3426-584f-a537-6015c6dd0b1f",
+      "product": "[MUA 1 TẶNG 1] Kem Dưỡng Ẩm Làm Dịu Da Beyond Angel Aqua Moisture Cream (150mlx2)"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "ffa212c7-5382-59bc-a0ff-501cdf8f7e70",
+      "product": "[Renew] Kem Nền THE FACE SHOP Lì Mịn Gold Collagen Ampoule Cover Cake Spf50+ Pa+++ #201 Apricot Beige"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "d388e35f-bbde-5f97-a196-c4b935492d35",
+      "product": "Kem Nền Dạng Nén THE FACE SHOP Gold Collagen Ampoule Glow Foundation"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003",
+      "product": "Kem Dưỡng Làm Dịu Da Skin1004 Madagascar Centella Soothing Cream"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "dd35e72d-d12d-5b16-ade5-b364bdd446f7",
+      "product": "Kem Chống Nắng Thuần Chay Amuse Nâng Tông Da Beige Tone-Up 365 Vegan Sunscreen Spf50+ Pa++++"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "a4515dd8-6aed-5f6a-a34d-76058a707a4a",
+      "product": "Dưỡng Thể Chống Nắng Hương Nước Hoa Malissa Kiss Whitening Perfume Lotion SPF30 PA+++"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "169498d9-09a0-5131-a274-7a24cf859af1",
+      "product": "Son Kem Hiệu Ứng Nhung Mịn Dear Dahlia Paradise Dream Velvet Lip Mousse"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "5f9b3b64-0b64-502b-afd9-8d3103ed7ac6",
+      "product": "Kem Dưỡng Làm Dịu Và Phục Hồi Da numbuzin No.1 Pantothenic B5 Active Soothing Cream"
+    },
+    {
+      "queryId": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "productId": "dfe6bd26-7d33-5f53-a5ea-c05a6f19982a",
+      "product": "Kem Chống Nắng Dear Dahlia Skin Paradise Pure Moisture Sun Lotion"
+    },
+    {
+      "queryId": "multi-20",
+      "q": "kem dưỡng không hương liệu trên 150k",
+      "productId": "42e77005-b624-5533-a4b0-74603e9ab888",
+      "product": "Kem Dưỡng Ẩm Cho Da Thường Và Da Khô Cerave Moisturising Lotion For Normal To Dry Skin"
+    },
+    {
+      "queryId": "multi-20",
+      "q": "kem dưỡng không hương liệu trên 150k",
+      "productId": "ffa212c7-5382-59bc-a0ff-501cdf8f7e70",
+      "product": "[Renew] Kem Nền THE FACE SHOP Lì Mịn Gold Collagen Ampoule Cover Cake Spf50+ Pa+++ #201 Apricot Beige"
+    },
+    {
+      "queryId": "multi-20",
+      "q": "kem dưỡng không hương liệu trên 150k",
+      "productId": "a888c142-abcd-5592-ace6-409f2ddae5b6",
+      "product": "Kem Nền Kiểm Soát Dầu Chống Thấm Nước ZA Insant Invisible Oil Control"
+    },
+    {
+      "queryId": "multi-20",
+      "q": "kem dưỡng không hương liệu trên 150k",
+      "productId": "d388e35f-bbde-5f97-a196-c4b935492d35",
+      "product": "Kem Nền Dạng Nén THE FACE SHOP Gold Collagen Ampoule Glow Foundation"
+    },
+    {
+      "queryId": "negative-1",
+      "q": "chống nắng dạng sữa không nâng tone",
+      "productId": "e34b93dd-1e7c-5c88-a1b0-827ee4dc5b89",
+      "product": "Kem Nền Dưỡng Da Chống Nắng Colorescience Tint Du Soleil SPF30 – Light (Màu sáng tự nhiên)"
+    },
+    {
+      "queryId": "negative-1",
+      "q": "chống nắng dạng sữa không nâng tone",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "negative-2",
+      "q": "chống nắng dạng sữa không nâng tông",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "negative-2",
+      "q": "chống nắng dạng sữa không nâng tông",
+      "productId": "67876525-76f8-5154-adff-fa9cb7bcf28b",
+      "product": "Phấn Phủ Nén Naris Hiệu Ứng Làm Sáng Da Ailus Stressfree Face Powder SPF30 PA+++"
+    },
+    {
+      "queryId": "negative-3",
+      "q": "chống nắng dạng sữa không hương liệu",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "negative-3",
+      "q": "chống nắng dạng sữa không hương liệu",
+      "productId": "67876525-76f8-5154-adff-fa9cb7bcf28b",
+      "product": "Phấn Phủ Nén Naris Hiệu Ứng Làm Sáng Da Ailus Stressfree Face Powder SPF30 PA+++"
+    },
+    {
+      "queryId": "negative-4",
+      "q": "chống nắng dạng sữa không chứa hương liệu",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "negative-4",
+      "q": "chống nắng dạng sữa không chứa hương liệu",
+      "productId": "67876525-76f8-5154-adff-fa9cb7bcf28b",
+      "product": "Phấn Phủ Nén Naris Hiệu Ứng Làm Sáng Da Ailus Stressfree Face Powder SPF30 PA+++"
+    },
+    {
+      "queryId": "negative-5",
+      "q": "chống nắng dạng sữa không nâng tone không hương liệu",
+      "productId": "da46c33b-437e-525c-a0bb-e5f8e881628a",
+      "product": "Kem Chống Nắng Cải Thiện Nếp Nhăn Whoo Gongjinhyang Anti-Wrinkle UV Protective Cream SPF 50+, PA++++"
+    },
+    {
+      "queryId": "typo-4",
+      "q": "son xmoi cao cap naris coeor lipstick",
+      "productId": "18019eb2-c49c-5a5e-a245-1b805ce03705",
+      "product": "Son Dưỡng Thuần Chay Có Màu Espoir Mềm Mịn Căng Môi Nowear Lipstick Balming Glow"
+    },
+    {
+      "queryId": "typo-5",
+      "q": "tim son moi cao cap naris coeor lipstick",
+      "productId": "f5fe4c03-44e0-5d85-afe0-76f5477156ca",
+      "product": "Son Thỏi Lì Mac Powder Kiss Lipstick"
+    }
+  ]
+}

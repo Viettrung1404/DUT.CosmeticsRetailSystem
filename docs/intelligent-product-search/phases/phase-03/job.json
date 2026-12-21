@@ -1,0 +1,13 @@
+{
+  "first": {
+    "products": 350,
+    "changed": 350,
+    "embedded": 350
+  },
+  "repeat": {
+    "products": 350,
+    "changed": 0,
+    "embedded": 0
+  },
+  "verified": 350
+}

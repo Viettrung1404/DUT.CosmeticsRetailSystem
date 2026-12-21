@@ -1,0 +1,842 @@
+[
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 20,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 20,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 20,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.7329921405744
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 20,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 20,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 20,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 50,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.7907546281185391
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 50,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.9187431329567162
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 50,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.7510253052560855
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 50,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 50,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 50,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 0,
+    "ndcg": 0.925858302340468
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 100,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.7945411962390442
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 100,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 100,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.7526814935048524
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 100,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 10,
+      "top": 100,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 10,
+      "top": 100,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 20,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 20,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 20,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 20,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 20,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 20,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 50,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.7888801973019381
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 50,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.9193297722438284
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 50,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 50,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 50,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 50,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 100,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 100,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 100,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 100,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 4,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 30,
+      "top": 100,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 30,
+      "top": 100,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 20,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 20,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 20,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 20,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 20,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 20,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 50,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.7881929289417328
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 50,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.9191800530817448
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 50,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 50,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 50,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 50,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 100,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 100,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 100,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 100,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 4,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 60,
+      "top": 100,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 60,
+      "top": 100,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 20,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 20,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 20,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 20,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 20,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 4,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 20,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 50,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 50,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 0,
+    "ndcg": 0.9190289820879958
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 50,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 50,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 50,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 50,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 100,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 100,
+      "lw": 1,
+      "dw": 1
+    },
+    "missing": 1,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 100,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 3,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 100,
+      "lw": 2,
+      "dw": 1
+    },
+    "missing": 4,
+    "ndcg": null
+  },
+  {
+    "name": "M3",
+    "config": {
+      "k": 100,
+      "top": 100,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 4,
+    "ndcg": null
+  },
+  {
+    "name": "M5",
+    "config": {
+      "k": 100,
+      "top": 100,
+      "lw": 1,
+      "dw": 2
+    },
+    "missing": 2,
+    "ndcg": null
+  },
+  {
+    "name": "M4",
+    "config": {
+      "n": 5
+    },
+    "missing": 0,
+    "ndcg": 0.8111470293263405
+  },
+  {
+    "name": "M6",
+    "config": {
+      "n": 5
+    },
+    "missing": 0,
+    "ndcg": 0.9377217941365185
+  },
+  {
+    "name": "M4",
+    "config": {
+      "n": 10
+    },
+    "missing": 0,
+    "ndcg": 0.807305859501818
+  },
+  {
+    "name": "M6",
+    "config": {
+      "n": 10
+    },
+    "missing": 0,
+    "ndcg": 0.9335103865133895
+  },
+  {
+    "name": "M4",
+    "config": {
+      "n": 20
+    },
+    "missing": 95,
+    "ndcg": null
+  },
+  {
+    "name": "M6",
+    "config": {
+      "n": 20
+    },
+    "missing": 61,
+    "ndcg": null
+  }
+]

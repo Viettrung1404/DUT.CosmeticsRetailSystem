@@ -1,0 +1,2031 @@
+{
+  "snapshot": "e50234db32fe1289dc7dbb216959d89c3f8e1091bf4d386441f0721cb9878a0b",
+  "price": {
+    "tested": 22,
+    "passed": 22,
+    "accuracy": 1,
+    "falsePositives": 0
+  },
+  "negative": {
+    "tested": 20,
+    "passed": 20,
+    "accuracy": 1,
+    "falsePositives": 0
+  },
+  "M5": {
+    "queries": 32,
+    "empty": 14,
+    "returned": 67,
+    "violations": 0,
+    "flaggedTop10": 0
+  },
+  "M6": {
+    "queries": 32,
+    "empty": 14,
+    "returned": 67,
+    "violations": 0,
+    "flaggedTop10": 0
+  },
+  "checks": [
+    {
+      "id": "exact-1",
+      "q": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 14,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 14,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-2",
+      "q": "Bông Mút Trang Điểm Cao Cấp Momo's Workshop Rosy Reverie Dry Use",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-3",
+      "q": "Sữa Dưỡng Thể Ẩm Mịn Da Le Petit Marseillais Lotion",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 51,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 51,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-4",
+      "q": "Cọ Nền Vát Chéo Vacosi Finger Foundation Brush (F12)",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-5",
+      "q": "Cọ Môi Amuse Lip And Liner Brush (1pc)",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 53,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 53,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-6",
+      "q": "Xịt Phồng Tóc Chiết Xuất Hoa Hồng Christophe Robin Instant Volumising Leave-In-Mist With Rose Water",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-7",
+      "q": "Cọ Highlight Vacosi Tapered Highlighter (M26)",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 36,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 36,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-8",
+      "q": "Kẻ Mắt Nước Maybelline Có Màu, Lâu Trôi 48h Tattoo Liner Play",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 52,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 52,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-9",
+      "q": "Tinh Chất Chống Nắng Goodal Dưỡng Sáng Da Green Tangerine Vita C Dark Spot Care Sun Serum SPF 50+ PA++++",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 14,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 14,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "exact-10",
+      "q": "Phấn Phủ Thuần Chay Lemonade Kiềm Dầu Supermatte No Makeup Loose Powder",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-1",
+      "q": "Tẩy trang THE FACE SHOP",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 15,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 15,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-2",
+      "q": "Mút trang điểm Momo's Workshop",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-3",
+      "q": "Dưỡng thể Le Petit Marseillais",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-4",
+      "q": "Cọ trang điểm Vacosi",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-5",
+      "q": "Cọ trang điểm Amuse",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 51,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 51,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-6",
+      "q": "Dưỡng tóc Christophe Robin",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-7",
+      "q": "Kẻ mắt Maybelline",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-8",
+      "q": "Chống nắng Goodal",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 14,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 14,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-9",
+      "q": "Phấn phủ Lemonade",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "brand-10",
+      "q": "Sữa tắm Asepso",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-1",
+      "q": "Niacinamide",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 32,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 32,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-2",
+      "q": "serum Niacinamide",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-3",
+      "q": "sản phẩm có chứa Niacinamide",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-4",
+      "q": "tinh chất Niacinamide cho da",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-5",
+      "q": "mình muốn tìm mỹ phẩm thành phần Niacinamide",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-6",
+      "q": "Vitamin C",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-7",
+      "q": "serum Vitamin C",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-8",
+      "q": "sản phẩm có chứa Vitamin C",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-9",
+      "q": "tinh chất Vitamin C cho da",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "ingredient-10",
+      "q": "mình muốn tìm mỹ phẩm thành phần Vitamin C",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 54,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 54,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-1",
+      "q": "da hay bóng dầu khi đi học",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-2",
+      "q": "mình cần giải pháp cho việc da hay bóng dầu khi đi học",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 54,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 54,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-3",
+      "q": "có sản phẩm nào cho nhu cầu da hay bóng dầu khi đi học",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 57,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 57,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-4",
+      "q": "tư vấn giúp mình về da hay bóng dầu khi đi học",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 56,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 56,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-5",
+      "q": "nên mua gì để xử lý tình trạng da hay bóng dầu khi đi học",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 53,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 53,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-6",
+      "q": "môi khô nứt vào mùa lạnh",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 46,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 46,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-7",
+      "q": "mình cần giải pháp cho việc môi khô nứt vào mùa lạnh",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 52,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 52,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-8",
+      "q": "có sản phẩm nào cho nhu cầu môi khô nứt vào mùa lạnh",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 52,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 52,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-9",
+      "q": "tư vấn giúp mình về môi khô nứt vào mùa lạnh",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 51,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 51,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-10",
+      "q": "nên mua gì để xử lý tình trạng môi khô nứt vào mùa lạnh",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 51,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 51,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-11",
+      "q": "tóc bết sau một ngày",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 31,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 31,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-12",
+      "q": "mình cần giải pháp cho việc tóc bết sau một ngày",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-13",
+      "q": "có sản phẩm nào cho nhu cầu tóc bết sau một ngày",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-14",
+      "q": "tư vấn giúp mình về tóc bết sau một ngày",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 45,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 45,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "needs-15",
+      "q": "nên mua gì để xử lý tình trạng tóc bết sau một ngày",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-1",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu giá sinh viên",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-2",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu dưới 200k",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-3",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu từ 100k đến 300k",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-4",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu tối đa 500.000đ",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-5",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-6",
+      "q": "serum cấp ẩm da khô giá sinh viên",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-7",
+      "q": "serum cấp ẩm da khô dưới 200k",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-8",
+      "q": "serum cấp ẩm da khô từ 100k đến 300k",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-9",
+      "q": "serum cấp ẩm da khô tối đa 500.000đ",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 7,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 7,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-10",
+      "q": "serum cấp ẩm da khô trên 150k",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 16,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-11",
+      "q": "sữa rửa mặt da dầu giá sinh viên",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 3,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 3,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-12",
+      "q": "sữa rửa mặt da dầu dưới 200k",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 3,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 3,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-13",
+      "q": "sữa rửa mặt da dầu từ 100k đến 300k",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 7,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 7,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-14",
+      "q": "sữa rửa mặt da dầu tối đa 500.000đ",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 10,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 10,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-15",
+      "q": "sữa rửa mặt da dầu trên 150k",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 10,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 10,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-16",
+      "q": "kem dưỡng không hương liệu giá sinh viên",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-17",
+      "q": "kem dưỡng không hương liệu dưới 200k",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "multi-20",
+      "q": "kem dưỡng không hương liệu trên 150k",
+      "price": true,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-1",
+      "q": "chống nắng dạng sữa không nâng tone",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-2",
+      "q": "chống nắng dạng sữa không nâng tông",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-3",
+      "q": "chống nắng dạng sữa không hương liệu",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-4",
+      "q": "chống nắng dạng sữa không chứa hương liệu",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-5",
+      "q": "chống nắng dạng sữa không nâng tone không hương liệu",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-6",
+      "q": "KCN dùng đi biển không nâng tone",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-7",
+      "q": "KCN dùng đi biển không nâng tông",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 1,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-8",
+      "q": "KCN dùng đi biển không hương liệu",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-9",
+      "q": "KCN dùng đi biển không chứa hương liệu",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "negative-10",
+      "q": "KCN dùng đi biển không nâng tone không hương liệu",
+      "price": false,
+      "negative": true,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-1",
+      "q": "son moi cao cap naris coeor lipstick",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-2",
+      "q": "sonmoi cao cap naris coeor lipstick",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-3",
+      "q": "so moi cao cap naris coeor lipstick",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-4",
+      "q": "son xmoi cao cap naris coeor lipstick",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-5",
+      "q": "tim son moi cao cap naris coeor lipstick",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-6",
+      "q": "phan phu dang bot colorkey lasting naturally",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-7",
+      "q": "phanphu dang bot colorkey lasting naturally",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 27,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 27,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-8",
+      "q": "phn phu dang bot colorkey lasting naturally",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 38,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 38,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-9",
+      "q": "phanx phu dang bot colorkey lasting naturally",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 38,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 38,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-10",
+      "q": "tim phan phu dang bot colorkey lasting naturally",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 12,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-11",
+      "q": "kem nen dang thoi ohui ultimate cover stick foundation",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 17,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 17,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-12",
+      "q": "kemnen dang thoi ohui ultimate cover stick foundation",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-13",
+      "q": "ke nen dang thoi ohui ultimate cover stick foundation",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-14",
+      "q": "kem xnen dang thoi ohui ultimate cover stick foundation",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 50,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "typo-15",
+      "q": "tim kem nen dang thoi ohui ultimate cover stick foundation",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 17,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 17,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-1",
+      "q": "lốp xe tải",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-2",
+      "q": "mua lốp xe tải",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-3",
+      "q": "lốp xe tải giá rẻ",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-4",
+      "q": "lốp xe tải chính hãng",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-5",
+      "q": "lốp xe tải dưới 500k",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-6",
+      "q": "bộ nhớ máy tính",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-7",
+      "q": "mua bộ nhớ máy tính",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-8",
+      "q": "bộ nhớ máy tính giá rẻ",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-9",
+      "q": "bộ nhớ máy tính chính hãng",
+      "price": false,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    },
+    {
+      "id": "no_match-10",
+      "q": "bộ nhớ máy tính dưới 500k",
+      "price": true,
+      "negative": false,
+      "priceOK": true,
+      "negativeOK": true,
+      "engines": {
+        "M5": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        },
+        "M6": {
+          "returned": 0,
+          "violations": [],
+          "flagged": []
+        }
+      }
+    }
+  ]
+}
