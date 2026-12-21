@@ -22,6 +22,7 @@ import { useCartStore } from '../../store/useCartStore';
 import * as secureStore from '../../utils/secureStore';
 
 const { width } = Dimensions.get('window');
+const searchDemo = process.env.EXPO_PUBLIC_SEARCH_DEMO === 'true';
 
 interface SearchProduct {
   id: string;
@@ -75,6 +76,13 @@ export default function SearchScreen({ navigation }: any) {
   const [hasSearched, setHasSearched] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [results, setResults] = useState<SearchProduct[]>([]);
+  const [studentMaxPrice, setStudentMaxPrice] = useState<number | null>(null);
+  const searchSequence = useRef(0);
+  const [totalResults, setTotalResults] = useState(0);
+  const [more, setMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [searchFailed, setSearchFailed] = useState(false);
+  const nextRequest = useRef<Exclude<Parameters<typeof productApi.searchProducts>[0], string> | null>(null);
   const [suggestedProducts, setSuggestedProducts] = useState<SearchProduct[]>([]);
 
   // Sort & Filter Modals
@@ -105,11 +113,12 @@ export default function SearchScreen({ navigation }: any) {
   };
 
   // Helper map sản phẩm từ backend API envelope
-  const mapProductItems = (items: any[]): SearchProduct[] => {
+  const mapProductItems = (items: any[], studentCap?: number): SearchProduct[] => {
     return items.map((item: any) => {
       const variant = item.variants?.find(
         (candidate: any) =>
-          candidate.id && (candidate.stockQuantity == null || candidate.stockQuantity > 0),
+          candidate.id && (candidate.stockQuantity == null || candidate.stockQuantity > 0) &&
+          (studentCap === undefined || Number(candidate.effectivePrice ?? candidate.price) <= studentCap),
       );
       return {
         id: item.id || `prod-${item.slug}`,
@@ -122,11 +131,11 @@ export default function SearchScreen({ navigation }: any) {
         stock: variant?.stockQuantity ?? 99,
         name: item.name,
         brand: item.brandName || item.brand?.name || 'GlowUp',
-        price: Number(variant?.effectivePrice ?? variant?.price ?? item.basePrice ?? item.price) || 0,
-        originalPrice: Number(item.basePrice ?? item.originalPrice ?? item.original_price) || undefined,
+        price: Number(variant?.effectivePrice ?? variant?.price ?? item.effectivePrice ?? item.basePrice ?? item.price) || 0,
+        originalPrice: searchDemo ? undefined : Number(item.basePrice ?? item.originalPrice ?? item.original_price) || undefined,
         rating: Number(item.avgRating ?? item.rating) || 0,
         reviewsCount: Number(item.totalReviews ?? item.reviewsCount) || 0,
-        badge: item.badge || (item.isFeatured ? 'Nổi bật' : 'Mới'),
+        badge: searchDemo ? item.categoryName : item.badge || (item.isFeatured ? 'Nổi bật' : 'Mới'),
         tag: item.categoryName || item.category?.name || 'Mỹ phẩm',
         category: item.categoryName || item.category?.name || 'Mỹ phẩm',
         image:
@@ -143,7 +152,7 @@ export default function SearchScreen({ navigation }: any) {
   const fetchSuggestedProducts = async (latestQuery?: string) => {
     try {
       if (latestQuery && latestQuery.trim()) {
-        const res = await productApi.searchProducts({ q: latestQuery.trim(), limit: 4 });
+        const res = await productApi.searchProducts({ q: latestQuery.trim(), limit: 4 }, true);
         const items = res?.data?.data || res?.data || res?.items || res || [];
         if (Array.isArray(items) && items.length > 0) {
           setSuggestedProducts(mapProductItems(items).slice(0, 4));
@@ -164,6 +173,7 @@ export default function SearchScreen({ navigation }: any) {
 
   // 1. Tự động focus input khi vào màn hình
   useEffect(() => {
+    if (searchDemo) return;
     const timer = setTimeout(() => {
       inputRef.current?.focus();
     }, 120);
@@ -267,6 +277,13 @@ export default function SearchScreen({ navigation }: any) {
     if (!q) return;
 
     setKeyword(q);
+    const requestId = ++searchSequence.current;
+    nextRequest.current = null;
+    setSearchFailed(false);
+    setLoadingMore(false);
+    setMore(false);
+    setTotalResults(0);
+    setStudentMaxPrice(null);
     setHasSearched(true);
     setIsInputFocused(false);
     setIsLoading(true);
@@ -278,16 +295,13 @@ export default function SearchScreen({ navigation }: any) {
     const updatedHistory = [q, ...recentSearches.filter((item) => item.toLowerCase() !== q.toLowerCase())].slice(0, 10);
     setRecentSearches(updatedHistory);
     secureStore.setItemAsync('glowup_search_history', JSON.stringify(updatedHistory)).catch(() => {});
-    productApi.recordSearchHistory(q).catch(() => {});
-
-    // Cập nhật lại 4 sản phẩm gợi ý dựa trên từ khóa vừa tìm
-    fetchSuggestedProducts(q);
+    // The search endpoint records page one. Keep local history for offline use.
 
     try {
       const minP = minPriceInput ? Number(minPriceInput) : undefined;
       const maxP = maxPriceInput ? Number(maxPriceInput) : undefined;
 
-      const res = await productApi.searchProducts({
+      const params = {
         q,
         categoryId: selectedCategoryId || undefined,
         brandIds: selectedBrands.length > 0 ? selectedBrands : undefined,
@@ -295,18 +309,61 @@ export default function SearchScreen({ navigation }: any) {
         maxPrice: !isNaN(maxP as number) ? maxP : undefined,
         rating: minRating > 0 ? minRating : undefined,
         sortBy: activeSort !== 'relevance' ? activeSort : undefined,
-      });
+      };
+      const res = await productApi.searchProducts(params);
 
+      if (requestId !== searchSequence.current) return;
+      const cap = res?.data?.meta?.studentMaxPrice ?? res?.meta?.studentMaxPrice;
+      setStudentMaxPrice(typeof cap === 'number' ? cap : null);
       const apiItems = res?.data?.data || res?.data || res?.items || res || [];
       if (Array.isArray(apiItems)) {
-        setResults(mapProductItems(apiItems));
+        const mapped = mapProductItems(apiItems, typeof cap === 'number' ? cap : undefined);
+        const meta = res?.data?.meta ?? res?.meta;
+        setResults(mapped);
+        if (mapped.length) setSuggestedProducts(mapped.slice(0, 4));
+        setTotalResults(meta?.itemCount ?? mapped.length);
+        if (meta?.hasNextPage) {
+          nextRequest.current = { ...params, page: 2 };
+          setMore(true);
+        }
       } else {
         setResults([]);
       }
     } catch {
-      setResults([]);
+      if (requestId === searchSequence.current) {
+        setResults([]);
+        setSearchFailed(true);
+      }
     } finally {
-      setIsLoading(false);
+      if (requestId === searchSequence.current) setIsLoading(false);
+    }
+  };
+
+  const loadMore = async () => {
+    const params = nextRequest.current;
+    if (!params) return;
+    const sequence = searchSequence.current;
+    nextRequest.current = null;
+    setLoadingMore(true);
+    try {
+      const res = await productApi.searchProducts(params);
+      if (sequence !== searchSequence.current) return;
+      const payload = res?.data?.meta ? res.data : res;
+      const mapped = mapProductItems(payload.data, studentMaxPrice ?? undefined);
+      setResults(previous => {
+        const seen = new Set(previous.map(p => p.id));
+        return [...previous, ...mapped.filter(p => !seen.has(p.id))];
+      });
+      const hasMore = !!payload.meta?.hasNextPage && mapped.length > 0;
+      if (hasMore) nextRequest.current = { ...params, page: (params.page ?? 1) + 1 };
+      setMore(hasMore);
+    } catch {
+      if (sequence === searchSequence.current) {
+        nextRequest.current = params;
+        Alert.alert('Chưa tải được trang tiếp theo', 'Bạn có thể thử lại.');
+      }
+    } finally {
+      if (sequence === searchSequence.current) setLoadingMore(false);
     }
   };
 
@@ -390,9 +447,9 @@ export default function SearchScreen({ navigation }: any) {
             <Text style={styles.badgeText}>{item.badge}</Text>
           </View>
         ) : null}
-        <TouchableOpacity style={styles.wishlistBtn} activeOpacity={0.8}>
+        {!searchDemo && <TouchableOpacity style={styles.wishlistBtn} activeOpacity={0.8}>
           <Ionicons name="heart-outline" size={16} color={theme.colors.primary} />
-        </TouchableOpacity>
+        </TouchableOpacity>}
       </View>
 
       <View style={styles.productInfo}>
@@ -410,17 +467,17 @@ export default function SearchScreen({ navigation }: any) {
         <View style={styles.priceRow}>
           <View>
             <Text style={styles.price}>{formatPrice(item.price)}</Text>
-            {item.originalPrice ? (
+            {item.originalPrice && item.originalPrice > item.price ? (
               <Text style={styles.originalPrice}>{formatPrice(item.originalPrice)}</Text>
             ) : null}
           </View>
-          <TouchableOpacity
+          {!searchDemo && <TouchableOpacity
             style={styles.addCartBtn}
             activeOpacity={0.7}
             onPress={() => handleAddToCart(item)}
           >
             <Feather name="shopping-bag" size={14} color="#FFF" />
-          </TouchableOpacity>
+          </TouchableOpacity>}
         </View>
       </View>
     </TouchableOpacity>
@@ -455,17 +512,21 @@ export default function SearchScreen({ navigation }: any) {
             ref={inputRef}
             style={[styles.input, { outlineStyle: 'none', outlineWidth: 0 } as any]}
             placeholder="Tìm kiếm serum, son, kem chống nắng..."
+            maxLength={200}
             placeholderTextColor={theme.colors.textMuted}
             value={keyword}
             onChangeText={setKeyword}
             onFocus={() => setIsInputFocused(true)}
-            onSubmitEditing={() => handleSearch()}
+            onSubmitEditing={({ nativeEvent }) => handleSearch(nativeEvent.text)}
             returnKeyType="search"
-            autoFocus={true}
+            autoFocus={!searchDemo}
           />
           {keyword.length > 0 && (
             <TouchableOpacity
               onPress={() => {
+                ++searchSequence.current;
+                nextRequest.current = null;
+                setIsLoading(false);
                 setKeyword('');
                 setHasSearched(false);
                 setIsInputFocused(true);
@@ -492,6 +553,20 @@ export default function SearchScreen({ navigation }: any) {
       </View>
 
       {/* AUTOCOMPLETE SUGGESTIONS POPUP / OVERLAY */}
+      {searchDemo && !showSuggestionsPopup && (
+        <View style={{ paddingHorizontal: 16, paddingVertical: 10, backgroundColor: '#fff2f5' }}>
+          <Text style={{ color: '#822949', fontWeight: '700' }}>Tìm theo nhu cầu · Demo chỉ đọc</Text>
+          {!hasSearched && [
+            'Serum cấp ẩm da khô dưới 200k',
+            'Sữa rửa mặt da dầu dưới 200k',
+            'Kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu, giá sinh viên',
+          ].map((q) => (
+            <TouchableOpacity key={q} onPress={() => handleSearch(q)} accessibilityRole="button">
+              <Text style={{ color: '#611e36', paddingVertical: 9 }}>{q}  →</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
       {showSuggestionsPopup && (
         <View style={styles.suggestionsPopupOverlay}>
           <ScrollView
@@ -636,9 +711,14 @@ export default function SearchScreen({ navigation }: any) {
       ) : hasSearched ? (
         // RESULT VIEW
         <View style={styles.resultContainer}>
+          {studentMaxPrice !== null && (
+            <Text style={{ padding: 12, color: theme.colors.textPrimary }}>
+              Giá sinh viên · Tối đa {formatPrice(studentMaxPrice)}. Để đổi ngân sách, thay “giá sinh viên” bằng mức giá bạn muốn.
+            </Text>
+          )}
           <View style={styles.resultHeader}>
             <Text style={styles.resultCount}>
-              Tìm thấy <Text style={{ fontWeight: '700', color: theme.colors.primary }}>{results.length}</Text> sản phẩm
+              {searchFailed ? 'Lỗi kết nối' : <>Tìm thấy <Text style={{ fontWeight: '700', color: theme.colors.primary }}>{totalResults}</Text> sản phẩm</>}
             </Text>
 
             <View style={styles.actionButtonsRow}>
@@ -680,6 +760,11 @@ export default function SearchScreen({ navigation }: any) {
 
           <FlatList
             data={results}
+            ListFooterComponent={more ? (
+              <TouchableOpacity accessibilityRole="button" disabled={loadingMore} onPress={loadMore} style={{ padding: 16, alignItems: 'center' }}>
+                {loadingMore ? <ActivityIndicator /> : <Text style={{ color: theme.colors.primary }}>Xem thêm sản phẩm</Text>}
+              </TouchableOpacity>
+            ) : undefined}
             keyExtractor={(item) => item.id}
             renderItem={renderProductItem}
             numColumns={2}
@@ -689,10 +774,11 @@ export default function SearchScreen({ navigation }: any) {
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
                 <Ionicons name="search-outline" size={56} color={theme.colors.textMuted} />
-                <Text style={styles.emptyTitle}>Không tìm thấy sản phẩm</Text>
+                <Text style={styles.emptyTitle}>{searchFailed ? 'Chưa tải được kết quả' : 'Không tìm thấy sản phẩm'}</Text>
                 <Text style={styles.emptySub}>
-                  Hãy thử tìm kiếm với từ khóa khác hoặc điều chỉnh lại bộ lọc nhé!
+                  {searchFailed ? 'Kiểm tra kết nối và thử lại.' : 'Hãy thử tìm kiếm với từ khóa khác hoặc điều chỉnh lại bộ lọc nhé!'}
                 </Text>
+                {searchFailed && <TouchableOpacity accessibilityRole="button" onPress={() => handleSearch()}><Text>Thử lại</Text></TouchableOpacity>}
               </View>
             }
           />

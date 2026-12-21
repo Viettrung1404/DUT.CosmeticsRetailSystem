@@ -13,6 +13,25 @@ import { SearchProductsQueryDto } from '../../dtos/search-products-query.dto';
 import { SuggestProductsQueryDto } from '../../dtos/suggest-products-query.dto';
 
 describe('ProductCustomerController', () => {
+  it.each([true, false])('records only submitted first pages (catalog=%s)', async useCatalog => {
+    const recordSearch = jest.fn().mockResolvedValue(undefined);
+    const lookup = jest.fn().mockResolvedValue({ items: [], total: 12 });
+    const subject = new ProductCustomerController(
+      getProductsUseCase as never, getProductDetailUseCase as never,
+      { execute: lookup } as never, suggestProductsUseCase as never,
+      getRelatedProductsUseCase as never, useCatalog ? { list: lookup } as never : undefined,
+      { recordSearch } as never,
+    );
+    const dto = Object.assign(new SearchProductsQueryDto(), { q: 'serum', page: 1 });
+    const user = { userId: 'viewer' };
+    await subject.searchProducts(dto, { user, headers: { 'x-search-preview': '1' } });
+    expect(recordSearch).not.toHaveBeenCalled();
+    await subject.searchProducts(dto, { user });
+    dto.page = 2;
+    await subject.searchProducts(dto, { user });
+    expect(recordSearch).toHaveBeenCalledTimes(1);
+    expect(recordSearch).toHaveBeenCalledWith('serum', 'viewer', 12);
+  });
   let controller: ProductCustomerController;
   let getProductsUseCase: { execute: jest.Mock };
   let getProductDetailUseCase: {

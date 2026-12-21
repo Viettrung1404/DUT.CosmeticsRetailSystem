@@ -12,6 +12,7 @@ import {
   Query,
   UseInterceptors,
   Optional,
+  ServiceUnavailableException,
   Req,
 } from '@nestjs/common';
 import { ApiOkResponse, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
@@ -30,6 +31,8 @@ import { SearchProductsQueryDto } from '../dtos/search-products-query.dto';
 import { SuggestProductsQueryDto } from '../dtos/suggest-products-query.dto';
 import { PublicCatalogService } from '../../application/services/public-catalog.service';
 import { SearchHistoryService } from '../../application/services/search-history.service';
+import { trace, apiHealth, fallback } from '../../../product-search/monitor';
+import { catalogIntent } from '../../../product-search/query-intent';
 
 @ApiTags('Customer - Products (Việt Trung)')
 @Controller('customer/products')
@@ -85,21 +88,46 @@ export class ProductCustomerController {
   @ApiOkResponse({ description: 'Kết quả tìm kiếm sản phẩm', type: PageDto })
   async searchProducts(
     @Query() queryDto: SearchProductsQueryDto,
-    @Req() req?: { user?: { userId?: string } },
+    @Req()
+    req?: { user?: { userId?: string }; query?: { sortBy?: string }; headers?: Record<string, string> },
   ) {
     if (this.catalog) {
       const filter = Object.assign(new ProductFilterDto(), queryDto);
-      const result = await this.catalog.list(filter, req?.user?.userId, queryDto.q);
-      if (this.searchHistoryService && queryDto.q) {
-        this.searchHistoryService.recordSearch(queryDto.q, req?.user?.userId, result.total).catch(() => {});
+      const preview = req?.headers?.['x-search-preview'] === '1';
+      const result = await this.catalog.list(filter, req?.user?.userId, queryDto.q, {
+        preview,
+        explicitNewest: req?.query?.sortBy === 'newest',
+      });
+      const request = trace.getStore();
+      if (request?.mode === 'serve') {
+        const intent = catalogIntent(process.env.SEARCH_CONSTRAINTS_ENABLED === 'true' ? queryDto.q : '');
+        const unsafe = result.items.some(product => {
+          const price = Number(product.effectivePrice ?? product.basePrice);
+          return product.isActive === false || !Number.isFinite(price) ||
+            price < Math.max(filter.minPrice ?? 0, intent.min) ||
+            price > Math.min(filter.maxPrice ?? Infinity, intent.max) ||
+            (intent.categoryName && product.categoryName !== intent.categoryName);
+        });
+        if (unsafe) {
+          apiHealth.stop();
+          fallback('critical');
+          throw new ServiceUnavailableException('Search results unavailable');
+        }
       }
-      return new PageDto(
-        result.items,
-        new PageMetaDto({ pageOptionsDto: filter, itemCount: result.total }),
-      );
+      if (request) request.empty = result.total === 0;
+      if (!preview && (queryDto.page ?? 1) === 1 && this.searchHistoryService && queryDto.q) {
+        this.searchHistoryService
+          .recordSearch(queryDto.q, req?.user?.userId, result.total)
+          .catch(() => {});
+      }
+      const meta = new PageMetaDto({ pageOptionsDto: filter, itemCount: result.total });
+      if (result.studentMaxPrice !== undefined) {
+        Object.assign(meta, { studentMaxPrice: result.studentMaxPrice });
+      }
+      return new PageDto(result.items, meta);
     }
     const { items, total } = await this.searchProductsUseCase.execute(queryDto.q, queryDto);
-    if (this.searchHistoryService && queryDto.q) {
+    if ((queryDto.page ?? 1) === 1 && req?.headers?.['x-search-preview'] !== '1' && this.searchHistoryService && queryDto.q) {
       this.searchHistoryService.recordSearch(queryDto.q, req?.user?.userId, total).catch(() => {});
     }
     const data = items.map((product) => ProductResponseDto.fromDomain(product));

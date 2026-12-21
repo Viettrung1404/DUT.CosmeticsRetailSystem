@@ -1,4 +1,6 @@
 "use client";
+
+import { intelligentSearch } from "./filters";
 import Link from "next/link";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -271,7 +273,7 @@ export function CatalogListingClient({
                 tag: filters.tag,
                 brandId: filters.brandId,
                 categoryId,
-                sortBy: "newest",
+                sortBy: intelligentSearch && filters.q ? "relevance" : "newest",
                 limit: 20,
               });
             }}
@@ -296,6 +298,7 @@ export function CatalogListingClient({
               value={filters.sortBy || "newest"}
               onChange={(event) => update({ ...filters, sortBy: event.target.value })}
             >
+              {intelligentSearch && filters.q && <option value="relevance">Phù hợp nhất</option>}
               <option value="newest">Mới nhất</option>
               <option value="bestseller">Bán chạy</option>
               <option value="price_asc">Giá tăng dần</option>
@@ -305,6 +308,12 @@ export function CatalogListingClient({
           </label>
         </div>
         <div className="catalog-results-body">
+          {!result.isFetching && !result.isError && data?.meta.studentMaxPrice != null && (
+            <p role="status">
+              Giá sinh viên · Tối đa {data.meta.studentMaxPrice.toLocaleString("vi-VN")}₫.
+              {" "}Để đổi ngân sách, thay “giá sinh viên” bằng mức giá bạn muốn.
+            </p>
+          )}
           {result.isFetching && (
             <div className="catalog-loading" role="status">
               Đang cập nhật sản phẩm…

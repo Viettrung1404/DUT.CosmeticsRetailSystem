@@ -32,6 +32,7 @@ export interface OpenSearchProductDocument {
 export type ElasticsearchProductDocument = OpenSearchProductDocument;
 
 export interface OpenSearchProductFilterParams {
+  idsOnly?: boolean;
   query?: string;
   categoryId?: string;
   categoryIds?: string[];
@@ -65,13 +66,17 @@ export class OpenSearchProductService implements OnModuleInit {
     const node =
       this.configService.get<string>('OPENSEARCH_NODE') ||
       this.configService.get<string>('ELASTICSEARCH_NODE', 'http://localhost:9200');
-    this.nodeUrl = node;
+    try {
+      this.nodeUrl = new URL(node).origin;
+    } catch {
+      this.nodeUrl = 'invalid endpoint';
+    }
 
     try {
       this.client = new Client({ node });
     } catch (error) {
       this.logger.warn(
-        `[OpenSearch] Could not initialize client (${this.nodeUrl}): ${(error as Error).message}`,
+        `[OpenSearch] Could not initialize client (${this.nodeUrl}): ${(error as Error).name}`,
       );
     }
   }
@@ -193,7 +198,7 @@ export class OpenSearchProductService implements OnModuleInit {
     } catch (error) {
       this.isConnected = false;
       this.logger.warn(
-        `[OpenSearch] UNAVAILABLE (${this.nodeUrl}, ${(error as Error).message}). Falling back to PostgreSQL search.`,
+        `[OpenSearch] UNAVAILABLE (${this.nodeUrl}, ${(error as Error).name}). Falling back to PostgreSQL search.`,
       );
     }
   }
@@ -207,7 +212,7 @@ export class OpenSearchProductService implements OnModuleInit {
         body: doc,
       });
     } catch (error) {
-      this.logger.error(`Failed to index product ${doc.id}: ${(error as Error).message}`);
+      this.logger.error(`Failed to index product ${doc.id}: ${(error as Error).name}`);
     }
   }
 
@@ -263,7 +268,7 @@ export class OpenSearchProductService implements OnModuleInit {
       if (failed) this.logger.error(`Bulk index: ${failed}/${docs.length} documents failed`);
       return docs.length - failed;
     } catch (error) {
-      this.logger.error(`Bulk index failed: ${(error as Error).message}`);
+      this.logger.error(`Bulk index failed: ${(error as Error).name}`);
       return 0;
     }
   }
@@ -277,7 +282,7 @@ export class OpenSearchProductService implements OnModuleInit {
       });
       this.logger.log(`Deleted product ${id} from OpenSearch index`);
     } catch (error) {
-      this.logger.error(`Failed to delete product ${id} from OpenSearch: ${(error as Error).message}`);
+      this.logger.error(`Failed to delete product ${id} from OpenSearch: ${(error as Error).name}`);
     }
   }
 
@@ -303,7 +308,7 @@ export class OpenSearchProductService implements OnModuleInit {
       }
       return found;
     } catch (error) {
-      this.logger.error(`mget products failed: ${(error as Error).message}`);
+      this.logger.error(`mget products failed: ${(error as Error).name}`);
       return null;
     }
   }
@@ -313,7 +318,7 @@ export class OpenSearchProductService implements OnModuleInit {
     from = 0,
     size = 20,
   ): Promise<{ ids: string[]; total: number } | null> {
-    return this.filterProducts({ query, from, size });
+    return this.filterProducts({ query, from, size, idsOnly: size === 10000 });
   }
 
   /**
@@ -384,7 +389,7 @@ export class OpenSearchProductService implements OnModuleInit {
               {
                 multi_match: {
                   query: q,
-                  fields: ['name^6', 'brandName^3', 'categoryName^2', 'tags^2'],
+                  fields: ['name^6', 'brandName^3', 'categoryName^2'],
                   type: 'phrase_prefix',
                   boost: 4,
                 },
@@ -454,6 +459,7 @@ export class OpenSearchProductService implements OnModuleInit {
         from: params.from ?? 0,
         size: params.size ?? 20,
         body: {
+          ...(params.idsOnly ? { _source: false } : {}),
           query: {
             bool: {
               filter: filterClauses,
@@ -474,7 +480,7 @@ export class OpenSearchProductService implements OnModuleInit {
       const docs = (hits?.hits ?? []).map((hit: any) => hit._source as OpenSearchProductDocument);
       return { ids, total, docs };
     } catch (error) {
-      this.logger.warn(`OpenSearch filter failed: ${(error as Error).message}. Using DB fallback.`);
+      this.logger.warn(`OpenSearch filter failed: ${(error as Error).name}. Using DB fallback.`);
       return null;
     }
   }
@@ -557,7 +563,7 @@ export class OpenSearchProductService implements OnModuleInit {
 
       return { categories, brands, tags };
     } catch (error) {
-      this.logger.warn(`OpenSearch facets failed: ${(error as Error).message}. Using DB fallback.`);
+      this.logger.warn(`OpenSearch facets failed: ${(error as Error).name}. Using DB fallback.`);
       return null;
     }
   }
@@ -590,7 +596,7 @@ export class OpenSearchProductService implements OnModuleInit {
                       {
                         multi_match: {
                           query: q,
-                          fields: ['name^6', 'brandName^3', 'categoryName^2', 'tags^2'],
+                          fields: ['name^6', 'brandName^3', 'categoryName^2'],
                           type: 'phrase_prefix',
                           boost: 4,
                         },
@@ -630,7 +636,7 @@ export class OpenSearchProductService implements OnModuleInit {
         };
       });
     } catch (error) {
-      this.logger.warn(`OpenSearch suggest failed: ${(error as Error).message}. Using DB fallback.`);
+      this.logger.warn(`OpenSearch suggest failed: ${(error as Error).name}. Using DB fallback.`);
       return null;
     }
   }
@@ -667,7 +673,7 @@ export class OpenSearchProductService implements OnModuleInit {
                       {
                         multi_match: {
                           query: q,
-                          fields: ['name^6', 'brandName^3', 'categoryName^2', 'tags^2'],
+                          fields: ['name^6', 'brandName^3', 'categoryName^2'],
                           type: 'phrase_prefix',
                           boost: 4,
                         },
@@ -743,7 +749,7 @@ export class OpenSearchProductService implements OnModuleInit {
 
       return { products, brands, keywords };
     } catch (error) {
-      this.logger.warn(`OpenSearch searchHints failed: ${(error as Error).message}`);
+      this.logger.warn(`OpenSearch searchHints failed: ${(error as Error).name}`);
       return null;
     }
   }
@@ -813,7 +819,7 @@ export class OpenSearchProductService implements OnModuleInit {
       }
       return hits.map((hit: any) => hit._source as OpenSearchProductDocument);
     } catch (error) {
-      this.logger.warn(`OpenSearch getRelatedProducts failed: ${(error as Error).message}`);
+      this.logger.warn(`OpenSearch getRelatedProducts failed: ${(error as Error).name}`);
       return null;
     }
   }

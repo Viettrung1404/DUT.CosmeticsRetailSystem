@@ -8,6 +8,7 @@ declare const process: any;
 // 2. Nếu chạy trên Web (browser): tự động sử dụng hostname của trình duyệt (localhost hoặc LAN IP)
 // 3. Nếu chạy trên Mobile thật (Expo Go) / Emulator: sử dụng IP LAN máy tính
 export const getBaseUrl = (): string => {
+  if (process.env.EXPO_PUBLIC_SEARCH_DEMO === 'true') return 'http://127.0.0.1:4180/api/v1';
   // Khi chạy trên Web tại máy dev local (localhost / 127.0.0.1), kết nối trực tiếp đến backend local port 3000
   if (typeof window !== 'undefined' && (window.location?.hostname === 'localhost' || window.location?.hostname === '127.0.0.1')) {
     return 'http://localhost:3000/api/v1';

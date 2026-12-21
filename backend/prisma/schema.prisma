@@ -228,6 +228,29 @@ model Brand {
   @@map("brands")
 }
 
+model ProductSearchProfile {
+  productId String @id @map("product_id") @db.Uuid
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  attributes Json @db.JsonB
+  provenance Json @db.JsonB
+  searchText String @map("search_text")
+  sourceHash String @map("source_hash")
+  sourceUpdatedAt DateTime @map("source_updated_at") @db.Timestamptz
+  profileVersion Int @map("profile_version")
+  embedding Unsupported("halfvec(1024)")?
+  embeddingModel String? @map("embedding_model")
+  embeddingUpdatedAt DateTime? @map("embedding_updated_at") @db.Timestamptz
+  @@map("product_search_profiles")
+}
+
+model ProductSearchBudget {
+  day DateTime @db.Date
+  task String
+  reserved Int
+  @@id([day, task])
+  @@map("product_search_budget")
+}
+
 model Product {
   id               String   @id @default(uuid()) @db.Uuid
   categoryId       String   @map("category_id") @db.Uuid
@@ -253,6 +276,7 @@ model Product {
   metaTitle          String?                       @map("meta_title") @db.VarChar(255)
   metaDescription    String?                       @map("meta_description") @db.Text
   metaKeywords       String?                       @map("meta_keywords") @db.VarChar(255)
+  searchProfile ProductSearchProfile?
   embedding          Unsupported("halfvec(1024)")?
   embeddingModel     String?                       @map("embedding_model") @db.VarChar(100)
   embeddingUpdatedAt DateTime?                     @map("embedding_updated_at") @db.Timestamptz

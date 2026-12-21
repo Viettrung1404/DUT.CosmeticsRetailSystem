@@ -31,7 +31,16 @@ export function proxy(request: NextRequest) {
       return NextResponse.redirect(login);
     }
   }
+  const search = process.env.NEXT_PUBLIC_INTELLIGENT_SEARCH === "true" &&
+    (pathname === "/search" || pathname === "/api/catalog/products");
+  headers.delete("x-search-session");
+  const existing = request.cookies.get("glowup-search")?.value;
+  const session = search ? (existing && /^[a-f0-9-]{36}$/i.test(existing) ? existing : crypto.randomUUID()) : null;
+  if (session) headers.set("x-search-session", session);
   const response = NextResponse.next({ request: { headers } });
+  if (session && session !== existing) response.cookies.set("glowup-search", session, {
+    path: "/", httpOnly: true, sameSite: "lax", secure: request.nextUrl.protocol === "https:",
+  });
   response.headers.set("Referrer-Policy", "no-referrer");
   response.headers.set("X-Content-Type-Options", "nosniff");
   if (

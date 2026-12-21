@@ -7,6 +7,9 @@ import { ProductResponseDto } from '../../presentation/dtos/product-response.dto
 import { ProductMapper } from '../../infrastructure/mappers/product.mapper';
 import { productIncludeConfig } from '../../infrastructure/persistence/prisma-product.repository';
 import { OpenSearchProductService } from '../../infrastructure/search/opensearch-product.service';
+import { RolloutHealth } from '@modules/product-search/rollout';
+import { ProductSearch, Retrieval, route } from '@modules/product-search/search.service';
+import { Candidate, understand } from '@modules/product-search/ranking';
 interface PublicOffer {
   isFlashSale?: boolean;
   slotStartHour?: number | null;
@@ -24,6 +27,7 @@ interface PublicOffer {
 @Injectable()
 export class PublicCatalogService {
   private readonly logger = new Logger(PublicCatalogService.name);
+  private readonly health=new RolloutHealth();
   private loggedSearchMode = false;
   private readonly hintsCache = new Map<
     string,
@@ -46,6 +50,7 @@ export class PublicCatalogService {
   constructor(
     private readonly db: PrismaService,
     @Optional() private readonly searchService?: OpenSearchProductService,
+    @Optional() private readonly intelligent?: ProductSearch,
   ) {}
   async facets(categoryId?: string) {
     const isUuid = (val: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(val);
@@ -167,25 +172,84 @@ export class PublicCatalogService {
     });
     return Number(customer?.loyaltyTier?.discountPercentage ?? 0);
   }
-  async list(filter: ProductFilterDto, userId?: string, query?: string): Promise<{ items: ProductResponseDto[]; total: number }> {
+  async list(
+    filter: ProductFilterDto,
+    userId?: string,
+    query?: string,
+    options?: { preview?: boolean; explicitNewest?: boolean },
+  ): Promise<{ items: ProductResponseDto[]; total: number; studentMaxPrice?: number }> {
+    const mode = query && this.intelligent && !options?.preview ? route(userId, query) : 'legacy';
+    if (mode === 'legacy' || !query || !this.intelligent) return this.catalogPage(filter, userId, query);
+    const start = Date.now();
+    const withBudget = (page: { items: ProductResponseDto[]; total: number }, intent: Retrieval['intent']) =>
+      intent.studentBudget ? { ...page, studentMaxPrice: Math.min(filter.maxPrice ?? intent.max, intent.max) } : page;
+    const run = async () => {
+      const search = await this.intelligent!.retrieve(query, async (q, size) =>
+        this.searchService?.isAvailable ? this.searchService.search(q, 0, size) : null,
+      );
+      const result = await this.catalogPage(filter, userId, query, search, options?.explicitNewest);
+      this.logger.log({ event: 'product_search', mode, ms: Date.now() - start, total: result.total });
+      return withBudget(result, search.intent);
+    };
+    if (mode === 'shadow') {
+      void run().catch(() => this.logger.warn('Search shadow failed'));
+      return this.catalogPage(filter, userId, query);
+    }
+    try {
+      if (!this.health.disabled) {
+        const result = await run();
+        this.health.record(Date.now() - start, false);
+        return result;
+      }
+    } catch {
+      this.health.record(Date.now() - start, true);
+      this.logger.warn('Search unavailable, applying catalog fallback');
+    }
+    // Preserve hard constraints even if the auxiliary profile table is unavailable.
+    const intent = understand(process.env.SEARCH_CONSTRAINTS_ENABLED === 'true' ? query : '');
+    return withBudget(await this.catalogPage(filter, userId, query, undefined, options?.explicitNewest, intent), intent);
+  }
+  private async catalogPage(
+    filter: ProductFilterDto,
+    userId?: string,
+    query?: string,
+    search?: Retrieval,
+    explicitNewest = false,
+    fallbackIntent?: Retrieval['intent'],
+  ): Promise<{ items: ProductResponseDto[]; total: number }> {
+    const intent = search?.intent ?? fallbackIntent;
+    if (intent?.literal) {
+      // ILIKE wildcard characters in user input must not match the whole store.
+      query = intent.literal.replace(/[\\%_]/g, '\\$&');
+    }
+    const relevance =
+      !!search && !intent?.literal && !explicitNewest && (!filter.sortBy || ['newest', 'relevance'].includes(filter.sortBy));
+    const lower = Math.max(filter.minPrice ?? 0, intent?.min ?? 0);
+    const upper = Math.min(
+      filter.maxPrice ?? Number.MAX_SAFE_INTEGER,
+      intent?.max ?? Number.MAX_SAFE_INTEGER,
+    );
+    if (intent && lower > upper) return { items: [], total: 0 };
     const page = filter.page ?? 1,
       limit = filter.limit ?? 20;
     const tier = await this.tier(userId);
+    const minPrice = intent ? lower : (filter.minPrice ?? null);
+    const maxPrice = intent ? upper : (filter.maxPrice ?? null);
 
     // Search only contributes relevance hints. Prices, visibility, filtering and
     // pagination always come from PostgreSQL, including edits made directly in DB.
     // ===== 2. FALLBACK PATH: PostgreSQL Raw SQL CTE =====
     // OpenSearch contributes relevance hints; DB remains authoritative for membership, price and pagination.
     const hints =
-      query && this.searchService?.isAvailable
+      !search && !intent?.literal && query && this.searchService?.isAvailable
         ? await this.searchService.search(query, 0, 100)
         : null;
-    const hintIds = hints?.ids ?? [];
-    if (query && !this.loggedSearchMode) {
+    const hintIds = search?.ids ?? hints?.ids ?? [];
+    if (!search && query && !this.loggedSearchMode) {
       this.loggedSearchMode = true;
       this.logger.log(
-        this.searchService?.isAvailable
-          ? `[Search] Active engine: OpenSearch (${hintIds.length} candidate hits for "${query}")`
+        hints
+          ? `[Search] Active engine: OpenSearch (${hintIds.length} candidate hits)`
           : '[Search] Active engine: PostgreSQL fallback (OpenSearch unavailable)',
       );
     }
@@ -198,11 +262,11 @@ export class PublicCatalogService {
             ? Prisma.sql`avg_rating DESC`
             : filter.sortBy === 'bestseller'
               ? Prisma.sql`total_sold DESC`
-              : query
+              : query && !explicitNewest
                 ? Prisma.sql`COALESCE(array_position(${hintIds}::uuid[],id),2147483647),relevance_rank ASC,total_sold DESC`
                 : Prisma.sql`created_at DESC`;
-    const rows = await this.db.$queryRaw<
-      { id: string; category_id: string; effective_price: Prisma.Decimal; total: bigint }[]
+    let rows = await this.db.$queryRaw<
+      (Candidate & { effective_price: Prisma.Decimal; total: bigint })[]
     >(Prisma.sql`
       WITH RECURSIVE selected_categories AS (SELECT id FROM categories WHERE id=${filter.categoryId ?? null}::uuid OR id=ANY(${filter.categoryIds ?? []}::uuid[]) UNION ALL SELECT c.id FROM categories c JOIN selected_categories parent ON c.parent_id=parent.id),
       candidate_variants AS (
@@ -223,15 +287,38 @@ export class PublicCatalogService {
         AND (${filter.rating ?? null}::numeric IS NULL OR p.avg_rating>=${filter.rating ?? null})
         AND (${filter.tag ?? null}::text IS NULL OR EXISTS(SELECT 1 FROM product_tags t WHERE t.product_id=p.id AND t.tag_name ILIKE ${'%' + (filter.tag ?? '') + '%'}))
         AND (cardinality(${filter.tags ?? []}::text[])=0 OR EXISTS(SELECT 1 FROM product_tags t WHERE t.product_id=p.id AND t.tag_name=ANY(${filter.tags ?? []}::text[])))
-        AND (${query ?? null}::text IS NULL OR p.name ILIKE ${'%' + (query ?? '') + '%'} OR b.name ILIKE ${'%' + (query ?? '') + '%'} OR c.name ILIKE ${'%' + (query ?? '') + '%'} OR p.id=ANY(${hintIds}::uuid[]) OR EXISTS(SELECT 1 FROM product_tags t WHERE t.product_id=p.id AND t.tag_name ILIKE ${'%' + (query ?? '') + '%'}) OR EXISTS(SELECT 1 FROM product_ingredients i WHERE i.product_id=p.id AND i.ingredient_name ILIKE ${'%' + (query ?? '') + '%'}))
+        ${intent?.categoryName ? Prisma.sql`AND c.name = ${intent.categoryName}` : Prisma.empty}
+        ${intent && Object.keys(intent.required).length ? Prisma.sql`AND (${search ? Prisma.sql`COALESCE((SELECT a.attributes FROM product_search_profiles a WHERE a.product_id=p.id AND a.profile_version=3 AND a.source_updated_at=p.updated_at), '{}'::jsonb) ||` : Prisma.empty}
+          CASE WHEN jsonb_typeof(p.specifications)='object' THEN p.specifications ELSE '{}'::jsonb END) @> ${JSON.stringify(intent.required)}::jsonb` : Prisma.empty}
+        AND (${intent?.expandCategory ? null : query ?? null}::text IS NULL OR p.name ILIKE ${'%' + (query ?? '') + '%'} OR b.name ILIKE ${'%' + (query ?? '') + '%'} OR c.name ILIKE ${'%' + (query ?? '') + '%'} OR p.id=ANY(${hintIds}::uuid[]) OR EXISTS(SELECT 1 FROM product_tags t WHERE t.product_id=p.id AND t.tag_name ILIKE ${'%' + (query ?? '') + '%'}) OR EXISTS(SELECT 1 FROM product_ingredients i WHERE i.product_id=p.id AND i.ingredient_name ILIKE ${'%' + (query ?? '') + '%'}))
       ), priced AS (
         SELECT candidate.id,candidate.category_id,candidate.created_at,candidate.avg_rating,candidate.total_sold,
           MIN(candidate.relevance_rank) AS relevance_rank,
           MIN(sprint5_variant_price(candidate.variant_id, ${tier}::numeric)) AS effective_price
         FROM candidate_variants candidate
         GROUP BY candidate.id,candidate.category_id,candidate.created_at,candidate.avg_rating,candidate.total_sold
-      ), filtered AS (SELECT * FROM priced WHERE (${filter.minPrice ?? null}::numeric IS NULL OR effective_price>=${filter.minPrice ?? null}) AND (${filter.maxPrice ?? null}::numeric IS NULL OR effective_price<=${filter.maxPrice ?? null}))
-      SELECT id,category_id,effective_price,count(*) OVER() AS total FROM filtered ORDER BY ${sort},id LIMIT ${limit} OFFSET ${(page - 1) * limit}`);
+      ), filtered AS (SELECT * FROM priced WHERE (${minPrice}::numeric IS NULL OR effective_price>=${minPrice}) AND (${maxPrice}::numeric IS NULL OR effective_price<=${maxPrice}))
+      SELECT id,category_id,effective_price,count(*) OVER() AS total
+      ${
+        relevance
+          ? Prisma.sql`, COALESCE(sp.attributes,'{}'::jsonb) || CASE WHEN jsonb_typeof(facts.specifications)='object' THEN facts.specifications ELSE '{}'::jsonb END AS attrs,
+          left(coalesce(sp.search_text,facts.name),600) AS context`
+          : Prisma.empty
+      }
+      FROM filtered
+      ${
+        relevance
+          ? Prisma.sql`JOIN LATERAL (SELECT name,specifications,updated_at FROM products WHERE products.id=filtered.id) facts ON true
+          LEFT JOIN product_search_profiles sp ON sp.product_id=filtered.id AND sp.source_updated_at=facts.updated_at AND sp.profile_version=3`
+          : Prisma.empty
+      }
+      ORDER BY ${sort},id ${relevance ? Prisma.empty : Prisma.sql`LIMIT ${limit} OFFSET ${(page - 1) * limit}`}`);
+    let rankedTotal = rows.length;
+    if (relevance && search) {
+      const ranked = await this.intelligent!.rank(rows, search, true);
+      rankedTotal = ranked.length;
+      rows = ranked.slice((page - 1) * limit, page * limit);
+    }
     const ids = rows.map((row) => row.id);
     const categoryIds = [...new Set(rows.map((row) => row.category_id))];
     const [raw, prices, offers] = ids.length
@@ -249,14 +336,17 @@ export class PublicCatalogService {
           this.offers(ids, categoryIds),
         ])
       : [[], [], []];
-    let total = Number(rows[0]?.total ?? 0);
+    let total = relevance ? rankedTotal : Number(rows[0]?.total ?? 0);
     // An out-of-range page still reports the correct total.
-    if (!rows.length && page > 1)
+    if (!relevance && !rows.length && page > 1)
       total = (
-        await this.list(
+        await this.catalogPage(
           Object.assign(new ProductFilterDto(), filter, { page: 1, limit: 1 }),
           userId,
           query,
+          search,
+          explicitNewest,
+          fallbackIntent,
         )
       ).total;
     const result = {

@@ -117,10 +117,11 @@ export const productApi = {
           maxPrice?: number;
           rating?: number;
           sortBy?: string;
-        }
+        },
+    preview = false,
   ) => {
     const params = typeof queryOrParams === 'string' ? { q: queryOrParams } : queryOrParams;
-    const response = await apiClient.get('/customer/products/search', { params });
+    const response = await apiClient.get('/customer/products/search', { params, ...(preview ? { headers: { 'X-Search-Preview': '1' } } : {}) });
     return response.data;
   },
 

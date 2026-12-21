@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-phase8/
 .next-e2e/
 .next-readiness/
 .next-build/

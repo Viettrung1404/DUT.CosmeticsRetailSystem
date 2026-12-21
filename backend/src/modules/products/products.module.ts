@@ -1,3 +1,4 @@
+import { ProductSearchModule } from '../product-search/product-search.module';
 import { Module, forwardRef } from '@nestjs/common';
 import { PublicCatalogService } from './application/services/public-catalog.service';
 import { SearchHistoryService } from './application/services/search-history.service';
@@ -38,7 +39,7 @@ import {
 import { ProductSearchSyncService } from './infrastructure/search/product-search-sync.service';
 
 @Module({
-  imports: [forwardRef(() => CustomerCommerceModule)],
+  imports: [ProductSearchModule, forwardRef(() => CustomerCommerceModule)],
   controllers: [
     ProductCustomerController,
     ProductImportAdminController,

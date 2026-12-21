@@ -4,6 +4,7 @@ import { ArrayMaxSize, IsArray, IsEnum, IsNumber, IsOptional, IsString, IsUUID, 
 import { PageOptionsDto } from '@core/common/pagination.dto';
 
 export enum ProductSortBy {
+  RELEVANCE = 'relevance',
   PRICE_ASC = 'price_asc',
   PRICE_DESC = 'price_desc',
   NEWEST = 'newest',

@@ -5,6 +5,7 @@ import { ConfigService } from '@nestjs/config';
 import compression from 'compression';
 import { corsOptions } from '@core/config/runtime-config';
 import { AppModule } from './app.module';
+import { searchMonitor } from './modules/product-search/monitor';
 import { AllExceptionsFilter } from '@core/filters/http-exception.filter';
 import { TransformResponseInterceptor } from '@core/interceptors/transform-response.interceptor';
 import { documentResponseEnvelopes } from '@core/common/openapi';
@@ -27,6 +28,7 @@ async function bootstrap() {
   // Global Prefix: /api/v1
   const globalPrefix = process.env.API_PREFIX || 'api/v1';
   app.setGlobalPrefix(globalPrefix);
+  app.use('/' + globalPrefix.replace(/^\/+|\/+$/g, '') + '/customer/products/search', searchMonitor());
 
   // Global Validation Pipe
   app.useGlobalPipes(

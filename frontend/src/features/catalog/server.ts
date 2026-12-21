@@ -289,7 +289,20 @@ export interface ProductFilters {
   page?: number;
   limit?: number;
 }
-export function getProducts(filters: ProductFilters = {}) {
+async function searchHeaders() {
+  const { headers, cookies } = await import("next/headers");
+  const result: Record<string,string> = { Accept: "application/json" };
+  const guest = (await headers()).get("x-search-session");
+  if (guest && /^[a-f0-9-]{36}$/i.test(guest)) result["x-session-id"] = guest;
+  const { authRuntime, cookieName } = await import("@/shared/auth/server");
+  const id = (await cookies()).get(cookieName())?.value;
+  if (id && /^[a-f0-9]{64}$/.test(id)) {
+    const session = await authRuntime().store.get<import("@/shared/auth/broker").Session>(id).catch(() => null);
+    if (session && session.expiresAt > Date.now()) result.Authorization = `Bearer ${session.accessToken}`;
+  }
+  return result;
+}
+export async function getProducts(filters: ProductFilters = {}) {
   const { q, ...rest } = filters;
   const params = new URLSearchParams();
   Object.entries(rest).forEach(([key, value]) => {
@@ -297,7 +310,17 @@ export function getProducts(filters: ProductFilters = {}) {
   });
   if (q) params.set("q", q);
   params.sort();
-  return request(`/customer/products${q ? "/search" : ""}?${params}`, productPageSchema);
+  const path = `/customer/products${q ? "/search" : ""}?${params}`;
+  if (q && process.env.NEXT_PUBLIC_INTELLIGENT_SEARCH === "true") {
+    const env = getServerEnv();
+    const response = await fetchWithTimeout(
+      env.BACKEND_API_BASE_URL.replace(/\/$/, "") + path,
+      { headers: await searchHeaders(), cache: "no-store" },
+      env.BACKEND_TIMEOUT_MS,
+    );
+    return (await readApiResponse(response, productPageSchema)).data;
+  }
+  return request(path, productPageSchema);
 }
 export const getProduct = (slug: string) =>
   request(`/customer/products/${encodeURIComponent(slug)}`, productSchema, {

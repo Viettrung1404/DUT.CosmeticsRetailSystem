@@ -24,6 +24,7 @@ export interface ProductFilters {
   page?: number;
   limit?: number;
 }
+export const intelligentSearch = process.env.NEXT_PUBLIC_INTELLIGENT_SEARCH === "true";
 const sorts = ["newest", "bestseller", "price_asc", "price_desc", "rating"];
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const asList = (value?: string | string[]) =>
@@ -39,7 +40,7 @@ export function parseListingParams(params: ListingParams): ProductFilters {
   return {
     page: Math.max(1, parse(params.page, 10000) || 1),
     limit: 20,
-    sortBy: sorts.includes(params.sortBy || "") ? params.sortBy : "newest",
+    sortBy: sorts.includes(params.sortBy || "") ? params.sortBy : intelligentSearch && params.q?.trim() ? "relevance" : "newest",
     minPrice,
     maxPrice:
       maxPrice !== undefined && (minPrice === undefined || maxPrice >= minPrice)

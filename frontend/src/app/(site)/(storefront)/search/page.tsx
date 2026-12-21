@@ -15,7 +15,7 @@ export default async function SearchPage({
   searchParams: Promise<ListingParams>;
 }) {
   const [params, categories] = await Promise.all([searchParams, getCategories()]);
-  const query = params.q?.trim();
+  const query = params.q?.trim().slice(0, 200);
   if (!query)
     return (
       <main id="main-content" className="catalog-page site-container">
@@ -27,18 +27,37 @@ export default async function SearchPage({
           <input
             name="q"
             type="search"
-            placeholder="Nhập tên sản phẩm hoặc thương hiệu"
+            aria-label="Tìm sản phẩm"
+            placeholder={process.env.NEXT_PUBLIC_INTELLIGENT_SEARCH === "true"
+              ? "Ví dụ, sữa rửa mặt da dầu dưới 200k"
+              : "Nhập tên sản phẩm hoặc thương hiệu"}
             required
             maxLength={200}
           />
           <button className="button">Tìm kiếm</button>
         </form>
+        {process.env.SEARCH_DEMO === "true" && (
+          <section style={{ display: "grid", gap: 14, marginBlock: 24 }}>
+            <strong>Tìm theo nhu cầu · Demo chỉ đọc</strong>
+            {[
+              "Serum cấp ẩm da khô dưới 200k",
+              "Sữa rửa mặt da dầu dưới 200k",
+              "Kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu, giá sinh viên",
+            ].map((q) => (
+              <Link key={q} href={`/search?q=${encodeURIComponent(q)}`} prefetch={false}>
+                {q} →
+              </Link>
+            ))}
+          </section>
+        )}
       </main>
     );
   return (
     <ProductListing
       title={`Kết quả tìm kiếm cho “${query}”`}
-      intro="Khám phá sản phẩm phù hợp với bạn"
+      intro={process.env.SEARCH_DEMO === "true"
+        ? "Demo chỉ đọc · Xếp hạng theo nhu cầu trên dữ liệu mẫu của GlowUp"
+        : "Khám phá sản phẩm phù hợp với bạn"}
       base="/search"
       params={{ ...params, q: query }}
       categories={categories}

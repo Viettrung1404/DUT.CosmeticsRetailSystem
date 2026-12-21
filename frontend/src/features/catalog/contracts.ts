@@ -68,6 +68,7 @@ export const productPageSchema = z.object({
     page: z.number(),
     limit: z.number(),
     itemCount: z.number(),
+    studentMaxPrice: z.number().nonnegative().optional(),
     pageCount: z.number(),
   }),
 });

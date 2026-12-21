@@ -420,7 +420,9 @@ export function SearchBox() {
         aria-activedescendant={open && active >= 0 ? `search-suggestion-${active}` : undefined}
         role="combobox"
         autoComplete="off"
-        placeholder="Tìm kiếm sản phẩm, thương hiệu…"
+        placeholder={process.env.NEXT_PUBLIC_INTELLIGENT_SEARCH === "true"
+          ? "Tìm theo tên, nhu cầu hoặc mức giá…"
+          : "Tìm kiếm sản phẩm, thương hiệu…"}
         required
         maxLength={200}
         value={value}

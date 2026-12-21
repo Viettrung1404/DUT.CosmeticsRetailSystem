@@ -29,6 +29,10 @@ async function relay(method: string, query?: string | null, body?: unknown, toke
 }
 
 async function relayWithOptionalSession(method: string, query?: string | null, body?: unknown) {
+  // In the read-only demo the search box already keeps history in local storage.
+  if (process.env.SEARCH_DEMO === "true" && method !== "GET") {
+    return new Response(null, { status: 204, headers: privateHeaders });
+  }
   let id: string | undefined;
   try {
     id = await sessionId();

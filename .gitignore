@@ -26,3 +26,11 @@ node_modules/
 /docs/ai-agent/05-experimental-evaluation/5d-ablation-and-robustness/*
 !/docs/ai-agent/05-experimental-evaluation/5d-ablation-and-robustness/*.md
 !/docs/ai-agent/05-experimental-evaluation/5d-ablation-and-robustness/*.svg
+
+# Local search experiments, detailed labels and per-query rankings
+/search-research/
+/docs/intelligent-product-search/phases/phase-06/top20-labels.json
+/docs/intelligent-product-search/phases/phase-07/held-judgments.json
+/docs/intelligent-product-search/phases/phase-07/held-ranks.json
+/docs/intelligent-product-search/phases/phase-07/v1-labels.json
+/docs/intelligent-product-search/phases/phase-07/results.json
