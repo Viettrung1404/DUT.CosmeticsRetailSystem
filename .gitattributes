@@ -1,5 +1,0 @@
-# Research manifests validate exact working-tree bytes.
-/ai-service/** -text whitespace=cr-at-eol
-/docs/ai-agent/** -text whitespace=cr-at-eol
-/docs/ai-agent-multi-business/** -text whitespace=cr-at-eol
-/backend/test/live-contract/** -text whitespace=cr-at-eol

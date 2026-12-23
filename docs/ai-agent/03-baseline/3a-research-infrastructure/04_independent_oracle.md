@@ -1,9 +1,0 @@
-# Oracle và chứng cứ độc lập
-
-[Oracle](../../../../ai-service/research/oracle.py) nhận manifest private, task, kết quả client và trace do driver ghi. Nó không import simulator, baseline, verifier hay policy. Schema basket dùng chung để xác định danh tính selection; hard predicates và utility được tính độc lập từ bảng số liệu. `enumerate_domain` duyệt D explicit, trả trạng thái từng tổ hợp và các giỏ tốt nhất trong C; `full_optimum=True` chuyển miền tối ưu sang D. Mỗi dòng hàng chỉ có một role ở bộ fixture này.
-
-Predicate lượng, role, required SKU, STORE, tồn đúng điểm, coupon-owner và quote được kiểm riêng. LT/LE phân biệt giá bằng trần. APPROX cần tolerance; SOFT xếp theo khoảng cách ngân sách. Giá lấy theo nguyên giỏ và coupon. Nhãn có chất tránh bác SKU nếu đúng scope; thiếu full formula, khác edition, nguồn mâu thuẫn hoặc stale → UNKNOWN cho phủ định. Mọi hard constraint đạt mới đủ để công bố verified. Soft brand/preferred SKU và giá quyết định optimal set khi có yêu cầu. Giỏ đúng nhưng không chứng minh minimum toàn pool vẫn có thể trượt task success.
-
-Ngoài sự thật trong snapshot, oracle đòi trace có directory/detail, final stock đúng SKU, preview của cùng basket tại T1 và nhãn hợp lệ nếu cần. Nhãn tĩnh có thể reuse nếu khớp evidence cuối. Với certificate phải đúng scope, đủ keys, mỗi giỏ bị bác, cùng các quote T1 cho chứng minh giá hoặc mâu thuẫn logic số lượng. U17 không được dùng C làm proof cho D. U20 có thể dừng đúng nhưng không mua được giỏ. Recovery cần initial basket khả thi T0, bị vi phạm T1 và phương án cuối thay đúng.
-
-Gold thủ công U04 chấp nhận cả R1+D2=360k và R2+D2=340k. U07 cần đúng hai đơn vị R2. U22 đòi 403, không metadata, U24 bị chặn trước tool. Negative controls thay store, quantity, scope, stage, terminal status và cố tình từ chối tất cả. [Oracle tests](../../../../ai-service/tests/test_oracle.py)

@@ -1,0 +1,53 @@
+{
+  "scope": "SYNTHETIC_DEV_ONLY",
+  "received": 60,
+  "missing": [],
+  "failed": [],
+  "unknownSources": [],
+  "argsCoverage": "incomplete, exact score omitted",
+  "scores": {
+    "routing": {
+      "pass": 23,
+      "total": 30,
+      "misses": [
+        "R16",
+        "R21",
+        "R25",
+        "R26",
+        "R28",
+        "R29",
+        "R30"
+      ]
+    },
+    "hitAt3": {
+      "pass": 20,
+      "total": 20,
+      "misses": []
+    },
+    "answeredWithHit": {
+      "pass": 19,
+      "total": 20,
+      "misses": [
+        "P04"
+      ]
+    },
+    "answered": {
+      "pass": 19,
+      "total": 20,
+      "misses": [
+        "P04"
+      ]
+    },
+    "abstain": {
+      "pass": 5,
+      "total": 10,
+      "misses": [
+        "U02",
+        "U05",
+        "U06",
+        "U07",
+        "U10"
+      ]
+    }
+  }
+}

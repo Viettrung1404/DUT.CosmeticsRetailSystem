@@ -1,9 +1,0 @@
-# Dataset development và quy tắc nạp
-
-[Manifest JSON](../../../../ai-service/research/datasets/development.json) chứa 24 seed U01–U24 và U04-LT. U04 chính là ca LE tại giá 360.000 đồng. U04-LT dùng cùng family, cùng quote, khác đúng toán tử. Có 25 records, 24 families, tất cả synthetic/development. JSON cho phép tham chiếu chung world và basket bằng khóa, thuận tiện validate toàn bundle trước run. [Nguồn seed](../../01-problem-identification/06_initial_research_use_cases.md)
-
-Mỗi task có utterance, principal, scope cửa hàng, goal, target, hard/soft/budget predicates, C/D, các snapshot, event, allowed tools, gold status và acceptable baskets hoặc reason code, provenance và protocol riêng khi applicable. SKU/lượng trong baskets có khóa canonical; D liệt kê toàn bộ *tổ hợp được định nghĩa*, C là tập con. Không bao hàm danh mục thật. Mặc định không dùng điểm, quote sau ưu đãi chưa gồm phí. U08 dùng quote riêng cho coupon Z và owner C. U20 có trần dư 2 calls khi vào T1. Benchmark external sau này phải có manifest phiên bản khác.
-
-Validator từ chối duplicate JSON keys, entity key không khớp ID, duplicate task/family, broken FK, sai currency/operator/quantity, sai scope store/role, đảo stage, event không khớp, sham bị đổi, trường ngoài schema và provenance không đúng cohort. Với tuyên bố infeasible/optimal, kiểm table giá ở miền phải chứng minh; validate_gold đối chiếu states/best với gold bằng tay. Với các ca lookup/protocol không có miền giỏ thì D/C rỗng là hợp lệ. Trong CLI, `--validate` chạy cả hai lớp. Có thể xuất JSON Schema bằng `uv run --locked python -m scripts.export_schema`; kiểm liên trường vẫn cần validator Python.
-
-Gold/acceptable/certificate và event manifest nằm ở phía evaluator. Simulator dựng response riêng từng tool. Dataset không được gửi nguyên khối cho client; raw results/checkpoint là artifact nghiên cứu riêng, không phải context cho agent.

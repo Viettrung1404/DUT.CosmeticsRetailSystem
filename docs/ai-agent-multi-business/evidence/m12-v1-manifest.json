@@ -1,9 +1,0 @@
-{
-  "version": "m12-engineering-v1",
-  "files": {
-    "research/multi_business/m12/catalog.py": "3d88a3cfe1f99bca5986d0b0a8d56d377a4336c03882f36fa7b5e0868e9888b4",
-    "research/multi_business/m12/intent.py": "64f0b8d0099662deeb0979ca7c4768a0d737fbc82727091eb4ea5cfe8952ef65",
-    "research/multi_business/m12/run.py": "afa43b4550020ce1ea3dddab0d7b5c9aa5072d5931411c5e370d67964578b0f8",
-    "research/multi_business/m12/transport.py": "7e49a6969db2c3a9b97fef558a152a621f8b47786998268876bbb5c7e745a80b"
-  }
-}

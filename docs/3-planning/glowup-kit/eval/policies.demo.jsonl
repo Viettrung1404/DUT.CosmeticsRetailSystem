@@ -1,0 +1,10 @@
+{"id": "F01", "title": "Đổi trả hàng chưa mở", "text": "Cho phép gửi yêu cầu đổi sản phẩm chưa mở niêm phong trong 7 ngày kể từ khi nhận, kèm hóa đơn.", "synthetic": true}
+{"id": "F02", "title": "Phí giao hàng tiêu chuẩn", "text": "Phí vận chuyển tiêu chuẩn là 25.000 đồng. Đơn từ 500.000 đồng sau giảm giá được miễn phí giao tiêu chuẩn.", "synthetic": true}
+{"id": "F03", "title": "Nhận hàng tại cửa hàng", "text": "Đơn đặt đến lấy được giữ 24 giờ kể từ thông báo sẵn sàng. Khách trình mã nhận hàng tại quầy.", "synthetic": true}
+{"id": "F04", "title": "Dùng mã giảm giá", "text": "Mỗi đơn dùng tối đa một mã giảm giá. Mã đã hết hạn không thể dùng lại.", "synthetic": true}
+{"id": "F05", "title": "Đổi địa chỉ nhận hàng", "text": "Khách có thể sửa địa chỉ trên trang đơn hàng khi đơn còn ở trạng thái Chờ xác nhận.", "synthetic": true}
+{"id": "F06", "title": "Thanh toán khi nhận hàng", "text": "Chỉ hỗ trợ COD cho đơn dưới 2.000.000 đồng. Người nhận thanh toán bằng tiền mặt.", "synthetic": true}
+{"id": "F07", "title": "Hoàn tiền chuyển khoản", "text": "Khoản hoàn chuyển về tài khoản đã thanh toán trong 3 đến 5 ngày làm việc từ lúc duyệt hoàn.", "synthetic": true}
+{"id": "F08", "title": "Điểm thành viên", "text": "Mỗi 10.000 đồng mua hàng hợp lệ được một điểm. Điểm hết hạn sau 12 tháng từ ngày tích.", "synthetic": true}
+{"id": "F09", "title": "Sản phẩm bị vỡ khi giao", "text": "Nếu hàng bị vỡ, gửi ảnh kiện hàng và ảnh sản phẩm qua mục Trợ giúp trong vòng 48 giờ sau nhận hàng.", "synthetic": true}
+{"id": "F10", "title": "Hủy đơn", "text": "Khách có thể bấm Hủy đơn trên trang chi tiết khi đơn đang Chờ xác nhận.", "synthetic": true}

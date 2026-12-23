@@ -1,9 +1,0 @@
-{
-  "dependency": "glowup-live-contract/postgres",
-  "baselineLive": 200,
-  "baselineReady": 200,
-  "outageLive": 200,
-  "outageReady": 503,
-  "recoveredLive": 200,
-  "recoveredReady": 200
-}

@@ -1,7 +1,0 @@
-{
-  "scheduledJobs": 0,
-  "redis": "in-process fallback",
-  "search": "PostgreSQL lexical fallback",
-  "nodeTcpEgress": "denied",
-  "allowedHttpRoutes": "auth, probes and commerce reads"
-}

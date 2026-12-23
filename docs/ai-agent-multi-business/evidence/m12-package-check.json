@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "members": 20,
-  "sha256": "74cabe32f00093b5ed760f754c9f54fd8abb21776d561b56e8c67e37f69f850a",
-  "m11_checkpoint_unchanged": true,
-  "m11_trace_unchanged": true,
-  "m11_manifest_unchanged": true,
-  "m11_package_unchanged": true
-}

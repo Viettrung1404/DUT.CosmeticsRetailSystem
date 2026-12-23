@@ -12,21 +12,6 @@ node_modules/
 !.env.example
 /backend/.env.test
 
-# Local AI research exports and generated test reports
-/ai-service/*.zip
-/docs/ai-agent/**/*.zip
-/docs/ai-agent/**/*.xml
-/docs/ai-agent-multi-business/**/*.zip
-
-# Archived benchmark data and reviewer materials for local use
-/docs/ai-agent/05-experimental-evaluation/5b-independent-benchmark/
-/docs/ai-agent/05-experimental-evaluation/5c-verification-policy-evaluation/*
-!/docs/ai-agent/05-experimental-evaluation/5c-verification-policy-evaluation/*.md
-!/docs/ai-agent/05-experimental-evaluation/5c-verification-policy-evaluation/*.svg
-/docs/ai-agent/05-experimental-evaluation/5d-ablation-and-robustness/*
-!/docs/ai-agent/05-experimental-evaluation/5d-ablation-and-robustness/*.md
-!/docs/ai-agent/05-experimental-evaluation/5d-ablation-and-robustness/*.svg
-
 # Local search experiments, detailed labels and per-query rankings
 /search-research/
 /docs/intelligent-product-search/phases/phase-06/top20-labels.json
