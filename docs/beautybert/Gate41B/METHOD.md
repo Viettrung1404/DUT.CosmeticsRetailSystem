@@ -1,0 +1,5 @@
+# Giao thức học bổ sung
+
+Trên 149 câu Tiki dùng được có 161/51/46 cặp tích cực, tiêu cực, trung lập. Đầu vào mô hình chỉ dùng văn bản và ngành hàng. Không dùng trường nhãn gốc của Tiki. Đóng băng PhoBERT. So đối chứng từ vựng mạnh, Stacking Gate 3T, precision Gate 4.1, mô hình thêm Tiki vào 270 câu học phụ, mô hình dùng thêm một nhánh riêng chỉ học trên Tiki. Giữ đặc trưng ngữ cảnh và bằng chứng. Học bộ xác nhận trên các phần con theo nhóm và bộ xác nhận riêng cho trung lập. Giữ cách chấm và các ngưỡng dự đoán của precision. Không tăng điểm dự đoán vì biết số sao hoặc mã sản phẩm.
+
+Vòng đầu so sánh bằng cách thay một nửa trọng số của precision bằng nhánh học chung, hoặc chia đều precision, học chung và học riêng. Thử riêng bộ xác nhận có cả hai bộ đặc trưng mới. Chỉ đánh giá ứng viên trên 299 câu bằng hai cách chia có sẵn. Kiểm tra điểm mô hình cũ trên 149 câu mới để tìm lỗi miền, tách khỏi kết quả đánh giá. Nếu cần, thử hiệu chỉnh mô tả và phủ định theo dấu hiệu từ phần học. Khóa thay đổi và cách chọn trước khi chấm vòng tiếp theo. Không cho xem văn bản hay điểm lô mù trong quá trình phát triển.

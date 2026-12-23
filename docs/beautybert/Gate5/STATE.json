@@ -1,0 +1,88 @@
+{
+  "status": "DONE",
+  "primary": "evidence",
+  "failed": {
+    "p17": [
+      "neutral"
+    ],
+    "p20": [
+      "pair",
+      "negative",
+      "neutral"
+    ]
+  },
+  "below_upper": [],
+  "decision": "INCONCLUSIVE",
+  "advantage": "INCONCLUSIVE",
+  "deployed": false,
+  "paid": false,
+  "user_minutes": 0,
+  "steps": {
+    "SPLIT": {
+      "id": "SPLIT",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "PLAN.md": "e636b2bf4d111672893312fe3fba0c574cbc6b384eb1a61bfb8082bb86541a4b",
+        "split.json": "e0c0113853a900c324cad93b1960a28e51f3f108d25d745eb1a2c474689e4e30"
+      },
+      "time": "2026-12-21T23:20:18.687119+07:00"
+    },
+    "P18": {
+      "id": "P18",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "network.json": "0457668365bd910865c87e2ccc3d3ba708843fa8fbc7d7c21d057a4459dfb990",
+        "training.json": "c9422742c1a3c98834cabe477a4f212d1a35a04a6c88c8474fb83015a58a8b61"
+      },
+      "time": "2026-12-21T23:45:08.107213+07:00"
+    },
+    "P19": {
+      "id": "P19",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "dev.json": "6a175a39683ed3e2ba8b30f641c59a6d32a3c3f00373263aaa0ffffc7cd531e5",
+        "frozen.json": "3f94fbfc99e4e0b0a3f57f658cb512186f177e2b9494b345c2a1758e9c704d27"
+      },
+      "time": "2026-12-21T23:46:07.638769+07:00"
+    },
+    "P17": {
+      "id": "P17",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "p17_source.json": "04feda1976901d7b7cd847699c3e9e6aeec943cef39b1d043cf476d4318eabe7",
+        "p17_labels.json": "4f659d0745a16db514c12bc563e0850d082e474b82103525d497dfb4549f6e29",
+        "p17.json": "63df7b8f2dc0676487b331ea07002ba0e8c736b5430a812e8bdf6be931a63f49",
+        "p17_unique.json": "63df7b8f2dc0676487b331ea07002ba0e8c736b5430a812e8bdf6be931a63f49"
+      },
+      "time": "2026-12-21T23:48:46.209984+07:00"
+    },
+    "P20": {
+      "id": "P20",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "p20_source.json": "355486e7fc36091ac4ea371e5bd3a78651e32bbf0dda6b79b7b3b50afca3bdbd",
+        "p20_labels.json": "7f1f0dd73a7b3a2d797e5f883cab0e73c7d2c55f4c14d49c7e6c29a03de5c93e",
+        "p20.json": "5ae6da039a1c97aa5706ee99cdb529e135bee91e53a962c922cc1b8a1394b8f2"
+      },
+      "time": "2026-12-21T23:48:46.338218+07:00"
+    },
+    "Gate5": {
+      "id": "Gate5",
+      "status": "DONE",
+      "decision": "INCONCLUSIVE",
+      "files": {
+        "audit.json": "7d66deddb1d3470d4ba6ac11c1c89673139a51201090722bfae323ca1f2e9de4",
+        "alignment.json": "665e1e1f95ed4eb3820cdcddc8d3858b52bbbbfc2be9baaccb69241a054d3e1c",
+        "gate.json": "8e561bc4ad743dc94ad2ed4a5d28ab473ddc54f8ba50b8479f0bbf61f859718a"
+      },
+      "time": "2026-12-21T23:48:48.603136+07:00"
+    }
+  },
+  "updated": "2026-12-21T23:48:48.603136+07:00",
+  "next": "REVIEW"
+}

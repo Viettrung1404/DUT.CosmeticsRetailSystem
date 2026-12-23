@@ -1,0 +1,16 @@
+{
+  "batch": "45b06c3578a21b0042509adf8bd9f09cd1c09e0e64744e607ac489bbb4aa71d5",
+  "tags": "c7bbe1e299f9bea48243dd1e29417236c1c3e9315f63ce036a3c2d2a0a4fafd5",
+  "spec": "ead9e0f1a37c4e5ddda4d4f2829501bcaf55b6455c9eb9c8bcfd2ea9dbfc2da8",
+  "spans": 95,
+  "kinds": {
+    "product": 52,
+    "none": 16,
+    "service": 22
+  },
+  "support": {
+    "pos": 62,
+    "neg": 19,
+    "neu": 8
+  }
+}

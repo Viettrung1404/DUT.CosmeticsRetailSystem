@@ -1,0 +1,16 @@
+{
+  "seed": 401,
+  "total": 30,
+  "groups": {
+    "skin": 10,
+    "hair": 10,
+    "makeup": 10
+  },
+  "families": 15,
+  "source": "25e527a1110fd7d59d1a3d5430a7fdcfc1218ecf89b5dd6bf93ecd5e8f77dc08",
+  "heldout": "94d0348ba36668fdf1c2eb555067d2561bc5ebe92dd0982d13180039ab6ece83",
+  "remaining": 1080,
+  "labeled": 359,
+  "reserve_read": false,
+  "plan": "4bdc8d36c3e47a5346a76b5e8716177c88c8c89c560ec4a54665ffae012d59ae"
+}

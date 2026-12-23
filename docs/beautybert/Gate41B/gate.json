@@ -1,0 +1,18 @@
+{
+  "technical_status": "DONE",
+  "decision": "INCONCLUSIVE",
+  "primary": "polarity",
+  "failed": {
+    "blind": [
+      "pair",
+      "aspect",
+      "sentiment",
+      "negative",
+      "neutral",
+      "minimum"
+    ]
+  },
+  "P17": false,
+  "user_minutes": 0,
+  "next": "NEW_SOURCE"
+}

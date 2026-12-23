@@ -1,0 +1,734 @@
+{
+  "status": "SCORED",
+  "n": 30,
+  "families": 15,
+  "pairs": [
+    30,
+    0,
+    4
+  ],
+  "metrics": {
+    "pho_stack": {
+      "tp": 28,
+      "fp": 11,
+      "fn": 6,
+      "precision": 0.717948717948718,
+      "recall": 0.8235294117647058,
+      "f1": 0.7671232876712328,
+      "pair": 0.7671232876712328,
+      "aspect": 0.898989898989899,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 11,
+          "fn": 2,
+          "precision": 0.717948717948718,
+          "recall": 0.9333333333333333,
+          "f1": 0.8115942028985508
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7096774193548387
+      },
+      "minimum": 0.7096774193548387,
+      "interval": [
+        0.631578947368421,
+        0.8656716417910447
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 10,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    },
+    "lex_stack": {
+      "tp": 28,
+      "fp": 9,
+      "fn": 6,
+      "precision": 0.7567567567567568,
+      "recall": 0.8235294117647058,
+      "f1": 0.7887323943661971,
+      "pair": 0.7887323943661971,
+      "aspect": 0.9044011544011543,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 8,
+          "fn": 2,
+          "precision": 0.7777777777777778,
+          "recall": 0.9333333333333333,
+          "f1": 0.8484848484848485
+        },
+        {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7586206896551724
+      },
+      "minimum": 0.7407407407407407,
+      "interval": [
+        0.6520667483159829,
+        0.8928571428571429
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 8,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    },
+    "single": {
+      "tp": 28,
+      "fp": 10,
+      "fn": 6,
+      "precision": 0.7368421052631579,
+      "recall": 0.8235294117647058,
+      "f1": 0.7777777777777778,
+      "pair": 0.7777777777777778,
+      "aspect": 0.898989898989899,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.7368421052631579,
+          "recall": 0.9333333333333333,
+          "f1": 0.8235294117647058
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7333333333333333
+      },
+      "minimum": 0.7333333333333333,
+      "interval": [
+        0.6521033314511575,
+        0.8695652173913043
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 9,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    },
+    "multi": {
+      "tp": 28,
+      "fp": 10,
+      "fn": 6,
+      "precision": 0.7368421052631579,
+      "recall": 0.8235294117647058,
+      "f1": 0.7777777777777778,
+      "pair": 0.7777777777777778,
+      "aspect": 0.898989898989899,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.7368421052631579,
+          "recall": 0.9333333333333333,
+          "f1": 0.8235294117647058
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7333333333333333
+      },
+      "minimum": 0.7333333333333333,
+      "interval": [
+        0.6521033314511575,
+        0.8695652173913043
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 9,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    },
+    "weak": {
+      "tp": 28,
+      "fp": 10,
+      "fn": 6,
+      "precision": 0.7368421052631579,
+      "recall": 0.8235294117647058,
+      "f1": 0.7777777777777778,
+      "pair": 0.7777777777777778,
+      "aspect": 0.898989898989899,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.7368421052631579,
+          "recall": 0.9333333333333333,
+          "f1": 0.8235294117647058
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7333333333333333
+      },
+      "minimum": 0.7333333333333333,
+      "interval": [
+        0.6521033314511575,
+        0.8695652173913043
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 9,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    },
+    "seed_42": {
+      "tp": 28,
+      "fp": 10,
+      "fn": 6,
+      "precision": 0.7368421052631579,
+      "recall": 0.8235294117647058,
+      "f1": 0.7777777777777778,
+      "pair": 0.7777777777777778,
+      "aspect": 0.898989898989899,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.7368421052631579,
+          "recall": 0.9333333333333333,
+          "f1": 0.8235294117647058
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7333333333333333
+      },
+      "minimum": 0.7333333333333333,
+      "interval": [
+        0.6521033314511575,
+        0.8695652173913043
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 9,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    },
+    "seed_17": {
+      "tp": 28,
+      "fp": 9,
+      "fn": 6,
+      "precision": 0.7567567567567568,
+      "recall": 0.8235294117647058,
+      "f1": 0.7887323943661971,
+      "pair": 0.7887323943661971,
+      "aspect": 0.898989898989899,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 9,
+          "fn": 2,
+          "precision": 0.7567567567567568,
+          "recall": 0.9333333333333333,
+          "f1": 0.835820895522388
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7586206896551724
+      },
+      "minimum": 0.7407407407407407,
+      "interval": [
+        0.6666666666666666,
+        0.8771929824561403
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 8,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    },
+    "seed_97": {
+      "tp": 28,
+      "fp": 10,
+      "fn": 6,
+      "precision": 0.7368421052631579,
+      "recall": 0.8235294117647058,
+      "f1": 0.7777777777777778,
+      "pair": 0.7777777777777778,
+      "aspect": 0.898989898989899,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 10,
+          "fn": 2,
+          "precision": 0.7368421052631579,
+          "recall": 0.9333333333333333,
+          "f1": 0.8235294117647058
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7333333333333333
+      },
+      "minimum": 0.7333333333333333,
+      "interval": [
+        0.6521033314511575,
+        0.8695652173913043
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 9,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    },
+    "lex_stack_apart": {
+      "tp": 28,
+      "fp": 9,
+      "fn": 6,
+      "precision": 0.7567567567567568,
+      "recall": 0.8235294117647058,
+      "f1": 0.7887323943661971,
+      "pair": 0.7887323943661971,
+      "aspect": 0.9044011544011543,
+      "sentiment": 0.32786885245901637,
+      "polarities": [
+        {
+          "tp": 28,
+          "fp": 8,
+          "fn": 2,
+          "precision": 0.7777777777777778,
+          "recall": 0.9333333333333333,
+          "f1": 0.8484848484848485
+        },
+        {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "negative": 0.0,
+      "neutral": 0.0,
+      "groups": {
+        "skin": 0.9333333333333333,
+        "makeup": 0.7407407407407407,
+        "hair": 0.7586206896551724
+      },
+      "minimum": 0.7407407407407407,
+      "interval": [
+        0.6520667483159829,
+        0.8928571428571429
+      ],
+      "errors": {
+        "missed_aspect": [
+          2,
+          0,
+          0
+        ],
+        "missed_with_aspect": [
+          0,
+          0,
+          4
+        ],
+        "spurious_aspect": 8,
+        "extra_polarity": 1
+      },
+      "checks": {
+        "pair": false,
+        "aspect": true,
+        "sentiment": false,
+        "negative": false,
+        "neutral": false,
+        "minimum": true
+      }
+    }
+  },
+  "delta": {
+    "pho_stack": {
+      "gain": 0.010654490106544956,
+      "ci": [
+        0.0,
+        0.033816731539993
+      ]
+    },
+    "lex_stack": {
+      "gain": -0.010954616588419341,
+      "ci": [
+        -0.05522978494798701,
+        0.023924749685828615
+      ]
+    },
+    "single": {
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "multi": {
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "weak": {
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "seed_42": {
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "seed_17": {
+      "gain": -0.010954616588419341,
+      "ci": [
+        -0.03722305293677848,
+        0.0
+      ]
+    },
+    "seed_97": {
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "lex_stack_apart": {
+      "gain": -0.010954616588419341,
+      "ci": [
+        -0.05522978494798701,
+        0.023924749685828615
+      ]
+    },
+    "multi_minus_single": {
+      "gain": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "met": false,
+  "control": "lex_stack",
+  "session": "506ee66072051516211a734aad367f63932ed759b02fe9efd4c614c6a175208b",
+  "review": {
+    "status": "DONE",
+    "saved": 30,
+    "usable": 30,
+    "seconds": 716.86,
+    "size": 30
+  },
+  "frozen": "3074e12e5da9de225902f91a4a0396939e54b083f9b0be001c4cfab04a639bf8"
+}

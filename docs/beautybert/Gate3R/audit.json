@@ -1,0 +1,45 @@
+{
+  "rows": 62,
+  "groups": {
+    "skin": 19,
+    "makeup": 35,
+    "hair": 8
+  },
+  "signals": {
+    "negation_or_contrast": 48,
+    "several_spans": 39,
+    "both_miss": 34,
+    "service_cue": 15,
+    "implicit": 6,
+    "polarity": 24,
+    "empty_label": 15,
+    "both_predict_extra": 34,
+    "resolved_P13": 1,
+    "empty_prediction": 11
+  },
+  "extra": {
+    "price": 5,
+    "color": 12,
+    "feel": 10,
+    "pack": 5,
+    "scent": 8,
+    "lasting": 4,
+    "effect": 2,
+    "apply": 1,
+    "clean": 1
+  },
+  "missed": {
+    "effect": 6,
+    "color": 4,
+    "feel": 10,
+    "pack": 8,
+    "lasting": 10,
+    "apply": 4,
+    "scent": 2,
+    "price": 3,
+    "reaction": 2,
+    "absorb": 1
+  },
+  "changed": 0,
+  "sha256": "00e939dc4ec180b45089723da00d1e64bf5cbdd5456e46ecea8e3fe703b0f8c7"
+}

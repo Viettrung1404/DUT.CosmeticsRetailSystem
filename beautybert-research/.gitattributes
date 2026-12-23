@@ -1,0 +1,2 @@
+# Reproduction checks use SHA-256 of exact source bytes.
+* -text whitespace=cr-at-eol

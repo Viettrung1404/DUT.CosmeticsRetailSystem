@@ -1,0 +1,28 @@
+{
+  "id": "P10",
+  "updated": "2026-12-21T16:35:57+07:00",
+  "status": "DONE",
+  "decision": "INCONCLUSIVE",
+  "scope": "Thử nghiệm cải tiến sau P09 trên lô đã đóng",
+  "next": "STOP",
+  "note": "Có cải thiện so với P09. Chưa có test độc lập. Chưa tách chắc chắn lợi ích riêng của PhoBERT so với từ vựng hai nhánh. Không yêu cầu gán thêm.",
+  "selected_workflow_pair_f1": 0.7017543859649122,
+  "local_refit": {
+    "n": 299,
+    "name": "word6Joint",
+    "threshold": 0.32,
+    "checkpoint": "beautybert-research/experiments/p10/beautybert-p10.npz"
+  },
+  "evidence": [
+    "PROTOCOL.md",
+    "metrics.json",
+    "POLARITY.md",
+    "polarity.json",
+    "lexical.json",
+    "lora.json",
+    "audit.json",
+    "REPORT.md",
+    "RUNBOOK.md",
+    "ledger.jsonl"
+  ]
+}

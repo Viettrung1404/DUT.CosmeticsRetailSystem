@@ -1,0 +1,16 @@
+{
+  "status": "DONE",
+  "saved": 12,
+  "usable": 12,
+  "seconds": 307.77,
+  "exact_reviews": 7,
+  "n": 12,
+  "common": 14,
+  "agreed": 12,
+  "aspect_f1": 0.8484848484848485,
+  "sent_agreement": 0.8571428571428571,
+  "differing_aspects": {
+    "color": 2
+  },
+  "repeat_check": true
+}

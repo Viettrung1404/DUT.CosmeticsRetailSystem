@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-21T14:49:15+0700",
+  "model": "wonrax/phobert-base-vietnamese-sentiment",
+  "data": "16 synthetic, binary, technical only",
+  "seed": 42,
+  "python": "3.10.7",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "transformers": "4.49.0",
+  "peft": "0.14.0",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "seq": 128,
+  "batch": 2,
+  "results": {
+    "H1": {
+      "status": "DONE",
+      "accuracy": 1.0,
+      "peak_alloc_mib": 0,
+      "rows_s": 2792.8718919213097,
+      "seconds_1k": 0.3580543751013465,
+      "process_peak_rss_mib": 570.19140625
+    },
+    "H2": {
+      "status": "DONE",
+      "trainable": 0,
+      "rows_s": 61.40494121563914,
+      "seconds_1k": 16.28533437542501,
+      "peak_alloc_mib": 532.0205078125,
+      "peak_reserved_mib": 576.0,
+      "process_peak_rss_mib": 1170.19140625
+    },
+    "H3": {
+      "status": "DONE",
+      "trainable": 592130,
+      "rows_s": 59.30531658354143,
+      "seconds_1k": 16.86189464297578,
+      "peak_alloc_mib": 545.287109375,
+      "peak_reserved_mib": 598.0,
+      "first_loss": 0.16109902260359377,
+      "last_loss": 7.994434383817861e-06,
+      "accuracy": 1.0,
+      "checkpoint": true,
+      "process_peak_rss_mib": 1390.53515625
+    },
+    "H4": {
+      "status": "DONE",
+      "trainable": 887042,
+      "rows_s": 29.278381227251945,
+      "seconds_1k": 34.15489375038305,
+      "peak_alloc_mib": 655.24169921875,
+      "peak_reserved_mib": 722.0,
+      "first_loss": 0.17210662079742178,
+      "last_loss": 5.075912122265436e-05,
+      "accuracy": 1.0,
+      "process_peak_rss_mib": 1680.5078125
+    },
+    "H5": {
+      "status": "DONE",
+      "trainable": 7680002,
+      "rows_s": 47.18946200886077,
+      "seconds_1k": 21.191171872487757,
+      "peak_alloc_mib": 652.2080078125,
+      "peak_reserved_mib": 722.0,
+      "first_loss": 0.5506684929132462,
+      "last_loss": 0.14539231080561876,
+      "accuracy": 1.0,
+      "process_peak_rss_mib": 1687.75
+    }
+  }
+}

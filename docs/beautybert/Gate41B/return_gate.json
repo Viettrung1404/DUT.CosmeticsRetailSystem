@@ -1,0 +1,9 @@
+{
+  "technical_status": "DONE",
+  "decision": "GO",
+  "primary": "full_language",
+  "failed": {},
+  "P17": false,
+  "user_minutes": 0,
+  "next": "REVIEW"
+}

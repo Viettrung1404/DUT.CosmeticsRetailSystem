@@ -1,0 +1,10 @@
+{"time":"2026-12-21T16:26:03+07:00","evidence":"PROTOCOL.md","note":"Khóa phạm vi thăm dò P10 sau P09."}
+{"time":"2026-12-21T16:28:40+07:00","evidence":"lora.json","note":"Tái hiện B4. Trọng số 1 hoặc căn bậc hai làm F1 thấp hơn. Điểm từng fold lưu cục bộ."}
+{"time":"2026-12-21T16:30:57+07:00","evidence":"metrics.json","note":"Đối chứng B3 dùng cache trước đó lệch số cặp thừa (582 rồi 585 so với 583). Khôi phục cách ghép batch và hàm neural gốc cho đối chứng ngoài. B2, B3, B4 khớp từng câu. Pho 0,6706, Mix 0,6907."}
+{"time":"2026-12-21T16:31:16+07:00","evidence":"POLARITY.md","note":"Đăng ký thử nghiệm bổ sung sau khi phát hiện bỏ sót cực tính hiếm."}
+{"time":"2026-12-21T16:32:22+07:00","evidence":"polarity.json","note":"Kiểm tra Mix ban đầu thất bại do lấy trung bình trước max và một lượt lỗi khóa Mix. Sửa thứ tự gộp cho đối chứng, khớp toàn bộ dự đoán. Quy trình chọn cấu hình đạt 0,7018."}
+{"time":"2026-12-21T16:33:05+07:00","evidence":"audit.json","note":"Fit word6Joint ngưỡng 0,32 trên 299 câu. Lưu, tải lại, so sánh điểm và thử câu son tự viết."}
+{"time":"2026-12-21T16:33:38+07:00","evidence":"lexical.json","note":"Đối chứng từ vựng hai nhánh đạt 0,6742. Chưa phân biệt chắc chắn với quy trình lựa chọn."}
+{"time":"2026-12-21T16:34:17+07:00","evidence":"lora.json","note":"Chỉ tối ưu ngưỡng B4 đạt 0,2723. Có lọc ngành đạt 0,3498."}
+{"time":"2026-12-21T16:34:43+07:00","evidence":"audit.json","note":"Xác minh hash, độ phủ, chỉ số, chia theo sản phẩm. 21 kiểm thử đạt, P09 giữ OK 26 STOP."}
+{"time":"2026-12-21T16:35:57+07:00","evidence":"REPORT.md","note":"Đóng P10. Lưu kết quả thăm dò và hướng dẫn tái lập riêng."}

@@ -1,0 +1,12 @@
+{
+  "decision": "INCONCLUSIVE",
+  "reasons": [
+    "dev_42",
+    "dev_137",
+    "waiting_for_blind_labels"
+  ],
+  "technical_status": "DONE",
+  "new_products": "WAITING_USER",
+  "next": "P16_BLIND",
+  "P17": false
+}

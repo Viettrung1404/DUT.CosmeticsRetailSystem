@@ -1,0 +1,66 @@
+{
+  "next": "STOP",
+  "A": "INCONCLUSIVE",
+  "B": "INCONCLUSIVE",
+  "steps": [
+    {
+      "step": "T1",
+      "time": "2026-12-21T19:21:28.855622+07:00",
+      "status": "DONE",
+      "decision": "GO",
+      "files": {
+        "PLAN.md": "e132ba7e53f74c19e37d2f00db8dba844abbae71842df6f5bd44730a5487cdc9",
+        "../Gate3S/blind.json": "b01f176ca7de2888dc992b4a5f964329e8648af97233c7b403a8611bb5020e0b"
+      }
+    },
+    {
+      "step": "T2",
+      "time": "2026-12-21T19:23:41.740772+07:00",
+      "status": "DONE",
+      "decision": "INCONCLUSIVE",
+      "files": {
+        "results.json": "0cdd1a7126839f0887ba710f4c4ffae9d4269a243ed657fb0081975d36bb3e8e",
+        "../../../beautybert-research/evaluation/verify_pairs_base.py": "ac406a127c3d489efbe0614e395032b9c1496c269c5d11e4c351d826f110fadd",
+        "../../../beautybert-research/evaluation/verify_pairs.py": "2cf59fbc83d84ff23a7fe6015a45a187fc833ce4c0ca93a15c0196d4856f8481"
+      }
+    },
+    {
+      "step": "T3",
+      "time": "2026-12-21T19:25:02.727365+07:00",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "NEUTRAL.md": "7ba0dbcb343e81d560d888ca20467c5d288caef5e6b7de233b510d15b155b79e",
+        "neutral.json": "c245aa8d5ae9150238ac575e8ff5e124f09cc12641a0ad435c047a1efb33e602",
+        "../../../beautybert-research/evaluation/verify_neutral.py": "81278f736ce0f9d21b6ddc9e3e4c707801c12fcd6ebb00bfd982aa96e15526a3"
+      }
+    },
+    {
+      "step": "T4",
+      "time": "2026-12-21T19:27:32.829197+07:00",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "RESPLIT.md": "a413e83c41ef7fb87a47e31e93401d22956753347a598764f89d7b56aed3e4e5",
+        "resplit.json": "e2702810a5a1d9cc937cd3539ea8b9a5eea72a1c78dd97d0ae3ebb48eecf76c5",
+        "../../../beautybert-research/evaluation/resplit_base.py": "7d0f225c49367a953fab45ba92568c62b4d5b16bc57d1111fcee2f011b625153",
+        "../../../beautybert-research/evaluation/verify_resplit.py": "e8d22bc04be88079879b8ba456366b16dab8a635668591135f7a1f74dd4df020"
+      }
+    },
+    {
+      "step": "T5",
+      "time": "2026-12-21T19:28:58.860497+07:00",
+      "status": "DONE",
+      "decision": "INCONCLUSIVE",
+      "files": {
+        "REPORT.md": "2eb62a6c672c6468afd1d6f6ccce2933588aa2753b55b0e87ad732b27788229d",
+        "ROADMAP.md": "b4bc35879855a645bd7aa3d6ca6a707fa418442906397551958f1364ca6efda3",
+        "verification.json": "085aaaa0b9ffdbe6b35ed2b18db099849fe0bf94011d40280e25849c720ef71c",
+        "../../../beautybert-research/evaluation/gate3t_check.py": "455454fab18a76474b4d8ea69c73eb86b5ee18e9ff6afaa16933f71a67218a75",
+        "../../../beautybert-research/tests/test_gate3t.py": "c1362a2b93e2eeee0d2e1dcadb4b002b5b2490ff04dff42a387f16c8ec613b71"
+      }
+    }
+  ],
+  "updated": "2026-12-21T19:28:58.860497+07:00",
+  "proposal": "Confirm on independently labeled new product groups before changing the model. No P14 started."
+}

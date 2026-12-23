@@ -1,0 +1,111 @@
+{
+  "script": "92125d5fa5933028e31b2c2093091ffbd1a3944eb49581a1c950a3017267ecc3",
+  "results": {
+    "Tiki": {
+      "supported": 12,
+      "union": 12,
+      "union_f1": 0.7529132173869014,
+      "valid": 60,
+      "groups": {
+        "hair": 20,
+        "makeup": 20,
+        "skin": 20
+      },
+      "excluded": 0,
+      "excluded_predictions": 0,
+      "primary": "polarity",
+      "pair_ci": [
+        0.6464320625610949,
+        0.8349567907820334
+      ],
+      "all_pass": false,
+      "loo": {
+        "lines": 12,
+        "minimum": {
+          "pair": 0.7358490566037735,
+          "aspect": 0.7109393310581765,
+          "sentiment": 0.43995859213250516,
+          "negative": 0.3076923076923077,
+          "neutral": 0.25,
+          "minimum": 0.5454545454545454
+        },
+        "maximum": {
+          "pair": 0.7924528301886793,
+          "aspect": 0.8349136136796268,
+          "sentiment": 0.5240259740259741,
+          "negative": 0.5454545454545454,
+          "neutral": 0.5,
+          "minimum": 0.7636363636363637
+        },
+        "all_pass": 0,
+        "pair_pass": 0
+      },
+      "support_families": [
+        12,
+        7,
+        6
+      ],
+      "delta_prior": [
+        -0.011185812569307693,
+        0.07972664308871202
+      ],
+      "delta_lex": [
+        0.016570317643186314,
+        0.17923689388291156
+      ]
+    },
+    "Lazada": {
+      "supported": 12,
+      "union": 13,
+      "union_f1": 0.8089184826472962,
+      "valid": 85,
+      "groups": {
+        "hair": 29,
+        "makeup": 28,
+        "skin": 28
+      },
+      "excluded": 5,
+      "excluded_predictions": 0,
+      "primary": "full_language",
+      "pair_ci": [
+        0.7651403743315508,
+        0.8482142857142857
+      ],
+      "all_pass": true,
+      "loo": {
+        "lines": 13,
+        "minimum": {
+          "pair": 0.7962085308056872,
+          "aspect": 0.8391969831410826,
+          "sentiment": 0.759920634920635,
+          "negative": 0.5714285714285714,
+          "neutral": 0.6363636363636364,
+          "minimum": 0.7368421052631579
+        },
+        "maximum": {
+          "pair": 0.8223350253807107,
+          "aspect": 0.8889705882352943,
+          "sentiment": 0.8423280423280423,
+          "negative": 0.75,
+          "neutral": 0.7272727272727273,
+          "minimum": 0.8141592920353983
+        },
+        "all_pass": 9,
+        "pair_pass": 11
+      },
+      "support_families": [
+        13,
+        4,
+        9
+      ],
+      "delta_prior": [
+        -0.0038435333010804094,
+        0.04586764169071916
+      ],
+      "delta_lex": [
+        -0.008355755082242263,
+        0.05238970929489735
+      ]
+    }
+  }
+}

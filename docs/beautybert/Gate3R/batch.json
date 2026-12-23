@@ -1,0 +1,32 @@
+{
+  "size": 60,
+  "families": 35,
+  "counts": {
+    "skin": 20,
+    "makeup": 20,
+    "hair": 20
+  },
+  "ranked": 916,
+  "signals": {
+    "negative": 41,
+    "neutral": 25,
+    "conflict": 26,
+    "diff": 49
+  },
+  "proposal_kinds": {
+    "product": 57,
+    "service": 2,
+    "none": 1
+  },
+  "proposed_spans": {
+    "neu": 38,
+    "pos": 92,
+    "neg": 41
+  },
+  "source": "codex-assisted-r2",
+  "sha256": {
+    "batch": "054866a6f663035ccc2092fbc02505566ef5c2dc09f9946bf4c999414d0d4e73",
+    "hints": "97de51a4996ae80c6b84158e73f1120446a78db2dd5f3a316deb53ef31be59c0",
+    "ranking": "10a1cbe00ff5a0d39af622b4ea406f4edd6b836ebb4be9b70f953074ad384e02"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "clauses": "e1c9e6ed828782ecd6920fe1978487ab7f99d41f21d018edac422ff8779bec5e",
+  "spec": "dca426e7a423a3e2825f32d90451f38d84f67f755e810320cd1467f7b2b6ba57",
+  "keys": {
+    "p": "price",
+    "s": "scent",
+    "b": "pack",
+    "f": "feel",
+    "r": "reaction",
+    "c": "clean",
+    "h": "scalp",
+    "l": "loss",
+    "a": "absorb",
+    "d": "moisture",
+    "e": "effect",
+    "k": "color",
+    "t": "lasting",
+    "y": "apply"
+  },
+  "method": "codex manually selected text clauses without predictions"
+}

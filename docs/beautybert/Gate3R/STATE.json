@@ -1,0 +1,69 @@
+{
+  "updated": "2026-12-21T17:51:47.217070+07:00",
+  "next": "STOP",
+  "steps": {
+    "R1": {
+      "id": "R1",
+      "time": "2026-12-21T17:05:40.018671+07:00",
+      "status": "DONE",
+      "note": "Đối chiếu 62 câu với hai dự đoán ngoài mẫu. Giữ nguyên 299 câu.",
+      "decision": null,
+      "files": {
+        "audit.json": "a5cdb0acd6b879a74f609ce1f503de2b6553143b9a1746bd55e729ab955e937a"
+      }
+    },
+    "R2": {
+      "id": "R2",
+      "time": "2026-12-21T17:05:40.369567+07:00",
+      "status": "DONE",
+      "note": "Tách riêng sản phẩm dự trữ trước khi chấm điểm.",
+      "decision": null,
+      "files": {
+        "split.json": "dd62658d556e272757b11813f572e1c52c446cb9ce6b6c0923961475448a6a14"
+      }
+    },
+    "R3": {
+      "id": "R3",
+      "time": "2026-12-21T17:11:38.865791+07:00",
+      "status": "DONE",
+      "note": "60 câu có gợi ý, kiểm tra trên Chrome Codex bằng phiên giả.",
+      "decision": null,
+      "files": {
+        "batch.json": "924fa298c301f9ed0a1592f82d1039b6a22908ab34fc3cdf6a122e56144e4541",
+        "README.md": "a4c50b2a6b0b9d84fb8989a1c77458aa088cbd14f5d0d7d65b355006f8ef469a"
+      }
+    },
+    "R4": {
+      "id": "R4",
+      "time": "2026-12-21T17:51:00.613921+07:00",
+      "status": "DONE",
+      "note": "Đã kết thúc thời gian kiểm duyệt. Chỉ phân tích nhãn thực đã lưu.",
+      "decision": null,
+      "files": {
+        "live.json": "53ef5759d0e6aa1e4fd13adcad665e48e93f8b10e8f7537021d81e12dd588de7"
+      }
+    },
+    "R5": {
+      "id": "R5",
+      "time": "2026-12-21T17:51:47.199070+07:00",
+      "status": "DONE",
+      "note": "Đã phân tích nhãn đã duyệt. Không thêm lượt lặp vào train.",
+      "decision": null,
+      "files": {
+        "results.json": "442f0a92dd0a897ba75795ef2fd273880d730e6e5b2b0e2a83d01d185c81973c",
+        "quality.json": "c488816c8f57bc5a08d04deaece424952bb972d2a8632008326f4fcce16d673f"
+      }
+    },
+    "Gate3R": {
+      "id": "Gate3R",
+      "time": "2026-12-21T17:51:47.217070+07:00",
+      "status": "DONE",
+      "note": "3A INCONCLUSIVE, 3B GO. Dừng trước P14.",
+      "decision": "INCONCLUSIVE",
+      "files": {
+        "gate.json": "58b41f7f20ea3e00645d578a8ecb5f2af7695e165de1edfe439077f9ac7c8bad",
+        "results.json": "442f0a92dd0a897ba75795ef2fd273880d730e6e5b2b0e2a83d01d185c81973c"
+      }
+    }
+  }
+}

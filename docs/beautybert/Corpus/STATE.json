@@ -1,0 +1,96 @@
+{
+  "version": "1.0",
+  "release": "f4f3c6a49e5b1a49c7199898eb8f015bbd699f59b828e5fb69c6e6d595b70841",
+  "stage": "ANNOTATION",
+  "next": "RECONCILE",
+  "train_context": 3498,
+  "by_group": {
+    "skin": 700,
+    "makeup": 698,
+    "hair": 700,
+    "body": 700,
+    "fragrance": 700
+  },
+  "dev_context": 494,
+  "excluded": 147,
+  "scope_0_1": 760,
+  "remaining": {
+    "train": 0,
+    "dev": 0
+  },
+  "train_shortfall": {
+    "skin": 0,
+    "makeup": 2,
+    "hair": 0,
+    "body": 0,
+    "fragrance": 0
+  },
+  "test": {
+    "locked": true,
+    "n": 1463
+  },
+  "batches": {
+    "0a4fb8aa7d49a46f2c7e.jsonl": "7d4871152b7ada580ccd4d05f32724981aad33004504db2cfc4728a3289ee582",
+    "1685be3e013ab4b1fe9b.jsonl": "4f150f89741e26af4ad52d13d4b8b0cb89f1ef9cfaeba6fab31b70d6918dfc42",
+    "1d86f2c255e421c653e5.jsonl": "735339a9d98a4ed2fac7e447ca61706b3cc8dd32c7041d25ca900a3e1ffe89dd",
+    "2615ebe4a95942c3741b.jsonl": "763da5eb3104e1affe7c20925e262e48993d6120463a4412829a681aba11c578",
+    "39508d6a4c778d56159e.jsonl": "1269df7b62b2a01a02c45605c94ec46bbb27231f3ff45d0a881fa10c20a0b201",
+    "40a8c7503c3fc225a85f.jsonl": "0184e51ad3eb29c02fb0de9ac834bc7526281a5444967ffbb5336a79904959f2",
+    "59ebd36a9fff7ad0d25f.jsonl": "01122cc2d2cb52fc82cdd3dd8ccb46336c179cdcf58a18c38cff876fe9edd1c9",
+    "6363265eb3f02bca0815.jsonl": "4ef1c144b9637fee551e3eafcd625fb7b1443d2a5ad5a929bcb4e55f0b33e15a",
+    "689c2ca754f119efce44.jsonl": "ddbb69903680bbd1b263510e054363577ef08937dc5dc2b20be6a0cf0899b576",
+    "6e4260fc1457ffb7a971.jsonl": "702aac5a5c9af776801ac2d2e79da9f844baeaa6633956ded4e90de1be802c24",
+    "7db20791470becd36794.jsonl": "49076685b173e0805a4605f82b8a6121487cb78bcbd96487b8bb1c6c2e66e3d7",
+    "7fe0de8233553824f9c9.jsonl": "e9a4d830c861e1689d75e064bba1f875a873b0f751717f1fa6797be13860dadd",
+    "a6106ad0a430b2e6153c.jsonl": "464acaa28857df9fdd8b5b59052455c5e0bd08e5d33bfd1f5ad8198b33243a6b",
+    "aa57381606f0df8d535d.jsonl": "5d175cc8b84278e4d75377163877ca7ac78357ec6b9a38098aa6c9d6bed331e1",
+    "b4a16517765113840d46.jsonl": "3443ddd487d768f4bd9a06b6ca833cc497a23622d01eac08ff921363e0c7cc51",
+    "b8f80d08da05615df3db.jsonl": "af6037631c1041aac52cf4a672b23a50b1978fd3687554f5c412d8d656655db8",
+    "c28901c9598abca1395c.jsonl": "82597f4c707bad5ee824f27e40ffa012aab54a499478caa772e9253f594c3b42",
+    "c6ba7b1be98db3bb4d1a.jsonl": "a9669ebac788545c0b0af4f467b402d58d6483207f9b0892431aa4e1a89065da",
+    "ea7ab6b1e1b00f860ebe.jsonl": "e2718fe12f6db4c5050ea86de85b562b589fe88631c5902ec9d7278ad2feca8f",
+    "f128fffbb8c1b0f2354c.jsonl": "d701e2605a0e397095965ebcb3c11e7296ba141579120537890af01b13292a1d",
+    "f4c6661a4aedf48546e9.jsonl": "b77f93d89f75730b230699095cc4a29c45b7077163cccebdc81f42245c4c72ec",
+    "f97e1530c0ac4fa4d56c.jsonl": "5ba58fe8ec50b353ef2e8ee9380725b896891fd39abb23c4dc388fdcf32ee601",
+    "fd635fb28ae2c2b3678b.jsonl": "74387edccc848a8b2d06accb6f527a1593a0fadbc23458ed0802b8d5051de553"
+  },
+  "current": {
+    "context": {
+      "rows": 3498,
+      "sha": "ac82f134decd4e8989e986fc29b87f2f126cd70ff54c9bc1bf986d1378f4c6e7"
+    },
+    "partial": {
+      "rows": 1996,
+      "sha": "6189839cbe175db05bcb0d2adaa847a1bbff900ae1498a4ab964276206530b18"
+    },
+    "dev": {
+      "rows": 494,
+      "sha": "a240f9d66829bd10317e08012e8575a9dec3051b092336ee4235bb5c2d8e8b9e"
+    }
+  },
+  "summary": {
+    "n": 3498,
+    "groups": {
+      "skin": 700,
+      "makeup": 698,
+      "hair": 700,
+      "body": 700,
+      "fragrance": 700
+    },
+    "tiers": {
+      "reviewed": 338,
+      "ai_context": 3160
+    },
+    "kinds": {
+      "product": 2675,
+      "none": 325,
+      "service": 498
+    },
+    "pairs": {
+      "pos": 4547,
+      "neu": 538,
+      "neg": 553
+    },
+    "spans": 6493
+  }
+}

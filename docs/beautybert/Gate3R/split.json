@@ -1,0 +1,24 @@
+{
+  "source": "56ad36b571779a31431c10116bd981e53b6f2f4f5400cfc0c384b4df084f0dd7",
+  "reserve": {
+    "makeup": 108,
+    "hair": 114,
+    "skin": 112
+  },
+  "eligible": {
+    "hair": 435,
+    "makeup": 248,
+    "skin": 719
+  },
+  "families": [
+    60,
+    18,
+    81
+  ],
+  "duplicates": 30,
+  "seed": 42,
+  "sha256": {
+    "reserve": "5057e20c5631c0f9344f81da6332d84d771bacceeede0e87817d1885b7d3044a",
+    "eligible": "25e527a1110fd7d59d1a3d5430a7fdcfc1218ecf89b5dd6bf93ecd5e8f77dc08"
+  }
+}

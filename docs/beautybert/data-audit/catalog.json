@@ -1,0 +1,592 @@
+{
+  "at": "2026-12-21T07:45:51.818Z",
+  "total": 350,
+  "active": 350,
+  "brands": 102,
+  "categories": [
+    {
+      "category": "Chăm sóc cơ thể & Tóc",
+      "total": 0,
+      "active": 0,
+      "brands": 0
+    },
+    {
+      "category": "Chăm sóc cơ thể & Tóc / Dầu gội",
+      "total": 14,
+      "active": 14,
+      "brands": 12
+    },
+    {
+      "category": "Chăm sóc cơ thể & Tóc / Dưỡng thể",
+      "total": 12,
+      "active": 12,
+      "brands": 8
+    },
+    {
+      "category": "Chăm sóc cơ thể & Tóc / Dưỡng tóc",
+      "total": 15,
+      "active": 15,
+      "brands": 9
+    },
+    {
+      "category": "Chăm sóc cơ thể & Tóc / Sữa tắm",
+      "total": 12,
+      "active": 12,
+      "brands": 9
+    },
+    {
+      "category": "Chăm sóc da",
+      "total": 0,
+      "active": 0,
+      "brands": 0
+    },
+    {
+      "category": "Chăm sóc da / Chống nắng",
+      "total": 14,
+      "active": 14,
+      "brands": 8
+    },
+    {
+      "category": "Chăm sóc da / Dưỡng môi",
+      "total": 13,
+      "active": 13,
+      "brands": 11
+    },
+    {
+      "category": "Chăm sóc da / Kem dưỡng da",
+      "total": 15,
+      "active": 15,
+      "brands": 14
+    },
+    {
+      "category": "Chăm sóc da / Mặt nạ",
+      "total": 14,
+      "active": 14,
+      "brands": 7
+    },
+    {
+      "category": "Chăm sóc da / Serum và tinh chất",
+      "total": 16,
+      "active": 16,
+      "brands": 9
+    },
+    {
+      "category": "Chăm sóc da / Sữa rửa mặt",
+      "total": 11,
+      "active": 11,
+      "brands": 3
+    },
+    {
+      "category": "Chăm sóc da / Tẩy tế bào chết mặt",
+      "total": 16,
+      "active": 16,
+      "brands": 15
+    },
+    {
+      "category": "Chăm sóc da / Tẩy trang",
+      "total": 15,
+      "active": 15,
+      "brands": 8
+    },
+    {
+      "category": "Chăm sóc da / Toner",
+      "total": 17,
+      "active": 17,
+      "brands": 11
+    },
+    {
+      "category": "Phụ kiện làm đẹp",
+      "total": 0,
+      "active": 0,
+      "brands": 0
+    },
+    {
+      "category": "Phụ kiện làm đẹp / Bông tẩy trang",
+      "total": 1,
+      "active": 1,
+      "brands": 1
+    },
+    {
+      "category": "Phụ kiện làm đẹp / Cọ trang điểm",
+      "total": 11,
+      "active": 11,
+      "brands": 5
+    },
+    {
+      "category": "Phụ kiện làm đẹp / Mút trang điểm",
+      "total": 14,
+      "active": 14,
+      "brands": 1
+    },
+    {
+      "category": "Trang điểm",
+      "total": 0,
+      "active": 0,
+      "brands": 0
+    },
+    {
+      "category": "Trang điểm / Cushion",
+      "total": 17,
+      "active": 17,
+      "brands": 8
+    },
+    {
+      "category": "Trang điểm / Kẻ mắt",
+      "total": 16,
+      "active": 16,
+      "brands": 11
+    },
+    {
+      "category": "Trang điểm / Kem nền",
+      "total": 17,
+      "active": 17,
+      "brands": 10
+    },
+    {
+      "category": "Trang điểm / Má hồng",
+      "total": 16,
+      "active": 16,
+      "brands": 11
+    },
+    {
+      "category": "Trang điểm / Mascara",
+      "total": 16,
+      "active": 16,
+      "brands": 8
+    },
+    {
+      "category": "Trang điểm / Phấn mắt",
+      "total": 15,
+      "active": 15,
+      "brands": 9
+    },
+    {
+      "category": "Trang điểm / Phấn phủ",
+      "total": 12,
+      "active": 12,
+      "brands": 11
+    },
+    {
+      "category": "Trang điểm / Son kem",
+      "total": 16,
+      "active": 16,
+      "brands": 10
+    },
+    {
+      "category": "Trang điểm / Son thỏi",
+      "total": 15,
+      "active": 15,
+      "brands": 9
+    }
+  ],
+  "byBrand": [
+    {
+      "name": "THE FACE SHOP",
+      "count": 25
+    },
+    {
+      "name": "Clio",
+      "count": 22
+    },
+    {
+      "name": "Dear Dahlia",
+      "count": 17
+    },
+    {
+      "name": "Momo's Workshop",
+      "count": 16
+    },
+    {
+      "name": "Goodal",
+      "count": 13
+    },
+    {
+      "name": "Peripera",
+      "count": 12
+    },
+    {
+      "name": "Cocoon",
+      "count": 10
+    },
+    {
+      "name": "Maybelline",
+      "count": 10
+    },
+    {
+      "name": "Banila Co",
+      "count": 9
+    },
+    {
+      "name": "Browit",
+      "count": 8
+    },
+    {
+      "name": "3CE",
+      "count": 7
+    },
+    {
+      "name": "Vacosi",
+      "count": 7
+    },
+    {
+      "name": "Amuse",
+      "count": 6
+    },
+    {
+      "name": "Klavuu",
+      "count": 6
+    },
+    {
+      "name": "Naris",
+      "count": 6
+    },
+    {
+      "name": "OHUI",
+      "count": 5
+    },
+    {
+      "name": "numbuzin",
+      "count": 5
+    },
+    {
+      "name": "Mise En Scene",
+      "count": 5
+    },
+    {
+      "name": "L’Oréal",
+      "count": 5
+    },
+    {
+      "name": "Lemonade",
+      "count": 4
+    },
+    {
+      "name": "Eucerin",
+      "count": 4
+    },
+    {
+      "name": "La Roche-Posay",
+      "count": 4
+    },
+    {
+      "name": "Some By Mi",
+      "count": 4
+    },
+    {
+      "name": "Tesori D'Oriente",
+      "count": 3
+    },
+    {
+      "name": "Le Petit Marseillais",
+      "count": 3
+    },
+    {
+      "name": "Freshian",
+      "count": 3
+    },
+    {
+      "name": "Whoo",
+      "count": 3
+    },
+    {
+      "name": "Innisfree",
+      "count": 3
+    },
+    {
+      "name": "Weilaiya",
+      "count": 3
+    },
+    {
+      "name": "Ekseption",
+      "count": 3
+    },
+    {
+      "name": "Malissa Kiss",
+      "count": 3
+    },
+    {
+      "name": "Obagi",
+      "count": 3
+    },
+    {
+      "name": "Rejuran",
+      "count": 3
+    },
+    {
+      "name": "Klairs",
+      "count": 3
+    },
+    {
+      "name": "Ofélia",
+      "count": 3
+    },
+    {
+      "name": "Carslan",
+      "count": 3
+    },
+    {
+      "name": "VT",
+      "count": 3
+    },
+    {
+      "name": "Skin1004",
+      "count": 3
+    },
+    {
+      "name": "d’Alba",
+      "count": 3
+    },
+    {
+      "name": "MAC",
+      "count": 3
+    },
+    {
+      "name": "CNP",
+      "count": 3
+    },
+    {
+      "name": "Anessa",
+      "count": 3
+    },
+    {
+      "name": "Bbia",
+      "count": 3
+    },
+    {
+      "name": "M.O.I",
+      "count": 3
+    },
+    {
+      "name": "B.O.M",
+      "count": 2
+    },
+    {
+      "name": "Dermatory",
+      "count": 2
+    },
+    {
+      "name": "Laboratorios BABE",
+      "count": 2
+    },
+    {
+      "name": "Paula's Choice",
+      "count": 2
+    },
+    {
+      "name": "Payot",
+      "count": 2
+    },
+    {
+      "name": "Colorkey",
+      "count": 2
+    },
+    {
+      "name": "Bioderma",
+      "count": 2
+    },
+    {
+      "name": "Olaplex",
+      "count": 2
+    },
+    {
+      "name": "Black Rouge",
+      "count": 2
+    },
+    {
+      "name": "Yves Rocher",
+      "count": 2
+    },
+    {
+      "name": "SU:M37",
+      "count": 2
+    },
+    {
+      "name": "ZA",
+      "count": 2
+    },
+    {
+      "name": "Beyond",
+      "count": 2
+    },
+    {
+      "name": "Laneige",
+      "count": 2
+    },
+    {
+      "name": "&honey",
+      "count": 2
+    },
+    {
+      "name": "Cathy Doll",
+      "count": 2
+    },
+    {
+      "name": "Elixir",
+      "count": 2
+    },
+    {
+      "name": "Mude",
+      "count": 2
+    },
+    {
+      "name": "Ollin",
+      "count": 2
+    },
+    {
+      "name": "Jomi",
+      "count": 1
+    },
+    {
+      "name": "Simple",
+      "count": 1
+    },
+    {
+      "name": "Vichy",
+      "count": 1
+    },
+    {
+      "name": "K-Palette",
+      "count": 1
+    },
+    {
+      "name": "Sugarplum",
+      "count": 1
+    },
+    {
+      "name": "Colab",
+      "count": 1
+    },
+    {
+      "name": "Vaseline",
+      "count": 1
+    },
+    {
+      "name": "Senka",
+      "count": 1
+    },
+    {
+      "name": "Neutrogena",
+      "count": 1
+    },
+    {
+      "name": "Byphasse",
+      "count": 1
+    },
+    {
+      "name": "Dcash",
+      "count": 1
+    },
+    {
+      "name": "D Program",
+      "count": 1
+    },
+    {
+      "name": "Colorescience",
+      "count": 1
+    },
+    {
+      "name": "Asepso",
+      "count": 1
+    },
+    {
+      "name": "Dr.G",
+      "count": 1
+    },
+    {
+      "name": "CeraVe",
+      "count": 1
+    },
+    {
+      "name": "Gota",
+      "count": 1
+    },
+    {
+      "name": "Beplain",
+      "count": 1
+    },
+    {
+      "name": "Too Cool For School",
+      "count": 1
+    },
+    {
+      "name": "Nara",
+      "count": 1
+    },
+    {
+      "name": "FMGT",
+      "count": 1
+    },
+    {
+      "name": "Nuxe",
+      "count": 1
+    },
+    {
+      "name": "Nature Republic",
+      "count": 1
+    },
+    {
+      "name": "BIAIfekt",
+      "count": 1
+    },
+    {
+      "name": "Cosrx",
+      "count": 1
+    },
+    {
+      "name": "Frudia",
+      "count": 1
+    },
+    {
+      "name": "ADOLPH",
+      "count": 1
+    },
+    {
+      "name": "Rosette",
+      "count": 1
+    },
+    {
+      "name": "Espoir",
+      "count": 1
+    },
+    {
+      "name": "Kosé",
+      "count": 1
+    },
+    {
+      "name": "Dinto",
+      "count": 1
+    },
+    {
+      "name": "Christophe Robin",
+      "count": 1
+    },
+    {
+      "name": "Skinfood",
+      "count": 1
+    },
+    {
+      "name": "AHC",
+      "count": 1
+    },
+    {
+      "name": "B.By Banila",
+      "count": 1
+    },
+    {
+      "name": "Dr.Jart+",
+      "count": 1
+    },
+    {
+      "name": "Lipit",
+      "count": 1
+    },
+    {
+      "name": "Garnier",
+      "count": 1
+    },
+    {
+      "name": "Dove",
+      "count": 1
+    }
+  ]
+}

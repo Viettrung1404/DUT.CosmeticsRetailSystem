@@ -1,0 +1,339 @@
+{
+  "active": {
+    "families": 341,
+    "products": 516,
+    "rows": 12731,
+    "sources": {
+      "lazada": 6194,
+      "tiki": 6537
+    },
+    "tiers": {
+      "ai_context": 422,
+      "reviewed": 338,
+      "unlabeled": 11971
+    }
+  },
+  "counts": {
+    "length": 838,
+    "near": 224,
+    "noise": 43,
+    "prior_hard": 20,
+    "privacy": 171,
+    "repeated": 557,
+    "selected": 17167
+  },
+  "files": {
+    "archive": "61227d5b2eaa9c62a40559a263a8dc501635eb0a5441ecbeb61c45eb23e0ff3f",
+    "dev": "5ac511b59897fb55e113e43ba84c318e1db7f1f03ab0e3f563e8a78a6e21f745",
+    "test": "9270daa53dda160373525ff10d96f89dc53117475fa0a95504d4a41865b02560",
+    "train": "69ad52d51d9e5a4a4c3d0a065bf9da61a7765cb619969a4041bb39d855ad01c4"
+  },
+  "label_join": 1519,
+  "sources": {
+    "lazada": "56ad36b571779a31431c10116bd981e53b6f2f4f5400cfc0c384b4df084f0dd7",
+    "tiki": "55d1d4708bfc2f13729f80c6b358f754db5ff18b8d75d18afa1b32e71728e793"
+  },
+  "splits": {
+    "archive": {
+      "families": 78,
+      "groups": {
+        "body": {
+          "families": 0,
+          "products": 0,
+          "rows": 0,
+          "sources": {},
+          "tiers": {}
+        },
+        "fragrance": {
+          "families": 0,
+          "products": 0,
+          "rows": 0,
+          "sources": {},
+          "tiers": {}
+        },
+        "hair": {
+          "families": 23,
+          "products": 35,
+          "rows": 948,
+          "sources": {
+            "lazada": 521,
+            "tiki": 427
+          },
+          "tiers": {
+            "ai_context": 240,
+            "reviewed": 12,
+            "unlabeled": 696
+          }
+        },
+        "makeup": {
+          "families": 22,
+          "products": 29,
+          "rows": 737,
+          "sources": {
+            "lazada": 452,
+            "tiki": 285
+          },
+          "tiers": {
+            "ai_context": 222,
+            "reviewed": 20,
+            "unlabeled": 495
+          }
+        },
+        "skin": {
+          "families": 33,
+          "products": 39,
+          "rows": 898,
+          "sources": {
+            "lazada": 626,
+            "tiki": 272
+          },
+          "tiers": {
+            "ai_context": 226,
+            "reviewed": 15,
+            "unlabeled": 657
+          }
+        }
+      },
+      "products": 103,
+      "rows": 2583,
+      "sources": {
+        "lazada": 1599,
+        "tiki": 984
+      },
+      "tiers": {
+        "ai_context": 688,
+        "reviewed": 47,
+        "unlabeled": 1848
+      }
+    },
+    "dev": {
+      "families": 33,
+      "groups": {
+        "body": {
+          "families": 12,
+          "products": 13,
+          "rows": 513,
+          "sources": {
+            "lazada": 182,
+            "tiki": 331
+          },
+          "tiers": {
+            "unlabeled": 513
+          }
+        },
+        "fragrance": {
+          "families": 10,
+          "products": 15,
+          "rows": 253,
+          "sources": {
+            "lazada": 241,
+            "tiki": 12
+          },
+          "tiers": {
+            "unlabeled": 253
+          }
+        },
+        "hair": {
+          "families": 1,
+          "products": 2,
+          "rows": 16,
+          "sources": {
+            "tiki": 16
+          },
+          "tiers": {
+            "unlabeled": 16
+          }
+        },
+        "makeup": {
+          "families": 1,
+          "products": 1,
+          "rows": 18,
+          "sources": {
+            "lazada": 18
+          },
+          "tiers": {
+            "unlabeled": 18
+          }
+        },
+        "skin": {
+          "families": 9,
+          "products": 16,
+          "rows": 670,
+          "sources": {
+            "lazada": 40,
+            "tiki": 630
+          },
+          "tiers": {
+            "unlabeled": 670
+          }
+        }
+      },
+      "products": 47,
+      "rows": 1470,
+      "sources": {
+        "lazada": 481,
+        "tiki": 989
+      },
+      "tiers": {
+        "unlabeled": 1470
+      }
+    },
+    "test": {
+      "families": 41,
+      "groups": {
+        "body": {
+          "families": 12,
+          "products": 24,
+          "rows": 494,
+          "sources": {
+            "lazada": 341,
+            "tiki": 153
+          },
+          "tiers": {
+            "unlabeled": 494
+          }
+        },
+        "fragrance": {
+          "families": 10,
+          "products": 12,
+          "rows": 191,
+          "sources": {
+            "lazada": 174,
+            "tiki": 17
+          },
+          "tiers": {
+            "unlabeled": 191
+          }
+        },
+        "hair": {
+          "families": 3,
+          "products": 4,
+          "rows": 63,
+          "sources": {
+            "lazada": 60,
+            "tiki": 3
+          },
+          "tiers": {
+            "unlabeled": 63
+          }
+        },
+        "makeup": {
+          "families": 2,
+          "products": 4,
+          "rows": 71,
+          "sources": {
+            "lazada": 34,
+            "tiki": 37
+          },
+          "tiers": {
+            "unlabeled": 71
+          }
+        },
+        "skin": {
+          "families": 14,
+          "products": 19,
+          "rows": 644,
+          "sources": {
+            "lazada": 78,
+            "tiki": 566
+          },
+          "tiers": {
+            "unlabeled": 644
+          }
+        }
+      },
+      "products": 63,
+      "rows": 1463,
+      "sources": {
+        "lazada": 687,
+        "tiki": 776
+      },
+      "tiers": {
+        "unlabeled": 1463
+      }
+    },
+    "train": {
+      "families": 267,
+      "groups": {
+        "body": {
+          "families": 43,
+          "products": 74,
+          "rows": 1292,
+          "sources": {
+            "lazada": 940,
+            "tiki": 352
+          },
+          "tiers": {
+            "unlabeled": 1292
+          }
+        },
+        "fragrance": {
+          "families": 54,
+          "products": 71,
+          "rows": 1148,
+          "sources": {
+            "lazada": 1143,
+            "tiki": 5
+          },
+          "tiers": {
+            "unlabeled": 1148
+          }
+        },
+        "hair": {
+          "families": 33,
+          "products": 88,
+          "rows": 2018,
+          "sources": {
+            "lazada": 1271,
+            "tiki": 747
+          },
+          "tiers": {
+            "ai_context": 102,
+            "reviewed": 117,
+            "unlabeled": 1799
+          }
+        },
+        "makeup": {
+          "families": 28,
+          "products": 36,
+          "rows": 737,
+          "sources": {
+            "lazada": 533,
+            "tiki": 204
+          },
+          "tiers": {
+            "ai_context": 153,
+            "reviewed": 110,
+            "unlabeled": 474
+          }
+        },
+        "skin": {
+          "families": 109,
+          "products": 137,
+          "rows": 4603,
+          "sources": {
+            "lazada": 1139,
+            "tiki": 3464
+          },
+          "tiers": {
+            "ai_context": 167,
+            "reviewed": 111,
+            "unlabeled": 4325
+          }
+        }
+      },
+      "products": 406,
+      "rows": 9798,
+      "sources": {
+        "lazada": 5026,
+        "tiki": 4772
+      },
+      "tiers": {
+        "ai_context": 422,
+        "reviewed": 338,
+        "unlabeled": 9038
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,183 @@
+{
+  "sha256": "56ad36b571779a31431c10116bd981e53b6f2f4f5400cfc0c384b4df084f0dd7",
+  "url": "https://huggingface.co/datasets/trucmtnguyen/multimodal-product-reviews-lazada/resolve/d8434afae9bce0592df10ae245e9850ac5182d59/health_beauty.json",
+  "products": 630,
+  "reviews": 12588,
+  "groups": {
+    "hair": {
+      "total": 1900,
+      "candidate": 1530,
+      "khen": 668,
+      "service_proxy": 236,
+      "duplicate": 46,
+      "chê": 14,
+      "near": 2,
+      "ids": 95,
+      "stars": {},
+      "unique": 1811,
+      "signals": {
+        "dấu Việt": 1768,
+        "khen": 781,
+        "tóc": 952,
+        "bao bì": 65,
+        "sạch": 228,
+        "cảm giác": 648,
+        "mùi": 563,
+        "emoji": 62,
+        "dịch vụ": 586,
+        "giá": 358,
+        "màu": 70,
+        "teencode": 203,
+        "ẩm": 83,
+        "phản ứng": 130,
+        "chê": 15,
+        "bám": 8,
+        "thấm": 1
+      },
+      "chars_p50_p95": [
+        96,
+        214
+      ]
+    },
+    "makeup": {
+      "total": 1020,
+      "candidate": 816,
+      "khen": 521,
+      "service_proxy": 92,
+      "chê": 17,
+      "duplicate": 30,
+      "ids": 51,
+      "stars": {},
+      "unique": 960,
+      "signals": {
+        "dấu Việt": 921,
+        "khen": 599,
+        "sạch": 3,
+        "dịch vụ": 286,
+        "cảm giác": 328,
+        "teencode": 143,
+        "mùi": 122,
+        "màu": 481,
+        "bám": 171,
+        "giá": 208,
+        "emoji": 71,
+        "chê": 17,
+        "ẩm": 68,
+        "bao bì": 90,
+        "thấm": 2,
+        "phản ứng": 5
+      },
+      "chars_p50_p95": [
+        87,
+        230
+      ]
+    },
+    "skin": {
+      "total": 1600,
+      "candidate": 1215,
+      "khen": 516,
+      "service_proxy": 275,
+      "chê": 8,
+      "duplicate": 28,
+      "near": 2,
+      "ids": 80,
+      "stars": {},
+      "unique": 1554,
+      "signals": {
+        "giá": 289,
+        "dấu Việt": 1481,
+        "thấm": 167,
+        "mùi": 178,
+        "cảm giác": 516,
+        "ẩm": 178,
+        "khen": 648,
+        "dịch vụ": 518,
+        "bao bì": 47,
+        "phản ứng": 73,
+        "teencode": 254,
+        "màu": 64,
+        "emoji": 64,
+        "chê": 10,
+        "sạch": 21,
+        "bám": 2,
+        "tóc": 3
+      },
+      "chars_p50_p95": [
+        93,
+        220
+      ]
+    },
+    "body": {
+      "total": 920,
+      "candidate": 732,
+      "khen": 327,
+      "service_proxy": 86,
+      "chê": 11,
+      "duplicate": 16,
+      "ids": 46,
+      "stars": {},
+      "unique": 851,
+      "signals": {
+        "cảm giác": 335,
+        "dấu Việt": 801,
+        "thấm": 132,
+        "mùi": 252,
+        "giá": 181,
+        "khen": 369,
+        "emoji": 35,
+        "dịch vụ": 259,
+        "teencode": 123,
+        "ẩm": 140,
+        "chê": 11,
+        "màu": 58,
+        "bao bì": 26,
+        "phản ứng": 29,
+        "tóc": 1,
+        "bám": 2,
+        "sạch": 6
+      },
+      "chars_p50_p95": [
+        96,
+        221
+      ]
+    },
+    "scent": {
+      "total": 1880,
+      "candidate": 1440,
+      "khen": 629,
+      "chê": 10,
+      "service_proxy": 139,
+      "duplicate": 61,
+      "near": 2,
+      "ids": 94,
+      "stars": {},
+      "unique": 1647,
+      "signals": {
+        "giá": 391,
+        "dấu Việt": 1574,
+        "khen": 696,
+        "mùi": 1195,
+        "cảm giác": 288,
+        "dịch vụ": 612,
+        "chê": 11,
+        "teencode": 225,
+        "emoji": 105,
+        "màu": 38,
+        "bao bì": 113,
+        "sạch": 11,
+        "phản ứng": 5,
+        "bám": 10,
+        "tóc": 2
+      },
+      "chars_p50_p95": [
+        85,
+        225
+      ]
+    }
+  },
+  "pool": {
+    "hair": 1530,
+    "makeup": 815,
+    "skin": 1213
+  }
+}

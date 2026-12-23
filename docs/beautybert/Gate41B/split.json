@@ -1,0 +1,44 @@
+{
+  "source": "55d1d4708bfc2f13729f80c6b358f754db5ff18b8d75d18afa1b32e71728e793",
+  "catalog": "29fcbc53ec295b3b5191cd21c40868a28b4eee7eae662a10b9d84d9482d2f6ce",
+  "seed": 410,
+  "plan": "f9b2c8a76d46b7d8f202b85818229274c490e8cbc1dcffc9a97f272062a82a66",
+  "script": "a8914877b938f38bb3b8df2232d766845d7fd5bba2359b4da1b6c43fe1de6633",
+  "stats": {
+    "skin": {
+      "available": 1569,
+      "families": 22,
+      "train": 50,
+      "other": 1284
+    },
+    "hair": {
+      "available": 245,
+      "families": 8,
+      "train": 50,
+      "other": 0
+    },
+    "makeup": {
+      "available": 437,
+      "families": 7,
+      "train": 50,
+      "other": 134
+    }
+  },
+  "batches": {
+    "train": {
+      "sha": "293394a06f4163cfbd30fe558117912fb1af24f84c05ba0420ac393fcc7c5436",
+      "n": 150,
+      "families": 21
+    },
+    "blind": {
+      "sha": "25cb523355364541a4badbab70370f278719344195731fb0e70e8855467caf12",
+      "n": 60,
+      "families": 12
+    },
+    "other": {
+      "sha": "aab64fd1321b6d62e2896a40df5bb3e6f2513089c33fdb7655030d54159d9730",
+      "n": 1418,
+      "families": 21
+    }
+  }
+}

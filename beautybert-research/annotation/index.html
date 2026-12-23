@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeautyBERT · Studio gán nhãn</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5f0;color:#213d36;font:15px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:28px 25px}header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:30px}header b{font:700 25px Georgia;letter-spacing:-1px}small,.muted{color:#586f67}small{font-size:13px}.space{flex:1}.eyebrow{font-weight:700;color:#936040;letter-spacing:2px;font-size:12px;text-transform:uppercase}h1{font:normal 37px/1.12 Georgia;margin:14px 0}h2{font-size:17px;margin:4px 0 12px}section{padding:26px;background:white;border:1px solid #dedfd7;border-radius:18px;margin-bottom:15px}p{line-height:1.65}button,select{font:inherit;padding:10px 14px;border:1px solid #d5ddd7;border-radius:10px;background:white;color:inherit;cursor:pointer}button:hover,select:hover{border-color:#337560}button:focus-visible{outline:3px solid #dd9671}.primary{background:#185746;color:white;border-color:#185746;font-weight:600}.primary:hover{background:#143d33}button:disabled{opacity:.5;cursor:default}.on{background:#e1efe7;border-color:#499179}#quote{font-size:22px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}::selection{background:#ffcfa5;color:#212121}.tag{padding:12px;border:1px solid #dee6e0;border-radius:12px;margin:8px 0}.tag.current{border-color:#488b77;background:#f3faf7}.span{flex:1;min-width:135px;overflow-wrap:anywhere}.pos{color:#12674d}.neg{color:#ad4239}.neu{color:#65594e}.clock{font-variant-numeric:tabular-nums;font-size:17px}.bar{height:5px;border-radius:3px;background:#dfded7;margin:12px 0 20px}.bar div{background:#36806b;height:100%}#error{color:#a6312c;font-weight:600}#error:not(:empty){margin:12px 0}kbd{opacity:.75;margin-left:6px;font:12px monospace}#intro{padding:40px;background:linear-gradient(120deg,#fff 60%,#f6e7d9)}#intro p{max-width:680px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:28px 0}.steps div{border-top:1px solid #c5cfc8;padding-top:14px}.steps b{display:block;margin:4px 0}footer{margin-top:24px}a{color:inherit}label{cursor:pointer}input{accent-color:#185746}#timer{font-weight:650}summary{cursor:pointer}details{margin-top:18px} @media(max-width:600px){main,#intro,section{padding:16px}h1{font-size:29px}button,select{padding:9px}#quote{font-size:18px}}
+::highlight(pos){background:#ccf0dd;color:#15543d}
+::highlight(neg){background:#ffe0d6;color:#853124}
+::highlight(neu){background:#e5e7ef;color:#333c54}
+::highlight(focus-tag){text-decoration:underline 2px}
+.tag{padding:6px 10px;margin:5px 0}.tag select,.tag button{padding:7px 10px}
+#actions{position:sticky;bottom:0;background:#f7f5f0;padding:10px 0}
+#cards{margin:10px 0}.tag .span{text-align:left;border:0;background:transparent}
+.tag .span:hover{text-decoration:underline}
+#hint{display:block;margin-top:8px}
+</style>
+<main>
+<header><b>GlowUp</b><span class="muted">/　BeautyBERT Studio</span><span class="space"></span><span id="mode" class="eyebrow"></span><button id="export">Xuất JSONL</button></header>
+<div class="row"><strong id="session"></strong><span class="space"></span><small id="stats"></small><span class="clock" id="timer"></span></div><div class="bar"><div id="bar"></div></div>
+<div id="error" role="alert"></div>
+<section id="intro" hidden><span class="eyebrow">Nghiên cứu trải nghiệm mỹ phẩm</span>
+<h1 id="title">Đọc một câu, tìm từng nhận xét.</h1>
+<p id="copy"></p>
+<div class="steps"><div><small>01</small><b>Đọc cả câu</b>Kiểm tra phần đã tô màu và cả những ý còn thiếu. Xanh là khen, đỏ là chê, xám là trung lập.</div><div><small>02</small><b>Chỉ sửa khi cần</b>Chọn lại loại câu, sửa thẻ hoặc bôi đen để thêm ý. Bấm × để bỏ gợi ý sai.</div><div><small>03</small><b>Nhấn A nếu đã đúng</b>Nếu lưỡng lự, nhấn F. Gặp thông tin cá nhân, nhấn S để bỏ qua.</div></div>
+<div class="row"><button id="start" class="primary">Bắt đầu phiên</button><button id="next">Phiên tiếp theo</button></div></section>
+<div id="workspace" hidden>
+<section><div class="row"><b id="group" class="eyebrow"></b><span class="space"></span><button id="pause">Tạm dừng</button></div><div id="quote"></div><small>Bôi đen để thêm ý · Chọn một thẻ rồi bấm “Thay đoạn” để đổi bằng chứng</small></section>
+<section><div class="row" id="kinds"></div><div id="cards"></div>
+<small id="hint"></small></section>
+<div class="row" id="actions"><button id="undo">Hoàn tác <kbd>Z</kbd></button><span class="space"></span><button id="skip">Bỏ qua <kbd>S</kbd></button><button id="hard">Khó <kbd>F</kbd></button><button class="primary" id="record">Xác nhận và lưu <kbd>A</kbd></button></div>
+</div>
+<details><summary>Quy ước nhanh và ví dụ</summary><p>“Màu đẹp nhưng ăn xong chẳng còn gì” → màu tích cực, độ bám tiêu cực ngầm. “Mùi hoa” → mùi trung lập. Không nói về mùi thì để trống. “Sáng thơm, chiều hắc” → hai thẻ mùi. Hộp giao hàng thuộc dịch vụ, nắp chai thuộc thiết kế. Chỉ chọn Dịch vụ khi không có ý về sản phẩm. Quảng cáo, chưa dùng, khen chung → Thiếu thông tin. E sửa thẻ đầu. Z hoàn tác trong cùng phiên.</p></details>
+<footer><small id="privacy">Dữ liệu lưu tại máy · Nghiên cứu phi thương mại · Không chia sẻ JSONL</small><span class="space"></span><small>trucmtnguyen · Lazada 2024 · CC BY-NC-ND 4.0</small></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), kinds={product:'Trải nghiệm',service:'Dịch vụ',none:'Thiếu thông tin'}, names={skin:'Chăm sóc da',hair:'Dầu gội',makeup:'Son môi'}
+let state, tags=[], kind='product',selected=0,replace=false,queue=Promise.resolve(), at=0, busy=false
+function request(op,extra={}){
+ const data={op,...extra}
+ queue=queue.then(async()=>{
+  const r=await fetch('/api',op==='read'?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,token:state.token,revision:state.revision})})
+  if(!r.ok)throw Error((await r.json()).error||'Phiên đã thay đổi. Hãy tải lại trang.')
+  if(op==='export'){const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=state.qa?'qa.jsonl':'beautybert-local.jsonl';a.click();return}
+  const prev=state;state=await r.json();at=Date.now()
+  if(!['draft','pulse'].includes(op)||prev.active!==state.active)render()
+  clock()
+ }).catch(e=>{$('error').textContent=e.message}).finally(()=>{if(['record','undo','start','next'].includes(op))busy=false})
+ return queue
+}
+function clock(){
+ if(!state)return
+ const left=Math.max(0,900-state.used[state.session-1]-(state.active?(Date.now()-at)/1000:0))
+ $('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(Math.floor(left%60)).padStart(2,'0')
+ if(!left&&state.active)request('pause')
+}
+function button(label,fn,cls=''){const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.className=cls;return b}
+function pick(values,value,fn){
+ const s=document.createElement('select')
+ for(const [k,v] of Object.entries(values))s.add(new Option(v,k,false,value===k))
+ s.onchange=()=>fn(s.value);return s
+}
+function draft(){if(!state.active)return;request('draft',{tags:structuredClone(tags),kind,id:state.row.id});draw()}
+function highlight(){
+ if(!CSS.highlights)return
+ CSS.highlights.clear()
+ if(kind!=='product')return
+ const node=$('quote').firstChild
+ const chars=[...node.data], offset=i=>chars.slice(0,i).join('').length
+ for(const name of ['pos','neg','neu','focus-tag'])CSS.highlights.set(name,new Highlight())
+ tags.forEach((t,i)=>{
+  const r=new Range()
+  r.setStart(node,offset(t.start));r.setEnd(node,offset(t.end))
+  CSS.highlights.get(t.sent).add(r)
+  if(i===selected)CSS.highlights.get('focus-tag').add(r)
+ })
+}
+function draw(){
+ const r=state.row
+ highlight()
+ $('kinds').replaceChildren(...Object.entries(kinds).map(([k,v])=>button(v,()=>{kind=k;draft()},kind===k?'on':'')))
+ $('cards').replaceChildren()
+ $('hint').textContent=kind!=='product'?'Khi lưu, các thẻ trải nghiệm sẽ được bỏ.':state.session===6?'Lượt kiểm tra độc lập · Đã ẩn gợi ý':state.suggestions.length?'Gợi ý theo từ khóa · Kiểm tra cả ý còn thiếu.':'Chọn văn bản trong câu để tạo thẻ.'
+ if(state.assisted)$('hint').textContent='Gợi ý của Codex · '+(kind==='product'?'Kiểm tra các thẻ, nhất là phủ định và nhận xét trái chiều.':'Nếu có nhận xét về sản phẩm, chọn Trải nghiệm rồi bôi đen ý đó.')
+ if(state.session===6)$('hint').textContent='Kiểm tra độc lập · Không hiện gợi ý hoặc nhãn cũ.'
+ if(kind!=='product')return
+ tags.forEach((t,i)=>{
+  const card=document.createElement('div');card.className='tag row'+(i===selected?' current':'')
+  const quote=button([...r.text].slice(t.start,t.end).join(''),()=>{selected=i;draw()},'span')
+  const aspect=pick({...state.taxonomy.common,...state.taxonomy[r.group]},t.aspect,v=>{t.aspect=v;draft()})
+  const sent=pick({pos:'Khen',neg:'Chê',neu:'Trung lập'},t.sent,v=>{t.sent=v;draft()});sent.className=t.sent
+  const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=t.implicit;c.onchange=()=>{t.implicit=c.checked;draft()};l.append(c,' Ngầm')
+  card.append(quote,aspect,sent,l,button(replace&&selected===i?'Bôi đen lại…':'Thay đoạn',()=>{replace=true;selected=i;draw()}),button('×',()=>{tags.splice(i,1);selected=0;replace=false;draft()}))
+  $('cards').append(card)
+ })
+}
+function render(){
+ const s=state
+ $('error').textContent=''
+ $('mode').textContent=s.qa?'BẢN THỬ · DỮ LIỆU GIẢ':'Pilot 01'
+ $('session').textContent='Phiên '+s.session+' / 6'+(s.session===6?' · Kiểm tra lại':'')+' · Khó '+Math.round(100*s.audit.hard_fraction)+'%'
+ $('stats').textContent=s.count+' lượt đã lưu · '+s.audit.valid+' hợp lệ · Trung vị câu ngắn '+(s.audit.short_median==null?'—':s.audit.short_median.toFixed(1)+'s')
+ $('bar').style.width=Math.min(100,100*s.count/s.size)+'%'
+ $('intro').hidden=s.active;$('workspace').hidden=!s.active
+ if(!s.active){
+  $('quote').textContent='';$('cards').replaceChildren()
+  const can=s.available&&s.used[s.session-1]<900
+  $('title').textContent=can?(s.count?'Tiếp tục khi bạn sẵn sàng.':'Đọc một câu, tìm từng nhận xét.'):'Đã kết thúc phiên '+s.session+'.'
+  $('start').hidden=!can;$('next').hidden=s.session===6||(!s.count&&can)
+  if(s.closed){
+    $('timer').textContent='Đã dừng'
+    $('title').textContent='Đã hoàn thành 300 câu'
+    $('copy').textContent='Đã lưu '+s.audit.valid+' câu hợp lệ và '+s.audit.repeat+' lượt kiểm tra lại. Đã bỏ qua '+s.remaining+' lượt lặp còn lại. Bạn không cần làm thêm. Kết quả chỉ dùng cho phân tích thăm dò.'
+    document.querySelector('.steps').hidden=true
+    $('bar').style.width='100%'
+    return
+  }
+  $('start').textContent=s.used[s.session-1]?'Tiếp tục':'Bắt đầu phiên'
+  $('copy').textContent=can?'Đồng hồ đang dừng. Mỗi phiên tối đa 15 phút. Tạm dừng khi rời máy. '+(s.session===1&&s.count>=30?'Đã đo 30 mẫu. Kiểm tra tốc độ và tỷ lệ khó trước khi tiếp tục.':''):(s.session===6?'Đã lưu kết quả cục bộ. Quay lại Codex để kiểm tra Gate 2.':'Hãy nghỉ trước khi sang phiên mới. Phiên 6 dành cho kiểm tra lại sau một khoảng nghỉ.')
+  $('next').textContent='Phiên tiếp theo'
+  if(s.session===1&&!can&&s.assisted){
+    $('title').textContent='Phiên 2 đã có gợi ý từng câu'
+    $('copy').textContent='Đã giữ '+s.count+' câu và bản nháp. Đồng hồ đang dừng. Chọn phiên 2 rồi bấm Bắt đầu. Studio sẽ nghỉ sau 10 câu để bạn kiểm tra tốc độ.'
+    $('next').textContent='Sang phiên 2'
+  }else if(s.session===2&&!s.second_count&&can){
+    $('title').textContent='Kiểm tra 10 câu có gợi ý'
+    $('copy').textContent='Phiên 2 chưa tính giờ. Nhấn Bắt đầu phiên để xem câu đang làm dở. Nhấn A khi đã kiểm tra đủ các ý. Studio sẽ tự dừng sau 10 câu.'
+    $('next').hidden=true
+  }else if(s.session===2&&s.second_count===10&&can){
+    $('title').textContent='Đã thử 10 câu có gợi ý'
+    $('copy').textContent='Đồng hồ đã dừng. Bạn thay đổi '+s.second_edited+'/10 gợi ý. Trung vị câu ngắn trong phiên này '+(s.second_median==null?'chưa đo được':s.second_median.toFixed(1)+' giây')+'. Nếu vẫn phải sửa nhiều, hãy dừng ở đây để xem lại.'
+  }else if(s.session===1&&(s.count>=30||!can)&&(s.audit.short_median>20||s.audit.hard_fraction>.15)){
+    $('copy').textContent='Tốc độ hoặc tỷ lệ câu khó vượt ngưỡng. Dừng tại đây và báo Codex để kiểm tra trước khi dùng thêm thời gian.'
+    $('start').hidden=$('next').hidden=true
+  }
+  return
+ }
+ selected=0;replace=false;tags=structuredClone(s.draft?.tags??s.suggestions);kind=s.draft?.kind??s.suggested_kind??'product'
+ if(!kinds[kind])kind='product'
+ $('group').textContent=names[s.row.group]+' · '+(s.session===6?'Còn '+s.remaining+' mẫu kiểm tra':'Câu '+(s.count+1))
+ $('quote').textContent=s.row.text;draw();window.scrollTo(0,0)
+}
+$('quote').onmouseup=()=>{
+ const sel=getSelection()
+ if(sel.isCollapsed||!sel.rangeCount)return
+ const r=sel.getRangeAt(0)
+ if(r.startContainer!==$('quote').firstChild||r.endContainer!==r.startContainer)return
+ const t=state.row.text
+ const start=[...t.slice(0,r.startOffset)].length,end=[...t.slice(0,r.endOffset)].length
+ if(!sel.toString().trim())return
+ if(replace&&tags[selected])Object.assign(tags[selected],{start,end})
+ else{selected=tags.length;tags.push({start,end,aspect:'',sent:'neu',implicit:false})}
+ replace=false;kind='product';sel.removeAllRanges()
+ if(!tags[selected].aspect){tags[selected].aspect='feel';$('error').textContent='Chọn đúng khía cạnh và cảm xúc cho thẻ vừa thêm.'}
+ draft();$('cards').children[selected].querySelector('select').focus()
+}
+function record(k){
+ if(!state.active||busy)return
+ busy=true;request('record',{kind:k,tags:structuredClone(tags),id:state.row.id})
+}
+for(const op of ['start','pause','undo','export'])$(op).onclick=()=>request(op)
+$('next').onclick=()=>{if(state.used[state.session-1]>=900||confirm('Kết thúc phiên hiện tại? Thời gian chưa dùng của phiên sẽ không được cộng dồn.'))request('next',{confirm:true})}
+$('record').onclick=()=>record(kind);$('skip').onclick=()=>record('skip');$('hard').onclick=()=>record('hard')
+document.onkeydown=e=>{
+ if(!state?.active||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return
+ const id={a:'record',s:'skip',f:'hard',z:'undo'}[e.key.toLowerCase()]
+ if(id){e.preventDefault();$(id).click()}
+ if(e.key.toLowerCase()==='e')$('cards').querySelector('select')?.focus()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state?.active)request('pause')})
+setInterval(clock,500);setInterval(()=>{if(state?.active)request('pulse')},4000);request('read')
+</script></html>
