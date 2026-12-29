@@ -86,9 +86,22 @@ services:
       - glowup-network
 
   # =========================================================================
+  # Trang quản trị (React tĩnh) - mở tại /quan-tri/ trên cùng domain
+  # =========================================================================
+  frontend-admin:
+    build:
+      context: ./frontend-admin
+      dockerfile: Dockerfile
+      target: runner
+    container_name: glowup-frontend-admin
+    restart: unless-stopped
+    networks:
+      - glowup-network
+
+  # =========================================================================
   # 4. Caddy - Reverse proxy nội bộ, 1 domain public cho cả web + API.
   #    ngrok kết thúc TLS rồi mới tới đây (HTTP :80 trong mạng Docker).
-  #    /api/v1/* -> backend:3000, còn lại -> frontend:3001.
+  #    /api/v1/* -> backend:3000, /quan-tri/* -> frontend-admin:80, còn lại -> frontend:3001.
   # =========================================================================
   caddy:
     image: caddy:2-alpine
