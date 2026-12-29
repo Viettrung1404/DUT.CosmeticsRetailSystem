@@ -337,3 +337,34 @@ test("unambiguous budget-only updates use session filters without model dispatch
   await ask("son thỏi dưới 500k");
   expect(send).toHaveBeenCalledTimes(2);
 });
+test("one requested product counts products, not their verified variants", async () => {
+  const { ask, click, stock } = setup();
+  const first = await ask("Gợi ý một son kem");
+  expect(first.cards).toHaveLength(1);
+  expect(first.cards[0].variants).toHaveLength(2);
+  expect(first.text).toContain("1 trong 27 sản phẩm");
+  expect(first.text).toMatch(/ngân sách.*\?/i);
+  const more = await click("Xem thêm");
+  expect(more.cards[0].name).not.toBe(first.cards[0].name);
+  expect(more.text).not.toContain("?");
+  expect(stock).not.toHaveBeenCalled();
+});
+test("ask a useful question once and apply the answer to the same category", async () => {
+  const { ask, stock } = setup();
+  const broad = await ask("Tìm son kem");
+  expect(broad.text).toMatch(/ngân sách.*\?/i);
+  const narrow = await ask("Dưới 300k");
+  expect(narrow.filters).toContain("Son kem");
+  expect(narrow.text).not.toMatch(/ngân sách.*\?/i);
+  expect(narrow.cards).toHaveLength(3);
+  for (const card of narrow.cards)
+    expect(card.variants.map((v) => v.priceVnd)).toEqual([299000]);
+  expect(stock).not.toHaveBeenCalled();
+});
+test("single hit needs no clarification", async () => {
+  const { ask, entries } = setup();
+  entries.splice(1);
+  const one = await ask("Son kem");
+  expect(one.text).toContain("1 sản phẩm");
+  expect(one.text).not.toContain("?");
+});

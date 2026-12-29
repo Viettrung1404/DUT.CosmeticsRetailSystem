@@ -1,3 +1,4 @@
+import { withReturnCode } from './return-code';
 import {
   Injectable,
   NotFoundException,
@@ -65,14 +66,13 @@ export class ReceiveStoreDropoffUseCase {
       returnOrder.dropoffLocationId ||
       returnOrder.storeId;
 
-    const receiptCode = this.generateReceiptCode();
     const totalItemsCount = returnOrder.items.reduce(
       (sum, item) => sum + item.quantity,
       0,
     );
 
     // 3. Thực thi Transaction ACID: Tạo ReturnReceipt, cập nhật Quarantined Inventory, đổi trạng thái & ghi Outbox
-    const result = await this.prisma.$transaction(async (tx) => {
+    return withReturnCode(this.prisma, 'RCP', async (tx, receiptCode) => {
       // 3.1. Tạo phiếu tiếp nhận hàng hoàn
       const receipt = await tx.returnReceipt.create({
         data: {
@@ -165,13 +165,5 @@ export class ReceiveStoreDropoffUseCase {
 
       return { receipt, returnOrder: updatedReturnOrder };
     });
-
-    return result;
-  }
-
-  private generateReceiptCode(): string {
-    const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    return `RCP-${today}-${randomSuffix}`;
   }
 }

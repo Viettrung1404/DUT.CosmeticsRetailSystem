@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { CatalogImage, formatPrice, SectionTitle } from "@/features/catalog/components";
@@ -34,6 +34,7 @@ export interface RecommendationSectionResponse {
 }
 
 interface RecommendationSectionProps {
+  sectionRef?: RefObject<HTMLElement | null>;
   title: string;
   eyebrow?: string;
   placement: RecommendationPlacement;
@@ -97,6 +98,7 @@ function RecommendationPagination({
 }
 
 export function RecommendationSection({
+  sectionRef,
   title,
   eyebrow,
   placement,
@@ -107,7 +109,8 @@ export function RecommendationSection({
   className = "home-section",
   paging,
 }: RecommendationSectionProps) {
-  const containerRef = useRef<HTMLElement | null>(null);
+  const localRef = useRef<HTMLElement | null>(null);
+  const containerRef = sectionRef ?? localRef;
   const impressionTrackedRef = useRef(false);
 
   const { data, isLoading, isPlaceholderData, isError, refetch } =
@@ -172,7 +175,7 @@ export function RecommendationSection({
       if (dwellTimer) clearTimeout(dwellTimer);
       observer.disconnect();
     };
-  }, [data?.items.length, endpointUrl, loading, placement]);
+  }, [containerRef, data?.items.length, endpointUrl, loading, placement]);
 
   if (!paging && !loading && !data?.items.length) {
     return null;
@@ -299,21 +302,37 @@ export function RecommendationSection({
 }
 
 export function HomeRecommendationsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [recentViews, setRecentViews] = useState<string | null>(null);
   const [page, setPage] = useState(1);
 
   useEffect(() => {
     let active = true;
-    queueMicrotask(() => {
-      if (active)
-        setRecentViews(
-          getRecentWebViews()
-            .map(({ productId, viewedAt, dwellMs }) => `${productId}:${viewedAt}:${dwellMs}`)
-            .join(","),
-        );
+    const load = () => {
+      if (!active) return;
+      active = false;
+      setRecentViews(
+        getRecentWebViews()
+          .map(({ productId, viewedAt, dwellMs }) => `${productId}:${viewedAt}:${dwellMs}`)
+          .join(","),
+      );
+    };
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") {
+      queueMicrotask(load);
+      return () => {
+        active = false;
+      };
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      load();
     });
+    observer.observe(section);
     return () => {
       active = false;
+      observer.disconnect();
     };
   }, []);
 
@@ -323,6 +342,7 @@ export function HomeRecommendationsSection() {
 
   return (
     <RecommendationSection
+      sectionRef={sectionRef}
       eyebrow="CÁ NHÂN HÓA"
       title="Dành riêng cho bạn"
       placement="HOME"

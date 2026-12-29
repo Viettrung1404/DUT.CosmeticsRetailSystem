@@ -103,6 +103,25 @@ describe('EP14-T01: ReceiveStoreDropoffUseCase Unit Tests', () => {
     ).rejects.toThrow(ConflictException);
   });
 
+  it('retries a receipt code collision without applying inventory or outbox twice', async () => {
+    prisma.returnReceipt.create
+      .mockRejectedValueOnce({ code: 'P2002', meta: { target: ['receipt_code'] } })
+      .mockImplementationOnce(async ({ data }) => ({ ...data, id: 'second' }));
+    const result = await useCase.execute(mockReturnOrderId, mockUserId);
+    expect(result.receipt.id).toBe('second');
+    expect(prisma.$transaction).toHaveBeenCalledTimes(2);
+    expect(prisma.inventory.upsert).toHaveBeenCalledTimes(1);
+    expect(outboxWriter.record).toHaveBeenCalledTimes(1);
+  });
+
+  it('propagates unrelated unique violations without retry', async () => {
+    const conflict = { code: 'P2002', meta: { target: ['return_order_id'] } };
+    prisma.returnReceipt.create.mockRejectedValue(conflict);
+    await expect(useCase.execute(mockReturnOrderId, mockUserId)).rejects.toBe(conflict);
+    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+    expect(outboxWriter.record).not.toHaveBeenCalled();
+  });
+
   it('4. should successfully receive return at store: create ReturnReceipt, update quarantined inventory, and record Outbox event', async () => {
     const mockReceipt = {
       id: 'receipt-uuid-999',

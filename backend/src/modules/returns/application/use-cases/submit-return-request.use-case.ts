@@ -1,3 +1,4 @@
+import { withReturnCode } from './return-code';
 import {
   Injectable,
   BadRequestException,
@@ -123,11 +124,8 @@ export class SubmitReturnRequestUseCase {
       }
     }
 
-    // 4. Sinh mã hồ sơ đổi trả duy nhất (RET-YYYYMMDD-XXXX)
-    const returnCode = this.generateReturnCode();
-
     // 5. Thực thi Transaction ACID: Tạo ReturnOrder, ReturnOrderItems và Ghi Outbox Event
-    const createdReturn = await this.prisma.$transaction(async (tx) => {
+    return withReturnCode(this.prisma, 'RET', async (tx, returnCode) => {
       const order = await tx.order.findUnique({
         where: { id: dto.orderId },
         select: {
@@ -215,13 +213,5 @@ export class SubmitReturnRequestUseCase {
 
       return returnOrder;
     });
-
-    return createdReturn;
-  }
-
-  private generateReturnCode(): string {
-    const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    return `RET-${today}-${randomSuffix}`;
   }
 }

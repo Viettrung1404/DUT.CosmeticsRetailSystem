@@ -30,6 +30,7 @@ describe('EPIC 19 INTEGRATED FLOW: Long-Running RMA Cloudflare Workflows & Autom
   let testCustomerId: string;
   let testOperatorId: string;
   let testPolicyVersionId: string;
+  let testCategoryId: string;
   let testProductId: string;
   let testVariantId: string;
 
@@ -111,6 +112,7 @@ describe('EPIC 19 INTEGRATED FLOW: Long-Running RMA Cloudflare Workflows & Autom
       },
     });
 
+    testCategoryId = category.id;
     const product = await prisma.product.create({
       data: {
         sku: `PRD-E19-${testSuffix}`,
@@ -209,9 +211,10 @@ describe('EPIC 19 INTEGRATED FLOW: Long-Running RMA Cloudflare Workflows & Autom
           ],
         },
       },
-      include: { items: true },
+      include: { items: true, shipments: { select: { id: true } } },
     });
     createdOrderIds.push(order.id);
+    createdShipmentIds.push(...order.shipments.map(({ id }) => id));
     return order;
   };
 

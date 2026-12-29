@@ -29,10 +29,12 @@ describe('EPIC 21 INTEGRATED FLOW: Return Abuse & Fraud Detection Engine', () =>
   let testCleanCustomerId: string;
   let testAbuserCustomerId: string;
   let testPolicyVersionId: string;
+  let testCategoryId: string;
   let testProductId: string;
   let testVariantId: string;
 
   const createdOrderIds: string[] = [];
+  const createdShipmentIds: string[] = [];
   const createdReturnOrderIds: string[] = [];
   const createdEvaluationIds: string[] = [];
 
@@ -100,6 +102,7 @@ describe('EPIC 21 INTEGRATED FLOW: Return Abuse & Fraud Detection Engine', () =>
       },
     });
 
+    testCategoryId = category.id;
     const product = await prisma.product.create({
       data: {
         sku: `PRD-E21-${testSuffix}`,
@@ -135,6 +138,7 @@ describe('EPIC 21 INTEGRATED FLOW: Return Abuse & Fraud Detection Engine', () =>
         variantIds: [testVariantId].filter(Boolean),
         customerIds: [testCleanCustomerId, testAbuserCustomerId].filter(Boolean),
         orderIds: createdOrderIds,
+        shipmentIds: createdShipmentIds,
         returnOrderIds: createdReturnOrderIds,
       });
     } catch (err) {
@@ -195,9 +199,10 @@ describe('EPIC 21 INTEGRATED FLOW: Return Abuse & Fraud Detection Engine', () =>
           ],
         },
       },
-      include: { items: true },
+      include: { items: true, shipments: { select: { id: true } } },
     });
     createdOrderIds.push(order.id);
+    createdShipmentIds.push(...order.shipments.map(({ id }) => id));
     return order;
   };
 

@@ -1,3 +1,4 @@
+import { withReturnCode } from './return-code';
 import {
   Injectable,
   NotFoundException,
@@ -83,14 +84,13 @@ export class ReceiveWarehouseReturnUseCase {
       warehouseId = warehouse?.id || returnOrder.storeId;
     }
 
-    const receiptCode = `RCP-WH-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
     const totalItemsCount = returnOrder.items.reduce(
       (sum, item) => sum + item.quantity,
       0,
     );
 
     // 4. Giao dịch ACID: Tạo phiếu nhận, đưa hàng vào Quarantined Inventory, hoàn tất vận đơn thu hồi & ghi Outbox
-    const result = await this.prisma.$transaction(async (tx) => {
+    return withReturnCode(this.prisma, 'RCP-WH', async (tx, receiptCode) => {
       // 4.1. Tạo phiếu tiếp nhận hàng hoàn tại Tổng kho
       const receipt = await tx.returnReceipt.create({
         data: {
@@ -200,7 +200,5 @@ export class ReceiveWarehouseReturnUseCase {
 
       return { receipt, returnOrder: updatedReturnOrder };
     });
-
-    return result;
   }
 }

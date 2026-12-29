@@ -12,6 +12,21 @@ export const target = {
   destinations: ["us-east-2"],
 };
 
+export const novaPro = {
+  model: "amazon.nova-pro-v1:0",
+  region: "ap-southeast-1",
+  project: "default",
+  profile: "apac.amazon.nova-pro-v1:0",
+  destinations: [
+    "ap-southeast-2",
+    "ap-northeast-1",
+    "ap-south-1",
+    "ap-northeast-2",
+    "ap-southeast-1",
+    "ap-northeast-3",
+  ],
+};
+
 function requireReady(ok: unknown): asserts ok {
   if (!ok) throw Error("AGENT_NOT_READY");
 }
@@ -49,13 +64,19 @@ export async function productionPort(
   requireReady(row?.approval && row.book?.plan);
   const { approval, book } = row;
   const now = row.now.getTime();
-  const access: Access = { mode: "live", smoke: true, target, approval };
+  const selection = get("AGENT_BEDROCK_TARGET");
+  requireReady(selection === undefined || selection === "nova-pro-apac");
+  const selected = selection ? novaPro : target;
+  const access: Access = { mode: "live", smoke: true, target: selected, approval };
   const plan = book.plan;
   requireReady(
     admission(access, now, () => true) &&
       book.until <= approval.expires &&
       book.until <= (book.day + 1) * 86400000 &&
-      plan.key === JSON.stringify(target) &&
+      plan.key === JSON.stringify(selected) &&
+      (selected !== novaPro ||
+        (plan.perMillionIn >= 1_080_000_000 &&
+          plan.perMillionOut >= 4_320_000_000)) &&
       plan.input === 16384 &&
       plan.output === 1024 &&
       plan.groupLimit <= 30 &&

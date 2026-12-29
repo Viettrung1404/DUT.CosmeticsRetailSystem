@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { Camera, Search, Clock, TrendingUp, X } from "lucide-react";
+import { Search, Clock, TrendingUp, X } from "lucide-react";
 import { readBff } from "@/shared/api/browser";
 import { apiErrorMessage } from "@/shared/api/errors";
 import { formatPrice } from "./components";
@@ -452,15 +452,6 @@ export function SearchBox() {
       />
       <button type="submit" className="sr-only">
         Tìm kiếm
-      </button>
-      <button
-        type="button"
-        className="image-search"
-        aria-label="Tìm kiếm bằng hình ảnh — sắp ra mắt"
-        title="Tìm kiếm bằng hình ảnh — sắp ra mắt"
-        disabled
-      >
-        <Camera size={20} />
       </button>
 
       {shouldShowDropdown && (

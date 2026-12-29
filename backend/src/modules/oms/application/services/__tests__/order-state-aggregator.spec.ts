@@ -11,6 +11,7 @@ describe('OrderStateAggregator (OMS State Machine & Delivery Aggregation)', () =
 
   beforeEach(async () => {
     prisma = {
+      payment: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
       order: {
         findUnique: jest.fn(),
         update: jest.fn().mockImplementation((args) => args.data),
@@ -61,6 +62,7 @@ describe('OrderStateAggregator (OMS State Machine & Delivery Aggregation)', () =
       expect(result.hasChanged).toBe(true);
       expect(result.previousStatus).toBe('SHIPPED');
       expect(result.newStatus).toBe('PARTIALLY_DELIVERED');
+      expect(prisma.payment.updateMany).not.toHaveBeenCalled();
 
       // Kiểm tra cập nhật DB
       expect(prisma.order.update).toHaveBeenCalledWith({
@@ -116,6 +118,10 @@ describe('OrderStateAggregator (OMS State Machine & Delivery Aggregation)', () =
       expect(result.hasChanged).toBe(true);
       expect(result.previousStatus).toBe('PARTIALLY_DELIVERED');
       expect(result.newStatus).toBe('DELIVERED');
+      expect(prisma.payment.updateMany).toHaveBeenCalledWith({
+        where: { orderId, paymentMethod: 'COD', status: 'PENDING' },
+        data: { status: 'COMPLETED', paidAt: expect.any(Date) },
+      });
 
       expect(prisma.order.update).toHaveBeenCalledWith({
         where: { id: orderId },

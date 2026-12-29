@@ -88,3 +88,24 @@ test("SP1 valid configuration constructs an SDK port without a model call", asyn
   expect(port).toBeInstanceOf(ConversePort);
   expect(port.compactQuotes).toBe(true);
 });
+test("Nova Pro requires the complete APAC grant and Singapore rates", async () => {
+  const { open, env, book, approval } = setup();
+  env.AGENT_BEDROCK_TARGET = "nova-pro-apac";
+  await expect(open()).rejects.toThrow();
+  const pro = {
+    model: "amazon.nova-pro-v1:0",
+    region: "ap-southeast-1",
+    project: "default",
+    profile: "apac.amazon.nova-pro-v1:0",
+    destinations: ["ap-southeast-2", "ap-northeast-1", "ap-south-1", "ap-northeast-2", "ap-southeast-1", "ap-northeast-3"],
+  };
+  Object.assign(approval, pro);
+  book.plan.key = JSON.stringify(pro);
+  await expect(open()).rejects.toThrow();
+  book.limit = 45000000;
+  book.plan.perMillionIn = 1080000000;
+  book.plan.perMillionOut = 4320000000;
+  await expect(open()).resolves.toBeInstanceOf(ConversePort);
+  approval.destinations = ["ap-southeast-1"];
+  await expect(open()).rejects.toThrow();
+});

@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '@infrastructure/database/prisma.service';
 import { Prisma } from '@prisma/client';
-import { IOutboxWriter, OUTBOX_WRITER } from '@modules/async-infrastructure';
+import { IOutboxWriter, OUTBOX_WRITER } from '@modules/async-infrastructure/outbox/outbox-writer.interface';
 
 export interface ComputeOrderStatusOptions {
   changedBy?: string;

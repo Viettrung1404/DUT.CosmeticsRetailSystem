@@ -47,6 +47,7 @@ describe('AdminReturnController Unit Tests', () => {
             status: ReturnOrderStatus.SUBMITTED,
           },
         ]),
+        findFirst: jest.fn(),
         findUnique: jest.fn().mockResolvedValue({
           id: 'ret-1',
           returnCode: 'RET-20261117-001',
@@ -299,20 +300,24 @@ describe('AdminReturnController Unit Tests', () => {
 
   describe('getAdminReturnDetail', () => {
     it('should return returnOrder details with relations', async () => {
-      const result = await controller.getAdminReturnDetail('ret-1');
+      const id = '143f1360-63cc-467f-89c0-e842cfadb722';
+      const result = await controller.getAdminReturnDetail(id);
       expect(result.id).toBe('ret-1');
       expect(result.availableActions).toEqual(['APPROVE', 'REJECT']);
       expect(prisma.returnOrder.findUnique).toHaveBeenCalledWith(
         expect.objectContaining({
-          where: { id: 'ret-1' },
+          where: { id },
         }),
       );
     });
 
     it('should throw NotFoundException if returnOrder not found', async () => {
-      prisma.returnOrder.findUnique.mockResolvedValue(null);
-      await expect(controller.getAdminReturnDetail('non-existent')).rejects.toThrow(
+      prisma.returnOrder.findFirst.mockResolvedValue(null);
+      await expect(controller.getAdminReturnDetail('RET-20261229-1000')).rejects.toThrow(
         NotFoundException,
+      );
+      expect(prisma.returnOrder.findFirst).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { returnCode: 'RET-20261229-1000' } }),
       );
     });
   });

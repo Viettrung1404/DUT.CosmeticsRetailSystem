@@ -996,6 +996,24 @@ export class Advisor {
       (i) => !skip.has(i.id),
     );
     const result = hits.slice(0, f.limit ?? 3);
+    let question = "";
+    if (
+      hits.length > 1 &&
+      !next && !similar && !removing &&
+      (!state.visible.length || newCats.length) &&
+      !f.term && !f.sort
+    ) {
+      if (f.cats?.includes("Son kem") && f.cats.includes("Son thỏi"))
+        question = "Bạn thích son kem hay son thỏi?";
+      else if (!f.min && !f.max && hits.length > result.length)
+        question = "Ngân sách của bạn khoảng bao nhiêu? Ví dụ, dưới 300k.";
+      else if (
+        !f.needs?.length &&
+        f.cats?.some((c) => /serum|kem dưỡng da|sữa rửa mặt|kem chống nắng/i.test(c)) &&
+        hits.length > result.length
+      )
+        question = "Da bạn thuộc loại nào, chẳng hạn da dầu, da khô hay da hỗn hợp?";
+    }
     m.seen = [...skip, ...result.map((p) => p.id)];
     m.selected = undefined;
     m.focus = undefined;
@@ -1050,11 +1068,9 @@ export class Advisor {
       action,
       note +
         (result.length
-          ? "Mình tìm thấy " +
-            hits.length +
-            " lựa chọn" +
-            (next ? " tiếp theo" : "") +
-            " phù hợp. " +
+          ? (hits.length > result.length
+              ? `Mình đang hiển thị ${result.length} trong ${hits.length} sản phẩm phù hợp${next ? " còn lại" : ""}. `
+              : `Mình tìm thấy ${result.length} sản phẩm phù hợp${next ? " tiếp theo" : ""}. `) +
             (f.needs?.length
               ? "Tiêu chí đã đối chiếu gồm " +
                 f.needs
@@ -1062,9 +1078,7 @@ export class Advisor {
                   .join(", ") +
                 ". "
               : "") +
-            (f.cats?.length === 2 && f.cats.includes("Son kem")
-              ? "Bạn thích son kem hay son thỏi?"
-              : "")
+            question
           : next
             ? "Bạn đã xem hết kết quả."
             : "Chưa tìm thấy sản phẩm có đủ dữ liệu khớp các điều kiện này. Bạn muốn thay đổi tiêu chí nào?"),

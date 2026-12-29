@@ -48,7 +48,7 @@ describe('FulfillmentQueueService (EP11-T02)', () => {
     dataScope: 'ALL',
   };
 
-  it('1. AC1: Hàng đợi nhặt hàng (getPickingTasks) chỉ nạp đơn ALLOCATED thuộc kho nhân viên phụ trách (Store Q10)', async () => {
+  it('1. AC1: Hàng đợi nhặt hàng chỉ nạp đơn ALLOCATED và PICKING thuộc kho nhân viên phụ trách (Store Q10)', async () => {
     userDataScope.execute.mockResolvedValue({
       type: 'STORE',
       storeIds: [storeQ10],
@@ -74,7 +74,7 @@ describe('FulfillmentQueueService (EP11-T02)', () => {
     expect(prisma.fulfillmentOrder.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
-          status: 'ALLOCATED',
+          status: { in: ['ALLOCATED', 'PICKING'] },
           sourceLocationId: { in: [storeQ10] },
         },
       }),
@@ -93,7 +93,7 @@ describe('FulfillmentQueueService (EP11-T02)', () => {
     expect(prisma.fulfillmentOrder.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: {
-          status: 'ALLOCATED',
+          status: { in: ['ALLOCATED', 'PICKING'] },
         },
       }),
     );

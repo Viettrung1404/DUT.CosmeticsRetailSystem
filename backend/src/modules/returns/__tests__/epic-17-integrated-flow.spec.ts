@@ -55,6 +55,7 @@ describe('EPIC 17 INTEGRATED FLOW: Exchange Order Settlement & Replacement Fulfi
 
   // Track entities for teardown
   const createdOrderIds: string[] = [];
+  const createdShipmentIds: string[] = [];
   const createdReturnOrderIds: string[] = [];
   const createdReceiptIds: string[] = [];
   const createdInspectionIds: string[] = [];
@@ -331,9 +332,10 @@ describe('EPIC 17 INTEGRATED FLOW: Exchange Order Settlement & Replacement Fulfi
             ],
           },
         },
-        include: { items: true },
+        include: { items: true, shipments: { select: { id: true } } },
       });
       createdOrderIds.push(order.id);
+      createdShipmentIds.push(...order.shipments.map(({ id }) => id));
 
       // Yêu cầu đổi trả RMA
       const returnOrder = await submitReturnUseCase.execute(testCustomerId, {
