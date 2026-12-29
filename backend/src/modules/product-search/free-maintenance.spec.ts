@@ -1,3 +1,4 @@
+import { SearchAI } from "./search-ai.service";
 import { allowance, reserveFree } from "./free-budget";
 import { MaintenanceScheduler } from "../maintenance.scheduler";
 import { EmbeddingClientService } from "../recommendations/infrastructure/embedding-client.service";
@@ -144,4 +145,41 @@ it("persists only a still-public version, even if publication changes during inf
     deferred: 0,
   });
   expect(db.$executeRaw).toHaveBeenCalledTimes(1);
+});
+
+
+it("DW2 allows only the verified demo account to rely on the provider Free limits", async () => {
+  const db = {$transaction:jest.fn()};
+  const id = "a".repeat(32);
+  Object.assign(process.env,{DEPLOYMENT_TIER:'demo',CF_ACCOUNT_ID:id,CF_WORKERS_FREE_ACCOUNT_ID:id,
+    SEARCH_AI_FREE_ONLY:'true',SEARCH_FREE_VERIFIED_UTC:'expired'});
+  for (const bucket of ['query','rerank','products','profile'] as const)
+    expect(await reserveFree(db as never,bucket,15)).toBe(true);
+  expect(db.$transaction).not.toHaveBeenCalled();
+  process.env.CF_ACCOUNT_ID = "b".repeat(32);
+  expect(await reserveFree(db as never,'query',15)).toBe(false);
+  process.env.CF_ACCOUNT_ID=id;
+  process.env.SEARCH_AI_FREE_ONLY='false';
+  expect(await reserveFree(db as never,'query',15)).toBe(false);
+});
+it("DW3 permits 201 short questions, then honors a provider 429", async () => {
+  const id = "a".repeat(32);
+  Object.assign(process.env,{DEPLOYMENT_TIER:'demo',CF_ACCOUNT_ID:id,CF_WORKERS_FREE_ACCOUNT_ID:id,
+    SEARCH_AI_FREE_ONLY:'true',SEARCH_FREE_VERIFIED_UTC:'expired'});
+  const provider=jest.spyOn(globalThis,'fetch').mockImplementation(async () => ({
+    ok:true, json:async()=>({result:{data:[Array(1024).fill(0.1)],response:Array.from({length:10},(_,id)=>({id,score:0.1}))}}),
+  }) as Response);
+  const ai=new SearchAI({} as never);
+  const passages=Array(10).fill("Kem chống nắng cho da dầu. ".repeat(30));
+  expect(await ai.shadowAvailable()).toBe(true);
+  for(let i=0;i<201;i++){
+    const q="Tìm kem chống nắng cho da dầu "+i;
+    expect(await ai.embed(q)).toHaveLength(1024);
+    expect(await ai.rerank(q,passages)).toHaveLength(10);
+  }
+  expect(provider).toHaveBeenCalledTimes(402);
+  provider.mockResolvedValueOnce(new Response(null,{status:429}));
+  expect(await ai.embed('limited')).toBeNull();
+  expect(await ai.embed('during outage')).toBeNull();
+  expect(provider).toHaveBeenCalledTimes(403);
 });

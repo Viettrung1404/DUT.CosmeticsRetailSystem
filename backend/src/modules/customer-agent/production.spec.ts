@@ -1,4 +1,4 @@
-import { productionPort, target } from "./production";
+import { scheduledProductionPort, productionPort, target } from "./production";
 import { ConversePort } from "./bedrock-transport";
 
 function setup() {
@@ -97,7 +97,14 @@ test("Nova Pro requires the complete APAC grant and Singapore rates", async () =
     region: "ap-southeast-1",
     project: "default",
     profile: "apac.amazon.nova-pro-v1:0",
-    destinations: ["ap-southeast-2", "ap-northeast-1", "ap-south-1", "ap-northeast-2", "ap-southeast-1", "ap-northeast-3"],
+    destinations: [
+      "ap-southeast-2",
+      "ap-northeast-1",
+      "ap-south-1",
+      "ap-northeast-2",
+      "ap-southeast-1",
+      "ap-northeast-3",
+    ],
   };
   Object.assign(approval, pro);
   book.plan.key = JSON.stringify(pro);
@@ -108,4 +115,72 @@ test("Nova Pro requires the complete APAC grant and Singapore rates", async () =
   await expect(open()).resolves.toBeInstanceOf(ConversePort);
   approval.destinations = ["ap-southeast-1"];
   await expect(open()).rejects.toThrow();
+});
+
+test("DW1 switches only to pre-approved books on a warm process or cold start", async () => {
+  const { db, env, book, approval } = setup();
+  const midnight = Date.UTC(2026, 11, 30);
+  const windows = [0, 1].map((i) => ({
+    day: new Date(midnight + i * 86400000).toISOString().slice(0, 10),
+    until: midnight + (i ? 41 : 24) * 3600000,
+    pool: "demo-" + i,
+    freeVerified: true,
+  }));
+  env.DEPLOYMENT_TIER = "demo";
+  env.AI_DEMO_WINDOWS = JSON.stringify(windows);
+  const calls: string[] = [];
+  const clockDb = {
+    $queryRaw: async (_sql: unknown, pool: string) => {
+      calls.push(pool);
+      const at = Date.now();
+      const until =
+        pool === "shop"
+          ? midnight
+          : windows.find((w) => w.pool === pool)!.until;
+      return [
+        {
+          approval: { ...approval, expires: until },
+          book: { ...book, day: Math.floor(at / 86400000), until },
+          now: new Date(at),
+        },
+      ];
+    },
+  };
+  const open = () =>
+    scheduledProductionPort(
+      clockDb as never,
+      (k) => env[k],
+      () => {},
+    );
+  const send = jest
+    .spyOn(ConversePort.prototype, "send")
+    .mockResolvedValue({} as never);
+  jest.useFakeTimers();
+  try {
+    jest.setSystemTime(midnight - 5000);
+    const port = await open();
+    const run = () => port.send({} as never, "route", {} as never);
+    await run();
+    jest.setSystemTime(midnight);
+    await Promise.all([run(), run()]);
+    await open();
+    jest.setSystemTime(midnight + 86400000);
+    await run();
+    expect(calls).toEqual(["shop", "demo-0", "demo-0", "demo-1"]);
+    jest.setSystemTime(windows[1].until);
+    await expect(run()).rejects.toThrow();
+    expect(send).toHaveBeenCalledTimes(4);
+    jest.setSystemTime(midnight);
+    db.$queryRaw.mockResolvedValue([]);
+    await expect(
+      scheduledProductionPort(
+        db as never,
+        (k) => env[k],
+        () => {},
+      ),
+    ).rejects.toThrow();
+  } finally {
+    jest.useRealTimers();
+    send.mockRestore();
+  }
 });

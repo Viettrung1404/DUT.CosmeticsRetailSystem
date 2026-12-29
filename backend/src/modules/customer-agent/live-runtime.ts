@@ -17,7 +17,7 @@ import { chunks, knowledgePlan } from "./advanced";
 import { unsafe } from "./advisor-language";
 import { StorefrontSource } from "./advisor-catalog";
 import { verifiedVariantPrice } from "@modules/products/application/services/public-catalog.service";
-import { productionPort } from "./production";
+import { scheduledProductionPort } from "./production";
 import { fork, type ChildProcess } from "node:child_process";
 import { resolve } from "node:path";
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
@@ -128,7 +128,7 @@ export class LiveAgentRuntime
       );
       await this.redis.command(["PING"]);
       const sdk = this.production
-        ? await productionPort(
+        ? await scheduledProductionPort(
             this.db,
             (key) => this.config.get<string>(key),
             (stage, event, value) => {

@@ -7,7 +7,7 @@ import {
 import { hash, numberSetting } from './ranking';
 import { count, fallback } from './monitor';
 
-import { allowance, reserveFree } from './free-budget';
+import { allowance, reserveFree, providerFreeLimits } from './free-budget';
 
 type Task = 'query' | 'profile' | 'rerank';
 const reranker = '@cf/baai/bge-reranker-base';
@@ -36,6 +36,7 @@ export class SearchAI {
   private pending = new Map<string, Promise<number[] | null>>();
   constructor(private db: PrismaService) {}
   async shadowAvailable() {
+    if (providerFreeLimits()) return Date.now() >= this.openUntil;
     const day = new Date().toISOString().slice(0, 10);
     const caps = allowance(day);
     if (caps.all < 15 || Date.now() < this.openUntil) return false;
@@ -99,7 +100,7 @@ export class SearchAI {
           fallback('budget_unverified');
           return null;
         }
-        count('reserved', amount);
+        if (!providerFreeLimits()) count('reserved', amount);
         const timeout =
           task === 'profile'
             ? 15000

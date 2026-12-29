@@ -1,3 +1,4 @@
+import { demoWindow } from "@core/config/demo-window";
 import type { PrismaClient } from "@prisma/client";
 import { PostgresAccounts } from "./bedrock-accounts";
 import { Ledger, type Book } from "./bedrock-budget";
@@ -37,6 +38,7 @@ export async function productionPort(
   db: PrismaClient,
   get: (key: string) => string | undefined,
   observe: Settings["observe"],
+  authorizedUntil?: number,
 ) {
   const pool = get("AGENT_BEDROCK_POOL");
   const origin = get("AGENT_PUBLIC_ORIGIN");
@@ -67,11 +69,17 @@ export async function productionPort(
   const selection = get("AGENT_BEDROCK_TARGET");
   requireReady(selection === undefined || selection === "nova-pro-apac");
   const selected = selection ? novaPro : target;
-  const access: Access = { mode: "live", smoke: true, target: selected, approval };
+  const access: Access = {
+    mode: "live",
+    smoke: true,
+    target: selected,
+    approval,
+  };
   const plan = book.plan;
   requireReady(
     admission(access, now, () => true) &&
       book.until <= approval.expires &&
+      (authorizedUntil === undefined || book.until <= authorizedUntil) &&
       book.until <= (book.day + 1) * 86400000 &&
       plan.key === JSON.stringify(selected) &&
       (selected !== novaPro ||
@@ -94,4 +102,36 @@ export async function productionPort(
     compactQuotes: true,
     describeTools: true,
   });
+}
+
+// Resolve the current pre-funded adapter on startup and again on each model stage.
+// Concurrent first calls share one readiness check. Each dispatch still locks and verifies its book.
+export async function scheduledProductionPort(
+  db: PrismaClient,
+  get: (key: string) => string | undefined,
+  observe: Settings["observe"],
+): Promise<Pick<ConversePort, "send">> {
+  let cached:
+    | { pool: string | undefined; until?: number; port: Promise<ConversePort> }
+    | undefined;
+  const current = () => {
+    const window = demoWindow(get);
+    const pool = window?.pool ?? get("AGENT_BEDROCK_POOL");
+    if (cached && cached.pool === pool && cached.until === window?.until)
+      return cached.port;
+    requireReady(!cached?.until || window);
+    const port = productionPort(
+      db,
+      (key) => (key === "AGENT_BEDROCK_POOL" ? pool : get(key)),
+      observe,
+      window?.until,
+    );
+    cached = { pool, until: window?.until, port };
+    port.catch(() => {
+      if (cached?.port === port) cached = undefined;
+    });
+    return port;
+  };
+  await current();
+  return { send: async (...args) => (await current()).send(...args) };
 }

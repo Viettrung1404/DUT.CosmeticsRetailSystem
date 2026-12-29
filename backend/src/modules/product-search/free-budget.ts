@@ -2,6 +2,16 @@ import { PrismaService } from "@infrastructure/database/prisma.service";
 
 type Bucket = "query" | "profile" | "rerank" | "products";
 
+// Operators set the matching account only after checking the Workers Free plan.
+// On that plan Cloudflare enforces the free allocation without paid overages.
+export function providerFreeLimits() {
+  const account = process.env.CF_ACCOUNT_ID;
+  return process.env.DEPLOYMENT_TIER === "demo" &&
+    process.env.SEARCH_AI_FREE_ONLY === "true" &&
+    !!account && /^[a-f0-9]{32}$/i.test(account) &&
+    process.env.CF_WORKERS_FREE_ACCOUNT_ID === account;
+}
+
 export function allowance(day: string) {
   const transfer = process.env.SEARCH_PROFILE_TRANSFER_UTC === day ? 150 : 0;
   const limit = Number(process.env.SEARCH_AI_DAILY_NEURON_LIMIT);
@@ -30,6 +40,7 @@ export async function reserveFree(
   task: Bucket,
   amount: number,
 ) {
+  if (providerFreeLimits()) return true;
   const day = new Date().toISOString().slice(0, 10);
   const caps = allowance(day);
   if (
