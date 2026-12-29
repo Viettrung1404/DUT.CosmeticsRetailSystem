@@ -121,7 +121,7 @@ export class RateSupplierDto {
 
 export class PurchaseOrderLineDto {
   @ApiProperty()
-  @IsUUID('4', { message: 'productVariantId không hợp lệ' })
+  @IsUUID('all', { message: 'productVariantId không hợp lệ' })
   readonly productVariantId: string;
 
   @ApiProperty({ example: 50 })
@@ -165,11 +165,11 @@ export class UpdatePurchaseOrderDto {
 
 export class CreatePurchaseOrderDto {
   @ApiProperty()
-  @IsUUID('4', { message: 'supplierId không hợp lệ' })
+  @IsUUID('all', { message: 'supplierId không hợp lệ' })
   readonly supplierId: string;
 
   @ApiProperty({ description: 'Kho tổng nhận hàng' })
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 
   @ApiPropertyOptional()
@@ -195,7 +195,7 @@ export class CreatePurchaseOrderDto {
 export class PurchaseOrderQueryDto extends PageOptionsDto {
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'supplierId không hợp lệ' })
+  @IsUUID('all', { message: 'supplierId không hợp lệ' })
   readonly supplierId?: string;
 
   @ApiPropertyOptional({ enum: PO_STATUSES })
@@ -212,12 +212,12 @@ export class PurchaseOrderQueryDto extends PageOptionsDto {
 
 export class CreateSupplierPaymentDto {
   @ApiProperty()
-  @IsUUID('4', { message: 'supplierId không hợp lệ' })
+  @IsUUID('all', { message: 'supplierId không hợp lệ' })
   readonly supplierId: string;
 
   @ApiPropertyOptional({ description: 'Trả cho đơn đặt hàng nào (không bắt buộc)' })
   @IsOptional()
-  @IsUUID('4', { message: 'purchaseOrderId không hợp lệ' })
+  @IsUUID('all', { message: 'purchaseOrderId không hợp lệ' })
   readonly purchaseOrderId?: string;
 
   @ApiProperty({ example: 5000000 })
@@ -245,6 +245,6 @@ export class CreateSupplierPaymentDto {
 export class SupplierPaymentQueryDto extends PageOptionsDto {
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'supplierId không hợp lệ' })
+  @IsUUID('all', { message: 'supplierId không hợp lệ' })
   readonly supplierId?: string;
 }

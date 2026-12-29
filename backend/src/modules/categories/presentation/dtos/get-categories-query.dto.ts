@@ -25,6 +25,6 @@ export class GetCategoriesQueryDto extends PageOptionsDto {
 
   @ApiPropertyOptional({ description: 'Chỉ lấy các danh mục con trực tiếp của danh mục này' })
   @IsOptional()
-  @IsUUID('4', { message: 'parentId không hợp lệ' })
+  @IsUUID('all', { message: 'parentId không hợp lệ' })
   readonly parentId?: string;
 }

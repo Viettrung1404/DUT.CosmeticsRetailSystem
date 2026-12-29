@@ -49,7 +49,7 @@ export class UpdateThresholdsDto {
 export class StoreQueryDto extends PageOptionsDto {
   @ApiPropertyOptional({ description: 'Lọc một địa điểm (phải thuộc phạm vi của bạn)' })
   @IsOptional()
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId?: string;
 }
 
@@ -70,7 +70,7 @@ export class ReviewNoteDto {
 
 export class TransferLineDto {
   @ApiProperty()
-  @IsUUID('4', { message: 'productVariantId không hợp lệ' })
+  @IsUUID('all', { message: 'productVariantId không hợp lệ' })
   readonly productVariantId: string;
 
   @ApiProperty({ example: 20 })
@@ -82,11 +82,11 @@ export class TransferLineDto {
 
 export class CreateTransferDto {
   @ApiProperty({ description: 'Kho tổng xuất hàng' })
-  @IsUUID('4', { message: 'fromStoreId không hợp lệ' })
+  @IsUUID('all', { message: 'fromStoreId không hợp lệ' })
   readonly fromStoreId: string;
 
   @ApiProperty({ description: 'Cửa hàng nhận (thuộc phạm vi của bạn)' })
-  @IsUUID('4', { message: 'toStoreId không hợp lệ' })
+  @IsUUID('all', { message: 'toStoreId không hợp lệ' })
   readonly toStoreId: string;
 
   @ApiPropertyOptional({ example: 'Bổ sung hàng cuối tuần' })
@@ -124,7 +124,7 @@ export class UpdateTransferDraftDto {
 
 export class ApproveTransferLineDto {
   @ApiProperty()
-  @IsUUID('4', { message: 'itemId không hợp lệ' })
+  @IsUUID('all', { message: 'itemId không hợp lệ' })
   readonly itemId: string;
 
   @ApiProperty({ example: 15, description: 'Số kho tổng đáp ứng, 0 = không đáp ứng dòng này' })
@@ -146,7 +146,7 @@ export class ApproveTransferDto {
 
 export class ReceiveTransferLineDto {
   @ApiProperty()
-  @IsUUID('4', { message: 'itemId không hợp lệ' })
+  @IsUUID('all', { message: 'itemId không hợp lệ' })
   readonly itemId: string;
 
   @ApiProperty({ example: 9 })
@@ -181,7 +181,7 @@ export class TransferQueryDto extends StoreQueryDto {
 
 export class CreateStocktakeDto {
   @ApiProperty()
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 
   @ApiPropertyOptional({ example: 'Kiểm kê cuối tháng 10' })
@@ -193,12 +193,12 @@ export class CreateStocktakeDto {
 
 export class StocktakeCountDto {
   @ApiProperty()
-  @IsUUID('4', { message: 'productVariantId không hợp lệ' })
+  @IsUUID('all', { message: 'productVariantId không hợp lệ' })
   readonly productVariantId: string;
 
   @ApiPropertyOptional({ description: 'Bắt buộc với sản phẩm đang quản lý theo lô' })
   @IsOptional()
-  @IsUUID('4', { message: 'batchId không hợp lệ' })
+  @IsUUID('all', { message: 'batchId không hợp lệ' })
   readonly batchId?: string;
 
   @ApiProperty({ example: 48 })
@@ -239,12 +239,12 @@ export class StocktakeQueryDto extends StoreQueryDto {
 export class BatchQueryDto extends PageOptionsDto {
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'productVariantId không hợp lệ' })
+  @IsUUID('all', { message: 'productVariantId không hợp lệ' })
   readonly productVariantId?: string;
 
   @ApiPropertyOptional({ description: 'Tìm theo số lô, SKU, tên sản phẩm' })
@@ -289,6 +289,6 @@ export class LockBatchDto {
 export class ConsistencyCheckQueryDto {
   @ApiPropertyOptional({ description: 'Chỉ kiểm tra một cửa hàng; bỏ trống = toàn bộ phạm vi dữ liệu của bạn' })
   @IsOptional()
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId?: string;
 }
