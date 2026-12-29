@@ -16,6 +16,7 @@ import { CacheModule } from '@core/cache/cache.module';
 import { ProductsModule } from '@modules/products/products.module';
 import { PermissionsModule } from '@modules/permissions/permissions.module';
 import { BrandsModule } from '@modules/brands/brands.module';
+import { BundlesModule } from '@modules/bundles/bundles.module';
 import { PosModule } from '@modules/pos/pos.module';
 import { InventoryModule } from '@modules/inventory/inventory.module';
 import { NotificationsModule } from '@modules/notifications/notifications.module';
@@ -83,6 +84,7 @@ import { CustomerExperienceModule } from '@modules/customer-experience/customer-
     PermissionsModule,
     CategoriesModule,
     BrandsModule,
+    BundlesModule,
     NotificationsModule,
     CartModule,
     CustomersModule,

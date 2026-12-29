@@ -11,6 +11,9 @@ import {
 export interface PosPricingLineInput {
   variant: PosSaleVariant;
   quantity: number;
+  // Dòng từ combo: thành tiền đã chốt theo giá combo, không áp khuyến mãi tự động
+  fixedTotal?: number;
+  bundle?: { bundleId: string; bundleGroup: string; bundleQuantity: number };
 }
 
 export interface PosPricingInput {
@@ -129,11 +132,13 @@ export const calculateCouponDiscount = (
 
 // Thứ tự: khuyến mãi tự động -> tối đa 1 voucher (BR-11) -> điểm. Voucher và điểm được chia xuống từng dòng
 export const buildPosPricing = (input: PosPricingInput): PosPricing => {
-  const grossList = input.lines.map((l) => l.variant.price * l.quantity);
+  const grossList = input.lines.map((l) => l.fixedTotal ?? l.variant.price * l.quantity);
   const subtotal = sum(grossList);
 
   const promos = input.lines.map((l) =>
-    pickBestPromotion(input.promotions, l.variant, l.quantity, subtotal),
+    l.fixedTotal === undefined
+      ? pickBestPromotion(input.promotions, l.variant, l.quantity, subtotal)
+      : null,
   );
   const afterPromo = grossList.map((g, i) => g - (promos[i]?.discount ?? 0));
   const afterPromoTotal = sum(afterPromo);
@@ -165,7 +170,7 @@ export const buildPosPricing = (input: PosPricingInput): PosPricing => {
       variantName: l.variant.variantName,
       sku: l.variant.sku,
       quantity: l.quantity,
-      unitPrice: l.variant.price,
+      unitPrice: l.fixedTotal === undefined ? l.variant.price : Math.round((l.fixedTotal / l.quantity) * 100) / 100,
       unitCost: l.variant.cost,
       gross: grossList[i],
       promotionId: promos[i]?.promotion.id ?? null,
@@ -175,6 +180,9 @@ export const buildPosPricing = (input: PosPricingInput): PosPricing => {
       discountAmount,
       pointsDiscount: pointShares[i],
       lineTotal: grossList[i] - discountAmount,
+      bundleId: l.bundle?.bundleId ?? null,
+      bundleGroup: l.bundle?.bundleGroup ?? null,
+      bundleQuantity: l.bundle?.bundleQuantity ?? null,
     };
   });
 

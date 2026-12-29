@@ -43,7 +43,7 @@ export class CreatePosOrderUseCase {
     if (plan.shortages.length > 0) {
       const first = plan.shortages[0];
       throw new ConflictException(
-        `Không đủ hàng: ${first.productName}${first.variantName ? ` (${first.variantName})` : ''}, cần ${first.requested}, còn bán được ${first.sellable}`,
+        `Không đủ hàng: ${first.productName}${first.variantName ? ` (${first.variantName})` : ''}, cần ${first.requested}, còn bán được ${first.sellable}${first.bundleNames?.length ? ` (món trong combo ${first.bundleNames.join(', ')})` : ''}`,
       );
     }
 

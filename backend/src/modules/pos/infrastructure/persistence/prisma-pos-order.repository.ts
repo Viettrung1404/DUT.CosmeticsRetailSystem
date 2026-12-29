@@ -16,6 +16,7 @@ import {
   PosDiscountType,
   PosPromotionRule,
   PosReceipt,
+  PosSaleBundle,
   PosSaleContext,
   PosSaleVariant,
 } from '../../domain/entities/pos-sale.entity';
@@ -53,14 +54,43 @@ interface LockedBatchRow {
   expiry_date: Date;
 }
 
+// Cắt line.quantity đơn vị từ danh sách phân lô còn lại của biến thể (danh sách bị trừ dần)
+const takeAllocations = (remaining: FefoAllocation[], quantity: number): FefoAllocation[] => {
+  const taken: FefoAllocation[] = [];
+  let need = quantity;
+  for (const slot of remaining) {
+    if (need === 0) break;
+    const take = Math.min(slot.quantity, need);
+    if (take > 0) {
+      taken.push({ batchId: slot.batchId, quantity: take });
+      slot.quantity -= take;
+      need -= take;
+    }
+  }
+  return taken;
+};
+
 @Injectable()
 export class PrismaPosOrderRepository implements IPosOrderRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async loadSaleContext(query: PosSaleContextQuery): Promise<PosSaleContext> {
+    const bundleRows = query.bundleIds.length
+      ? await this.prisma.productBundle.findMany({
+          where: { id: { in: query.bundleIds } },
+          include: { items: { select: { productVariantId: true, quantity: true } } },
+        })
+      : [];
+    const variantIds = [
+      ...new Set([
+        ...query.variantIds,
+        ...bundleRows.flatMap((b) => b.items.map((i) => i.productVariantId)),
+      ]),
+    ];
+
     const [variantRows, promotionRows, coupon, customer, employee, setting] = await Promise.all([
       this.prisma.productVariant.findMany({
-        where: { id: { in: query.variantIds } },
+        where: { id: { in: variantIds } },
         include: {
           product: { select: { id: true, name: true, isActive: true, categoryId: true } },
           inventory: {
@@ -139,8 +169,21 @@ export class PrismaPosOrderRepository implements IPosOrderRepository {
           })
         : 0;
 
+    const bundles: PosSaleBundle[] = bundleRows.map((b) => ({
+      id: b.id,
+      code: b.code,
+      name: b.name,
+      price: Number(b.price),
+      isActive: b.isActive,
+      startDate: b.startDate,
+      endDate: b.endDate,
+      channels: b.channels,
+      items: b.items.map((i) => ({ variantId: i.productVariantId, quantity: i.quantity })),
+    }));
+
     return {
       variants,
+      bundles,
       promotions,
       coupon: coupon
         ? {
@@ -251,7 +294,16 @@ export class PrismaPosOrderRepository implements IPosOrderRepository {
       }
     }
 
-    const variantIds = pricing.lines.map((l) => l.variantId);
+    // Một biến thể có thể nằm ở nhiều dòng (món lẻ + món trong combo): khóa, kiểm tồn và phân lô theo tổng
+    const requiredByVariant = new Map<string, { line: (typeof pricing.lines)[number]; quantity: number }>();
+    for (const line of pricing.lines) {
+      const current = requiredByVariant.get(line.variantId);
+      requiredByVariant.set(line.variantId, {
+        line: current?.line ?? line,
+        quantity: (current?.quantity ?? 0) + line.quantity,
+      });
+    }
+    const variantIds = [...requiredByVariant.keys()];
     // Khóa theo thứ tự id cố định để hai giao dịch cùng khóa nhiều dòng không chờ nhau vòng tròn
     const inventories = await tx.$queryRaw<LockedInventoryRow[]>`
       SELECT id, product_variant_id, quantity, reserved_quantity
@@ -263,12 +315,12 @@ export class PrismaPosOrderRepository implements IPosOrderRepository {
 
     const today = startOfVnToday(now);
     const allocationsByVariant = new Map<string, FefoAllocation[]>();
-    for (const line of pricing.lines) {
+    for (const { line, quantity: required } of requiredByVariant.values()) {
       const inv = inventories.find((i) => i.product_variant_id === line.variantId);
       const available = inv ? inv.quantity - inv.reserved_quantity : 0;
-      if (!inv || available < line.quantity) {
+      if (!inv || available < required) {
         throw new ConflictException(
-          `Không đủ hàng: ${line.productName}${line.variantName ? ` (${line.variantName})` : ''}, cần ${line.quantity}, còn bán được ${Math.max(available, 0)}`,
+          `Không đủ hàng: ${line.productName}${line.variantName ? ` (${line.variantName})` : ''}, cần ${required}, còn bán được ${Math.max(available, 0)}`,
         );
       }
       const batches = await tx.$queryRaw<LockedBatchRow[]>`
@@ -286,7 +338,7 @@ export class PrismaPosOrderRepository implements IPosOrderRepository {
       // BR-04/05: lô hết hạn bị loại, lô cận date vẫn bán được ở POS
       const { allocations, shortfall } = allocateFefo(
         batches.map((b) => ({ id: b.id, quantity: b.quantity, expiryDate: b.expiry_date })),
-        line.quantity,
+        required,
         today,
       );
       if (shortfall > 0) {
@@ -334,10 +386,13 @@ export class PrismaPosOrderRepository implements IPosOrderRepository {
           discountAmount: line.discountAmount,
           pointsDiscount: line.pointsDiscount,
           totalPrice: line.lineTotal,
+          bundleId: line.bundleId,
+          bundleGroup: line.bundleGroup,
+          bundleQuantity: line.bundleQuantity,
         },
       });
 
-      const allocations = allocationsByVariant.get(line.variantId) ?? [];
+      const allocations = takeAllocations(allocationsByVariant.get(line.variantId) ?? [], line.quantity);
       if (allocations.length === 0) {
         await tx.inventoryTransaction.create({
           data: {
@@ -544,6 +599,8 @@ export class PrismaPosOrderRepository implements IPosOrderRepository {
       pointsDiscount: Number(i.pointsDiscount),
       lineTotal: Number(i.totalPrice),
       lineNetTotal: Number(i.totalPrice) - Number(i.pointsDiscount),
+      bundleId: i.bundleId,
+      bundleGroup: i.bundleGroup,
     }));
     const couponDiscount = Number(order.couponUsage?.discountAmount ?? 0);
     const itemDiscounts = items.reduce((s, i) => s + i.discountAmount, 0);

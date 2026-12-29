@@ -22,6 +22,8 @@ export class PosPricedLineResponseDto {
   @ApiProperty({ description: 'Phần voucher chia cho dòng này' }) couponDiscount: number;
   @ApiProperty({ description: 'Phần điểm chia cho dòng này' }) pointsDiscount: number;
   @ApiProperty({ description: 'gross - khuyến mãi - voucher (chưa trừ điểm)' }) lineTotal: number;
+  @ApiPropertyOptional({ description: 'Combo mà dòng này thuộc về (null là món lẻ)' }) bundleId: string | null;
+  @ApiPropertyOptional({ description: 'Các dòng cùng bundleGroup là một lần bán combo' }) bundleGroup: string | null;
 
   static fromDomain(line: PosPricedLine): PosPricedLineResponseDto {
     const dto = new PosPricedLineResponseDto();
@@ -37,6 +39,8 @@ export class PosPricedLineResponseDto {
     dto.couponDiscount = line.couponDiscount;
     dto.pointsDiscount = line.pointsDiscount;
     dto.lineTotal = line.lineTotal;
+    dto.bundleId = line.bundleId;
+    dto.bundleGroup = line.bundleGroup;
     return dto;
   }
 }

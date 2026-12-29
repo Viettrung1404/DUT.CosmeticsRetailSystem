@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common';
 import { PermissionsModule } from '@modules/permissions/permissions.module';
+import { BundlesModule } from '@modules/bundles/bundles.module';
+import { PosBundleController } from './presentation/controllers/pos-bundle.controller';
 import { PosSessionController } from './presentation/controllers/pos-session.controller';
 import { PosSessionAdminController } from './presentation/controllers/pos-session-admin.controller';
 import { PosProductController } from './presentation/controllers/pos-product.controller';
@@ -31,11 +33,12 @@ import { PrismaPosCustomerRepository } from './infrastructure/persistence/prisma
 import { PrismaPosOrderRepository } from './infrastructure/persistence/prisma-pos-order.repository';
 
 @Module({
-  imports: [PermissionsModule],
+  imports: [PermissionsModule, BundlesModule],
   controllers: [
     PosSessionController,
     PosSessionAdminController,
     PosProductController,
+    PosBundleController,
     PosCustomerController,
     PosStoreController,
     PosOrderController,
