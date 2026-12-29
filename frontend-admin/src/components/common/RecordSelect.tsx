@@ -82,11 +82,25 @@ export default function RecordSelect({ kind, value, onChange, multiple, placehol
   const chosen = value === undefined || value === null ? [] : Array.isArray(value) ? value : [value]
   const unknown = source.one ? chosen.filter((id) => id && !labels[id]).join(',') : ''
   useEffect(() => {
-    unknown.split(',').filter((id) => id && !asked.current.has(id)).forEach((id) => {
-      asked.current.add(id)
+    const ids = unknown.split(',').filter((id) => id && !asked.current.has(id))
+    ids.forEach((id) => asked.current.add(id))
+    const askOne = (id: string) =>
       apiGet<Row>(`${source.url}/${id}`).then((r) => remember(source.toOptions(r))).catch(() => {})
-    })
-  }, [unknown, source])
+    // Nhiều mục thì lấy tên theo trang, hỏi từng mục sẽ vượt giới hạn 100 lần gọi mỗi phút
+    const askPages = async () => {
+      const left = new Set(ids)
+      for (let page = 1; page <= 20 && left.size > 0; page++) {
+        const list = (await apiGet<Page<Row>>(source.url, { page, limit: 100 })).data ?? []
+        const found = list.flatMap(source.toOptions)
+        remember(found)
+        found.forEach((o) => left.delete(o.value))
+        if (list.length < 100) break
+      }
+      setLabels((old) => ({ ...Object.fromEntries([...left].map((id) => [id, 'Không còn trong danh mục'])), ...old }))
+    }
+    if (kind === 'product' && ids.length > 5) askPages().catch(() => {})
+    else ids.forEach(askOne)
+  }, [unknown, source, kind])
 
   const labelOf = (id: string) => labels[id] ?? (id === prefilled ? knownLabel : undefined) ?? 'Đang tải tên…'
   const shown = [...options]
@@ -97,6 +111,7 @@ export default function RecordSelect({ kind, value, onChange, multiple, placehol
       showSearch
       allowClear
       mode={multiple ? 'multiple' : undefined}
+      maxTagCount={multiple ? 12 : undefined}
       style={{ width }}
       placeholder={placeholder}
       filterOption={kind === 'department' ? (text, o) => String(o?.label).toLowerCase().includes(text.toLowerCase()) : false}
