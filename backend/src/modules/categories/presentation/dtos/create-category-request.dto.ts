@@ -18,7 +18,7 @@ const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? val
 export class CreateCategoryRequestDto {
   @ApiPropertyOptional({ description: 'ID danh mục cha; bỏ trống hoặc null nếu là danh mục gốc' })
   @IsOptional()
-  @IsUUID('4', { message: 'ID danh mục cha không hợp lệ' })
+  @IsUUID('all', { message: 'ID danh mục cha không hợp lệ' })
   parentId?: string | null;
 
   @ApiProperty({ example: 'Kem chống nắng' })

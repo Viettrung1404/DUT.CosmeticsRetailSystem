@@ -25,17 +25,17 @@ const STOCK_STATUSES = ['LOW_STOCK', 'OUT_OF_STOCK', 'IN_STOCK'];
 export class InventoryQueryDto extends PageOptionsDto {
   @ApiPropertyOptional({ description: 'Lọc một cửa hàng / kho (phải thuộc phạm vi của bạn)' })
   @IsOptional()
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'categoryId không hợp lệ' })
+  @IsUUID('all', { message: 'categoryId không hợp lệ' })
   readonly categoryId?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'brandId không hợp lệ' })
+  @IsUUID('all', { message: 'brandId không hợp lệ' })
   readonly brandId?: string;
 
   @ApiPropertyOptional({ description: 'Tìm theo tên sản phẩm, SKU hoặc mã vạch' })
@@ -55,7 +55,7 @@ export class InventoryQueryDto extends PageOptionsDto {
 
 export class PosInventoryQueryDto extends PageOptionsDto {
   @ApiProperty({ description: 'Cửa hàng đang trực' })
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 
   @ApiPropertyOptional({ description: 'Tìm theo tên sản phẩm, SKU hoặc mã vạch' })
@@ -67,7 +67,7 @@ export class PosInventoryQueryDto extends PageOptionsDto {
 
 export class ReceiveItemDto {
   @ApiProperty({ description: 'Dòng hàng trong đơn đặt hàng (purchase_order_items.id)' })
-  @IsUUID('4', { message: 'purchaseOrderItemId không hợp lệ' })
+  @IsUUID('all', { message: 'purchaseOrderItemId không hợp lệ' })
   readonly purchaseOrderItemId: string;
 
   @ApiProperty({ example: 50 })
@@ -93,7 +93,7 @@ export class ReceiveItemDto {
 
 export class ReceivePurchaseOrderDto {
   @ApiProperty({ description: 'Đơn đặt hàng nhà cung cấp cần nhận' })
-  @IsUUID('4', { message: 'purchaseOrderId không hợp lệ' })
+  @IsUUID('all', { message: 'purchaseOrderId không hợp lệ' })
   readonly purchaseOrderId: string;
 
   @ApiProperty({ type: [ReceiveItemDto], description: 'Một dòng hàng có thể chia nhiều lô' })
@@ -138,11 +138,11 @@ export class ReceivePurchaseOrderDto {
 
 export class AdjustInventoryDto {
   @ApiProperty({ description: 'Cửa hàng / kho điều chỉnh' })
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 
   @ApiProperty()
-  @IsUUID('4', { message: 'productVariantId không hợp lệ' })
+  @IsUUID('all', { message: 'productVariantId không hợp lệ' })
   readonly productVariantId: string;
 
   @ApiProperty({
@@ -161,7 +161,7 @@ export class AdjustInventoryDto {
 
   @ApiPropertyOptional({ description: 'Chọn đúng lô; bỏ trống thì hệ thống tự chọn theo FEFO khi xuất' })
   @IsOptional()
-  @IsUUID('4', { message: 'batchId không hợp lệ' })
+  @IsUUID('all', { message: 'batchId không hợp lệ' })
   readonly batchId?: string;
 
   @ApiPropertyOptional({ description: 'Khi nhập thêm vào lô mới: số lô' })

@@ -26,14 +26,14 @@ export class AudienceValueDto {
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(20, { message: 'Tối đa 20 hạng thành viên' })
-  @IsUUID('4', { each: true, message: 'Mã hạng thành viên không hợp lệ' })
+  @IsUUID('all', { each: true, message: 'Mã hạng thành viên không hợp lệ' })
   readonly tierIds?: string[];
 
   @ApiPropertyOptional({ description: 'Dùng khi audienceType = CUSTOMERS (id khách hàng)', type: [String] })
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(5000, { message: 'Tối đa 5000 khách hàng mỗi chiến dịch' })
-  @IsUUID('4', { each: true, message: 'Mã khách hàng không hợp lệ' })
+  @IsUUID('all', { each: true, message: 'Mã khách hàng không hợp lệ' })
   readonly customerIds?: string[];
 
   @ApiPropertyOptional({
@@ -102,7 +102,7 @@ export class CampaignContentDto {
 
   @ApiPropertyOptional({ description: 'Id sản phẩm / khuyến mãi / bài viết tương ứng với route' })
   @IsOptional()
-  @IsUUID('4', { message: 'Mã đối tượng mở không hợp lệ' })
+  @IsUUID('all', { message: 'Mã đối tượng mở không hợp lệ' })
   readonly resourceId?: string;
 }
 
@@ -171,14 +171,14 @@ export class SendPushDto {
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(20)
-  @IsUUID('4', { each: true, message: 'Mã hạng thành viên không hợp lệ' })
+  @IsUUID('all', { each: true, message: 'Mã hạng thành viên không hợp lệ' })
   readonly tierIds?: string[];
 
   @ApiPropertyOptional({ type: [String] })
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(5000)
-  @IsUUID('4', { each: true, message: 'Mã khách hàng không hợp lệ' })
+  @IsUUID('all', { each: true, message: 'Mã khách hàng không hợp lệ' })
   readonly customerIds?: string[];
 
   @ApiPropertyOptional({ enum: RFM_SEGMENTS, isArray: true })
@@ -205,6 +205,6 @@ export class SendPushDto {
   readonly route!: (typeof CAMPAIGN_ROUTES)[number];
 
   @ApiProperty()
-  @IsUUID('4', { message: 'Mã đối tượng mở không hợp lệ' })
+  @IsUUID('all', { message: 'Mã đối tượng mở không hợp lệ' })
   readonly resourceId!: string;
 }

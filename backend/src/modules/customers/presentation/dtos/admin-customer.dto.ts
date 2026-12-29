@@ -14,12 +14,12 @@ export class AdminCustomerQueryDto extends PageOptionsDto {
 
   @ApiPropertyOptional({ description: 'Lọc theo hạng thành viên' })
   @IsOptional()
-  @IsUUID('4', { message: 'loyaltyTierId không hợp lệ' })
+  @IsUUID('all', { message: 'loyaltyTierId không hợp lệ' })
   readonly loyaltyTierId?: string;
 
   @ApiPropertyOptional({ description: 'Khách từng có đơn tại cửa hàng này' })
   @IsOptional()
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId?: string;
 
   @ApiPropertyOptional({ description: 'Lọc theo nhãn gắn tay', example: 'VIP' })

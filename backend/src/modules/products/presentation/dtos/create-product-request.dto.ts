@@ -73,12 +73,12 @@ export class ProductIngredientRequestDto {
 
 export class CreateProductRequestDto {
   @ApiProperty({ description: 'ID danh mục', example: 'c1eebc99-9c0b-4ef8-bb6d-6bb9bd380a22' })
-  @IsUUID('4', { message: 'ID danh mục không hợp lệ' })
+  @IsUUID('all', { message: 'ID danh mục không hợp lệ' })
   categoryId: string;
 
   @ApiPropertyOptional({ description: 'ID thương hiệu', example: 'b2eebc99-9c0b-4ef8-bb6d-6bb9bd380a33' })
   @IsOptional()
-  @IsUUID('4', { message: 'ID thương hiệu không hợp lệ' })
+  @IsUUID('all', { message: 'ID thương hiệu không hợp lệ' })
   brandId?: string | null;
 
   @ApiProperty({ example: 'Son kem lì Black Rouge Air Fit Velvet Tint' })
