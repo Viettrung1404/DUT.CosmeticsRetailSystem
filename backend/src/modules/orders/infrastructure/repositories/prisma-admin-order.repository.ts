@@ -691,22 +691,6 @@ export class PrismaAdminOrderRepository implements IAdminOrderRepository {
         }
       }
 
-      if (tx.orderItemBatch?.createMany && allOrderItemBatches.length > 0) {
-        await tx.orderItemBatch.createMany({ data: allOrderItemBatches });
-      } else {
-        for (const oib of allOrderItemBatches) {
-          await tx.orderItemBatch.create({ data: oib });
-        }
-      }
-
-      if (tx.inventoryTransaction?.createMany && allInventoryTransactions.length > 0) {
-        await tx.inventoryTransaction.createMany({ data: allInventoryTransactions });
-      } else {
-        for (const it of allInventoryTransactions) {
-          await tx.inventoryTransaction.create({ data: it });
-        }
-      }
-
       await tx.inventory.update({
         where: { id: inv.id },
         data: {
@@ -716,6 +700,22 @@ export class PrismaAdminOrderRepository implements IAdminOrderRepository {
             : {}),
         },
       });
+    }
+
+    if (tx.orderItemBatch?.createMany && allOrderItemBatches.length > 0) {
+      await tx.orderItemBatch.createMany({ data: allOrderItemBatches });
+    } else {
+      for (const oib of allOrderItemBatches) {
+        await tx.orderItemBatch.create({ data: oib });
+      }
+    }
+
+    if (tx.inventoryTransaction?.createMany && allInventoryTransactions.length > 0) {
+      await tx.inventoryTransaction.createMany({ data: allInventoryTransactions });
+    } else {
+      for (const it of allInventoryTransactions) {
+        await tx.inventoryTransaction.create({ data: it });
+      }
     }
   }
 
