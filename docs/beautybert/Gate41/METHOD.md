@@ -1,0 +1,7 @@
+# Khóa thí nghiệm đầu tiên
+
+Trước khi xem điểm. Đợt bổ sung 60 câu được chọn sau khi đợt 120 câu chỉ cung cấp 10 cặp chê và 13 trung lập. Loại một câu nhiễu ở đợt hai. Cả hai lấy từ 35 dòng chỉ tham gia học.
+
+1. Tái lập Stacking Gate 3T và hai đối chứng từ vựng, đối chiếu với đa nhiệm Gate 4 chỉ nhãn người trên tập phát triển. Giữ đặc trưng cũ. Huấn luyện thêm hai bộ phân loại ngữ cảnh trên cùng 60 câu bổ sung Gate 3R, có và không ghép 179 câu AI. Các dòng này luôn ở phía học, cho phép tính điểm cho toàn bộ 299 câu một lần. Bộ xác nhận vẫn chỉ học trên ba phần con trong từng tập học. Không thay mô hình cơ sở cũ.
+2. Thêm nhánh phân loại bằng chứng. Với mỗi đoạn gán trong dữ liệu phụ, học cảm xúc bằng biểu diễn ngữ cảnh của đoạn, cân bằng ba lớp. Khi dự đoán, tạo đoạn theo đỉnh của điểm khía cạnh. Giữ điểm riêng cho từng cực tính trên các đoạn và chỉ báo có hai đoạn khác nhau. Dùng cùng bộ xác nhận như trước với điểm các lớp cạnh tranh. So với bộ chỉ dùng ngữ cảnh. Không buộc một khía cạnh phải có đúng một cực tính.
+3. Cấu hình thử đầu là trung bình điểm xác nhận gốc và hai nhánh mới, ngưỡng 0,38 cho tích cực, 0,33 cho tiêu cực, 0,25 cho trung lập. Mốc giảm theo lớp dựa trên F1 mục tiêu và tỷ lệ bỏ sót trước đó. So với giữ 0,38 cho cả ba. Không chọn lại kết quả chính theo điểm các biến thể. Nếu còn thiếu, phân tích lỗi rồi ghi riêng lượt tiếp theo. Chỉ chấm lô 60 mới sau khi khóa ứng viên cuối. Không mở P17.

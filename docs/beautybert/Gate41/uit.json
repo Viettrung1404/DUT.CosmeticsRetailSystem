@@ -1,0 +1,40 @@
+{
+  "source": "ddfac4aff117915f39c3e102db25dd042fbbc97ce9894d6ca8f127ee3144cdbb",
+  "plan": "ebac69f68d72b0338097def5353b39cb91d5c8478dd2c039d33bfaacf404c100",
+  "script": "a7aea5e78228d28403dfc37635ba288ee08e1588035e2f37430e73a06f1e634c",
+  "n": 562,
+  "videos": 91,
+  "before": 569,
+  "labels": {
+    "price": [
+      47,
+      52,
+      8
+    ],
+    "scent": [
+      37,
+      21,
+      6
+    ],
+    "pack": [
+      27,
+      16,
+      9
+    ],
+    "feel": [
+      32,
+      59,
+      6
+    ],
+    "color": [
+      167,
+      75,
+      32
+    ],
+    "lasting": [
+      36,
+      34,
+      3
+    ]
+  }
+}

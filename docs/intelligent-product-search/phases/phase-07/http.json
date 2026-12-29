@@ -1,0 +1,106 @@
+[
+  {
+    "id": "multi-1",
+    "reason": "insufficient evidence",
+    "ids": [],
+    "replay": []
+  },
+  {
+    "id": "multi-2",
+    "reason": "insufficient evidence",
+    "ids": [],
+    "replay": []
+  },
+  {
+    "id": "multi-3",
+    "reason": "insufficient evidence",
+    "ids": [],
+    "replay": []
+  },
+  {
+    "id": "multi-16",
+    "reason": "insufficient evidence",
+    "ids": [],
+    "replay": []
+  },
+  {
+    "id": "multi-17",
+    "reason": "insufficient evidence",
+    "ids": [],
+    "replay": []
+  },
+  {
+    "id": "multi-18",
+    "reason": "recovered",
+    "ids": [
+      "42e77005-b624-5533-a4b0-74603e9ab888"
+    ],
+    "replay": [
+      "42e77005-b624-5533-a4b0-74603e9ab888"
+    ]
+  },
+  {
+    "id": "multi-19",
+    "reason": "recovered",
+    "ids": [
+      "4eca2579-4ad0-5ad7-a676-27a63f89b9a9",
+      "42e77005-b624-5533-a4b0-74603e9ab888"
+    ],
+    "replay": [
+      "4eca2579-4ad0-5ad7-a676-27a63f89b9a9",
+      "42e77005-b624-5533-a4b0-74603e9ab888"
+    ]
+  },
+  {
+    "id": "multi-20",
+    "reason": "recovered",
+    "ids": [
+      "4eca2579-4ad0-5ad7-a676-27a63f89b9a9",
+      "42e77005-b624-5533-a4b0-74603e9ab888"
+    ],
+    "replay": [
+      "4eca2579-4ad0-5ad7-a676-27a63f89b9a9",
+      "42e77005-b624-5533-a4b0-74603e9ab888"
+    ]
+  },
+  {
+    "id": "negative-5",
+    "reason": "insufficient evidence",
+    "ids": [],
+    "replay": []
+  },
+  {
+    "id": "negative-8",
+    "reason": "unresolved usage",
+    "ids": [
+      "dd35e72d-d12d-5b16-ade5-b364bdd446f7"
+    ],
+    "replay": []
+  },
+  {
+    "id": "negative-9",
+    "reason": "unresolved usage",
+    "ids": [
+      "dd35e72d-d12d-5b16-ade5-b364bdd446f7"
+    ],
+    "replay": []
+  },
+  {
+    "id": "negative-10",
+    "reason": "insufficient evidence",
+    "ids": [],
+    "replay": []
+  },
+  {
+    "id": "no_match-5",
+    "reason": "outside",
+    "ids": [],
+    "replay": []
+  },
+  {
+    "id": "no_match-10",
+    "reason": "outside",
+    "ids": [],
+    "replay": []
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "script": "d4cfc1aa755266e5823c0d8d64fffeb39642a60bacff30d0ced5585290e456ac",
+  "rows": 31,
+  "spec": "824153654e03cb98af2b9bc1c2887d1969dad3c613535752a99ba4d9ad5633c9",
+  "original": "b96e04726bdd1e998a5e7d3c4e5e04eaa3b85d35cf4a85fd5693634e054e9b0b",
+  "tags": "ce0cd6955b4d24b320c86228c006d884e1f78ca7711771a50c82443b73b6d963",
+  "original_pairs": 31,
+  "retained": 12,
+  "polarity_changed": 17,
+  "dropped": 2,
+  "revised_pairs": 86
+}

@@ -1,0 +1,693 @@
+{
+  "local": true,
+  "apiAndBff": 24,
+  "knownTop10Hits": 24,
+  "checks": [
+    {
+      "id": "exact-17",
+      "q": "Tinh Chất Phục Hồi Tóc Olaplex No.0 Intensive Bond Building Hair Treatment",
+      "first": "Tinh Chất Phục Hồi Tóc Olaplex No.0 Intensive Bond Building Hair Treatment",
+      "grades": [
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "ids": [
+        "0c7cdb9b-2734-5b71-a59b-4597dacedc6b",
+        "d56b0e70-eae1-5314-a928-456c1c393d53",
+        "69c8bf68-3c67-5a8d-a997-9bcdfc9a637e",
+        "b46e3417-7013-52fe-a513-b4361f91934a",
+        "2cc5571d-6bf3-587e-a1ac-bac372a1f0c7",
+        "828dd130-aa84-59db-af3c-7425a950e267",
+        "9a3040af-3e26-5a47-abe6-cf75e5b28735",
+        "2edfc089-cdda-5247-a1ab-afebee688aa5",
+        "8e70a3d7-a790-5dd1-a3e4-b49dd177dde8",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19"
+      ]
+    },
+    {
+      "id": "ingredient-11",
+      "q": "Salicylic Acid",
+      "first": "Kem Dưỡng Bioderma Sébium Kerato+ Giảm Mụn & Thâm",
+      "grades": [
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        null,
+        0,
+        null
+      ],
+      "ids": [
+        "269fdc03-872a-5a95-a37f-2e72d8d4f96d",
+        "7fe9e377-87ab-5cdd-aeb6-0eb2ea55e574",
+        "9b6f1c96-4c4f-5312-a0ff-5ec4638e66b1",
+        "2988b44e-bb90-5e67-a150-cdcc711fe0e9",
+        "e5a50677-6ee2-5afa-a9f0-bd8ba6d3957b",
+        "cd9bdc05-65d1-515c-a136-20b9cfa8c76f",
+        "24a71148-5f2a-5bde-ade7-e7b033d6636f",
+        "ea7b0580-01ca-5322-a11c-49ef44bf0576",
+        "93121810-a84f-5620-a1cb-dea1730851d7",
+        "a545b9c7-80b9-5b43-a7a9-852e91ce99ba"
+      ]
+    },
+    {
+      "id": "ingredient-13",
+      "q": "sản phẩm có chứa Salicylic Acid",
+      "first": "Kem Dưỡng Bioderma Sébium Kerato+ Giảm Mụn & Thâm",
+      "grades": [
+        3,
+        3,
+        3,
+        null,
+        0,
+        0,
+        0,
+        3,
+        3,
+        3
+      ],
+      "ids": [
+        "269fdc03-872a-5a95-a37f-2e72d8d4f96d",
+        "2988b44e-bb90-5e67-a150-cdcc711fe0e9",
+        "9b6f1c96-4c4f-5312-a0ff-5ec4638e66b1",
+        "3e80b3c4-52d6-577a-aa9c-39aceb49281b",
+        "a888c142-abcd-5592-ace6-409f2ddae5b6",
+        "e5a50677-6ee2-5afa-a9f0-bd8ba6d3957b",
+        "ab7d34d9-e7e5-5485-aaac-1a681beaa738",
+        "7fe9e377-87ab-5cdd-aeb6-0eb2ea55e574",
+        "cd9bdc05-65d1-515c-a136-20b9cfa8c76f",
+        "24a71148-5f2a-5bde-ade7-e7b033d6636f"
+      ]
+    },
+    {
+      "id": "ingredient-26",
+      "q": "Centella Asiatica",
+      "first": "Kem Chống Nắng Tím Hiệu Chỉnh Sắc Da D'alba Waterfull Tone Up Sun Cream (Purple)",
+      "grades": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ids": [
+        "b816a176-4d2b-51be-a251-423ced265081",
+        "616ec5bd-0dab-520e-a2d6-7b7df27ee6fa",
+        "3ccb66dc-b261-5148-a220-6b4995234409",
+        "0b41671a-3675-5adf-a83c-01106936a25a",
+        "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003"
+      ]
+    },
+    {
+      "id": "ingredient-28",
+      "q": "sản phẩm có chứa Centella Asiatica",
+      "first": "Kem Chống Nắng Tím Hiệu Chỉnh Sắc Da D'alba Waterfull Tone Up Sun Cream (Purple)",
+      "grades": [
+        3,
+        3,
+        3,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "ids": [
+        "b816a176-4d2b-51be-a251-423ced265081",
+        "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003",
+        "0b41671a-3675-5adf-a83c-01106936a25a",
+        "a888c142-abcd-5592-ace6-409f2ddae5b6",
+        "3e80b3c4-52d6-577a-aa9c-39aceb49281b",
+        "616ec5bd-0dab-520e-a2d6-7b7df27ee6fa",
+        "055dba2f-5b0d-57d9-a6ce-54722e9855da",
+        "027747e8-b534-5c92-a23e-a3d4461d2bc1",
+        "8cc6f16c-378a-5296-a135-be20c08d11a5",
+        "9436e540-c843-5a44-af0c-fd98132ffad4"
+      ]
+    },
+    {
+      "id": "needs-26",
+      "q": "che quầng thâm dưới mắt",
+      "first": "Kem Dưỡng Làm Sáng Da Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Control Fluid",
+      "grades": [
+        0,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        null
+      ],
+      "ids": [
+        "639220be-bb68-5906-a043-40cd42c6a5ac",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "afc0f32f-92cf-50e8-aba0-92e3bc37aac9",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+        "269fdc03-872a-5a95-a37f-2e72d8d4f96d",
+        "a545b9c7-80b9-5b43-a7a9-852e91ce99ba",
+        "9436e540-c843-5a44-af0c-fd98132ffad4",
+        "3a0b0ca7-a247-57b8-a17a-82c1cc3d92d7"
+      ]
+    },
+    {
+      "id": "needs-27",
+      "q": "mình cần giải pháp cho việc che quầng thâm dưới mắt",
+      "first": "Tinh Chất Dưỡng Sáng Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Intensive Serum",
+      "grades": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        null,
+        0
+      ],
+      "ids": [
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "639220be-bb68-5906-a043-40cd42c6a5ac",
+        "afc0f32f-92cf-50e8-aba0-92e3bc37aac9",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "e8f2ed0c-ba39-5dcf-aa63-974155b9c177",
+        "cbeb7d52-d2cc-57cf-a97d-38d8b37d3e3f",
+        "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+        "9ed01cc8-220c-5d33-a25a-e828fe19d507",
+        "f484e975-368e-513e-a078-16f50489588d"
+      ]
+    },
+    {
+      "id": "needs-28",
+      "q": "có sản phẩm nào cho nhu cầu che quầng thâm dưới mắt",
+      "first": "Phấn Nước Che Phủ Hoàn Hảo Clio Kill Cover Founwear Cushion SPF40 PA++ (tặng kèm lõi)",
+      "grades": [
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ids": [
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "e8f2ed0c-ba39-5dcf-aa63-974155b9c177",
+        "afc0f32f-92cf-50e8-aba0-92e3bc37aac9",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "639220be-bb68-5906-a043-40cd42c6a5ac",
+        "9436e540-c843-5a44-af0c-fd98132ffad4",
+        "4ef0a588-5f96-5b01-ad2e-d0fdd27e49a7",
+        "b22beaa5-bdc4-5f03-a52f-9a0c4a5d065d",
+        "a545b9c7-80b9-5b43-a7a9-852e91ce99ba"
+      ]
+    },
+    {
+      "id": "needs-29",
+      "q": "tư vấn giúp mình về che quầng thâm dưới mắt",
+      "first": "Kem Dưỡng Làm Sáng Da Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Control Fluid",
+      "grades": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        0,
+        null,
+        0,
+        0
+      ],
+      "ids": [
+        "639220be-bb68-5906-a043-40cd42c6a5ac",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "afc0f32f-92cf-50e8-aba0-92e3bc37aac9",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "7129ffe8-59e0-5b85-ab28-2b56d669c038",
+        "e2448544-742a-57ae-a2da-69bfdfe81fe8",
+        "a545b9c7-80b9-5b43-a7a9-852e91ce99ba",
+        "9a3040af-3e26-5a47-abe6-cf75e5b28735"
+      ]
+    },
+    {
+      "id": "needs-30",
+      "q": "nên mua gì để xử lý tình trạng che quầng thâm dưới mắt",
+      "first": "[PHIÊN BẢN NÂNG CẤP] Tinh Chất Goodal Hỗ Trợ Làm Sáng Da, Mờ Thâm Green Tangerine Vita C Dark Spot Care Serum Alpha",
+      "grades": [
+        0,
+        0,
+        0,
+        3,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ids": [
+        "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+        "4f7ed497-56b7-5dac-a2e9-9c141904c876",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "3a0b0ca7-a247-57b8-a17a-82c1cc3d92d7",
+        "a888c142-abcd-5592-ace6-409f2ddae5b6",
+        "d200e9bd-357b-5cda-a8f2-978f12fc1d3e",
+        "0686529d-c981-5a4e-aaf0-f2a4a49dd1b8",
+        "ec0f18eb-9c03-56be-a48a-b66a45fa89f5"
+      ]
+    },
+    {
+      "id": "needs-31",
+      "q": "giữ lớp nền lâu trôi",
+      "first": "Kem Nền Cấp Ẩm, Lâu Trôi Carslan Lasting Cover Foundation",
+      "grades": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        0,
+        null
+      ],
+      "ids": [
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "e3b5fca4-2376-5f14-a5dd-b0a8ecb7ff02",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "d388e35f-bbde-5f97-a196-c4b935492d35",
+        "f28fb052-38db-560b-adff-e0de2562c902"
+      ]
+    },
+    {
+      "id": "needs-32",
+      "q": "mình cần giải pháp cho việc giữ lớp nền lâu trôi",
+      "first": "(Phiên bản mới) Phấn Nước Clio Kiềm Dầu, Lâu Trôi Kill Cover Skin Fixer Cushion (Tặng kèm lõi)",
+      "grades": [
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0
+      ],
+      "ids": [
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "66538d6d-8e98-5af3-ab1a-f38e157f06ed",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "e3b5fca4-2376-5f14-a5dd-b0a8ecb7ff02",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "d388e35f-bbde-5f97-a196-c4b935492d35"
+      ]
+    },
+    {
+      "id": "needs-33",
+      "q": "có sản phẩm nào cho nhu cầu giữ lớp nền lâu trôi",
+      "first": "Kem Nền Lì, Mịn Mướt Da Banila Co Covericious Power Fit Foundation (phiên bản mới)",
+      "grades": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        0,
+        null
+      ],
+      "ids": [
+        "f28fb052-38db-560b-adff-e0de2562c902",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "66538d6d-8e98-5af3-ab1a-f38e157f06ed",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "c83043c3-2802-5c6b-af88-c9824c709ac9",
+        "d388e35f-bbde-5f97-a196-c4b935492d35"
+      ]
+    },
+    {
+      "id": "needs-34",
+      "q": "tư vấn giúp mình về giữ lớp nền lâu trôi",
+      "first": "Kem Nền Kiềm Dầu, Lâu Trôi Carslan Lasting Moisture Foundation",
+      "grades": [
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2
+      ],
+      "ids": [
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "66538d6d-8e98-5af3-ab1a-f38e157f06ed",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "e34b93dd-1e7c-5c88-a1b0-827ee4dc5b89",
+        "e3b5fca4-2376-5f14-a5dd-b0a8ecb7ff02",
+        "4057035e-110f-5c14-a33c-b6e449583093"
+      ]
+    },
+    {
+      "id": "needs-35",
+      "q": "nên mua gì để xử lý tình trạng giữ lớp nền lâu trôi",
+      "first": "Kem Nền Kiềm Dầu, Lâu Trôi Carslan Lasting Moisture Foundation",
+      "grades": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        0
+      ],
+      "ids": [
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "e3b5fca4-2376-5f14-a5dd-b0a8ecb7ff02",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "3a0b0ca7-a247-57b8-a17a-82c1cc3d92d7",
+        "d388e35f-bbde-5f97-a196-c4b935492d35"
+      ]
+    },
+    {
+      "id": "needs-36",
+      "q": "làm sạch da sau khi vận động",
+      "first": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil",
+      "grades": [
+        2,
+        3,
+        2,
+        0,
+        3,
+        2,
+        3,
+        0,
+        0,
+        2
+      ],
+      "ids": [
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "a9a13cd0-3d5b-5a09-af3a-eb3f613900c9",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "6580c9b7-daac-5bfd-a464-adb4b5022f1c",
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e"
+      ]
+    },
+    {
+      "id": "needs-37",
+      "q": "mình cần giải pháp cho việc làm sạch da sau khi vận động",
+      "first": "Nước Cân Bằng Cho Da Nhạy Cảm Eucerin Demato Clean Hyaluron Toner",
+      "grades": [
+        0,
+        2,
+        2,
+        2,
+        3,
+        0,
+        3,
+        0,
+        0,
+        null
+      ],
+      "ids": [
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "6580c9b7-daac-5bfd-a464-adb4b5022f1c",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "6d9eab49-9c0e-5f06-abd3-5756f8d799b4",
+        "f484e975-368e-513e-a078-16f50489588d",
+        "aa8b7beb-544b-5d0a-a06a-819da7fbffb9"
+      ]
+    },
+    {
+      "id": "needs-38",
+      "q": "có sản phẩm nào cho nhu cầu làm sạch da sau khi vận động",
+      "first": "Gel Tẩy Tế Bào Chết Beplain Làm Sạch Da Mung Bean Milk Peeling Gel",
+      "grades": [
+        0,
+        2,
+        2,
+        3,
+        3,
+        0,
+        3,
+        3,
+        2,
+        3
+      ],
+      "ids": [
+        "6580c9b7-daac-5bfd-a464-adb4b5022f1c",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0",
+        "b830e191-24e7-5e38-afe7-d60c1056f322",
+        "f6eb365b-8088-57b9-a029-459964abb2da",
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c",
+        "d0dd9cfd-c825-5aeb-ade8-2119a88666e5"
+      ]
+    },
+    {
+      "id": "needs-39",
+      "q": "tư vấn giúp mình về làm sạch da sau khi vận động",
+      "first": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil",
+      "grades": [
+        2,
+        0,
+        3,
+        2,
+        2,
+        3,
+        0,
+        3,
+        null,
+        0
+      ],
+      "ids": [
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "a9a13cd0-3d5b-5a09-af3a-eb3f613900c9",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "6580c9b7-daac-5bfd-a464-adb4b5022f1c",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "e2448544-742a-57ae-a2da-69bfdfe81fe8",
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0"
+      ]
+    },
+    {
+      "id": "needs-40",
+      "q": "nên mua gì để xử lý tình trạng làm sạch da sau khi vận động",
+      "first": "Gel Tắm THE FACE SHOP Cung Cấp Ẩm Avocado Body Wash (Gz)",
+      "grades": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        0,
+        3,
+        null,
+        3,
+        0
+      ],
+      "ids": [
+        "d0dd9cfd-c825-5aeb-ade8-2119a88666e5",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e",
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "f484e975-368e-513e-a078-16f50489588d"
+      ]
+    },
+    {
+      "id": "typo-22",
+      "q": "kemnen bb naris da chuc nang naris ailus stress free bb cream",
+      "first": "Kem Nền BB Naris Đa Chức Năng Naris Ailus Stress Free BB Cream",
+      "grades": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        null,
+        null,
+        2
+      ],
+      "ids": [
+        "228f4fd9-6f51-54b8-a839-ff2418224cf6",
+        "67876525-76f8-5154-adff-fa9cb7bcf28b",
+        "29fb47e6-580a-5b07-a1bf-e664dee3e477",
+        "2d9674d1-40b3-5791-a25c-53abf7234696",
+        "723e28d6-31f5-5bbe-a472-769fa0492996",
+        "cbeb7d52-d2cc-57cf-a97d-38d8b37d3e3f",
+        "fe1e70ce-001a-514a-a574-ea6382fb6396",
+        "f87f1f58-345c-521f-aa14-e39867f4dd48",
+        "da46c33b-437e-525c-a0bb-e5f8e881628a",
+        "1034f3ba-b59d-5bf2-a259-769894d222ad"
+      ]
+    },
+    {
+      "id": "typo-23",
+      "q": "ke nen bb naris da chuc nang naris ailus stress free bb cream",
+      "first": "Kem Nền BB Naris Đa Chức Năng Naris Ailus Stress Free BB Cream",
+      "grades": [
+        3,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        null,
+        null,
+        1
+      ],
+      "ids": [
+        "228f4fd9-6f51-54b8-a839-ff2418224cf6",
+        "67876525-76f8-5154-adff-fa9cb7bcf28b",
+        "29fb47e6-580a-5b07-a1bf-e664dee3e477",
+        "cbeb7d52-d2cc-57cf-a97d-38d8b37d3e3f",
+        "2d9674d1-40b3-5791-a25c-53abf7234696",
+        "1034f3ba-b59d-5bf2-a259-769894d222ad",
+        "723e28d6-31f5-5bbe-a472-769fa0492996",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "e34b93dd-1e7c-5c88-a1b0-827ee4dc5b89",
+        "b8e3c4fc-e96b-5219-abfb-8d81ca641e7c"
+      ]
+    },
+    {
+      "id": "typo-27",
+      "q": "butke mat nuoc k-palette day tattoo liquid eyeliner",
+      "first": "Bút Kẻ Mắt Nước K-Palette Day Tattoo Liquid Eyeliner",
+      "grades": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ids": [
+        "233c5077-26bb-5d37-a827-01dbf6362cd2",
+        "d14b13a3-81b6-52f6-af7a-1c7cec9de43f",
+        "e7bb550d-c167-5af1-a33c-afef61409610",
+        "05ea57ad-21f4-536e-a209-646553d05823",
+        "c83043c3-2802-5c6b-af88-c9824c709ac9",
+        "1211e33c-78ea-5e63-ae6f-9ec6263c99b3",
+        "bd6cd1b6-cb83-5988-ac31-00be53aa2cfe",
+        "fb00c740-7f80-59ba-a695-d94d8838881e",
+        "d00938de-1ad7-54a1-a003-f928c748ec21",
+        "875dce0a-2651-5352-ae9f-882de628c22f"
+      ]
+    },
+    {
+      "id": "typo-29",
+      "q": "but xke mat nuoc k-palette day tattoo liquid eyeliner",
+      "first": "Bút Kẻ Mắt Nước K-Palette Day Tattoo Liquid Eyeliner",
+      "grades": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ids": [
+        "233c5077-26bb-5d37-a827-01dbf6362cd2",
+        "1211e33c-78ea-5e63-ae6f-9ec6263c99b3",
+        "d14b13a3-81b6-52f6-af7a-1c7cec9de43f",
+        "e7bb550d-c167-5af1-a33c-afef61409610",
+        "bd6cd1b6-cb83-5988-ac31-00be53aa2cfe",
+        "fb00c740-7f80-59ba-a695-d94d8838881e",
+        "d00938de-1ad7-54a1-a003-f928c748ec21",
+        "05ea57ad-21f4-536e-a209-646553d05823",
+        "c83043c3-2802-5c6b-af88-c9824c709ac9",
+        "875dce0a-2651-5352-ae9f-882de628c22f"
+      ]
+    }
+  ]
+}

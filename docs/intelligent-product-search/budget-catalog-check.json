@@ -1,0 +1,214 @@
+{
+  "scope": "development only, synthetic catalog lookup, no human judgments",
+  "queries": 35,
+  "families": 23,
+  "groups": {
+    "exact": 10,
+    "brand": 10,
+    "typo": 15
+  },
+  "outside": 10,
+  "multiOrNegative": 30,
+  "report": {
+    "M0": {
+      "mrr10": 0.3429,
+      "recall10": 0.319,
+      "ndcg10": 0.3251,
+      "ndcgDeltaVsB0": -0.6334,
+      "ci95": [
+        -0.8086,
+        -0.3535
+      ],
+      "groups": {
+        "exact": 1,
+        "brand": 0.2,
+        "typo": 0
+      },
+      "top10Audit": {
+        "categoryChecks": 0,
+        "otherCategory": 0,
+        "priceChecks": 0,
+        "outsidePrice": 0,
+        "negativeChecks": 0,
+        "unsupportedNegative": 0
+      },
+      "emptyOutsideCatalog": 10,
+      "emptyMultipleOrNegative": 30
+    },
+    "M1": {
+      "mrr10": 0.9857,
+      "recall10": 0.9898,
+      "ndcg10": 0.9815,
+      "ndcgDeltaVsB0": 0.023,
+      "ci95": [
+        0,
+        0.0722
+      ],
+      "groups": {
+        "exact": 1,
+        "brand": 0.95,
+        "typo": 1
+      },
+      "top10Audit": {
+        "categoryChecks": 300,
+        "otherCategory": 139,
+        "priceChecks": 160,
+        "outsidePrice": 56,
+        "negativeChecks": 200,
+        "unsupportedNegative": 195
+      },
+      "emptyOutsideCatalog": 0,
+      "emptyMultipleOrNegative": 0
+    },
+    "B0": {
+      "mrr10": 0.9714,
+      "recall10": 0.9565,
+      "ndcg10": 0.9585,
+      "ndcgDeltaVsB0": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "groups": {
+        "exact": 1,
+        "brand": 0.9,
+        "typo": 1
+      },
+      "top10Audit": {
+        "categoryChecks": 1,
+        "otherCategory": 0,
+        "priceChecks": 0,
+        "outsidePrice": 0,
+        "negativeChecks": 1,
+        "unsupportedNegative": 1
+      },
+      "emptyOutsideCatalog": 10,
+      "emptyMultipleOrNegative": 29
+    },
+    "M2": {
+      "mrr10": 1,
+      "recall10": 0.9918,
+      "ndcg10": 0.9942,
+      "ndcgDeltaVsB0": 0.0357,
+      "ci95": [
+        -0.0057,
+        0.1178
+      ],
+      "groups": {
+        "exact": 1,
+        "brand": 1,
+        "typo": 1
+      },
+      "top10Audit": {
+        "categoryChecks": 158,
+        "otherCategory": 84,
+        "priceChecks": 84,
+        "outsidePrice": 33,
+        "negativeChecks": 105,
+        "unsupportedNegative": 99
+      },
+      "emptyOutsideCatalog": 10,
+      "emptyMultipleOrNegative": 9
+    },
+    "M3": {
+      "mrr10": 1,
+      "recall10": 0.9918,
+      "ndcg10": 0.9977,
+      "ndcgDeltaVsB0": 0.0392,
+      "ci95": [
+        0,
+        0.1207
+      ],
+      "groups": {
+        "exact": 1,
+        "brand": 1,
+        "typo": 1
+      },
+      "top10Audit": {
+        "categoryChecks": 300,
+        "otherCategory": 147,
+        "priceChecks": 160,
+        "outsidePrice": 56,
+        "negativeChecks": 200,
+        "unsupportedNegative": 192
+      },
+      "emptyOutsideCatalog": 0,
+      "emptyMultipleOrNegative": 0
+    },
+    "M4": {
+      "mrr10": 1,
+      "recall10": 0.9918,
+      "ndcg10": 1,
+      "ndcgDeltaVsB0": 0.0415,
+      "ci95": [
+        0.002,
+        0.1223
+      ],
+      "groups": {
+        "exact": 1,
+        "brand": 1,
+        "typo": 1
+      },
+      "top10Audit": {
+        "categoryChecks": 300,
+        "otherCategory": 147,
+        "priceChecks": 160,
+        "outsidePrice": 56,
+        "negativeChecks": 200,
+        "unsupportedNegative": 192
+      },
+      "emptyOutsideCatalog": 0,
+      "emptyMultipleOrNegative": 0
+    },
+    "M5": {
+      "mrr10": 1,
+      "recall10": 0.9918,
+      "ndcg10": 0.9977,
+      "ndcgDeltaVsB0": 0.0392,
+      "ci95": [
+        0,
+        0.1207
+      ],
+      "groups": {
+        "exact": 1,
+        "brand": 1,
+        "typo": 1
+      },
+      "top10Audit": {
+        "categoryChecks": 61,
+        "otherCategory": 0,
+        "priceChecks": 51,
+        "outsidePrice": 0,
+        "negativeChecks": 8,
+        "unsupportedNegative": 0
+      },
+      "emptyOutsideCatalog": 10,
+      "emptyMultipleOrNegative": 12
+    },
+    "M6": {
+      "mrr10": 1,
+      "recall10": 0.9918,
+      "ndcg10": 1,
+      "ndcgDeltaVsB0": 0.0415,
+      "ci95": [
+        0.002,
+        0.1223
+      ],
+      "groups": {
+        "exact": 1,
+        "brand": 1,
+        "typo": 1
+      },
+      "top10Audit": {
+        "categoryChecks": 61,
+        "otherCategory": 0,
+        "priceChecks": 51,
+        "outsidePrice": 0,
+        "negativeChecks": 8,
+        "unsupportedNegative": 0
+      },
+      "emptyOutsideCatalog": 10,
+      "emptyMultipleOrNegative": 12
+    }
+  }
+}

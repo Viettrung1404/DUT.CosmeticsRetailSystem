@@ -1,0 +1,15 @@
+{
+  "tags": "1c6e8a5733bb429b59937dd8244bb9a28048129595a06fd59571046074947690",
+  "spec": "fb99c9e10e3a921fdca68c5618bc935a735fd33b6b92accea2f145446898fcb5",
+  "kinds": {
+    "service": 12,
+    "product": 58,
+    "hard": 5,
+    "none": 15
+  },
+  "support": {
+    "pos": 101,
+    "neu": 16,
+    "neg": 5
+  }
+}

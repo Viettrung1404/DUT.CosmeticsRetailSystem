@@ -1,0 +1,86 @@
+{
+  "technical_status": "DONE",
+  "decision": "INCONCLUSIVE",
+  "platforms": {
+    "Tiki": "INCONCLUSIVE",
+    "Lazada": "GO"
+  },
+  "steps": {
+    "SOURCE": {
+      "id": "SOURCE",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "PLAN.md": "f9b2c8a76d46b7d8f202b85818229274c490e8cbc1dcffc9a97f272062a82a66",
+        "split.json": "96af9839114b6e9cede3caf36605a8f85385a26a54f96cabb6d6b181a9dff3db",
+        "train.json": "ba311bc86e3fcbd81e715970b3c3bee65bf9fa737f245169df58111b76cc841d"
+      },
+      "time": "2026-12-21T22:20:37.889135+07:00"
+    },
+    "MODELS": {
+      "id": "MODELS",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "METHOD.md": "706d7263584e6b29443ec8abddf8c9c809ed519fcff461f0e6fe67ecb6a9ee07",
+        "inputs.json": "f05302e98b8829f3a1c08bbcedae800dbfe7fa5ae5bb4fe484a0a586ee86a0c3",
+        "models.json": "e7c903337d7ce7a5b43a29939e9a600ff113ce40c0413028a0e6250b1cd89650"
+      },
+      "time": "2026-12-21T22:23:09.919225+07:00"
+    },
+    "SELECT": {
+      "id": "SELECT",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "VERIFY.md": "341aa84a87769773bd2e1914437fe174b367b6cc6e2e0086312ef177a2161c59",
+        "verification_batch.json": "cf11621d84dc823316a9f536fb9caa3033bd32a33ab42b3264e4c88f190af2df",
+        "verify.json": "1d1847130d6bbb4a7cf024aa152f07cca1d5ff23f347e8bc2a7ce3dc8b3d9749",
+        "comparison.json": "50f00df2fd4e443816bba260240854bf060c21938c0e37336d90d68eb2a0ac34",
+        "frozen.json": "b6363e457943e2ed723039b8036c1426d4f465b0370a7496889931a8eaefc3b2"
+      },
+      "time": "2026-12-21T22:25:38.003085+07:00"
+    },
+    "TIKI": {
+      "id": "TIKI",
+      "status": "DONE",
+      "decision": "INCONCLUSIVE",
+      "files": {
+        "blind.json": "54a64c139e6e4ba8fba79916300f235d00df340e28423a4872042dc7f7532e7e",
+        "holdout.json": "2db1a8b8821222a85fe425c4a394c0dfd78cae001e047e2135f13a8d133596ee",
+        "audit.json": "d0aa7e4ff95ac09be6d8d016d5cd2cd269c1ca4510063af31005fe5fad697801",
+        "gate.json": "f7bbfc9a9e84d0cd312a9cc69adb3b647bc56d311b328c5f2d6cfd32c7beeaa3"
+      },
+      "time": "2026-12-21T22:26:15.841544+07:00"
+    },
+    "RETURN": {
+      "id": "RETURN",
+      "status": "DONE",
+      "decision": null,
+      "files": {
+        "RETURN.md": "3ab127763b293b8358e2af4b8c7d11842bf0afa3e0841d8373df1564132f1bd6",
+        "return_split.json": "10f238386fa8336bcecc0e3cf87424e43589c98e6619f4de347cbc11a826d1bc",
+        "return_inputs.json": "4c49ca0028ea88a2a545963f167282cc3cf13326b5be930ac22cd042acf05106",
+        "return_dev.json": "3ca00d40f431fdd877bf7fcc652953797b3916ddf5c9260bb1d9fac170e888a9",
+        "return_frozen.json": "3bd97fbe4e1054dc3af978ff8532a002faa0aec27b8b7f04438ab7af49549f4d"
+      },
+      "time": "2026-12-21T22:30:45.421091+07:00"
+    },
+    "LAZADA": {
+      "id": "LAZADA",
+      "status": "DONE",
+      "decision": "GO",
+      "files": {
+        "return_tags.json": "42c3a98e2872cb9178aa180f229368d8718e7ee44aeebd4b8b6a4ed855448256",
+        "return_holdout.json": "4e492c76bb977498d7e5e6c507a3eb5de7e4bb2a3db049c1f61a6ae7fec7d703",
+        "return_audit.json": "9d10019a31442ac0dab746caf166731429b7971b74a0091cd5ae9b6b7a18778d",
+        "return_gate.json": "98f05418f21ab5a31165f3b575730c729b8569b4f08a76ff85bfa069ef358b4b"
+      },
+      "time": "2026-12-21T22:31:47.187347+07:00"
+    }
+  },
+  "updated": "2026-12-21T22:31:47.187347+07:00",
+  "P17": false,
+  "user_minutes": 0,
+  "next": "NEW_INDEPENDENT_EVIDENCE"
+}

@@ -1,0 +1,193 @@
+{
+  "holdout": {
+    "verified": 9,
+    "ablation": {
+      "original": 0.7543859649122807,
+      "positive_only": 0.7027027027027027
+    },
+    "errors": {
+      "extra_lasting": 1,
+      "miss_lasting": 2,
+      "miss_pack": 2,
+      "extra_color": 1,
+      "miss_color": 4,
+      "extra_price": 1,
+      "miss_price": 3,
+      "extra_scent": 2,
+      "miss_feel": 5,
+      "extra_feel": 3,
+      "miss_absorb": 2,
+      "miss_reaction": 1,
+      "extra_clean": 1
+    },
+    "exact": 43,
+    "empty_correct": 26,
+    "predicted": {
+      "pos": 44,
+      "neu": 3,
+      "neg": 5
+    }
+  },
+  "42": {
+    "verified": 9,
+    "ablation": {
+      "original": 0.8214971209213052,
+      "positive_only": 0.7470355731225297
+    },
+    "errors": {
+      "miss_color": 11,
+      "miss_loss": 3,
+      "miss_feel": 17,
+      "extra_price": 9,
+      "extra_color": 13,
+      "extra_pack": 8,
+      "extra_reaction": 6,
+      "miss_pack": 13,
+      "extra_feel": 28,
+      "extra_scent": 7,
+      "miss_effect": 9,
+      "extra_loss": 1,
+      "extra_effect": 8,
+      "extra_lasting": 6,
+      "miss_lasting": 11,
+      "miss_scalp": 3,
+      "miss_price": 4,
+      "miss_scent": 6,
+      "miss_reaction": 2,
+      "miss_clean": 5,
+      "extra_apply": 1,
+      "extra_clean": 3,
+      "extra_scalp": 2,
+      "extra_absorb": 2,
+      "miss_absorb": 3,
+      "miss_apply": 3,
+      "miss_moisture": 2
+    },
+    "exact": 172,
+    "empty_correct": 51,
+    "predicted": {
+      "pos": 444,
+      "neg": 53,
+      "neu": 25
+    },
+    "delta95": {
+      "precision": [
+        -0.00734034023988347,
+        0.013534094778186193
+      ],
+      "joint": [
+        -0.005617738034889933,
+        0.00979792262213966
+      ],
+      "dual": [
+        -0.007147685591984215,
+        0.023361819036924903
+      ],
+      "combined": [
+        -0.0023255204844640194,
+        0.020044900493254622
+      ],
+      "pho_stack": [
+        0.0017569172680418437,
+        0.0333341193497302
+      ],
+      "lex_stack": [
+        0.008587556573646243,
+        0.049453633103397
+      ],
+      "lex_stack_apart": [
+        0.008004678303141801,
+        0.050054859174098326
+      ],
+      "guard": [
+        -0.001014922387657924,
+        0.008455169463318533
+      ],
+      "polarity": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "137": {
+    "verified": 9,
+    "ablation": {
+      "original": 0.814176245210728,
+      "positive_only": 0.7448275862068966
+    },
+    "errors": {
+      "extra_color": 17,
+      "miss_color": 11,
+      "miss_loss": 4,
+      "miss_feel": 20,
+      "extra_effect": 9,
+      "extra_price": 9,
+      "extra_reaction": 6,
+      "extra_pack": 9,
+      "miss_pack": 14,
+      "extra_feel": 25,
+      "extra_scent": 8,
+      "miss_effect": 9,
+      "extra_loss": 2,
+      "extra_lasting": 5,
+      "miss_lasting": 10,
+      "miss_scalp": 3,
+      "miss_price": 4,
+      "miss_scent": 6,
+      "miss_reaction": 2,
+      "miss_clean": 6,
+      "extra_apply": 1,
+      "extra_clean": 3,
+      "extra_scalp": 3,
+      "extra_absorb": 2,
+      "miss_absorb": 3,
+      "miss_apply": 2,
+      "miss_moisture": 1
+    },
+    "exact": 168,
+    "empty_correct": 51,
+    "predicted": {
+      "pos": 447,
+      "neg": 51,
+      "neu": 26
+    },
+    "delta95": {
+      "precision": [
+        -0.010000883143313924,
+        0.01052875455179948
+      ],
+      "joint": [
+        -0.007365213112161623,
+        0.008353026225436053
+      ],
+      "dual": [
+        -0.011195097745786258,
+        0.01225312470921809
+      ],
+      "combined": [
+        -0.008621871953669261,
+        0.010498548222000517
+      ],
+      "pho_stack": [
+        0.01124939851370133,
+        0.05146302166411634
+      ],
+      "lex_stack": [
+        0.02443876840072523,
+        0.07061904446155144
+      ],
+      "lex_stack_apart": [
+        0.022730591516180426,
+        0.0684052976670421
+      ],
+      "guard": [
+        -0.0015493591226451136,
+        0.006629428145709026
+      ],
+      "polarity": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

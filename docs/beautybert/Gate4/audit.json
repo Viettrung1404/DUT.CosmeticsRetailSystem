@@ -1,0 +1,135 @@
+{
+  "script": "e689ed1e47bb23f1f1c4fa752e36442f7d67584317c048c8d3d324e97cdc5c36",
+  "evidence": "9b263ce6b2de1699716ef938d4f57b57abcf939496d3a4628e216fb9fd7f0991",
+  "gate": "852d5aef0655dac5d58e0957d747cf290c3431f837a04908bb4e5f4233cb32eb",
+  "verified_methods": 9,
+  "bootstrap_draws": 2000,
+  "kinds": {
+    "product": 20,
+    "service": 6,
+    "none": 4
+  },
+  "support": {
+    "pos": 30,
+    "neu": 4
+  },
+  "exact": 19,
+  "exact_empty": 9,
+  "different_reviews": {
+    "pho_stack": 1,
+    "lex_stack": 4,
+    "single": 0,
+    "multi": 0,
+    "weak": 0,
+    "seed_42": 0,
+    "seed_17": 1,
+    "seed_97": 0,
+    "lex_stack_apart": 4
+  },
+  "predicted": {
+    "pos": 38
+  },
+  "aspects": {
+    "absorb": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "clean": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "color": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 0,
+      "f1": 0.7272727272727273
+    },
+    "effect": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    },
+    "feel": {
+      "tp": 10,
+      "fp": 1,
+      "fn": 1,
+      "f1": 0.9090909090909091
+    },
+    "lasting": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "f1": 0.6666666666666666
+    },
+    "loss": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "f1": 0.0
+    },
+    "pack": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "f1": 0.0
+    },
+    "price": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.8888888888888888
+    },
+    "scent": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    }
+  },
+  "aspect_count": 8,
+  "macro_supported": 0.898989898989899,
+  "macro_union": 0.7191919191919192,
+  "neutral_cases": {
+    "feel_mixed_positive": 3,
+    "price_alone_positive": 1
+  },
+  "all_positive_diagnostic": {
+    "blind": {
+      "original": 0.7777777777777778,
+      "positive_only": 0.7777777777777778
+    },
+    "42": {
+      "original": 0.7996146435452793,
+      "positive_only": 0.7339268051434223
+    },
+    "137": {
+      "original": 0.7831900668576887,
+      "positive_only": 0.7333333333333333
+    }
+  },
+  "groups": {
+    "skin": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "f1": 0.9333333333333333
+    },
+    "hair": {
+      "tp": 11,
+      "fp": 5,
+      "fn": 3,
+      "f1": 0.7333333333333333
+    },
+    "makeup": {
+      "tp": 10,
+      "fp": 5,
+      "fn": 2,
+      "f1": 0.7407407407407407
+    }
+  }
+}

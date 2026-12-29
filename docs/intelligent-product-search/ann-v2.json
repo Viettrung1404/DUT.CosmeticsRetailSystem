@@ -1,0 +1,41 @@
+{
+  "vectors": 350,
+  "queries": 30,
+  "recall": 1,
+  "exact": {
+    "p50": 5.716399999999339,
+    "p95": 6.596999999999753,
+    "plan": [
+      "Limit  (cost=15.79..15.81 rows=10 width=24) (actual time=5.513..5.546 rows=10.00 loops=1)",
+      "  Buffers: shared hit=1056 dirtied=2 written=1",
+      "  ->  Sort  (cost=15.79..16.66 rows=349 width=24) (actual time=5.506..5.527 rows=10.00 loops=1)",
+      "        Sort Method: top-N heapsort  Memory: 26kB",
+      "        Buffers: shared hit=1056 dirtied=2 written=1",
+      "        ->  Seq Scan on candidates  (cost=0.00..8.25 rows=349 width=24) (actual time=0.302..5.127 rows=349.00 loops=1)",
+      "              Filter: (id <> '004e0045-ffcd-58f6-a279-bfa1cc43dd87'::uuid)",
+      "              Rows Removed by Filter: 1",
+      "              Buffers: shared hit=1053 dirtied=2 written=1",
+      "Planning:",
+      "  Buffers: shared hit=52 read=2",
+      "Planning Time: 0.584 ms",
+      "Execution Time: 5.917 ms"
+    ]
+  },
+  "ann": {
+    "p50": 3.497099999999591,
+    "p95": 4.03859999999986,
+    "plan": [
+      "Limit  (cost=473.57..474.09 rows=10 width=24) (actual time=1.943..2.061 rows=10.00 loops=1)",
+      "  Buffers: shared hit=309",
+      "  ->  Index Scan using ann on candidates  (cost=473.57..491.87 rows=349 width=24) (actual time=1.940..2.047 rows=10.00 loops=1)",
+      "        Filter: (id <> '004e0045-ffcd-58f6-a279-bfa1cc43dd87'::uuid)",
+      "        Rows Removed by Filter: 1",
+      "        Index Searches: 1",
+      "        Buffers: shared hit=309",
+      "Planning:",
+      "  Buffers: shared hit=1",
+      "Planning Time: 0.124 ms",
+      "Execution Time: 2.098 ms"
+    ]
+  }
+}

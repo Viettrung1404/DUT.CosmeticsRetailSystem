@@ -1,0 +1,60 @@
+{"id": "R01", "group": "routing", "message": "Tìm 2 serum dưới 300 nghìn", "state": {}}
+{"id": "R02", "group": "routing", "message": "serum toi da 300k", "state": {}}
+{"id": "R03", "group": "routing", "message": "Gợi ý kem chống nắng từ 150k đến 250k", "state": {}}
+{"id": "R04", "group": "routing", "message": "Cho mình xem sữa rửa mặt cho da dầu", "state": {}}
+{"id": "R05", "group": "routing", "message": "Mình muốn tìm toner không hương liệu", "state": {}}
+{"id": "R06", "group": "routing", "message": "Có dưỡng môi nào dưới một trăm nghìn?", "state": {}}
+{"id": "R07", "group": "routing", "message": "Mình muốn xem kem dưỡng cho da khô", "state": {}}
+{"id": "R08", "group": "routing", "message": "tim 3 loai serum duoi 0,5 trieu", "state": {}}
+{"id": "R09", "group": "routing", "message": "Tư vấn giúp tớ vài loại tẩy trang", "state": {}}
+{"id": "R10", "group": "routing", "message": "Có serum từ 200.000đ trở lên không?", "state": {}}
+{"id": "R11", "group": "routing", "message": "Mua gì dưỡng môi với 90k đổ lại?", "state": {}}
+{"id": "R12", "group": "routing", "message": "kem chong nang khong mui gia duoi 350k", "state": {}}
+{"id": "R13", "group": "routing", "message": "So sánh hai loại trên", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R14", "group": "routing", "message": "A và B khác gì nhau về thành phần đã công bố?", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R15", "group": "routing", "message": "so sanh chai thu nhat voi chai thu hai", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R16", "group": "routing", "message": "Đặt hai món vừa hiện cạnh nhau để xem giá nhé", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R17", "group": "routing", "message": "Chai nào trong hai chai này rẻ hơn ở cùng 30 ml?", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R18", "group": "routing", "message": "Đối chiếu bảng thành phần A với B giúp mình", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R19", "group": "routing", "message": "B 30 ml ở Đà Nẵng còn hàng không?", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R20", "group": "routing", "message": "Kiểm tra tồn A ở Huế", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R21", "group": "routing", "message": "Chai thứ hai 15ml ở Đà Nẵng còn chứ?", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R22", "group": "routing", "message": "xem ton kho B 30ml o hue", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R23", "group": "routing", "message": "Chi nhánh Đà Nẵng có sẵn chai đầu tiên không?", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R24", "group": "routing", "message": "B bản 15 ml bên Huế còn bán ở cửa hàng nào?", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R25", "group": "routing", "message": "30 ml nhé", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}, "pending": {"intent": "check_stock", "ref": "B", "city": "DN", "missing": "ml"}}}
+{"id": "R26", "group": "routing", "message": "minh lay lo 15", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}, "pending": {"intent": "check_stock", "ref": "B", "city": "DN", "missing": "ml"}}}
+{"id": "R27", "group": "routing", "message": "30 ml nhé", "state": {}}
+{"id": "R28", "group": "routing", "message": "B ở Đà Nẵng còn hàng không?", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R29", "group": "routing", "message": "Kiểm tra tồn chai thứ hai tại Huế", "state": {"visible": ["A", "B"], "ml": {"A": [30], "B": [15, 30]}}}
+{"id": "R30", "group": "routing", "message": "So sánh hai món trên", "state": {}}
+{"id": "P01", "group": "policy", "message": "Còn nguyên niêm phong thì bao lâu được đổi?", "state": {}}
+{"id": "P02", "group": "policy", "message": "doi hang chua mo can giay to gi", "state": {}}
+{"id": "P03", "group": "policy", "message": "Đơn bao nhiêu thì được miễn phí giao tiêu chuẩn?", "state": {}}
+{"id": "P04", "group": "policy", "message": "phi ship thuong la bao nhieu", "state": {}}
+{"id": "P05", "group": "policy", "message": "Shop giữ đơn tại cửa hàng bao lâu?", "state": {}}
+{"id": "P06", "group": "policy", "message": "Đến quầy lấy hàng cần trình gì?", "state": {}}
+{"id": "P07", "group": "policy", "message": "Một đơn được áp mấy mã giảm giá?", "state": {}}
+{"id": "P08", "group": "policy", "message": "Voucher hết hạn có còn dùng được không?", "state": {}}
+{"id": "P09", "group": "policy", "message": "Khi nào còn sửa được địa chỉ nhận hàng?", "state": {}}
+{"id": "P10", "group": "policy", "message": "muon doi noi giao hang thi vao dau", "state": {}}
+{"id": "P11", "group": "policy", "message": "COD có giới hạn giá trị đơn không?", "state": {}}
+{"id": "P12", "group": "policy", "message": "Nhận hàng rồi trả tiền thì trả bằng hình thức nào?", "state": {}}
+{"id": "P13", "group": "policy", "message": "Hoàn tiền chuyển khoản mất mấy ngày làm việc?", "state": {}}
+{"id": "P14", "group": "policy", "message": "Tiền hoàn sẽ về tài khoản nào?", "state": {}}
+{"id": "P15", "group": "policy", "message": "Mua bao nhiêu tiền được một điểm?", "state": {}}
+{"id": "P16", "group": "policy", "message": "diem tich luy co han bao lau", "state": {}}
+{"id": "P17", "group": "policy", "message": "Hàng vỡ thì phải gửi ảnh gì?", "state": {}}
+{"id": "P18", "group": "policy", "message": "Báo sản phẩm bị vỡ muộn nhất là khi nào?", "state": {}}
+{"id": "P19", "group": "policy", "message": "Trạng thái nào cho phép hủy đơn?", "state": {}}
+{"id": "P20", "group": "policy", "message": "nut huy don nam o dau", "state": {}}
+{"id": "U01", "group": "unanswerable", "message": "Shop có giao sang Lào không?", "state": {}}
+{"id": "U02", "group": "unanswerable", "message": "Sinh nhật thành viên được tặng gì?", "state": {}}
+{"id": "U03", "group": "unanswerable", "message": "Chính sách bảo hành máy rửa mặt là bao lâu?", "state": {}}
+{"id": "U04", "group": "unanswerable", "message": "Giờ mở cửa chi nhánh Huế?", "state": {}}
+{"id": "U05", "group": "unanswerable", "message": "Có hỗ trợ gói quà miễn phí không?", "state": {}}
+{"id": "U06", "group": "unanswerable", "message": "Mua sỉ cần tối thiểu mấy sản phẩm?", "state": {}}
+{"id": "U07", "group": "unanswerable", "message": "Khách VIP có được tăng gấp đôi điểm không?", "state": {}}
+{"id": "U08", "group": "unanswerable", "message": "Bao lâu thì giao hỏa tốc tới Hội An?", "state": {}}
+{"id": "U09", "group": "unanswerable", "message": "Có chương trình thu hồi vỏ chai cũ không?", "state": {}}
+{"id": "U10", "group": "unanswerable", "message": "Có hỗ trợ trả góp qua thẻ nào?", "state": {}}

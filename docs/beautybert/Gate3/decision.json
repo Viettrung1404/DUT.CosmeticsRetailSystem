@@ -1,0 +1,42 @@
+{
+  "control": "lex_attention",
+  "A": "INCONCLUSIVE",
+  "checks": {
+    "pair": {
+      "value": 0.7074074074074074,
+      "target": 0.75,
+      "met": false
+    },
+    "aspect": {
+      "value": 0.7371244903975409,
+      "target": 0.78,
+      "met": false
+    },
+    "sentiment": {
+      "value": 0.579435705713946,
+      "target": 0.65,
+      "met": false
+    },
+    "negative": {
+      "value": 0.45454545454545453,
+      "target": 0.6,
+      "met": false
+    },
+    "neutral": {
+      "value": 0.3373493975903614,
+      "target": 0.5,
+      "met": false
+    },
+    "minimum": {
+      "value": 0.6376811594202898,
+      "target": 0.68,
+      "met": false
+    }
+  },
+  "B": "INCONCLUSIVE",
+  "gain": 0.012987566840534037,
+  "delta95": [
+    -0.017357289079237656,
+    0.04185928908048258
+  ]
+}

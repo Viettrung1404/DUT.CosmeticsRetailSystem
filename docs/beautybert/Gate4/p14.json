@@ -1,0 +1,34 @@
+{
+  "n": 31,
+  "families": 21,
+  "groups": {
+    "skin": 22,
+    "makeup": 4,
+    "hair": 5
+  },
+  "contrast": 5,
+  "pairs": {
+    "feel_neu": 9,
+    "lasting_neg": 1,
+    "color_neu": 2,
+    "reaction_neg": 11,
+    "color_neg": 1,
+    "loss_neg": 1,
+    "clean_neu": 4,
+    "effect_neg": 1,
+    "pack_neu": 1
+  },
+  "training_proxy": {
+    "agreed": {
+      "neu": 11,
+      "neg": 12
+    },
+    "total": {
+      "neu": 13,
+      "neg": 15
+    }
+  },
+  "file": "b96e04726bdd1e998a5e7d3c4e5e04eaa3b85d35cf4a85fd5693634e054e9b0b",
+  "code": "63c4e41953e92e047c9e20f85ed8d634ec4f452af61a24eba80efddcef61bfb9",
+  "split": "bf5dfa069d70c20927409e077ac838e7f914400511900996ef8bf1b46caa632b"
+}

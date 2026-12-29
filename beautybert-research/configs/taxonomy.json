@@ -1,0 +1,7 @@
+{
+ "version":"0.1",
+ "common":{"price":"Giá trị / giá","scent":"Mùi hương","pack":"Vỏ và thiết kế","feel":"Cảm giác khi dùng","reaction":"Phản ứng khó chịu"},
+ "skin":{"absorb":"Thẩm thấu","moisture":"Độ ẩm","effect":"Thay đổi trên da"},
+ "makeup":{"color":"Màu son","lasting":"Độ bám","apply":"Độ dễ tán"},
+ "hair":{"clean":"Làm sạch","scalp":"Gàu / da đầu","loss":"Gãy rụng"}
+}

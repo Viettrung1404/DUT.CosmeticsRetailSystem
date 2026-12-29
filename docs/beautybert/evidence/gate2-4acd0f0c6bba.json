@@ -1,0 +1,13 @@
+{
+  "gate": {
+    "valid": 299,
+    "groups": 3,
+    "short_median": 2.687999999965541,
+    "hard_fraction": 0.0033333333333333335,
+    "repeat": 9,
+    "aspect_f1": 0.8666666666666667,
+    "sentiment_agreement": 1.0,
+    "passed": false
+  },
+  "minutes": 62.08281666666735
+}

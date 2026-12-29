@@ -1,0 +1,44 @@
+{
+  "scope": "development only",
+  "humanReviewers": 1,
+  "independentHumanReview": false,
+  "sourceFiles": [
+    {
+      "file": "labels-A-ai.json",
+      "sha256": "8fc678b9f9e72d2e011a6b643aae371280386112d9e6a5463551b3d56157c233",
+      "reviewer": "AI-ChatGPT-A",
+      "rows": 1487
+    },
+    {
+      "file": "second-labels.json",
+      "sha256": "c0b8f644396a80d239f5db13df47a481d3b5622a5b396205d3662d4e6b1eaa5c",
+      "reviewer": "AI-Reviewer-B",
+      "rows": 298
+    }
+  ],
+  "joint": {
+    "same": 261,
+    "total": 298,
+    "rate": 0.8758389261744967,
+    "kappa": 0.8252587204234617
+  },
+  "grade": {
+    "same": 271,
+    "total": 298,
+    "rate": 0.9093959731543624,
+    "kappa": 0.8423002293173398
+  },
+  "violation": {
+    "same": 287,
+    "total": 298,
+    "rate": 0.9630872483221476,
+    "kappa": 0.8549685868507212
+  },
+  "relevance": {
+    "same": 291,
+    "total": 298,
+    "rate": 0.9765100671140939,
+    "kappa": 0.9265027129871044
+  },
+  "differences": 37
+}

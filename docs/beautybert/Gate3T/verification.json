@@ -1,0 +1,74 @@
+{
+  "blind": {
+    "status": "DONE",
+    "saved": 12,
+    "usable": 12,
+    "seconds": 307.77,
+    "exact_reviews": 7,
+    "n": 12,
+    "common": 14,
+    "agreed": 12,
+    "aspect_f1": 0.8484848484848485,
+    "sent_agreement": 0.8571428571428571,
+    "differing_aspects": {
+      "color": 2
+    },
+    "repeat_check": true
+  },
+  "verified_tables": {
+    "results": 32,
+    "neutral": 18,
+    "resplit": 8
+  },
+  "folds_checked": 24,
+  "groups": 95,
+  "rows": 299,
+  "extra_train": 60,
+  "reference_pairs": 520,
+  "paired_vs_context": {
+    "pho_stack": [
+      0.041279639877606834,
+      0.09187035822322917
+    ],
+    "lex_stack_apart": [
+      0.02532156270919928,
+      0.08749657020731107
+    ],
+    "context": [
+      0.0,
+      0.0
+    ],
+    "three": [
+      0.04256356248299444,
+      0.09202118263986003
+    ],
+    "separate": [
+      0.04315759224501443,
+      0.09563514375447257
+    ]
+  },
+  "absolute_ci": {
+    "pho_stack": [
+      0.7718149978886708,
+      0.8355564152159898
+    ],
+    "lex_stack_apart": [
+      0.7612059021657884,
+      0.8235407896233927
+    ],
+    "context": [
+      0.6984724952946033,
+      0.7741378325095003
+    ],
+    "three": [
+      0.7725374948586874,
+      0.8359357549399846
+    ],
+    "separate": [
+      0.7756282702069505,
+      0.838394817595024
+    ]
+  },
+  "A": "INCONCLUSIVE",
+  "B": "INCONCLUSIVE"
+}

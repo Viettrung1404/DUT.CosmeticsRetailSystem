@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-20T12:36:14.747Z",
+  "task": "bge-reranker-base",
+  "contexts": 2,
+  "timeoutMs": 800,
+  "before": 570,
+  "after": 600,
+  "ms": 676.6061,
+  "ok": true,
+  "expectedOrder": false
+}

@@ -1,0 +1,12 @@
+{
+  "tags": "cf14885ddd76bcfd737b08b79279794d76ed0291b8d680ff8f7a2e85c76d73d4",
+  "spec": "db8308b4eceaebf78a597ee9be85d54500418ef044717d020efd469870ab42b1",
+  "batch": "c1a1035a185598d6e67157140ce3dfedfb269f2be6100aa7e35ef419ebe7908c",
+  "code": "8775a023e0ded0b015167a466f7c6d8847df7f21d6704c2c243302472d7a7854",
+  "n": 59,
+  "support": {
+    "pos": 87,
+    "neg": 5,
+    "neu": 11
+  }
+}

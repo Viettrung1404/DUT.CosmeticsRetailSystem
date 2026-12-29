@@ -1,0 +1,35 @@
+{
+  "total": 16227,
+  "candidate": 13801,
+  "khen": 9267,
+  "chê": 464,
+  "service_proxy": 1792,
+  "duplicate": 308,
+  "near": 22,
+  "ids": 0,
+  "stars": {},
+  "unique": 15866,
+  "signals": {
+    "màu": 8077,
+    "dấu Việt": 15296,
+    "khen": 10453,
+    "cảm giác": 4853,
+    "bám": 2075,
+    "mùi": 4047,
+    "giá": 3255,
+    "dịch vụ": 7183,
+    "teencode": 3706,
+    "emoji": 1909,
+    "bao bì": 965,
+    "chê": 480,
+    "sạch": 33,
+    "ẩm": 23,
+    "thấm": 10,
+    "phản ứng": 14,
+    "tóc": 15
+  },
+  "chars_p50_p95": [
+    81,
+    213
+  ]
+}

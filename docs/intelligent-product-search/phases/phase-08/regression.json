@@ -1,0 +1,1462 @@
+{
+  "scope": "post-hoc regression, not new held-out evidence",
+  "lock": "75c88871dc4ebcebf5bc8c0fc4217c3d9a5b11621ac85836474f478519122f0b",
+  "queries": 150,
+  "scored": 118,
+  "before": {
+    "B0": {
+      "ndcg": 0.3564976888413715,
+      "mrr": 0.5035310734463276,
+      "recall": 0.3885799501321357,
+      "precision": 0.16949152542372872,
+      "falseZero": 0.4661016949152542,
+      "violation": 0.04244708994708995,
+      "noMatch": 0.78125,
+      "ndcgVsB0": {
+        "delta": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "families": 57
+      }
+    },
+    "M0": {
+      "ndcg": 0.1442230546898624,
+      "mrr": 0.22033898305084745,
+      "recall": 0.141106425539967,
+      "precision": 0.06101694915254239,
+      "falseZero": 0.7796610169491526,
+      "violation": 0,
+      "noMatch": 1,
+      "ndcgVsB0": {
+        "delta": -0.21227463415150913,
+        "ci95": [
+          -0.3085955587693597,
+          -0.12891096626641993
+        ],
+        "families": 57
+      }
+    },
+    "M1": {
+      "ndcg": 0.6904560195052426,
+      "mrr": 0.7780098197471079,
+      "recall": 0.7395251436059929,
+      "precision": 0.405084745762712,
+      "falseZero": 0,
+      "violation": 0.12266666666666663,
+      "noMatch": 0,
+      "ndcgVsB0": {
+        "delta": 0.33395833066387115,
+        "ci95": [
+          0.2589610485519479,
+          0.40668923293676235
+        ],
+        "families": 57
+      }
+    },
+    "M2": {
+      "ndcg": 0.6203050093642548,
+      "mrr": 0.782768361581921,
+      "recall": 0.7177892055994592,
+      "precision": 0.3677966101694918,
+      "falseZero": 0.07627118644067797,
+      "violation": 0.06585185185185186,
+      "noMatch": 0.375,
+      "ndcgVsB0": {
+        "delta": 0.26380732052288375,
+        "ci95": [
+          0.15649007761460546,
+          0.3661312492617183
+        ],
+        "families": 57
+      }
+    },
+    "M3": {
+      "ndcg": 0.7432656795340984,
+      "mrr": 0.7940308044121606,
+      "recall": 0.8302044619336166,
+      "precision": 0.43898305084745765,
+      "falseZero": 0,
+      "violation": 0.10866666666666665,
+      "noMatch": 0,
+      "ndcgVsB0": {
+        "delta": 0.38676799069272716,
+        "ci95": [
+          0.31044789717181176,
+          0.4596323511398634
+        ],
+        "families": 57
+      }
+    },
+    "M4": {
+      "ndcg": 0.7532949653922976,
+      "mrr": 0.8136635727737422,
+      "recall": 0.8302044619336166,
+      "precision": 0.43898305084745765,
+      "falseZero": 0,
+      "violation": 0.10866666666666665,
+      "noMatch": 0,
+      "ndcgVsB0": {
+        "delta": 0.3967972765509258,
+        "ci95": [
+          0.3245287928204176,
+          0.4660523771124192
+        ],
+        "families": 57
+      }
+    },
+    "M5": {
+      "ndcg": 0.7060327319506304,
+      "mrr": 0.6918785310734464,
+      "recall": 0.7497375653650251,
+      "precision": 0.3762711864406778,
+      "falseZero": 0.19491525423728814,
+      "violation": 0,
+      "noMatch": 0.6875,
+      "ndcgVsB0": {
+        "delta": 0.34953504310925904,
+        "ci95": [
+          0.2227053361414722,
+          0.47370752866892407
+        ],
+        "families": 57
+      }
+    },
+    "M6": {
+      "ndcg": 0.7260539977848711,
+      "mrr": 0.7413135593220338,
+      "recall": 0.7497375653650251,
+      "precision": 0.3762711864406778,
+      "falseZero": 0.19491525423728814,
+      "violation": 0,
+      "noMatch": 0.6875,
+      "ndcgVsB0": {
+        "delta": 0.3695563089434998,
+        "ci95": [
+          0.23809580846337658,
+          0.4979878602961585
+        ],
+        "families": 57
+      }
+    }
+  },
+  "overall": {
+    "B0": {
+      "ndcg": 0.3564976888413715,
+      "mrr": 0.5035310734463276,
+      "recall": 0.3885799501321357,
+      "precision": 0.16949152542372872,
+      "falseZero": 0.4661016949152542,
+      "violation": 0.04244708994708995,
+      "noMatch": 0.78125
+    },
+    "M0": {
+      "ndcg": 0.1442230546898624,
+      "mrr": 0.22033898305084745,
+      "recall": 0.141106425539967,
+      "precision": 0.06101694915254239,
+      "falseZero": 0.7796610169491526,
+      "violation": 0,
+      "noMatch": 1
+    },
+    "M1": {
+      "ndcg": 0.6904560195052426,
+      "mrr": 0.7780098197471079,
+      "recall": 0.7395251436059929,
+      "precision": 0.405084745762712,
+      "falseZero": 0,
+      "violation": 0.12266666666666663,
+      "noMatch": 0
+    },
+    "M2": {
+      "ndcg": 0.6203050093642548,
+      "mrr": 0.782768361581921,
+      "recall": 0.7177892055994592,
+      "precision": 0.3677966101694918,
+      "falseZero": 0.07627118644067797,
+      "violation": 0.06585185185185186,
+      "noMatch": 0.375
+    },
+    "M3": {
+      "ndcg": 0.7432656795340984,
+      "mrr": 0.7940308044121606,
+      "recall": 0.8302044619336166,
+      "precision": 0.43898305084745765,
+      "falseZero": 0,
+      "violation": 0.10866666666666665,
+      "noMatch": 0
+    },
+    "M4": {
+      "ndcg": 0.7532949653922976,
+      "mrr": 0.8136635727737422,
+      "recall": 0.8302044619336166,
+      "precision": 0.43898305084745765,
+      "falseZero": 0,
+      "violation": 0.10866666666666665,
+      "noMatch": 0
+    },
+    "M5": {
+      "ndcg": 0.8484390829589445,
+      "mrr": 0.8712570621468925,
+      "recall": 0.9171125867654703,
+      "precision": 0.49491525423728805,
+      "falseZero": 0,
+      "violation": 0,
+      "noMatch": 0.6875
+    },
+    "M6": {
+      "ndcg": 0.8662145476431513,
+      "mrr": 0.907274011299435,
+      "recall": 0.9171125867654703,
+      "precision": 0.49491525423728805,
+      "falseZero": 0,
+      "violation": 0,
+      "noMatch": 0.6875
+    }
+  },
+  "groups": {
+    "exact": {
+      "B0": {
+        "ndcg": 0.6860484465888307,
+        "mrr": 1,
+        "recall": 0.7133838383838383,
+        "precision": 0.2700000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M0": {
+        "ndcg": 0.6317795040894018,
+        "mrr": 1,
+        "recall": 0.6351010101010102,
+        "precision": 0.20000000000000004,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M1": {
+        "ndcg": 0.9161614483053615,
+        "mrr": 1,
+        "recall": 0.9732323232323232,
+        "precision": 0.35000000000000014,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M2": {
+        "ndcg": 0.8475792061905357,
+        "mrr": 1,
+        "recall": 0.9954545454545455,
+        "precision": 0.3800000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M3": {
+        "ndcg": 0.9265984957029548,
+        "mrr": 1,
+        "recall": 0.98989898989899,
+        "precision": 0.3900000000000002,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M4": {
+        "ndcg": 0.9292926451117971,
+        "mrr": 1,
+        "recall": 0.98989898989899,
+        "precision": 0.3900000000000002,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M5": {
+        "ndcg": 0.9373915919371502,
+        "mrr": 1,
+        "recall": 0.9565656565656566,
+        "precision": 0.3800000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M6": {
+        "ndcg": 0.9403870752348971,
+        "mrr": 1,
+        "recall": 0.9565656565656566,
+        "precision": 0.3800000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      }
+    },
+    "brand": {
+      "B0": {
+        "ndcg": 0.6450182415806044,
+        "mrr": 0.85,
+        "recall": 0.8083333333333333,
+        "precision": 0.3300000000000001,
+        "falseZero": 0.15,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M0": {
+        "ndcg": 0.0521785083171057,
+        "mrr": 0.1,
+        "recall": 0.061111111111111116,
+        "precision": 0.030000000000000006,
+        "falseZero": 0.9,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M1": {
+        "ndcg": 0.8941834523468444,
+        "mrr": 0.9166666666666667,
+        "recall": 1,
+        "precision": 0.37000000000000016,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M2": {
+        "ndcg": 0.6993747435279012,
+        "mrr": 0.875,
+        "recall": 0.9194444444444445,
+        "precision": 0.3500000000000002,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M3": {
+        "ndcg": 0.8494397549834503,
+        "mrr": 0.875,
+        "recall": 0.9444444444444444,
+        "precision": 0.37000000000000016,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M4": {
+        "ndcg": 0.8977143247582212,
+        "mrr": 0.95,
+        "recall": 0.9444444444444444,
+        "precision": 0.37000000000000016,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M5": {
+        "ndcg": 0.9339458416517218,
+        "mrr": 0.8916666666666668,
+        "recall": 1,
+        "precision": 0.38000000000000017,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M6": {
+        "ndcg": 0.9899487724498925,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.38000000000000017,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      }
+    },
+    "ingredient": {
+      "B0": {
+        "ndcg": 0.237974746208367,
+        "mrr": 0.3125,
+        "recall": 0.19122807017543858,
+        "precision": 0.1875,
+        "falseZero": 0.6875,
+        "violation": 0,
+        "noMatch": 0.75
+      },
+      "M0": {
+        "ndcg": 0.208697512829601,
+        "mrr": 0.25,
+        "recall": 0.17039473684210527,
+        "precision": 0.1625,
+        "falseZero": 0.75,
+        "violation": 0,
+        "noMatch": 1
+      },
+      "M1": {
+        "ndcg": 0.7849286163047005,
+        "mrr": 0.8203125,
+        "recall": 0.7399259868421053,
+        "precision": 0.6500000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": 0
+      },
+      "M2": {
+        "ndcg": 0.4013580878264113,
+        "mrr": 0.53125,
+        "recall": 0.3533638784461153,
+        "precision": 0.32500000000000007,
+        "falseZero": 0.3125,
+        "violation": 0,
+        "noMatch": 0.25
+      },
+      "M3": {
+        "ndcg": 0.8320361724293255,
+        "mrr": 0.8333333333333334,
+        "recall": 0.763921522556391,
+        "precision": 0.6625,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": 0
+      },
+      "M4": {
+        "ndcg": 0.8467622757448049,
+        "mrr": 0.8875,
+        "recall": 0.763921522556391,
+        "precision": 0.6625,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": 0
+      },
+      "M5": {
+        "ndcg": 0.9036897545236051,
+        "mrr": 0.9453125,
+        "recall": 0.9142191416040101,
+        "precision": 0.6875000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": 0
+      },
+      "M6": {
+        "ndcg": 0.8860975793192692,
+        "mrr": 0.8984375,
+        "recall": 0.9142191416040101,
+        "precision": 0.6875000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": 0
+      }
+    },
+    "needs": {
+      "B0": {
+        "ndcg": 0.011542249157087585,
+        "mrr": 0.04,
+        "recall": 0.010909090909090908,
+        "precision": 0.024,
+        "falseZero": 0.96,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M0": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M1": {
+        "ndcg": 0.3674378599988334,
+        "mrr": 0.62,
+        "recall": 0.3529439971792913,
+        "precision": 0.48,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M2": {
+        "ndcg": 0.7093132385636715,
+        "mrr": 0.8233333333333335,
+        "recall": 0.7691786905904554,
+        "precision": 0.6080000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M3": {
+        "ndcg": 0.5791092459069658,
+        "mrr": 0.7206666666666667,
+        "recall": 0.6984186336539279,
+        "precision": 0.6000000000000002,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M4": {
+        "ndcg": 0.5812588490550755,
+        "mrr": 0.7140000000000001,
+        "recall": 0.6984186336539279,
+        "precision": 0.6000000000000002,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M5": {
+        "ndcg": 0.5791092459069658,
+        "mrr": 0.7206666666666667,
+        "recall": 0.6984186336539279,
+        "precision": 0.6000000000000002,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M6": {
+        "ndcg": 0.5812588490550755,
+        "mrr": 0.7140000000000001,
+        "recall": 0.6984186336539279,
+        "precision": 0.6000000000000002,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      }
+    },
+    "multi": {
+      "B0": {
+        "ndcg": 0.08202548243953754,
+        "mrr": 0.07083333333333333,
+        "recall": 0.10428571428571427,
+        "precision": 0.06999999999999999,
+        "falseZero": 0.75,
+        "violation": 0.09375,
+        "noMatch": null
+      },
+      "M0": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M1": {
+        "ndcg": 0.4619085717238164,
+        "mrr": 0.4923412698412698,
+        "recall": 0.606845238095238,
+        "precision": 0.33999999999999997,
+        "falseZero": 0,
+        "violation": 0.5099999999999999,
+        "noMatch": null
+      },
+      "M2": {
+        "ndcg": 0.36824646071941003,
+        "mrr": 0.5391666666666668,
+        "recall": 0.4508928571428571,
+        "precision": 0.22000000000000003,
+        "falseZero": 0.2,
+        "violation": 0.29555555555555557,
+        "noMatch": null
+      },
+      "M3": {
+        "ndcg": 0.508157635461963,
+        "mrr": 0.49228174603174607,
+        "recall": 0.729702380952381,
+        "precision": 0.35,
+        "falseZero": 0,
+        "violation": 0.4849999999999999,
+        "noMatch": null
+      },
+      "M4": {
+        "ndcg": 0.5005088374084843,
+        "mrr": 0.4981150793650794,
+        "recall": 0.729702380952381,
+        "precision": 0.35,
+        "falseZero": 0,
+        "violation": 0.4849999999999999,
+        "noMatch": null
+      },
+      "M5": {
+        "ndcg": 0.8654134200233752,
+        "mrr": 0.7416666666666667,
+        "recall": 1,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M6": {
+        "ndcg": 0.918615250392801,
+        "mrr": 0.8916666666666668,
+        "recall": 1,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      }
+    },
+    "negative": {
+      "B0": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0.2246031746031746,
+        "noMatch": 0.6666666666666666
+      },
+      "M0": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0,
+        "noMatch": 1
+      },
+      "M1": {
+        "ndcg": 0.07499500307811362,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 0,
+        "violation": 0.41000000000000003,
+        "noMatch": 0
+      },
+      "M2": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 0,
+        "violation": 0.19833333333333333,
+        "noMatch": 0.05555555555555555
+      },
+      "M3": {
+        "ndcg": 0.04049506075754877,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 0,
+        "violation": 0.32999999999999996,
+        "noMatch": 0
+      },
+      "M4": {
+        "ndcg": 0.045797069083395835,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 0,
+        "violation": 0.32999999999999996,
+        "noMatch": 0
+      },
+      "M5": {
+        "ndcg": 0.9246243924703831,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": 0.6666666666666666
+      },
+      "M6": {
+        "ndcg": 0.9246243924703831,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.4,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": 0.6666666666666666
+      }
+    },
+    "typo": {
+      "B0": {
+        "ndcg": 0.6472487801894214,
+        "mrr": 1,
+        "recall": 0.6666666666666666,
+        "precision": 0.20000000000000004,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M0": {
+        "ndcg": 0,
+        "mrr": 0,
+        "recall": 0,
+        "precision": 0,
+        "falseZero": 1,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M1": {
+        "ndcg": 0.9422630991397282,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2800000000000001,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M2": {
+        "ndcg": 0.7158281684607206,
+        "mrr": 1,
+        "recall": 0.8333333333333334,
+        "precision": 0.2666666666666668,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M3": {
+        "ndcg": 0.9433421622665232,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2666666666666668,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M4": {
+        "ndcg": 0.9444818662840322,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2666666666666668,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M5": {
+        "ndcg": 0.9729852474611959,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2933333333333334,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      },
+      "M6": {
+        "ndcg": 0.9784008919942716,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2933333333333334,
+        "falseZero": 0,
+        "violation": 0,
+        "noMatch": null
+      }
+    },
+    "no_match": {
+      "B0": {
+        "ndcg": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "falseZero": null,
+        "violation": 0,
+        "noMatch": 1
+      },
+      "M0": {
+        "ndcg": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "falseZero": null,
+        "violation": 0,
+        "noMatch": 1
+      },
+      "M1": {
+        "ndcg": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "falseZero": null,
+        "violation": 0,
+        "noMatch": 0
+      },
+      "M2": {
+        "ndcg": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "falseZero": null,
+        "violation": 0,
+        "noMatch": 1
+      },
+      "M3": {
+        "ndcg": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "falseZero": null,
+        "violation": 0,
+        "noMatch": 0
+      },
+      "M4": {
+        "ndcg": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "falseZero": null,
+        "violation": 0,
+        "noMatch": 0
+      },
+      "M5": {
+        "ndcg": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "falseZero": null,
+        "violation": 0,
+        "noMatch": 1
+      },
+      "M6": {
+        "ndcg": null,
+        "mrr": null,
+        "recall": null,
+        "precision": null,
+        "falseZero": null,
+        "violation": 0,
+        "noMatch": 1
+      }
+    }
+  },
+  "changes": [
+    {
+      "id": "exact-17",
+      "q": "Tinh Chất Phục Hồi Tóc Olaplex No.0 Intensive Bond Building Hair Treatment",
+      "before": [
+        "9a3040af-3e26-5a47-abe6-cf75e5b28735",
+        "3a855efc-e5d9-5b9f-abca-c8e11a019789",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "828dd130-aa84-59db-af3c-7425a950e267",
+        "2cc5571d-6bf3-587e-a1ac-bac372a1f0c7",
+        "389c2848-c141-59b4-ad0a-cfca41cd0f57",
+        "d01eb7bc-fc0d-58dc-af57-f7d895157332",
+        "e8f2ed0c-ba39-5dcf-aa63-974155b9c177",
+        "2bace2ec-3cd1-577a-a0e6-030091f0b37d",
+        "868e79b3-42d6-56a9-ae9b-a969ad1255fb"
+      ],
+      "after": [
+        "0c7cdb9b-2734-5b71-a59b-4597dacedc6b",
+        "8e70a3d7-a790-5dd1-a3e4-b49dd177dde8",
+        "2edfc089-cdda-5247-a1ab-afebee688aa5",
+        "d56b0e70-eae1-5314-a928-456c1c393d53",
+        "2cc5571d-6bf3-587e-a1ac-bac372a1f0c7",
+        "b46e3417-7013-52fe-a513-b4361f91934a",
+        "828dd130-aa84-59db-af3c-7425a950e267",
+        "69c8bf68-3c67-5a8d-a997-9bcdfc9a637e",
+        "3a855efc-e5d9-5b9f-abca-c8e11a019789",
+        "9a3040af-3e26-5a47-abe6-cf75e5b28735"
+      ],
+      "first": "Tinh Chất Phục Hồi Tóc Olaplex No.0 Intensive Bond Building Hair Treatment",
+      "metrics": {
+        "ndcg": 0.983700288566279,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "ingredient-11",
+      "q": "Salicylic Acid",
+      "before": [],
+      "after": [
+        "24a71148-5f2a-5bde-ade7-e7b033d6636f",
+        "269fdc03-872a-5a95-a37f-2e72d8d4f96d",
+        "7fe9e377-87ab-5cdd-aeb6-0eb2ea55e574",
+        "2988b44e-bb90-5e67-a150-cdcc711fe0e9",
+        "9b6f1c96-4c4f-5312-a0ff-5ec4638e66b1",
+        "cd9bdc05-65d1-515c-a136-20b9cfa8c76f",
+        "e5a50677-6ee2-5afa-a9f0-bd8ba6d3957b",
+        "93121810-a84f-5620-a1cb-dea1730851d7",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "639220be-bb68-5906-a043-40cd42c6a5ac"
+      ],
+      "first": "Bọt Sữa Rửa Mặt Cho Da Mụn THE FACE SHOP Dr.Belmeur Amino Clear Bubble Foaming Cleanser For Acne-Prone Skin",
+      "metrics": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "ingredient-13",
+      "q": "sản phẩm có chứa Salicylic Acid",
+      "before": [],
+      "after": [
+        "24a71148-5f2a-5bde-ade7-e7b033d6636f",
+        "269fdc03-872a-5a95-a37f-2e72d8d4f96d",
+        "2988b44e-bb90-5e67-a150-cdcc711fe0e9",
+        "9b6f1c96-4c4f-5312-a0ff-5ec4638e66b1",
+        "7fe9e377-87ab-5cdd-aeb6-0eb2ea55e574",
+        "cd9bdc05-65d1-515c-a136-20b9cfa8c76f",
+        "e5a50677-6ee2-5afa-a9f0-bd8ba6d3957b",
+        "a888c142-abcd-5592-ace6-409f2ddae5b6",
+        "93121810-a84f-5620-a1cb-dea1730851d7",
+        "ab7d34d9-e7e5-5485-aaac-1a681beaa738"
+      ],
+      "first": "Bọt Sữa Rửa Mặt Cho Da Mụn THE FACE SHOP Dr.Belmeur Amino Clear Bubble Foaming Cleanser For Acne-Prone Skin",
+      "metrics": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "ingredient-26",
+      "q": "Centella Asiatica",
+      "before": [],
+      "after": [
+        "b816a176-4d2b-51be-a251-423ced265081",
+        "616ec5bd-0dab-520e-a2d6-7b7df27ee6fa",
+        "0b41671a-3675-5adf-a83c-01106936a25a",
+        "3ccb66dc-b261-5148-a220-6b4995234409",
+        "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003"
+      ],
+      "first": "Kem Chống Nắng Tím Hiệu Chỉnh Sắc Da D'alba Waterfull Tone Up Sun Cream (Purple)",
+      "metrics": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "ingredient-28",
+      "q": "sản phẩm có chứa Centella Asiatica",
+      "before": [],
+      "after": [
+        "b816a176-4d2b-51be-a251-423ced265081",
+        "0b41671a-3675-5adf-a83c-01106936a25a",
+        "b5e35c2c-01dc-5d05-a41e-cfc2ca7ab003",
+        "ab7d34d9-e7e5-5485-aaac-1a681beaa738",
+        "a888c142-abcd-5592-ace6-409f2ddae5b6",
+        "16edcdc4-0b9a-5dbd-ab53-a0ad1774ea79",
+        "3ccb66dc-b261-5148-a220-6b4995234409",
+        "3e80b3c4-52d6-577a-aa9c-39aceb49281b",
+        "ec0f18eb-9c03-56be-a48a-b66a45fa89f5",
+        "109291f1-a5fa-5485-ac72-c3897af8064d"
+      ],
+      "first": "Kem Chống Nắng Tím Hiệu Chỉnh Sắc Da D'alba Waterfull Tone Up Sun Cream (Purple)",
+      "metrics": {
+        "ndcg": 0.8760157235037965,
+        "mrr": 1,
+        "recall": 0.8333333333333334,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-26",
+      "q": "che quầng thâm dưới mắt",
+      "before": [],
+      "after": [
+        "639220be-bb68-5906-a043-40cd42c6a5ac",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "afc0f32f-92cf-50e8-aba0-92e3bc37aac9",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+        "dff8b0a6-9be3-5f6d-a698-a4b9e5f3b71c",
+        "a545b9c7-80b9-5b43-a7a9-852e91ce99ba",
+        "ec0f18eb-9c03-56be-a48a-b66a45fa89f5",
+        "d200e9bd-357b-5cda-a8f2-978f12fc1d3e"
+      ],
+      "first": "Kem Dưỡng Làm Sáng Da Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Control Fluid",
+      "metrics": {
+        "ndcg": 0.6113382757613128,
+        "mrr": 0.5,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-27",
+      "q": "mình cần giải pháp cho việc che quầng thâm dưới mắt",
+      "before": [],
+      "after": [
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "639220be-bb68-5906-a043-40cd42c6a5ac",
+        "afc0f32f-92cf-50e8-aba0-92e3bc37aac9",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "e8f2ed0c-ba39-5dcf-aa63-974155b9c177",
+        "f484e975-368e-513e-a078-16f50489588d",
+        "cbeb7d52-d2cc-57cf-a97d-38d8b37d3e3f",
+        "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0"
+      ],
+      "first": "Tinh Chất Dưỡng Sáng Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Intensive Serum",
+      "metrics": {
+        "ndcg": 0.4798453352809432,
+        "mrr": 0.25,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-28",
+      "q": "có sản phẩm nào cho nhu cầu che quầng thâm dưới mắt",
+      "before": [],
+      "after": [
+        "639220be-bb68-5906-a043-40cd42c6a5ac",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "e8f2ed0c-ba39-5dcf-aa63-974155b9c177",
+        "afc0f32f-92cf-50e8-aba0-92e3bc37aac9",
+        "ec0f18eb-9c03-56be-a48a-b66a45fa89f5",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "9436e540-c843-5a44-af0c-fd98132ffad4",
+        "4ef0a588-5f96-5b01-ad2e-d0fdd27e49a7",
+        "a545b9c7-80b9-5b43-a7a9-852e91ce99ba"
+      ],
+      "first": "Kem Dưỡng Làm Sáng Da Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Control Fluid",
+      "metrics": {
+        "ndcg": 0.41602150490278156,
+        "mrr": 0.5,
+        "recall": 0.5,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-29",
+      "q": "tư vấn giúp mình về che quầng thâm dưới mắt",
+      "before": [],
+      "after": [
+        "639220be-bb68-5906-a043-40cd42c6a5ac",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "afc0f32f-92cf-50e8-aba0-92e3bc37aac9",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "9a3040af-3e26-5a47-abe6-cf75e5b28735",
+        "dff8b0a6-9be3-5f6d-a698-a4b9e5f3b71c",
+        "a545b9c7-80b9-5b43-a7a9-852e91ce99ba",
+        "7129ffe8-59e0-5b85-ab28-2b56d669c038"
+      ],
+      "first": "Kem Dưỡng Làm Sáng Da Và Mờ Vết Thâm Nám Laboratorios BABE DEPIGMENT+ Control Fluid",
+      "metrics": {
+        "ndcg": 0.45759791494257956,
+        "mrr": 0.25,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-30",
+      "q": "nên mua gì để xử lý tình trạng che quầng thâm dưới mắt",
+      "before": [],
+      "after": [
+        "5b05fe21-72e4-5361-aba7-5fc4b0c76df6",
+        "5930bd8c-e9f7-579a-af6c-43d998befd19",
+        "340592a9-fc58-56d2-a88f-a83a2ee23660",
+        "f72fad7d-9e12-5173-aee2-e31d22ba4d4d",
+        "bb3a80b2-bc74-547c-ad72-41bd1c7b9e08",
+        "a888c142-abcd-5592-ace6-409f2ddae5b6",
+        "3a0b0ca7-a247-57b8-a17a-82c1cc3d92d7",
+        "e8f2ed0c-ba39-5dcf-aa63-974155b9c177",
+        "0686529d-c981-5a4e-aaf0-f2a4a49dd1b8",
+        "d200e9bd-357b-5cda-a8f2-978f12fc1d3e"
+      ],
+      "first": "[PHIÊN BẢN NÂNG CẤP] Tinh Chất Goodal Hỗ Trợ Làm Sáng Da, Mờ Thâm Green Tangerine Vita C Dark Spot Care Serum Alpha",
+      "metrics": {
+        "ndcg": 0.3047718860945809,
+        "mrr": 0.25,
+        "recall": 0.5,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-31",
+      "q": "giữ lớp nền lâu trôi",
+      "before": [],
+      "after": [
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "e3b5fca4-2376-5f14-a5dd-b0a8ecb7ff02",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "d388e35f-bbde-5f97-a196-c4b935492d35",
+        "c83043c3-2802-5c6b-af88-c9824c709ac9",
+        "4057035e-110f-5c14-a33c-b6e449583093"
+      ],
+      "first": "Kem Nền Cấp Ẩm, Lâu Trôi Carslan Lasting Cover Foundation",
+      "metrics": {
+        "ndcg": 0.48354156611828847,
+        "mrr": 1,
+        "recall": 0.6363636363636364,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-32",
+      "q": "mình cần giải pháp cho việc giữ lớp nền lâu trôi",
+      "before": [],
+      "after": [
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "66538d6d-8e98-5af3-ab1a-f38e157f06ed",
+        "c83043c3-2802-5c6b-af88-c9824c709ac9",
+        "d388e35f-bbde-5f97-a196-c4b935492d35",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "e3b5fca4-2376-5f14-a5dd-b0a8ecb7ff02"
+      ],
+      "first": "(Phiên bản mới) Phấn Nước Clio Kiềm Dầu, Lâu Trôi Kill Cover Skin Fixer Cushion (Tặng kèm lõi)",
+      "metrics": {
+        "ndcg": 0.43035716747319336,
+        "mrr": 1,
+        "recall": 0.6,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-33",
+      "q": "có sản phẩm nào cho nhu cầu giữ lớp nền lâu trôi",
+      "before": [],
+      "after": [
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "66538d6d-8e98-5af3-ab1a-f38e157f06ed",
+        "f28fb052-38db-560b-adff-e0de2562c902",
+        "c83043c3-2802-5c6b-af88-c9824c709ac9",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "b2c89a74-b1ce-5135-a7f7-aeeaa2248c0f"
+      ],
+      "first": "Kem Nền Maybelline Lâu Trôi 30H Che Phủ Siêu Nhẹ Super Stay Up To 30H Lumi-Matte Foundation",
+      "metrics": {
+        "ndcg": 0.5260849579666198,
+        "mrr": 1,
+        "recall": 0.7,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-34",
+      "q": "tư vấn giúp mình về giữ lớp nền lâu trôi",
+      "before": [],
+      "after": [
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "cd6c73d4-56a0-5793-a827-6008324e98e9",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "66538d6d-8e98-5af3-ab1a-f38e157f06ed",
+        "e34b93dd-1e7c-5c88-a1b0-827ee4dc5b89",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "e3b5fca4-2376-5f14-a5dd-b0a8ecb7ff02",
+        "d388e35f-bbde-5f97-a196-c4b935492d35"
+      ],
+      "first": "Kem Nền Kiềm Dầu, Lâu Trôi Carslan Lasting Moisture Foundation",
+      "metrics": {
+        "ndcg": 0.49935772388582483,
+        "mrr": 1,
+        "recall": 0.6666666666666666,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-35",
+      "q": "nên mua gì để xử lý tình trạng giữ lớp nền lâu trôi",
+      "before": [],
+      "after": [
+        "6a33a22a-b7bc-571d-a007-607894aa9542",
+        "dabc3f69-e61a-57cc-aaf5-123565f7d24c",
+        "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84",
+        "e3b5fca4-2376-5f14-a5dd-b0a8ecb7ff02",
+        "bd100562-8700-54d7-a9e8-7beb7bea5652",
+        "d388e35f-bbde-5f97-a196-c4b935492d35",
+        "8b6f7046-d8c8-56f5-a880-d6883630e5f1",
+        "4057035e-110f-5c14-a33c-b6e449583093",
+        "3a0b0ca7-a247-57b8-a17a-82c1cc3d92d7",
+        "87912b6c-fe69-5f03-a4f7-f2a04d7ac4a6"
+      ],
+      "first": "Kem Nền Kiềm Dầu, Lâu Trôi Carslan Lasting Moisture Foundation",
+      "metrics": {
+        "ndcg": 0.6165545943343863,
+        "mrr": 1,
+        "recall": 0.8,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-36",
+      "q": "làm sạch da sau khi vận động",
+      "before": [],
+      "after": [
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "a9a13cd0-3d5b-5a09-af3a-eb3f613900c9",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e",
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0",
+        "6580c9b7-daac-5bfd-a464-adb4b5022f1c"
+      ],
+      "first": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil",
+      "metrics": {
+        "ndcg": 0.6941716980306977,
+        "mrr": 1,
+        "recall": 0.7777777777777778,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-37",
+      "q": "mình cần giải pháp cho việc làm sạch da sau khi vận động",
+      "before": [],
+      "after": [
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "f484e975-368e-513e-a078-16f50489588d",
+        "6580c9b7-daac-5bfd-a464-adb4b5022f1c",
+        "6d9eab49-9c0e-5f06-abd3-5756f8d799b4",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "a9a13cd0-3d5b-5a09-af3a-eb3f613900c9"
+      ],
+      "first": "Nước Cân Bằng Cho Da Nhạy Cảm Eucerin Demato Clean Hyaluron Toner",
+      "metrics": {
+        "ndcg": 0.3978706483546963,
+        "mrr": 0.5,
+        "recall": 0.5,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-38",
+      "q": "có sản phẩm nào cho nhu cầu làm sạch da sau khi vận động",
+      "before": [],
+      "after": [
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0",
+        "6580c9b7-daac-5bfd-a464-adb4b5022f1c",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "b830e191-24e7-5e38-afe7-d60c1056f322",
+        "f6eb365b-8088-57b9-a029-459964abb2da",
+        "a9a13cd0-3d5b-5a09-af3a-eb3f613900c9",
+        "763e26f3-3dba-5fb4-acb7-8c20a4f2424c"
+      ],
+      "first": "Nước Cân Bằng Cho Da Nhạy Cảm Eucerin Demato Clean Hyaluron Toner",
+      "metrics": {
+        "ndcg": 0.4991642240741969,
+        "mrr": 0.3333333333333333,
+        "recall": 0.5833333333333334,
+        "precision": 0.6,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-39",
+      "q": "tư vấn giúp mình về làm sạch da sau khi vận động",
+      "before": [],
+      "after": [
+        "004e0045-ffcd-58f6-a279-bfa1cc43dd87",
+        "a9a13cd0-3d5b-5a09-af3a-eb3f613900c9",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "9a3040af-3e26-5a47-abe6-cf75e5b28735",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e",
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0"
+      ],
+      "first": "Dầu Tẩy Trang Làm Sáng Da THE FACE SHOP Rice Water Bright Light Facial Cleansing Oil",
+      "metrics": {
+        "ndcg": 0.6380930000713696,
+        "mrr": 1,
+        "recall": 0.7777777777777778,
+        "precision": 0.8,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "needs-40",
+      "q": "nên mua gì để xử lý tình trạng làm sạch da sau khi vận động",
+      "before": [],
+      "after": [
+        "d0dd9cfd-c825-5aeb-ade8-2119a88666e5",
+        "e45845d8-f33f-5616-a9dc-8a7b8879a729",
+        "d2ab3b69-289f-5d67-a4a3-af7918b19f2d",
+        "f989ce15-737b-5b65-a43e-1210a4c023cd",
+        "16be2c2f-8729-5c52-a80c-05ff7f00200e",
+        "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0",
+        "bf6c1315-ba72-5fed-a9fd-4ced71a2a1a1",
+        "2cc5571d-6bf3-587e-a1ac-bac372a1f0c7",
+        "f6019b99-92f6-5c80-a509-f9bcd6201e91",
+        "f484e975-368e-513e-a078-16f50489588d"
+      ],
+      "first": "Gel Tắm THE FACE SHOP Cung Cấp Ẩm Avocado Body Wash (Gz)",
+      "metrics": {
+        "ndcg": 0.8374671107003909,
+        "mrr": 1,
+        "recall": 0.875,
+        "precision": 1,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-22",
+      "q": "kemnen bb naris da chuc nang naris ailus stress free bb cream",
+      "before": [],
+      "after": [
+        "228f4fd9-6f51-54b8-a839-ff2418224cf6",
+        "67876525-76f8-5154-adff-fa9cb7bcf28b",
+        "29fb47e6-580a-5b07-a1bf-e664dee3e477",
+        "b8e3c4fc-e96b-5219-abfb-8d81ca641e7c",
+        "2d9674d1-40b3-5791-a25c-53abf7234696",
+        "cbeb7d52-d2cc-57cf-a97d-38d8b37d3e3f",
+        "1bbc52b3-ffb8-5320-aec2-0d13212663a9",
+        "1034f3ba-b59d-5bf2-a259-769894d222ad",
+        "723e28d6-31f5-5bbe-a472-769fa0492996",
+        "fe1e70ce-001a-514a-a574-ea6382fb6396"
+      ],
+      "first": "Kem Nền BB Naris Đa Chức Năng Naris Ailus Stress Free BB Cream",
+      "metrics": {
+        "ndcg": 0.8890221166989619,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-23",
+      "q": "ke nen bb naris da chuc nang naris ailus stress free bb cream",
+      "before": [],
+      "after": [
+        "228f4fd9-6f51-54b8-a839-ff2418224cf6",
+        "67876525-76f8-5154-adff-fa9cb7bcf28b",
+        "29fb47e6-580a-5b07-a1bf-e664dee3e477",
+        "cbeb7d52-d2cc-57cf-a97d-38d8b37d3e3f",
+        "2d9674d1-40b3-5791-a25c-53abf7234696",
+        "1034f3ba-b59d-5bf2-a259-769894d222ad",
+        "b8e3c4fc-e96b-5219-abfb-8d81ca641e7c",
+        "1bbc52b3-ffb8-5320-aec2-0d13212663a9",
+        "723e28d6-31f5-5bbe-a472-769fa0492996",
+        "fe1e70ce-001a-514a-a574-ea6382fb6396"
+      ],
+      "first": "Kem Nền BB Naris Đa Chức Năng Naris Ailus Stress Free BB Cream",
+      "metrics": {
+        "ndcg": 0.8991359684723528,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-27",
+      "q": "butke mat nuoc k-palette day tattoo liquid eyeliner",
+      "before": [],
+      "after": [
+        "233c5077-26bb-5d37-a827-01dbf6362cd2",
+        "d14b13a3-81b6-52f6-af7a-1c7cec9de43f",
+        "e7bb550d-c167-5af1-a33c-afef61409610",
+        "05ea57ad-21f4-536e-a209-646553d05823",
+        "c83043c3-2802-5c6b-af88-c9824c709ac9",
+        "1211e33c-78ea-5e63-ae6f-9ec6263c99b3",
+        "bd6cd1b6-cb83-5988-ac31-00be53aa2cfe",
+        "d00938de-1ad7-54a1-a003-f928c748ec21",
+        "875dce0a-2651-5352-ae9f-882de628c22f",
+        "fb00c740-7f80-59ba-a695-d94d8838881e"
+      ],
+      "first": "Bút Kẻ Mắt Nước K-Palette Day Tattoo Liquid Eyeliner",
+      "metrics": {
+        "ndcg": 0.9988331780437975,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    },
+    {
+      "id": "typo-29",
+      "q": "but xke mat nuoc k-palette day tattoo liquid eyeliner",
+      "before": [],
+      "after": [
+        "233c5077-26bb-5d37-a827-01dbf6362cd2",
+        "1211e33c-78ea-5e63-ae6f-9ec6263c99b3",
+        "d14b13a3-81b6-52f6-af7a-1c7cec9de43f",
+        "e7bb550d-c167-5af1-a33c-afef61409610",
+        "bd6cd1b6-cb83-5988-ac31-00be53aa2cfe",
+        "d00938de-1ad7-54a1-a003-f928c748ec21",
+        "fb00c740-7f80-59ba-a695-d94d8838881e",
+        "05ea57ad-21f4-536e-a209-646553d05823",
+        "c83043c3-2802-5c6b-af88-c9824c709ac9",
+        "875dce0a-2651-5352-ae9f-882de628c22f"
+      ],
+      "first": "Bút Kẻ Mắt Nước K-Palette Day Tattoo Liquid Eyeliner",
+      "metrics": {
+        "ndcg": 1,
+        "mrr": 1,
+        "recall": 1,
+        "precision": 0.2,
+        "falseZero": 0,
+        "violation": 0
+      }
+    }
+  ],
+  "restored": 23,
+  "top10Hits": 23,
+  "M6vsM5": {
+    "delta": 0.017775464684206575,
+    "ci95": [
+      -0.0002235758661413544,
+      0.04025875827717762
+    ],
+    "families": 57
+  },
+  "M6vsM4": {
+    "delta": 0.11291958225085395,
+    "ci95": [
+      0.04784231461236968,
+      0.18700688341350058
+    ],
+    "families": 57
+  }
+}

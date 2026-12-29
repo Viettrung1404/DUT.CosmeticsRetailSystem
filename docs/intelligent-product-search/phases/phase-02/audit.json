@@ -1,0 +1,45 @@
+{
+  "snapshot": "e50234db32fe1289dc7dbb216959d89c3f8e1091bf4d386441f0721cb9878a0b",
+  "products": 350,
+  "coverage": {
+    "oily": {
+      "yes": 63,
+      "no": 0,
+      "unknown": 287
+    },
+    "light": {
+      "yes": 90,
+      "no": 0,
+      "unknown": 260
+    },
+    "matte": {
+      "yes": 45,
+      "no": 0,
+      "unknown": 305
+    },
+    "sunscreen": {
+      "yes": 14,
+      "no": 0,
+      "unknown": 336
+    },
+    "toneUp": {
+      "yes": 9,
+      "no": 1,
+      "unknown": 340
+    },
+    "fragranceFree": {
+      "yes": 6,
+      "no": 3,
+      "unknown": 341
+    }
+  },
+  "dev": 100,
+  "held": 150,
+  "devFamilies": 36,
+  "heldFamilies": 62,
+  "crossSplitFamilyOrNormalizedDuplicates": 0,
+  "pairs": 1487,
+  "secondPairs": 298,
+  "poolHash": "53310ff141877f8b3012013bf35ac8eb4c8242a5373f21ce2a36818857c43bce",
+  "humanReview": "pending"
+}

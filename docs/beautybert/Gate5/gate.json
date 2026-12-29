@@ -1,0 +1,20 @@
+{
+  "status": "DONE",
+  "primary": "evidence",
+  "failed": {
+    "p17": [
+      "neutral"
+    ],
+    "p20": [
+      "pair",
+      "negative",
+      "neutral"
+    ]
+  },
+  "below_upper": [],
+  "decision": "INCONCLUSIVE",
+  "advantage": "INCONCLUSIVE",
+  "deployed": false,
+  "paid": false,
+  "user_minutes": 0
+}

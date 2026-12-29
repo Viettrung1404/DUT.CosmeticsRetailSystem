@@ -1,0 +1,237 @@
+{
+  "engine": "legacy",
+  "remoteMigration": false,
+  "liveModelCalls": 19,
+  "heldOutRun": true,
+  "productionRollout": false,
+  "localDemo": {
+    "report": "DEMO.md",
+    "web": "http://127.0.0.1:4181/search",
+    "expoWeb": "http://127.0.0.1:4180/app",
+    "webSsrAndApiQueriesVerified": 4,
+    "expoWebDomVerified": true,
+    "edgeVerified": false,
+    "nativeVerified": true,
+    "nativeScope": "Expo Go, Android 35 emulator, isolated read-only API",
+    "catalogReadOnly": true,
+    "lexical": "local BM25",
+    "onlineProviderVerified": true,
+    "controller": "ProductCustomerController",
+    "nativeBundles": [
+      "android",
+      "ios"
+    ],
+    "apiAudit": {
+      "queries": 100,
+      "empty": 20,
+      "firstMs": {
+        "p50": 1264,
+        "p95": 1376,
+        "max": 1589
+      },
+      "immediateRepeatMs": {
+        "p50": 28,
+        "p95": 63,
+        "max": 198
+      }
+    },
+    "budgetReport": "BUDGET_RESULTS.md",
+    "chromeVerified": true
+  },
+  "phases": [
+    {
+      "phase": "00",
+      "status": "PARTIAL",
+      "title": "Khảo sát và hạn mức"
+    },
+    {
+      "phase": "01",
+      "status": "PASS",
+      "title": "OpenSearch",
+      "evidence": "phases/phase-01/isolated.json"
+    },
+    {
+      "phase": "02",
+      "status": "PASS",
+      "title": "Dữ liệu và nhãn",
+      "dataAudit": "PASS",
+      "humanLabels": "ONE_PERSON_REVIEWED_BOTH_AI_SETS",
+      "evidence": "phases/phase-02/audit.json",
+      "independentHumanReview": false,
+      "aiReview": "phases/phase-02/ai-review.json",
+      "disagreements": 37,
+      "evidenceChecks": 22,
+      "scope": "development only",
+      "humanReviewers": 1,
+      "adjudicator": "AI",
+      "disagreementsResolved": 37,
+      "evidenceChecked": 22,
+      "distinctDecisions": 58,
+      "changedFromA": 43,
+      "adjudication": "phases/phase-02/adjudication.json",
+      "metrics": "phases/phase-02/adjudicated-metrics.json"
+    },
+    {
+      "phase": "03",
+      "status": "PASS",
+      "title": "Vector",
+      "scope": "local development only",
+      "evidence": "phases/phase-03/compare.json",
+      "productionApproved": false,
+      "annRecall10": [
+        1,
+        1
+      ],
+      "unjudgedPairs": 111,
+      "job": "phases/phase-03/job.json"
+    },
+    {
+      "phase": "04",
+      "status": "PASS",
+      "title": "RRF",
+      "scope": "local development only",
+      "evidence": "phases/phase-04/sweep.json",
+      "productionApproved": false,
+      "configurations": 36,
+      "aiOnlyAdditionalPairs": 13
+    },
+    {
+      "phase": "05",
+      "status": "PASS",
+      "title": "Ràng buộc",
+      "scope": "local development only",
+      "evidence": "phases/phase-05/checks.json",
+      "productionApproved": false,
+      "price": 22,
+      "negative": 20,
+      "violations": 0,
+      "emptyConstrained": 14,
+      "constrained": 32
+    },
+    {
+      "phase": "06",
+      "status": "PASS",
+      "title": "Reranker",
+      "development": "PASS",
+      "report": "phases/phase-06/REPORT.md",
+      "evidence": "phases/phase-06/cloud-top5.json",
+      "productionApproved": false,
+      "topK": [
+        5,
+        10,
+        20
+      ],
+      "candidateTopK": 5,
+      "remaining": "production end-to-end latency and precise billing attribution",
+      "scope": "Top 5 online smoke on Workers Free, not production SLA",
+      "cloudCalls": 4,
+      "cacheHits": 4,
+      "contexts": 20
+    },
+    {
+      "phase": "07",
+      "status": "PASS",
+      "title": "Đánh giá",
+      "development": "PASS",
+      "report": "phases/phase-07/REPORT.md",
+      "evidence": "phases/phase-07/held-audit.json",
+      "productionApproved": false,
+      "v1PairsResolved": 111,
+      "aiOnlyTop20Additional": 245,
+      "expandedDevLabels": 1854,
+      "devScored": 70,
+      "emptyAudit": {
+        "tested": 14,
+        "replayEmpty": 11,
+        "demoEmpty": 9,
+        "outside": 2
+      },
+      "remaining": "exact-name MRR regression, literal routing false negatives and production latency",
+      "scope": "AI-only held-out evaluation completed, release criteria failed",
+      "review": "AI-only-held",
+      "humanReviewers": 0,
+      "queries": 150,
+      "judgments": 2372,
+      "scored": 118,
+      "releaseQuality": "FAIL",
+      "metrics": "phases/phase-07/held-metrics.json"
+    },
+    {
+      "phase": "08",
+      "status": "PASS",
+      "scope": "Local Next.js + Android Expo Go, 350 products, isolated catalog, commerce regression tests",
+      "productionApproved": false,
+      "report": "phases/phase-08/REPORT.md",
+      "regression": "phases/phase-08/regression.json",
+      "integration": "phases/phase-08/integration.json",
+      "web": "http://127.0.0.1:4281/search",
+      "recovered": 23,
+      "knownHitsAt10": 24,
+      "title": "Ứng dụng"
+    },
+    {
+      "phase": "09",
+      "status": "PARTIAL",
+      "technicalDrill": "PASS",
+      "report": "phases/phase-09/REPORT.md",
+      "onlineReranker": "phases/phase-09/RERANKER.md",
+      "syntheticHttpRequests": 700,
+      "shadowFixtureQueries": 100,
+      "internalFixtureQueries": 100,
+      "observed24hPerStage": false,
+      "productionApproved": false,
+      "title": "Triển khai"
+    }
+  ],
+  "localDevelopment": {
+    "models": [
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6"
+    ],
+    "queries": 100,
+    "before": {
+      "checked": 114,
+      "wrong": 67,
+      "correct": 47,
+      "empty": 8,
+      "withCorrect": 17
+    },
+    "after": {
+      "checked": 77,
+      "wrong": 0,
+      "correct": 77,
+      "empty": 11,
+      "withCorrect": 19
+    },
+    "humanLabels": false,
+    "report": "LOCAL_RESULTS.md",
+    "budgetUpdate": {
+      "above200k": 0,
+      "budgetResults": 4,
+      "outsideEmpty": 10,
+      "empty": 22,
+      "categoryErrors": 0,
+      "categoryChecks": 61,
+      "lookupNdcg10": 1,
+      "lookupMrr10": 1,
+      "lookupRecall10": 0.9918
+    },
+    "humanReviewers": 1
+  },
+  "cloudflare": {
+    "report": "CLOUD_RESULTS.md",
+    "freeVerifiedOn": "2026-12-20",
+    "embedding": 6,
+    "rerank": 8,
+    "standaloneRelevancePassed": false,
+    "productionApproved": false,
+    "top5Calls": 4,
+    "top5Reserved": 300,
+    "phase9AdditionalRerankCalls": 1,
+    "testReservedTotal": 600,
+    "top5Evidence": "phases/phase-06/cloud-top5.json"
+  }
+}

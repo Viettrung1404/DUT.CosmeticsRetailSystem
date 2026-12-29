@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "common": ["price", "scent", "pack", "feel", "reaction"],
+  "skin": ["absorb", "moisture", "effect", "clean", "oil_control", "uv", "finish"],
+  "hair": ["clean", "scalp", "loss"],
+  "makeup": ["color", "lasting", "apply"],
+  "body": ["clean", "absorb", "moisture", "effect", "uv"],
+  "fragrance": ["longevity", "projection"]
+}

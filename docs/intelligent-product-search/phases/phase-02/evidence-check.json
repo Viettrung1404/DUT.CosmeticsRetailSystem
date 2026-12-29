@@ -1,0 +1,245 @@
+[
+  {
+    "queryId": "negative-3",
+    "productId": "463c4e61-00e8-5911-a61e-e7e5a0a1eb25",
+    "query": "chống nắng dạng sữa không hương liệu",
+    "name": "Sữa Chống Nắng Elixir Nâng Tông & Kiềm Dầu Reflet Balancing Oshiroi Milk C",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "negative-3",
+    "productId": "c95ffd4f-83ba-50bd-aeaf-2ea186fcddc7",
+    "query": "chống nắng dạng sữa không hương liệu",
+    "name": "Sữa Chống Nắng Elixir Dưỡng Da & Kiềm Dầu Reflet Balancing Oshiroi Milk",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-3",
+    "productId": "f87f1f58-345c-521f-aa14-e39867f4dd48",
+    "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu từ 100k đến 300k",
+    "name": "Kem Chống Nắng Lâu Trôi THE FACE SHOP Natural Sun Eco Power Long-Lasting Sun Cream Spf50+ Pa+++",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-5",
+    "productId": "c95ffd4f-83ba-50bd-aeaf-2ea186fcddc7",
+    "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+    "name": "Sữa Chống Nắng Elixir Dưỡng Da & Kiềm Dầu Reflet Balancing Oshiroi Milk",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-4",
+    "productId": "f87f1f58-345c-521f-aa14-e39867f4dd48",
+    "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu tối đa 500.000đ",
+    "name": "Kem Chống Nắng Lâu Trôi THE FACE SHOP Natural Sun Eco Power Long-Lasting Sun Cream Spf50+ Pa+++",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "negative-4",
+    "productId": "dfe6bd26-7d33-5f53-a5ea-c05a6f19982a",
+    "query": "chống nắng dạng sữa không chứa hương liệu",
+    "name": "Kem Chống Nắng Dear Dahlia Skin Paradise Pure Moisture Sun Lotion",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-19",
+    "productId": "4eca2579-4ad0-5ad7-a676-27a63f89b9a9",
+    "query": "kem dưỡng không hương liệu tối đa 500.000đ",
+    "name": "Kem Dưỡng Làm Dịu Da & Tăng Cường Phục Hồi La Roche-Posay Cicaplast Baume B5+",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-5",
+    "productId": "f87f1f58-345c-521f-aa14-e39867f4dd48",
+    "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+    "name": "Kem Chống Nắng Lâu Trôi THE FACE SHOP Natural Sun Eco Power Long-Lasting Sun Cream Spf50+ Pa+++",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-2",
+    "productId": "f87f1f58-345c-521f-aa14-e39867f4dd48",
+    "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu dưới 200k",
+    "name": "Kem Chống Nắng Lâu Trôi THE FACE SHOP Natural Sun Eco Power Long-Lasting Sun Cream Spf50+ Pa+++",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-19",
+    "productId": "340592a9-fc58-56d2-a88f-a83a2ee23660",
+    "query": "kem dưỡng không hương liệu tối đa 500.000đ",
+    "name": "[PHIÊN BẢN NÂNG CẤP] Kem Dưỡng Goodal Làm Sáng Da, Mờ Thâm Green Tangerine Vita C Dark Spot Care Cream Alpha",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "negative-2",
+    "productId": "c95ffd4f-83ba-50bd-aeaf-2ea186fcddc7",
+    "query": "chống nắng dạng sữa không nâng tông",
+    "name": "Sữa Chống Nắng Elixir Dưỡng Da & Kiềm Dầu Reflet Balancing Oshiroi Milk",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "negative-4",
+    "productId": "c95ffd4f-83ba-50bd-aeaf-2ea186fcddc7",
+    "query": "chống nắng dạng sữa không chứa hương liệu",
+    "name": "Sữa Chống Nắng Elixir Dưỡng Da & Kiềm Dầu Reflet Balancing Oshiroi Milk",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-4",
+    "productId": "c95ffd4f-83ba-50bd-aeaf-2ea186fcddc7",
+    "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu tối đa 500.000đ",
+    "name": "Sữa Chống Nắng Elixir Dưỡng Da & Kiềm Dầu Reflet Balancing Oshiroi Milk",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "negative-4",
+    "productId": "463c4e61-00e8-5911-a61e-e7e5a0a1eb25",
+    "query": "chống nắng dạng sữa không chứa hương liệu",
+    "name": "Sữa Chống Nắng Elixir Nâng Tông & Kiềm Dầu Reflet Balancing Oshiroi Milk C",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-19",
+    "productId": "2988b44e-bb90-5e67-a150-cdcc711fe0e9",
+    "query": "kem dưỡng không hương liệu tối đa 500.000đ",
+    "name": "Kem Dưỡng Giảm Mụn, Ngừa Vết Thâm La Roche-Posay Effaclar Duo+M",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "negative-1",
+    "productId": "c95ffd4f-83ba-50bd-aeaf-2ea186fcddc7",
+    "query": "chống nắng dạng sữa không nâng tone",
+    "name": "Sữa Chống Nắng Elixir Dưỡng Da & Kiềm Dầu Reflet Balancing Oshiroi Milk",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "negative-5",
+    "productId": "c95ffd4f-83ba-50bd-aeaf-2ea186fcddc7",
+    "query": "chống nắng dạng sữa không nâng tone không hương liệu",
+    "name": "Sữa Chống Nắng Elixir Dưỡng Da & Kiềm Dầu Reflet Balancing Oshiroi Milk",
+    "grade": 2,
+    "missing": [
+      "toneUp",
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-1",
+    "productId": "f87f1f58-345c-521f-aa14-e39867f4dd48",
+    "query": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu giá sinh viên",
+    "name": "Kem Chống Nắng Lâu Trôi THE FACE SHOP Natural Sun Eco Power Long-Lasting Sun Cream Spf50+ Pa+++",
+    "grade": 2,
+    "missing": [
+      "toneUp"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-19",
+    "productId": "55785c05-0793-5ee6-a9bd-8385ad57273f",
+    "query": "kem dưỡng không hương liệu tối đa 500.000đ",
+    "name": "Kem Dưỡng Ẩm Làm Dịu Da Klairs Midnight Blue Calming Cream",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-19",
+    "productId": "269fdc03-872a-5a95-a37f-2e72d8d4f96d",
+    "query": "kem dưỡng không hương liệu tối đa 500.000đ",
+    "name": "Kem Dưỡng Bioderma Sébium Kerato+ Giảm Mụn & Thâm",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "multi-19",
+    "productId": "42e77005-b624-5533-a4b0-74603e9ab888",
+    "query": "kem dưỡng không hương liệu tối đa 500.000đ",
+    "name": "Kem Dưỡng Ẩm Cho Da Thường Và Da Khô Cerave Moisturising Lotion For Normal To Dry Skin",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  },
+  {
+    "queryId": "negative-3",
+    "productId": "dfe6bd26-7d33-5f53-a5ea-c05a6f19982a",
+    "query": "chống nắng dạng sữa không hương liệu",
+    "name": "Kem Chống Nắng Dear Dahlia Skin Paradise Pure Moisture Sun Lotion",
+    "grade": 2,
+    "missing": [
+      "fragranceFree"
+    ],
+    "conflict": []
+  }
+]

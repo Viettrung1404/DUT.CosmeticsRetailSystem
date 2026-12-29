@@ -1,0 +1,2 @@
+# Preserve the exact bytes of research manifests and ledgers.
+* -text whitespace=cr-at-eol

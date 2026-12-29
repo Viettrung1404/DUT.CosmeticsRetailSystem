@@ -1,0 +1,77 @@
+{
+  "synthetic": true,
+  "catalogSize": 4,
+  "mockAI": true,
+  "requestsPerStage": 100,
+  "shadow": {
+    "counts": {},
+    "ms": {
+      "lexical": {
+        "samples": 90,
+        "p50": 1.37,
+        "p95": 1.95,
+        "p99": 2.34
+      },
+      "dense": {
+        "samples": 90,
+        "p50": 3.25,
+        "p95": 4.41,
+        "p99": 4.99
+      },
+      "fusion": {
+        "samples": 90,
+        "p50": 0.02,
+        "p95": 0.05,
+        "p99": 0.18
+      },
+      "rerank": {
+        "samples": 54,
+        "p50": 0.01,
+        "p95": 0.01,
+        "p99": 0.04
+      }
+    },
+    "cacheHitRate": 0,
+    "emptyRate": 0,
+    "http429Rate": 0,
+    "http5xxRate": 0,
+    "fallbackRate": 0,
+    "disabled": false
+  },
+  "shadowSelected": 497,
+  "internal": {
+    "counts": {},
+    "ms": {
+      "lexical": {
+        "samples": 90,
+        "p50": 0.21,
+        "p95": 0.32,
+        "p99": 0.4
+      },
+      "dense": {
+        "samples": 90,
+        "p50": 1.14,
+        "p95": 1.48,
+        "p99": 1.82
+      },
+      "fusion": {
+        "samples": 90,
+        "p50": 0.02,
+        "p95": 0.03,
+        "p99": 0.04
+      },
+      "rerank": {
+        "samples": 54,
+        "p50": 0,
+        "p95": 0.01,
+        "p99": 0.01
+      }
+    },
+    "cacheHitRate": 0,
+    "emptyRate": 0,
+    "http429Rate": 0,
+    "http5xxRate": 0,
+    "fallbackRate": 0,
+    "disabled": false
+  }
+}

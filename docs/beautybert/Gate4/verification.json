@@ -1,0 +1,9 @@
+{
+  "splits": 25,
+  "fits": 225,
+  "dev": "83f47cec8e963caf7ab316fd8ae81598dc9242363e9fa053ef779d4b26759b61",
+  "frozen": "3074e12e5da9de225902f91a4a0396939e54b083f9b0be001c4cfab04a639bf8",
+  "references": 520,
+  "methods": 9,
+  "blind_size": 30
+}

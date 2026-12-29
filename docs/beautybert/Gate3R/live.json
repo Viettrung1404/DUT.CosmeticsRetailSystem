@@ -1,0 +1,17 @@
+{
+  "valid": 60,
+  "groups": 3,
+  "short_median": 1.1560000000754371,
+  "hard_fraction": 0.0,
+  "repeat": 6,
+  "aspect_f1": 0.8,
+  "sentiment_agreement": 0.75,
+  "main": 60,
+  "edited": 1,
+  "seconds": 594.02,
+  "pairs": {
+    "pos": 86,
+    "neg": 41,
+    "neu": 37
+  }
+}

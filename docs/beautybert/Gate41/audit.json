@@ -1,0 +1,235 @@
+{
+  "script": "619705f888d8c88d15a5d36710e010a71d0650bbefb9a79631053f7bc608437a",
+  "frozen": "ee03cfd3a1489fa385d340331c44f3fab9aaab2db9cc27fc9488b5059573acdc",
+  "holdout": "fbe157b95861831f598939abb50380071ee8e200f1cb02c1f457751a00cd934d",
+  "draws": 2000,
+  "train_ai": 210,
+  "train_support": {
+    "pos": 357,
+    "neg": 23,
+    "neu": 36
+  },
+  "42": {
+    "verified": 18,
+    "ablation": {
+      "original": 0.8185328185328186,
+      "positive_only": 0.7418397626112759
+    },
+    "errors": {
+      "miss_color": 10,
+      "miss_loss": 4,
+      "miss_feel": 17,
+      "extra_price": 7,
+      "extra_pack": 9,
+      "extra_color": 14,
+      "extra_reaction": 3,
+      "miss_pack": 12,
+      "extra_lasting": 8,
+      "miss_lasting": 13,
+      "extra_scent": 7,
+      "extra_feel": 28,
+      "miss_effect": 9,
+      "extra_loss": 1,
+      "extra_effect": 9,
+      "miss_scalp": 5,
+      "miss_price": 4,
+      "miss_scent": 6,
+      "miss_reaction": 2,
+      "miss_clean": 5,
+      "extra_apply": 1,
+      "extra_clean": 3,
+      "extra_absorb": 2,
+      "miss_absorb": 3,
+      "miss_apply": 4,
+      "miss_moisture": 2
+    },
+    "exact": 168,
+    "empty_correct": 51,
+    "predicted": {
+      "pos": 444,
+      "neg": 47,
+      "neu": 25
+    }
+  },
+  "transfer42": {
+    "verified": 22,
+    "ablation": {
+      "original": 0.819672131147541,
+      "positive_only": 0.7430830039525692
+    },
+    "errors": {
+      "miss_color": 10,
+      "miss_loss": 4,
+      "miss_feel": 17,
+      "extra_price": 7,
+      "extra_pack": 9,
+      "extra_color": 14,
+      "extra_reaction": 3,
+      "miss_pack": 12,
+      "extra_lasting": 8,
+      "miss_lasting": 13,
+      "extra_scent": 7,
+      "extra_feel": 28,
+      "miss_effect": 9,
+      "extra_loss": 1,
+      "extra_effect": 9,
+      "miss_scalp": 4,
+      "miss_price": 4,
+      "miss_scent": 6,
+      "miss_reaction": 2,
+      "miss_clean": 5,
+      "extra_apply": 1,
+      "extra_clean": 3,
+      "extra_absorb": 2,
+      "miss_absorb": 3,
+      "miss_apply": 4,
+      "miss_moisture": 2
+    },
+    "exact": 169,
+    "empty_correct": 51,
+    "predicted": {
+      "pos": 445,
+      "neg": 47,
+      "neu": 25
+    }
+  },
+  "137": {
+    "verified": 18,
+    "ablation": {
+      "original": 0.8143133462282398,
+      "positive_only": 0.7477744807121661
+    },
+    "errors": {
+      "extra_color": 16,
+      "miss_color": 12,
+      "miss_loss": 4,
+      "miss_feel": 20,
+      "extra_effect": 9,
+      "extra_price": 8,
+      "extra_reaction": 3,
+      "extra_pack": 10,
+      "extra_feel": 24,
+      "miss_pack": 12,
+      "extra_lasting": 6,
+      "miss_lasting": 13,
+      "extra_scent": 9,
+      "miss_effect": 8,
+      "extra_loss": 2,
+      "miss_scalp": 5,
+      "miss_price": 4,
+      "miss_scent": 6,
+      "miss_reaction": 2,
+      "miss_clean": 6,
+      "extra_apply": 1,
+      "extra_clean": 3,
+      "extra_absorb": 2,
+      "miss_absorb": 3,
+      "miss_apply": 2,
+      "miss_moisture": 2
+    },
+    "exact": 170,
+    "empty_correct": 53,
+    "predicted": {
+      "pos": 444,
+      "neg": 45,
+      "neu": 25
+    }
+  },
+  "transfer137": {
+    "verified": 22,
+    "ablation": {
+      "original": 0.8146718146718147,
+      "positive_only": 0.7470355731225297
+    },
+    "errors": {
+      "extra_color": 16,
+      "miss_color": 12,
+      "miss_loss": 3,
+      "miss_feel": 20,
+      "extra_effect": 9,
+      "extra_price": 8,
+      "extra_reaction": 3,
+      "extra_pack": 10,
+      "extra_feel": 25,
+      "miss_pack": 12,
+      "extra_lasting": 6,
+      "miss_lasting": 13,
+      "extra_scent": 9,
+      "miss_effect": 8,
+      "extra_loss": 2,
+      "miss_scalp": 5,
+      "miss_price": 4,
+      "miss_scent": 6,
+      "miss_reaction": 2,
+      "miss_clean": 6,
+      "extra_apply": 1,
+      "extra_clean": 3,
+      "extra_absorb": 2,
+      "miss_absorb": 3,
+      "miss_apply": 2,
+      "miss_moisture": 2
+    },
+    "exact": 170,
+    "empty_correct": 53,
+    "predicted": {
+      "pos": 445,
+      "neg": 46,
+      "neu": 25
+    }
+  },
+  "challenge": {
+    "verified": 17,
+    "ablation": {
+      "original": 0.8817204301075269,
+      "positive_only": 0.8648648648648649
+    },
+    "errors": {
+      "miss_effect": 3,
+      "extra_effect": 1,
+      "extra_feel": 1,
+      "miss_pack": 2,
+      "miss_feel": 5,
+      "extra_lasting": 3,
+      "miss_apply": 3,
+      "extra_color": 1,
+      "miss_color": 2,
+      "extra_pack": 1
+    },
+    "exact": 36,
+    "empty_correct": 11,
+    "predicted": {
+      "pos": 87,
+      "neu": 1,
+      "neg": 1
+    }
+  },
+  "blind": {
+    "verified": 17,
+    "ablation": {
+      "original": 0.7861271676300579,
+      "positive_only": 0.7674418604651163
+    },
+    "errors": {
+      "extra_feel": 7,
+      "miss_scent": 3,
+      "extra_pack": 5,
+      "miss_pack": 5,
+      "extra_scent": 3,
+      "miss_scalp": 3,
+      "extra_loss": 2,
+      "miss_feel": 1,
+      "extra_effect": 1,
+      "extra_moisture": 2,
+      "miss_lasting": 2,
+      "extra_color": 2,
+      "miss_color": 1
+    },
+    "exact": 35,
+    "empty_correct": 14,
+    "predicted": {
+      "pos": 87,
+      "neg": 2,
+      "neu": 1
+    }
+  }
+}

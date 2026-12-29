@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.next-phase8/
+.next-e2e/
+.next-readiness/
+.next-build/
+.next-ui-review/
+.next-price-demo/
+certificates/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.env*
+!.env.example
+*.log

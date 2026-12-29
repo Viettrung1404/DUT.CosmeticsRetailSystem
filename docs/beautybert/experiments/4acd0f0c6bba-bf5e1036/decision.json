@@ -1,0 +1,21 @@
+{
+  "data": "INCONCLUSIVE",
+  "transformer": "INCONCLUSIVE",
+  "hardware": "GO",
+  "best": "B2",
+  "vs_B0": [
+    0.19892235389155252,
+    0.2821201097720818
+  ],
+  "groups_above_B0": 3,
+  "comparison": [
+    "B3",
+    "B2"
+  ],
+  "delta_ci": [
+    -0.17155338183222907,
+    -0.08955337817409896
+  ],
+  "mode": "exploratory",
+  "gate2": "INCONCLUSIVE"
+}

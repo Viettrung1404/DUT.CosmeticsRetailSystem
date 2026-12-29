@@ -1,0 +1,201 @@
+{
+  "holdout": {
+    "verified": 10,
+    "ablation": {
+      "original": 0.8051948051948052,
+      "positive_only": 0.7161572052401747
+    },
+    "errors": {
+      "miss_color": 4,
+      "extra_scent": 1,
+      "miss_scent": 2,
+      "miss_price": 4,
+      "extra_feel": 5,
+      "miss_pack": 7,
+      "miss_feel": 6,
+      "extra_reaction": 1,
+      "miss_effect": 3,
+      "extra_scalp": 3,
+      "extra_color": 4,
+      "miss_apply": 3,
+      "extra_effect": 2
+    },
+    "exact": 52,
+    "empty_correct": 23,
+    "predicted": {
+      "pos": 97,
+      "neu": 8,
+      "neg": 4
+    }
+  },
+  "42": {
+    "verified": 10,
+    "ablation": {
+      "original": 0.8191387559808613,
+      "positive_only": 0.7482724580454096
+    },
+    "errors": {
+      "miss_color": 11,
+      "miss_loss": 3,
+      "miss_feel": 18,
+      "extra_price": 9,
+      "extra_pack": 8,
+      "extra_color": 16,
+      "extra_reaction": 7,
+      "miss_pack": 13,
+      "extra_lasting": 7,
+      "extra_feel": 25,
+      "extra_scent": 7,
+      "miss_effect": 9,
+      "extra_loss": 1,
+      "extra_effect": 8,
+      "miss_lasting": 11,
+      "miss_scalp": 3,
+      "miss_price": 4,
+      "miss_reaction": 2,
+      "miss_clean": 5,
+      "extra_apply": 1,
+      "extra_clean": 3,
+      "extra_scalp": 3,
+      "extra_absorb": 2,
+      "miss_absorb": 3,
+      "miss_apply": 3,
+      "miss_scent": 5,
+      "miss_moisture": 2
+    },
+    "exact": 170,
+    "empty_correct": 52,
+    "predicted": {
+      "pos": 445,
+      "neg": 55,
+      "neu": 25
+    },
+    "delta95": {
+      "precision": [
+        -0.009924125431791258,
+        0.011495638588992677
+      ],
+      "joint": [
+        -0.009780305701513156,
+        0.008767593035749238
+      ],
+      "full": [
+        -0.007384086615546204,
+        0.008674773602863997
+      ],
+      "mix": [
+        -0.008885952974015223,
+        0.008971477540240594
+      ],
+      "polarity": [
+        -0.00894376523496133,
+        0.00423716650775287
+      ],
+      "full_language": [
+        0.0,
+        0.0
+      ],
+      "mix_language": [
+        -0.006528418056392332,
+        0.0043466859992437115
+      ],
+      "pho_stack": [
+        -1.7283002803485509e-06,
+        0.029819990048357097
+      ],
+      "lex_stack": [
+        0.0054560601963039084,
+        0.04850724072353846
+      ],
+      "lex_stack_apart": [
+        0.004463279295258901,
+        0.048323698293121456
+      ]
+    }
+  },
+  "137": {
+    "verified": 10,
+    "ablation": {
+      "original": 0.8141086749285034,
+      "positive_only": 0.7440944881889764
+    },
+    "errors": {
+      "miss_color": 10,
+      "miss_loss": 4,
+      "miss_feel": 20,
+      "extra_effect": 8,
+      "extra_price": 9,
+      "extra_color": 17,
+      "extra_reaction": 6,
+      "extra_pack": 10,
+      "miss_pack": 14,
+      "extra_lasting": 6,
+      "extra_feel": 27,
+      "extra_scent": 8,
+      "miss_effect": 9,
+      "extra_loss": 2,
+      "miss_lasting": 10,
+      "miss_scalp": 3,
+      "miss_price": 4,
+      "miss_reaction": 2,
+      "miss_clean": 6,
+      "extra_apply": 1,
+      "extra_clean": 3,
+      "extra_scalp": 3,
+      "extra_absorb": 2,
+      "miss_absorb": 3,
+      "miss_apply": 2,
+      "miss_scent": 5,
+      "miss_moisture": 1
+    },
+    "exact": 166,
+    "empty_correct": 51,
+    "predicted": {
+      "pos": 451,
+      "neg": 52,
+      "neu": 26
+    },
+    "delta95": {
+      "precision": [
+        -0.011493963243112585,
+        0.012766459574197017
+      ],
+      "joint": [
+        -0.009863113387939212,
+        0.011960072731107553
+      ],
+      "full": [
+        -0.007297123119696708,
+        0.009999609536650984
+      ],
+      "mix": [
+        -0.008462343779297485,
+        0.011458652007907485
+      ],
+      "polarity": [
+        -0.006153256728281908,
+        0.0069695039865831105
+      ],
+      "full_language": [
+        0.0,
+        0.0
+      ],
+      "mix_language": [
+        -0.003983526435975543,
+        0.005791645682950019
+      ],
+      "pho_stack": [
+        0.010146567952490365,
+        0.05257916812581133
+      ],
+      "lex_stack": [
+        0.02413832975994162,
+        0.07121289839058134
+      ],
+      "lex_stack_apart": [
+        0.022461989458256483,
+        0.06810854669610765
+      ]
+    }
+  }
+}

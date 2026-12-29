@@ -1,0 +1,49 @@
+{
+  "code": "65b84d2af6ee29cfd24478f63d60f534a16a9774a15b79685bcdfe431d1271d7",
+  "predictions": "bc322f1024eebfa11d8cb11c24c5100effdac5ae79115729409770cc72b942fd",
+  "gate": "8e561bc4ad743dc94ad2ed4a5d28ab473ddc54f8ba50b8479f0bbf61f859718a",
+  "p17": {
+    "changed_reviews": 9,
+    "changed_pairs": 9,
+    "corrected": 6,
+    "harmed": 3,
+    "repeated": {
+      "n": 116,
+      "pairs": 254,
+      "pos": 248,
+      "tp": 224,
+      "predicted": 250,
+      "pair": 0.8888888888888888
+    },
+    "other": {
+      "n": 206,
+      "pairs": 332,
+      "pos": 275,
+      "tp": 267,
+      "predicted": 329,
+      "pair": 0.8078668683812406
+    }
+  },
+  "p20": {
+    "changed_reviews": 0,
+    "changed_pairs": 0,
+    "corrected": 0,
+    "harmed": 0,
+    "repeated": {
+      "n": 10,
+      "pairs": 9,
+      "pos": 8,
+      "tp": 8,
+      "predicted": 8,
+      "pair": 0.9411764705882353
+    },
+    "other": {
+      "n": 80,
+      "pairs": 80,
+      "pos": 54,
+      "tp": 57,
+      "predicted": 66,
+      "pair": 0.7808219178082192
+    }
+  }
+}

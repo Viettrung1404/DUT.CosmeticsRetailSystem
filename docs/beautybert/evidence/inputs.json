@@ -1,0 +1,32 @@
+{
+  "phobert/config.json": {
+    "url": "https://huggingface.co/wonrax/phobert-base-vietnamese-sentiment/resolve/9076a5896971b5d551588fe8a51c722c89731d36/config.json",
+    "bytes": 999,
+    "sha256": "9181e7e2a0dc77ecd0bf1be0138327f524c0e5de739ac012addb502440c36aec"
+  },
+  "phobert/vocab.txt": {
+    "url": "https://huggingface.co/wonrax/phobert-base-vietnamese-sentiment/resolve/9076a5896971b5d551588fe8a51c722c89731d36/vocab.txt",
+    "bytes": 895321,
+    "sha256": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+  },
+  "phobert/bpe.codes": {
+    "url": "https://huggingface.co/wonrax/phobert-base-vietnamese-sentiment/resolve/9076a5896971b5d551588fe8a51c722c89731d36/bpe.codes",
+    "bytes": 1135173,
+    "sha256": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8"
+  },
+  "phobert/pytorch_model.bin": {
+    "url": "https://huggingface.co/wonrax/phobert-base-vietnamese-sentiment/resolve/9076a5896971b5d551588fe8a51c722c89731d36/pytorch_model.bin",
+    "bytes": 540069101,
+    "sha256": "c09addc0848350e599eaba524a84fadd1339d1be8b96e724338c5804f8eb8b40"
+  },
+  "audit/lip.csv": {
+    "url": "https://raw.githubusercontent.com/linh222/Aspect-based-Sentiment-Analysis-for-Vietnamese-Reviews-about-Beauty-Product-on-E-commerce-Websites/2b71dc561578138f69d22f340f5dbe7068266e8b/data/full_data.csv",
+    "bytes": 2482334,
+    "sha256": "3bda8deecc84d94fff526ad092cadc1dc4a4487e6d1a8c54871e53da95ec780e"
+  },
+  "audit/skin.csv": {
+    "url": "https://huggingface.co/datasets/DucAnh204/vietnamese-skincare-reviews/resolve/70d04676fc37c58da644d1b6e9c3885777c59bee/raw_source/reviews_final_cleaned.csv?download=true",
+    "bytes": 262867309,
+    "sha256": "bec8c5c8f9a16d55e5f4a65c9822fd4ff7f57a9f992d1830112acdc297263ca0"
+  }
+}

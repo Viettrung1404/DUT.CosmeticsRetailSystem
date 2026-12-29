@@ -1,0 +1,37 @@
+{
+  "source": "56ad36b571779a31431c10116bd981e53b6f2f4f5400cfc0c384b4df084f0dd7",
+  "seed": 410,
+  "plan": "613448dd8f364a684b985cfd9e515b15cdbb8ff93db8acf11c75e6deb4c4c97c",
+  "batches": {
+    "train": {
+      "rows": 120,
+      "groups": {
+        "skin": 40,
+        "hair": 40,
+        "makeup": 40
+      },
+      "families": 35,
+      "sha": "128494bca9b92836ce605d7e455ee12a955b76971f7c92f73c5e8ae93acad557"
+    },
+    "challenge": {
+      "rows": 57,
+      "groups": {
+        "skin": 19,
+        "hair": 19,
+        "makeup": 19
+      },
+      "families": 11,
+      "sha": "5542fd91e290c3b537e25c9e0c8a40319bbd20772c4d145853ab0d677e98cc4b"
+    },
+    "blind": {
+      "rows": 60,
+      "groups": {
+        "skin": 20,
+        "hair": 20,
+        "makeup": 20
+      },
+      "families": 12,
+      "sha": "e4d77e7c7b0d946361cdee1012fc56b8a30fb833676a82f8091fcfbf343e7152"
+    }
+  }
+}

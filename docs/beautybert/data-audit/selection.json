@@ -1,0 +1,10 @@
+{
+  "sha256": "07a87165f737c40987972fe0ed0a167d819991180a7ecf5457670ac58326cb71",
+  "groups": {
+    "skin": 100,
+    "makeup": 100,
+    "hair": 100
+  },
+  "families": 60,
+  "selection": "one listing per family, 5 shuffled passes, contrastive phrases first, not prevalence"
+}

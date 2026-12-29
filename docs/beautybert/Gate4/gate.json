@@ -1,0 +1,12 @@
+{
+  "decision": "INCONCLUSIVE",
+  "reasons": [
+    "dev_42",
+    "dev_137",
+    "insufficient_blind_coverage"
+  ],
+  "technical_status": "DONE",
+  "new_products": "DONE",
+  "next": "STOP",
+  "P17": false
+}

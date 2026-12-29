@@ -1,0 +1,172 @@
+{
+  "clause_overlap": {
+    "dev": 375,
+    "test": 384
+  },
+  "codes": {
+    "build.py": "dfb4812d80c3af1328e0e1c23930acea63b9ab07197533c828263cd9122ebf5f",
+    "catalog.py": "07bb4342ff78c120959cbc725f2eb822dbb5b4656e10bedbc1bd7a9670631838",
+    "release.py": "517e2239741a2706e65adab113a4887cc47d9cd3c09aea81dd07dfaa197d70c9",
+    "sources.py": "2fbb15b6032e84dc414b278291c2afdf1b060fc54fd5974f73dd93dba81d1adf",
+    "weak.py": "3e511a9d484ae33d5fba53af8e4b86c34e362f35eacabcbfba11bca7dd43a74b"
+  },
+  "context": {
+    "groups": {
+      "body": 30,
+      "fragrance": 30,
+      "hair": 249,
+      "makeup": 293,
+      "skin": 308
+    },
+    "kinds": {
+      "none": 56,
+      "product": 759,
+      "service": 95
+    },
+    "n": 910,
+    "pairs": {
+      "neg": 203,
+      "neu": 192,
+      "pos": 1345
+    },
+    "spans": 2049,
+    "tiers": {
+      "ai_context": 572,
+      "reviewed": 338
+    }
+  },
+  "files": {
+    "context": "08455d4ebb6b7cf66854226c91af3e87428a24071ae93d0322a7f219f17052b4",
+    "dev_queue": "1501064120d0d7799a067e0624b16f3fe06170a7396584bd19d6c61c2b8dcf4b",
+    "partial": "1711647926d74544e33dd7c4a4a0975130c2f9ebe7e286303717b63680b3861a",
+    "train_queue": "cd8934b21d686fe2eccb1779e79ba05b54eb43ef39d85b9b433d2d6dcbf61f7d"
+  },
+  "inventory": "4e829fbcf739eea20dc6c9d24ed91f4bae27a12259e185323278211f2050095e",
+  "other": 5545,
+  "partial": {
+    "groups": {
+      "body": 588,
+      "fragrance": 720,
+      "hair": 696,
+      "makeup": 189,
+      "skin": 1150
+    },
+    "kinds": {
+      "product": 3343
+    },
+    "n": 3343,
+    "pairs": {
+      "neg": 263,
+      "neu": 162,
+      "pos": 4333
+    },
+    "spans": 5507,
+    "tiers": {
+      "rules_partial": 3343
+    }
+  },
+  "queue": {
+    "dev": 500,
+    "test": 1463,
+    "train": 2590
+  },
+  "review": {
+    "groups": {
+      "body": {
+        "exact": 10,
+        "fn": 33,
+        "fp": 3,
+        "n": 30,
+        "precision": 0.9387755102040817,
+        "recall": 0.5822784810126582,
+        "tp": 46
+      },
+      "fragrance": {
+        "exact": 12,
+        "fn": 22,
+        "fp": 1,
+        "n": 30,
+        "precision": 0.975,
+        "recall": 0.639344262295082,
+        "tp": 39
+      },
+      "hair": {
+        "exact": 11,
+        "fn": 29,
+        "fp": 3,
+        "n": 30,
+        "precision": 0.9302325581395349,
+        "recall": 0.5797101449275363,
+        "tp": 40
+      },
+      "makeup": {
+        "exact": 11,
+        "fn": 33,
+        "fp": 3,
+        "n": 30,
+        "precision": 0.925,
+        "recall": 0.5285714285714286,
+        "tp": 37
+      },
+      "skin": {
+        "exact": 13,
+        "fn": 24,
+        "fp": 3,
+        "n": 30,
+        "precision": 0.9347826086956522,
+        "recall": 0.6417910447761194,
+        "tp": 43
+      }
+    },
+    "prior_reviewed": {
+      "exact": 109,
+      "fn": 371,
+      "fp": 37,
+      "n": 338,
+      "precision": 0.8829113924050633,
+      "recall": 0.42923076923076925,
+      "tp": 279
+    },
+    "sample": {
+      "exact": 57,
+      "fn": 141,
+      "fp": 13,
+      "n": 150,
+      "precision": 0.9403669724770642,
+      "recall": 0.5924855491329479,
+      "tp": 205
+    },
+    "sentiments": {
+      "neg": {
+        "exact": 138,
+        "fn": 11,
+        "fp": 2,
+        "n": 150,
+        "precision": 0.7777777777777778,
+        "recall": 0.3888888888888889,
+        "tp": 7
+      },
+      "neu": {
+        "exact": 133,
+        "fn": 14,
+        "fp": 5,
+        "n": 150,
+        "precision": 0.4444444444444444,
+        "recall": 0.2222222222222222,
+        "tp": 4
+      },
+      "pos": {
+        "exact": 64,
+        "fn": 116,
+        "fp": 6,
+        "n": 150,
+        "precision": 0.97,
+        "recall": 0.6258064516129033,
+        "tp": 194
+      }
+    }
+  },
+  "schema": "fc449b278a358b6dfaa53a7201014636ac6d49469b7b8976f85a8eaa85729f22",
+  "spec": "db5e1b03a3ed56cb48ca831839933af744a9253b202ba05c2fb2425aed36d4f4",
+  "weak": "76c260f05aaeb77dea0dbd5bfbdd14259922ef8fcc912e8c52b446c0cd5b60d7"
+}

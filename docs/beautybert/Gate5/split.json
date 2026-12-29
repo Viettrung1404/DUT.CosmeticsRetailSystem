@@ -1,0 +1,34 @@
+{
+  "plan": "e636b2bf4d111672893312fe3fba0c574cbc6b384eb1a61bfb8082bb86541a4b",
+  "reserve": "5057e20c5631c0f9344f81da6332d84d771bacceeede0e87817d1885b7d3044a",
+  "script": "a8384b96d7f2a061ef100d38ef43e4661bce07b3ee2a2f6bec367339bd6682cb",
+  "train": 798,
+  "subsets": {
+    "p17": {
+      "sha": "5057e20c5631c0f9344f81da6332d84d771bacceeede0e87817d1885b7d3044a",
+      "keep": "f93ce2c9fc55435360fd52112e5c643d5ab17b0ac344ad2075d6739593b057c9",
+      "n": 334,
+      "groups": {
+        "makeup": 108,
+        "hair": 114,
+        "skin": 112
+      },
+      "families": 18,
+      "near": 1,
+      "privacy": 0
+    },
+    "p20": {
+      "sha": "45b06c3578a21b0042509adf8bd9f09cd1c09e0e64744e607ac489bbb4aa71d5",
+      "keep": "35fda1e0285e5585ad9a19ff4d65475d4de8e7e4ef9d0a6749445a3c6d05c8c7",
+      "n": 90,
+      "groups": {
+        "skin": 30,
+        "hair": 30,
+        "makeup": 30
+      },
+      "families": 12,
+      "near": 0,
+      "privacy": 0
+    }
+  }
+}

@@ -1,0 +1,494 @@
+{
+  "changes": {
+    "M2": {
+      "firstChanged": 0,
+      "listChanged": 0
+    },
+    "M3": {
+      "firstChanged": 0,
+      "listChanged": 0
+    },
+    "M4": {
+      "firstChanged": 0,
+      "listChanged": 0
+    },
+    "M5": {
+      "firstChanged": 10,
+      "listChanged": 28
+    },
+    "M6": {
+      "firstChanged": 11,
+      "listChanged": 28
+    }
+  },
+  "before": {
+    "total": {
+      "checked": 114,
+      "wrong": 67,
+      "correct": 47,
+      "empty": 8,
+      "withCorrect": 17
+    },
+    "categories": {
+      "Chống nắng": {
+        "checked": 9,
+        "wrong": 0,
+        "correct": 9,
+        "empty": 6,
+        "withCorrect": 9
+      },
+      "Serum và tinh chất": {
+        "checked": 50,
+        "wrong": 44,
+        "correct": 6,
+        "empty": 0,
+        "withCorrect": 3
+      },
+      "Sữa rửa mặt": {
+        "checked": 50,
+        "wrong": 18,
+        "correct": 32,
+        "empty": 0,
+        "withCorrect": 5
+      },
+      "Kem dưỡng da": {
+        "checked": 5,
+        "wrong": 5,
+        "correct": 0,
+        "empty": 2,
+        "withCorrect": 0
+      }
+    }
+  },
+  "after": {
+    "total": {
+      "checked": 77,
+      "wrong": 0,
+      "correct": 77,
+      "empty": 11,
+      "withCorrect": 19
+    },
+    "categories": {
+      "Chống nắng": {
+        "checked": 9,
+        "wrong": 0,
+        "correct": 9,
+        "empty": 6,
+        "withCorrect": 9
+      },
+      "Serum và tinh chất": {
+        "checked": 28,
+        "wrong": 0,
+        "correct": 28,
+        "empty": 0,
+        "withCorrect": 5
+      },
+      "Sữa rửa mặt": {
+        "checked": 40,
+        "wrong": 0,
+        "correct": 40,
+        "empty": 0,
+        "withCorrect": 5
+      },
+      "Kem dưỡng da": {
+        "checked": 0,
+        "wrong": 0,
+        "correct": 0,
+        "empty": 5,
+        "withCorrect": 0
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "multi-1",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu giá sinh viên",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-2",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu dưới 200k",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-3",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu từ 100k đến 300k",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-4",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu tối đa 500.000đ",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-5",
+      "q": "kem chống nắng nhẹ mặt, không nâng tone, phù hợp da dầu trên 150k",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-6",
+      "q": "serum cấp ẩm da khô giá sinh viên",
+      "expected": "Serum và tinh chất",
+      "before": {
+        "n": 10,
+        "wrong": 9
+      },
+      "after": {
+        "n": 9,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-7",
+      "q": "serum cấp ẩm da khô dưới 200k",
+      "expected": "Serum và tinh chất",
+      "before": {
+        "n": 10,
+        "wrong": 10
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-8",
+      "q": "serum cấp ẩm da khô từ 100k đến 300k",
+      "expected": "Serum và tinh chất",
+      "before": {
+        "n": 10,
+        "wrong": 10
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-9",
+      "q": "serum cấp ẩm da khô tối đa 500.000đ",
+      "expected": "Serum và tinh chất",
+      "before": {
+        "n": 10,
+        "wrong": 7
+      },
+      "after": {
+        "n": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-10",
+      "q": "serum cấp ẩm da khô trên 150k",
+      "expected": "Serum và tinh chất",
+      "before": {
+        "n": 10,
+        "wrong": 8
+      },
+      "after": {
+        "n": 10,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-11",
+      "q": "sữa rửa mặt da dầu giá sinh viên",
+      "expected": "Sữa rửa mặt",
+      "before": {
+        "n": 10,
+        "wrong": 3
+      },
+      "after": {
+        "n": 10,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-12",
+      "q": "sữa rửa mặt da dầu dưới 200k",
+      "expected": "Sữa rửa mặt",
+      "before": {
+        "n": 10,
+        "wrong": 7
+      },
+      "after": {
+        "n": 3,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-13",
+      "q": "sữa rửa mặt da dầu từ 100k đến 300k",
+      "expected": "Sữa rửa mặt",
+      "before": {
+        "n": 10,
+        "wrong": 3
+      },
+      "after": {
+        "n": 7,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-14",
+      "q": "sữa rửa mặt da dầu tối đa 500.000đ",
+      "expected": "Sữa rửa mặt",
+      "before": {
+        "n": 10,
+        "wrong": 2
+      },
+      "after": {
+        "n": 10,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-15",
+      "q": "sữa rửa mặt da dầu trên 150k",
+      "expected": "Sữa rửa mặt",
+      "before": {
+        "n": 10,
+        "wrong": 3
+      },
+      "after": {
+        "n": 10,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-16",
+      "q": "kem dưỡng không hương liệu giá sinh viên",
+      "expected": "Kem dưỡng da",
+      "before": {
+        "n": 1,
+        "wrong": 1
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-17",
+      "q": "kem dưỡng không hương liệu dưới 200k",
+      "expected": "Kem dưỡng da",
+      "before": {
+        "n": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-18",
+      "q": "kem dưỡng không hương liệu từ 100k đến 300k",
+      "expected": "Kem dưỡng da",
+      "before": {
+        "n": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-19",
+      "q": "kem dưỡng không hương liệu tối đa 500.000đ",
+      "expected": "Kem dưỡng da",
+      "before": {
+        "n": 2,
+        "wrong": 2
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "multi-20",
+      "q": "kem dưỡng không hương liệu trên 150k",
+      "expected": "Kem dưỡng da",
+      "before": {
+        "n": 2,
+        "wrong": 2
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-1",
+      "q": "chống nắng dạng sữa không nâng tone",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-2",
+      "q": "chống nắng dạng sữa không nâng tông",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-3",
+      "q": "chống nắng dạng sữa không hương liệu",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-4",
+      "q": "chống nắng dạng sữa không chứa hương liệu",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-5",
+      "q": "chống nắng dạng sữa không nâng tone không hương liệu",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-6",
+      "q": "KCN dùng đi biển không nâng tone",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-7",
+      "q": "KCN dùng đi biển không nâng tông",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 1,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-8",
+      "q": "KCN dùng đi biển không hương liệu",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-9",
+      "q": "KCN dùng đi biển không chứa hương liệu",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "id": "negative-10",
+      "q": "KCN dùng đi biển không nâng tone không hương liệu",
+      "expected": "Chống nắng",
+      "before": {
+        "n": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 0,
+        "wrong": 0
+      }
+    }
+  ]
+}

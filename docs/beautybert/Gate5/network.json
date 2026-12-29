@@ -1,0 +1,16 @@
+{
+  "script": "f2a8771b57ea32976477fa8d9249730acb2e4bf057ee9bf51308979149259b78",
+  "split": "e0c0113853a900c324cad93b1960a28e51f3f108d25d745eb1a2c474689e4e30",
+  "features": "bd47836e65bac144bb7b67addccfc839a8fa16e14ac95832a1a52ef576fc21e5",
+  "device": "cuda",
+  "torch": "2.6.0+cu124",
+  "seeds": [
+    42,
+    17,
+    97
+  ],
+  "epochs": 10,
+  "batch": 64,
+  "width": 96,
+  "train": 798
+}

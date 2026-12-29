@@ -1,0 +1,18 @@
+{
+  "audit": "014880ac663d90324291583ff4497a8b0d5baceb5776f000d1402aa96ffb2f25",
+  "code": "3e511a9d484ae33d5fba53af8e4b86c34e362f35eacabcbfba11bca7dd43a74b",
+  "groups": {
+    "body": 618,
+    "fragrance": 750,
+    "hair": 726,
+    "makeup": 219,
+    "skin": 1180
+  },
+  "pairs": {
+    "neg": 272,
+    "neu": 171,
+    "pos": 4533
+  },
+  "sha": "0bd5c79f6f1cd12f59400b180e73220fd7a693123da4dabf1ebf9aa4e842ed8e",
+  "source": "69ad52d51d9e5a4a4c3d0a065bf9da61a7765cb619969a4041bb39d855ad01c4"
+}

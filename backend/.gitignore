@@ -31,5 +31,49 @@ Thumbs.db
 # Testing
 /coverage
 /.nyc_output
+/.tmp
 
 /scripts
+!/scripts/
+/scripts/*
+!/scripts/agent-groq.cjs
+!/scripts/groq-staging.ts
+!/scripts/agent-staging-fixture.ts
+!/scripts/agent-bedrock.cjs
+!/scripts/bedrock-staging.ts
+!/scripts/agent-demo.cjs
+!/scripts/agent-demo-broker.cjs
+!/scripts/agent-demo-server.ts
+!/scripts/agent-demo-check.cjs
+!/scripts/agent-demo-inputs.json
+!/scripts/agent-demo-expected.json
+!/scripts/agent-demo-reconcile.cjs
+!/scripts/agent-demo-ceiling.cjs
+!/scripts/agent-demo-ceiling.test.cjs
+!/scripts/agent-demo-credentials.cjs
+!/scripts/agent-demo-credentials.test.cjs
+!/scripts/agent-demo-read.cjs
+!/scripts/agent-demo-read.test.cjs
+!/scripts/agent-main.cjs
+!/scripts/agent-main-search.cjs
+!/scripts/agent-main-warm.cjs
+!/scripts/agent-main-server.ts
+!/scripts/agent-main-snapshot.ts
+!/scripts/sprint6-redis-readiness.ts
+!/scripts/sprint6-benchmark.ts
+!/scripts/sprint6-export-collection.cjs
+!/scripts/sprint6-migration-check.ts
+!/scripts/sprint6-client-readiness.cjs
+!/scripts/export-db-schema.cjs
+!/scripts/catalog/
+!/scripts/demo/
+!/scripts/payments/
+
+# Downloaded public catalog snapshots, local images and execution reports
+/.catalog-data/
+/.demo-data/
+
+# Generated database schema snapshot
+/prisma/schema.current.sql
+
+/.agents

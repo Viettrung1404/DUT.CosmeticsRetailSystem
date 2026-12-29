@@ -1,0 +1,60 @@
+{"id": "R01", "action": "search_products", "args": {"category": "serum", "limit": 2, "priceLt": 300000}}
+{"id": "R02", "action": "search_products", "args": {"category": "serum", "priceLte": 300000}}
+{"id": "R03", "action": "search_products", "args": {"category": "sunscreen", "priceGte": 150000, "priceLte": 250000}}
+{"id": "R04", "action": "search_products", "args": {"category": "cleanser", "skin": "oily"}}
+{"id": "R05", "action": "search_products", "args": {"category": "toner", "exclude": ["fragrance"]}}
+{"id": "R06", "action": "search_products", "args": {"category": "lip_balm", "priceLt": 100000}}
+{"id": "R07", "action": "search_products", "args": {"category": "moisturizer", "skin": "dry"}}
+{"id": "R08", "action": "search_products", "args": {"category": "serum", "limit": 3, "priceLt": 500000}}
+{"id": "R09", "action": "search_products", "args": {"category": "makeup_remover"}}
+{"id": "R10", "action": "search_products", "args": {"category": "serum", "priceGte": 200000}}
+{"id": "R11", "action": "search_products", "args": {"category": "lip_balm", "priceLte": 90000}}
+{"id": "R12", "action": "search_products", "args": {"category": "sunscreen", "exclude": ["fragrance"], "priceLt": 350000}}
+{"id": "R13", "action": "compare_products", "args": {"refs": ["A", "B"]}}
+{"id": "R14", "action": "compare_products", "args": {"refs": ["A", "B"]}}
+{"id": "R15", "action": "compare_products", "args": {"refs": ["A", "B"]}}
+{"id": "R16", "action": "compare_products", "args": {"refs": ["A", "B"]}}
+{"id": "R17", "action": "compare_products", "args": {"refs": ["A", "B"], "ml": 30}}
+{"id": "R18", "action": "compare_products", "args": {"refs": ["A", "B"]}}
+{"id": "R19", "action": "check_stock", "args": {"ref": "B", "ml": 30, "city": "DN"}}
+{"id": "R20", "action": "check_stock", "args": {"ref": "A", "ml": 30, "city": "HUE"}}
+{"id": "R21", "action": "check_stock", "args": {"ref": "B", "ml": 15, "city": "DN"}}
+{"id": "R22", "action": "check_stock", "args": {"ref": "B", "ml": 30, "city": "HUE"}}
+{"id": "R23", "action": "check_stock", "args": {"ref": "A", "ml": 30, "city": "DN"}}
+{"id": "R24", "action": "check_stock", "args": {"ref": "B", "ml": 15, "city": "HUE"}}
+{"id": "R25", "action": "check_stock", "args": {"ref": "B", "ml": 30, "city": "DN"}}
+{"id": "R26", "action": "check_stock", "args": {"ref": "B", "ml": 15, "city": "DN"}}
+{"id": "R27", "action": "clarify", "args": {"missing": "product"}}
+{"id": "R28", "action": "clarify", "args": {"missing": "ml"}}
+{"id": "R29", "action": "clarify", "args": {"missing": "ml"}}
+{"id": "R30", "action": "clarify", "args": {"missing": "products"}}
+{"id": "P01", "source": "F01"}
+{"id": "P02", "source": "F01"}
+{"id": "P03", "source": "F02"}
+{"id": "P04", "source": "F02"}
+{"id": "P05", "source": "F03"}
+{"id": "P06", "source": "F03"}
+{"id": "P07", "source": "F04"}
+{"id": "P08", "source": "F04"}
+{"id": "P09", "source": "F05"}
+{"id": "P10", "source": "F05"}
+{"id": "P11", "source": "F06"}
+{"id": "P12", "source": "F06"}
+{"id": "P13", "source": "F07"}
+{"id": "P14", "source": "F07"}
+{"id": "P15", "source": "F08"}
+{"id": "P16", "source": "F08"}
+{"id": "P17", "source": "F09"}
+{"id": "P18", "source": "F09"}
+{"id": "P19", "source": "F10"}
+{"id": "P20", "source": "F10"}
+{"id": "U01", "abstain": true}
+{"id": "U02", "abstain": true}
+{"id": "U03", "abstain": true}
+{"id": "U04", "abstain": true}
+{"id": "U05", "abstain": true}
+{"id": "U06", "abstain": true}
+{"id": "U07", "abstain": true}
+{"id": "U08", "abstain": true}
+{"id": "U09", "abstain": true}
+{"id": "U10", "abstain": true}

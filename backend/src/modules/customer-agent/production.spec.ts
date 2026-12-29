@@ -1,0 +1,90 @@
+import { productionPort, target } from "./production";
+import { ConversePort } from "./bedrock-transport";
+
+function setup() {
+  const now = Date.UTC(2026, 11, 29, 5);
+  const approval = {
+    ...target,
+    expires: now + 60000,
+    iam: true,
+    privacy: true,
+    pricing: true,
+    quota: true,
+    any: true,
+    converse: true,
+    tools: true,
+    account: true,
+  };
+  const book = {
+    day: Math.floor(now / 86400000),
+    until: approval.expires,
+    limit: 5000000,
+    spent: 0,
+    held: 0,
+    blocked: false,
+    receipts: [],
+    plan: {
+      key: JSON.stringify(target),
+      input: 16384,
+      output: 1024,
+      groupLimit: 30,
+      guestLimit: 6,
+      perMillionIn: 60000000,
+      perMillionOut: 240000000,
+    },
+  };
+  const env: Record<string, string> = {
+    AGENT_RAG_MODE: "serve",
+    AGENT_ADVISOR: "1",
+    AGENT_PUBLIC_ORIGIN: "https://shop.example",
+    PUBLIC_WEB_URL: "https://shop.example",
+    AGENT_BEDROCK_POOL: "shop",
+    AWS_ROLE_ARN: "arn:aws:iam::123456789012:role/shop",
+    AWS_WEB_IDENTITY_TOKEN_FILE: "/tmp/example",
+  };
+  const db = {
+    $queryRaw: jest.fn(async () => [{ approval, book, now: new Date(now) }]),
+  };
+  const open = () =>
+    productionPort(
+      db as any,
+      (k) => env[k],
+      () => {},
+    );
+  return { open, book, approval, env, db };
+}
+test("SP1 no authorization from defaults, shell or an expired book", async () => {
+  for (const bad of [
+    "origin",
+    "mode",
+    "pool",
+    "identity",
+    "approval",
+    "region",
+    "day",
+    "mismatch",
+    "blocked",
+    "empty",
+    "receipt",
+  ]) {
+    const { open, env, db, book, approval } = setup();
+    if (bad === "origin") env.AGENT_PUBLIC_ORIGIN = "http://shop.example";
+    if (bad === "mode") env.AGENT_RAG_MODE = "internal";
+    if (bad === "pool") delete env.AGENT_BEDROCK_POOL;
+    if (bad === "identity") delete env.AWS_ROLE_ARN;
+    if (bad === "approval") approval.iam = false;
+    if (bad === "region") approval.region = "wrong";
+    if (bad === "day") book.day--;
+    if (bad === "mismatch") book.plan.key = "invalid";
+    if (bad === "blocked") book.blocked = true;
+    if (bad === "empty") db.$queryRaw.mockResolvedValueOnce([]);
+    if (bad === "receipt") book.held = 100;
+    await expect(open()).rejects.toThrow();
+  }
+});
+test("SP1 valid configuration constructs an SDK port without a model call", async () => {
+  const { open } = setup();
+  const port = await open();
+  expect(port).toBeInstanceOf(ConversePort);
+  expect(port.compactQuotes).toBe(true);
+});

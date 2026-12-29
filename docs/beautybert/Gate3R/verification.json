@@ -1,0 +1,418 @@
+{
+  "review": {
+    "exact_reviews": 3,
+    "n": 6,
+    "common": 12,
+    "agreed": 9,
+    "aspect_f1": 0.8,
+    "sent_agreement": 0.75,
+    "differing_aspects": {
+      "lasting": 1,
+      "price": 1,
+      "scent": 1
+    }
+  },
+  "primary_seconds": 315.3289999999106,
+  "blind_seconds": 278.68700000003446,
+  "primary_under_one_second": 24,
+  "unchanged_hints": 59,
+  "groups": {
+    "skin": {
+      "reviews": 20,
+      "families": 13,
+      "by_polarity": [
+        26,
+        13,
+        16
+      ]
+    },
+    "makeup": {
+      "reviews": 20,
+      "families": 9,
+      "by_polarity": [
+        28,
+        17,
+        10
+      ]
+    },
+    "hair": {
+      "reviews": 20,
+      "families": 13,
+      "by_polarity": [
+        32,
+        11,
+        11
+      ]
+    }
+  },
+  "folds": [
+    {
+      "n": 100,
+      "before": 0.7338501291989664,
+      "after": 0.742014742014742,
+      "old_threshold": 0.31,
+      "new_threshold": 0.3
+    },
+    {
+      "n": 99,
+      "before": 0.7138964577656676,
+      "after": 0.7401129943502824,
+      "old_threshold": 0.3,
+      "new_threshold": 0.32
+    },
+    {
+      "n": 100,
+      "before": 0.7307692307692307,
+      "after": 0.7284345047923323,
+      "old_threshold": 0.32,
+      "new_threshold": 0.32
+    }
+  ],
+  "by_sentiment": {
+    "pos": {
+      "delta95": [
+        -0.00019129276527893587,
+        0.03412913503536613
+      ],
+      "by_group": {
+        "skin": [
+          123,
+          39,
+          19
+        ],
+        "makeup": [
+          109,
+          52,
+          32
+        ],
+        "hair": [
+          121,
+          21,
+          16
+        ]
+      }
+    },
+    "neg": {
+      "delta95": [
+        -0.01011879044421741,
+        0.13491190930649544
+      ],
+      "by_group": {
+        "skin": [
+          2,
+          4,
+          12
+        ],
+        "makeup": [
+          17,
+          12,
+          16
+        ],
+        "hair": [
+          10,
+          5,
+          3
+        ]
+      }
+    },
+    "neu": {
+      "delta95": [
+        -0.11026927850628677,
+        0.19555488171702076
+      ],
+      "by_group": {
+        "skin": [
+          6,
+          9,
+          7
+        ],
+        "makeup": [
+          8,
+          14,
+          15
+        ],
+        "hair": [
+          0,
+          2,
+          4
+        ]
+      }
+    }
+  },
+  "aspects": {
+    "price": {
+      "extra": [
+        6,
+        3,
+        0
+      ],
+      "counts": [
+        32,
+        11,
+        7
+      ],
+      "neutral": [
+        0,
+        2,
+        5
+      ]
+    },
+    "scent": {
+      "extra": [
+        16,
+        7,
+        3
+      ],
+      "counts": [
+        50,
+        18,
+        8
+      ],
+      "neutral": [
+        0,
+        0,
+        4
+      ]
+    },
+    "pack": {
+      "extra": [
+        7,
+        7,
+        9
+      ],
+      "counts": [
+        22,
+        12,
+        18
+      ],
+      "neutral": [
+        1,
+        5,
+        2
+      ]
+    },
+    "feel": {
+      "extra": [
+        21,
+        10,
+        12
+      ],
+      "counts": [
+        126,
+        53,
+        18
+      ],
+      "neutral": [
+        7,
+        8,
+        9
+      ]
+    },
+    "reaction": {
+      "extra": [
+        3,
+        3,
+        0
+      ],
+      "counts": [
+        7,
+        5,
+        2
+      ],
+      "neutral": [
+        0,
+        0,
+        0
+      ]
+    },
+    "clean": {
+      "extra": [
+        4,
+        0,
+        3
+      ],
+      "counts": [
+        7,
+        2,
+        8
+      ],
+      "neutral": [
+        0,
+        0,
+        0
+      ]
+    },
+    "scalp": {
+      "extra": [
+        3,
+        0,
+        0
+      ],
+      "counts": [
+        12,
+        0,
+        4
+      ],
+      "neutral": [
+        0,
+        0,
+        0
+      ]
+    },
+    "loss": {
+      "extra": [
+        2,
+        1,
+        0
+      ],
+      "counts": [
+        12,
+        1,
+        3
+      ],
+      "neutral": [
+        0,
+        0,
+        0
+      ]
+    },
+    "absorb": {
+      "extra": [
+        5,
+        1,
+        0
+      ],
+      "counts": [
+        20,
+        3,
+        2
+      ],
+      "neutral": [
+        0,
+        1,
+        1
+      ]
+    },
+    "moisture": {
+      "extra": [
+        0,
+        0,
+        0
+      ],
+      "counts": [
+        10,
+        0,
+        6
+      ],
+      "neutral": [
+        0,
+        0,
+        0
+      ]
+    },
+    "effect": {
+      "extra": [
+        8,
+        3,
+        2
+      ],
+      "counts": [
+        30,
+        11,
+        10
+      ],
+      "neutral": [
+        0,
+        0,
+        1
+      ]
+    },
+    "color": {
+      "extra": [
+        8,
+        2,
+        7
+      ],
+      "counts": [
+        51,
+        32,
+        12
+      ],
+      "neutral": [
+        6,
+        9,
+        2
+      ]
+    },
+    "lasting": {
+      "extra": [
+        1,
+        4,
+        1
+      ],
+      "counts": [
+        14,
+        6,
+        22
+      ],
+      "neutral": [
+        0,
+        0,
+        2
+      ]
+    },
+    "apply": {
+      "extra": [
+        2,
+        0,
+        0
+      ],
+      "counts": [
+        3,
+        4,
+        4
+      ],
+      "neutral": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "errors": {
+    "missed_aspect": [
+      59,
+      14,
+      8
+    ],
+    "missed_with_aspect": [
+      8,
+      17,
+      18
+    ],
+    "spurious_aspect": 98,
+    "extra_polarity": 60
+  },
+  "unseen_pair_types_before": 8,
+  "unseen_pair_types_after": 6,
+  "after_old_threshold": 0.7379182156133829,
+  "vs_best_in_each_draw": [
+    0.0059712886111985605,
+    0.05544632350634954
+  ],
+  "matches": [
+    "context",
+    "lex",
+    "lex_attention",
+    "lex_context",
+    "lex_hard",
+    "lex_mean",
+    "lex_span"
+  ],
+  "hashes": {
+    "quality.json": "c488816c8f57bc5a08d04deaece424952bb972d2a8632008326f4fcce16d673f",
+    "gate.json": "58b41f7f20ea3e00645d578a8ecb5f2af7695e165de1edfe439077f9ac7c8bad",
+    "results.json": "442f0a92dd0a897ba75795ef2fd273880d730e6e5b2b0e2a83d01d185c81973c",
+    "PLAN.md": "08695d84a32fb540b3e95caf9c7777424485a29bc4ff630b4865e2fd1ce83400"
+  }
+}

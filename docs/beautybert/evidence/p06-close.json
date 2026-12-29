@@ -1,0 +1,10 @@
+{
+  "mode": "exploratory",
+  "reason": "Người dùng kết thúc lượt kiểm tra lặp sau khi hoàn thành toàn bộ 300 câu chính.",
+  "session_sha256": "01e69c72224b94850939f792e7b97f242957a419e39eea32c80854a99b98a192",
+  "main": 300,
+  "blind_completed": 9,
+  "blind_planned": 37,
+  "skipped": 28,
+  "gate2": "INCONCLUSIVE"
+}

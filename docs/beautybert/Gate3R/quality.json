@@ -1,0 +1,19 @@
+{
+  "valid": 60,
+  "groups": 3,
+  "short_median": 1.1560000000754371,
+  "hard_fraction": 0.0,
+  "repeat": 6,
+  "aspect_f1": 0.8,
+  "sentiment_agreement": 0.75,
+  "main": 60,
+  "edited": 1,
+  "seconds": 594.02,
+  "pairs": {
+    "pos": 86,
+    "neg": 41,
+    "neu": 37
+  },
+  "usable_repeats": 6,
+  "session_sha256": "27d75d4d2b21813dfa038e5deb9afe7f51f920cc68bd1569f3a2bbe221b474e7"
+}

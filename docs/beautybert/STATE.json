@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "updated": "2026-12-21T16:23:22.535903+07:00",
+  "next": "STOP",
+  "steps": {
+    "P00": {
+      "title": "Khởi tạo",
+      "status": "DONE",
+      "decision": "GO",
+      "id": "P00",
+      "note": "Đã khóa tiêu chí. Môi trường độc lập Python 3.10.7.",
+      "time": "2026-12-21T14:54:03.903912+07:00",
+      "evidence": {
+        "PLAN-v1.md": "df66731a399c9abcf8b1295a6f31f6ad1038b297a8acbf5c0d599ea5ca1e195a",
+        "../../beautybert-research/requirements.lock": "35edb114e27049a3c52998738b7e5aa0f7f4e1b79ae8741c97340a7a308e4232"
+      }
+    },
+    "P01": {
+      "title": "Cơ sở khoa học",
+      "status": "DONE",
+      "decision": "GO",
+      "id": "P01",
+      "note": "12 công trình và 5 đối chứng.",
+      "time": "2026-12-21T14:54:04.008431+07:00",
+      "evidence": {
+        "research/literature.md": "d24bf44aeac7752472a3b5735cfd7e63aa923e16f13f72be6b2ae0a9450e8b24"
+      }
+    },
+    "P02": {
+      "title": "Dữ liệu",
+      "status": "DONE",
+      "decision": "GO",
+      "id": "P02",
+      "note": "Gate 1 đạt cho pilot nghiên cứu nội bộ. Chọn 300 câu, 60 dòng. Không phát hành dữ liệu dẫn xuất.",
+      "time": "2026-12-21T14:54:57.260429+07:00",
+      "evidence": {
+        "data-audit/README.md": "3dc62db061c59c0fbfd1a142326ca5c329bdb0b1bdcc050fe5721cb0c584f9ee",
+        "data-audit/catalog.json": "0f64e1a73d2c59b91f728f26132052c7412916a9a2c983c9bd4a16a6bb54b42e",
+        "data-audit/lip.json": "279ec7febf4da123d3e8b24a22ca0d2f3d6055002036867b084394346b7f362f",
+        "data-audit/skin.json": "3b5ee942cba740237800b1a96d123de129f51034fc66e0a3ceb262051ce7eddc",
+        "data-audit/lazada.json": "1307cf491b87201ef6526385b146084160b1bf160c1cd313281b497eca8e6834",
+        "data-audit/selection.json": "3a633f14ab1fdd3300bebe84d5ecc52bc7a1e1e5e457bb1119522ab7638b89a1"
+      }
+    },
+    "P03": {
+      "title": "Phần cứng",
+      "status": "DONE",
+      "decision": "GO",
+      "id": "P03",
+      "note": "H1–H5 chạy được. Giới hạn kết luận ở benchmark kỹ thuật.",
+      "time": "2026-12-21T14:54:04.306079+07:00",
+      "evidence": {
+        "evidence/hardware-20261221-144915.json": "45764904bd39a19d91c7bf982027bdb73817e4293d27156c08ecb0f4c455257c",
+        "evidence/inputs.json": "196ef37cbdb8c2e1ac8da3a0b8bfba8fff86d5a01e44444f82521205c4d437be"
+      }
+    },
+    "P04": {
+      "title": "Quy tắc nhãn",
+      "status": "DONE",
+      "decision": "GO",
+      "id": "P04",
+      "note": "5 nhãn chung và 3 nhãn riêng mỗi ngành.",
+      "time": "2026-12-21T14:54:57.362380+07:00",
+      "evidence": {
+        "annotation/GUIDE.md": "dd36f1c176cf3c54bcb5e357cb7cff370949b6dd971def76a694d2e0d7956df5",
+        "../../beautybert-research/configs/taxonomy.json": "a7a6f0aed7eb3f89af5d793db8643cf51f9ca6cab4051c6b0e799519c969dd54"
+      }
+    },
+    "P05": {
+      "title": "Annotation Studio",
+      "status": "DONE",
+      "decision": "GO",
+      "id": "P05",
+      "note": "Đã kiểm tra trên Chrome với dữ liệu giả.",
+      "time": "2026-12-21T14:58:04.977687+07:00",
+      "evidence": {
+        "evidence/browser.md": "109bea6b5b6c308e90d2e64a47c593ba3fbe7923b56aa8716997ae47d2a97f32"
+      }
+    },
+    "P06": {
+      "title": "Pilot 90 phút",
+      "status": "DONE",
+      "decision": "INCONCLUSIVE",
+      "id": "P06",
+      "note": "Đã duyệt 300 câu. Kiểm tra lại 9/37, dừng theo yêu cầu. Chỉ phân tích thăm dò.",
+      "time": "2026-12-21T16:20:48.565956+07:00",
+      "evidence": {
+        "evidence/gate2-4acd0f0c6bba.json": "04c5de4d05224fbbf08de8619e1ffdd1706359ac3eb8f191308d3248eab2ac5e",
+        "evidence/p06-close.json": "ca5a24b4f0dc8d03b2f389c2360bc88b143be72edb5c51b5c919f1b1c5831f40"
+      }
+    },
+    "P07": {
+      "title": "Baseline",
+      "status": "DONE",
+      "decision": null,
+      "id": "P07",
+      "note": "Thăm dò lô 4acd0f0c6bba, Gate 2 chưa đủ lượt lặp.",
+      "time": "2026-12-21T16:23:22.488532+07:00",
+      "evidence": {
+        "experiments/4acd0f0c6bba-bf5e1036/metrics.json": "c8727f06f0ddb99bef9b136436a234b9631af7adde7b33811b7f92133ac8be60"
+      }
+    },
+    "P08": {
+      "title": "Phân tích",
+      "status": "DONE",
+      "decision": null,
+      "id": "P08",
+      "note": "Đã đo đường học, lỗi và chi phí.",
+      "time": "2026-12-21T16:23:22.509175+07:00",
+      "evidence": {
+        "experiments/4acd0f0c6bba-bf5e1036/curve.svg": "fa9ded4178bb728589f7fc3b1803c023bcaefc7a41bfe4ed2d57c4938160619d",
+        "experiments/4acd0f0c6bba-bf5e1036/report.md": "bdd4b2631fee80fc95f0aea80a8d0700491b13af96e1781751b339e9bce002f9"
+      }
+    },
+    "P09": {
+      "title": "Quyết định",
+      "status": "DONE",
+      "decision": "INCONCLUSIVE",
+      "id": "P09",
+      "note": "Dừng. Xem ba kết luận riêng trong báo cáo.",
+      "time": "2026-12-21T16:23:22.535903+07:00",
+      "evidence": {
+        "experiments/4acd0f0c6bba-bf5e1036/report.md": "bdd4b2631fee80fc95f0aea80a8d0700491b13af96e1781751b339e9bce002f9",
+        "experiments/4acd0f0c6bba-bf5e1036/decision.json": "0b8fb44156cdfce1301f46bc77e6800b0cd8dc4f27081e3f4a3843f932603682"
+      }
+    }
+  }
+}

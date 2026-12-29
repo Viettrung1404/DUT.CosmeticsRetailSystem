@@ -62,4 +62,6 @@ export class PrismaProductVariantRepository implements IProductVariantRepository
     });
     return ProductVariantMapper.toDomain(updated);
   }
+
+
 }

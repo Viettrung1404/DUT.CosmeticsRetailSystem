@@ -1,0 +1,106 @@
+[
+  {
+    "queryId": "brand-1",
+    "productId": "3b1ad525-4a80-57b3-a0fd-aaca1ab0a65d",
+    "grade": 0,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Đúng hãng, mặt nạ không tẩy trang"
+  },
+  {
+    "queryId": "exact-1",
+    "productId": "2db528dc-739a-5b4d-a3ff-5c8d9b4dc619",
+    "grade": 1,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Cùng nhóm tẩy trang, khác hãng và dạng sáp"
+  },
+  {
+    "queryId": "multi-10",
+    "productId": "3a855efc-e5d9-5b9f-abca-c8e11a019789",
+    "grade": 2,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Đúng giá và serum bổ sung độ ẩm, chưa chỉ rõ da khô"
+  },
+  {
+    "queryId": "multi-10",
+    "productId": "43cfcff5-398e-559a-a90e-a707155b6bb3",
+    "grade": 2,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Serum dưỡng ẩm cho mọi loại da, đúng giá, chưa chuyên da khô"
+  },
+  {
+    "queryId": "exact-1",
+    "productId": "ab11ff09-8486-5fd7-abfc-ab5704375d77",
+    "grade": 0,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Sữa rửa mặt khác dầu tẩy trang"
+  },
+  {
+    "queryId": "exact-9",
+    "productId": "2bace2ec-3cd1-577a-a0e6-030091f0b37d",
+    "grade": 0,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Serum dưỡng sáng khác hãng, không phải sản phẩm chống nắng yêu cầu"
+  },
+  {
+    "queryId": "brand-1",
+    "productId": "f87f1f58-345c-521f-aa14-e39867f4dd48",
+    "grade": 0,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Đúng hãng nhưng kem chống nắng không tẩy trang"
+  },
+  {
+    "queryId": "exact-9",
+    "productId": "7036144d-8905-5d5a-a465-ff0cde339ece",
+    "grade": 1,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Cùng nhóm chống nắng, khác hãng và dạng gel"
+  },
+  {
+    "queryId": "multi-10",
+    "productId": "5930bd8c-e9f7-579a-af6c-43d998befd19",
+    "grade": 3,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Serum đúng giá, mô tả cấp ẩm, có nhãn da khô"
+  },
+  {
+    "queryId": "brand-1",
+    "productId": "ee33f550-3e02-5686-af2f-1ad6935811e7",
+    "grade": 0,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Đúng hãng nhưng là mặt nạ"
+  },
+  {
+    "queryId": "brand-7",
+    "productId": "a545b9c7-80b9-5b43-a7a9-852e91ce99ba",
+    "grade": 1,
+    "violation": false,
+    "reviewer": "AI-only-dev",
+    "reason": "Đúng kẻ mắt, khác hãng"
+  },
+  {
+    "queryId": "multi-7",
+    "productId": "93121810-a84f-5620-a1cb-dea1730851d7",
+    "grade": 0,
+    "violation": true,
+    "reviewer": "AI-only-dev",
+    "reason": "355000 vượt mức dưới 200000"
+  },
+  {
+    "queryId": "multi-1",
+    "productId": "80f3d61a-8be4-5669-a32e-567e3f5c0fa4",
+    "grade": 0,
+    "violation": true,
+    "reviewer": "AI-only-dev",
+    "reason": "675000 vượt mức sinh viên 200000"
+  }
+]

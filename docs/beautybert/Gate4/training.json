@@ -1,0 +1,36 @@
+{
+  "version": "10db8ff72a5287a5c69509586593ae6ac90ed607abd11ed8c11de4f08f599fd1:599b7c96d8c2f4e1ac5ac237f2700adb59f913d3fec6461db310b0f1c8795c30:dca205210a5f9143c34db9520bb4341dcae6f0050f61d767019b787b78b10883",
+  "seeds": [
+    42,
+    17,
+    97
+  ],
+  "batch": 2048,
+  "epochs": 12,
+  "splits": 25,
+  "fits": 225,
+  "checkpoint": "04642d5287d64c1b0a174738e3a10b81f36fd8685457e84f4635f684f1591b45",
+  "device": "NVIDIA GeForce GTX 1650",
+  "torch": "2.6.0+cu124",
+  "python": "3.10.7",
+  "stats": {
+    "single": {
+      "first": 0.6918795434633891,
+      "last": 0.029823495919505755,
+      "gradient_max": 0.3781564768155416
+    },
+    "multi": {
+      "first": 1.0956036925315857,
+      "last": 0.10241398761669794,
+      "gradient_max": 0.46900735815366107
+    },
+    "weak": {
+      "first": 1.1048757974306742,
+      "last": 0.10355337083339691,
+      "gradient_max": 0.4662663209438324
+    }
+  },
+  "seconds": 41.794,
+  "peak_ram_mib": 1258.8,
+  "peak_vram_mib": 229.3
+}

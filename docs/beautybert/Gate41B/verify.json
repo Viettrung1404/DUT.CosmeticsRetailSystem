@@ -1,0 +1,14 @@
+{
+  "tags": "50eb5d096280bac392ce40602bd47d34a5767720e9d25ce44d99d47ad6e6dc2a",
+  "spec": "07683a8aae99588af1872e6d644f8ab642201172f2080994576c95cfa838fbee",
+  "kinds": {
+    "service": 26,
+    "none": 4,
+    "product": 50
+  },
+  "support": {
+    "pos": 73,
+    "neu": 19,
+    "neg": 16
+  }
+}

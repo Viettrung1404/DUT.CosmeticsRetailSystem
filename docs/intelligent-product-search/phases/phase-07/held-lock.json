@@ -1,0 +1,30 @@
+{
+  "account": "offline only",
+  "review": "AI-only",
+  "index": "OpenSearch 2.19.3 isolated",
+  "documents": "2cd570ce6f2dcaebca39a984bd2c002f02b5c7882d1245238411d923b181b892",
+  "snapshot": "357a2da9960445c15905261c9bf186b39332de70f6a984b285483fbfa4eab55d",
+  "queries": "ebd7df3e294b03a13808e9165016e46528f5b6b104c028788e52b796fbe78360",
+  "vectors": "84d8aa69c397ed4fc78c4e954a03401a1f33382b4e78decb194b10aa6e9f4d5b",
+  "model": "BAAI/bge-m3",
+  "reranker": "BAAI/bge-reranker-base",
+  "rerankTopK": 5,
+  "k": 60,
+  "top": 50,
+  "threshold": 0.55,
+  "weights": [
+    1,
+    1
+  ],
+  "source": {
+    "held-local.cjs": "37a1c2d3a3ed1ad564565c787ef004393ab0911fbb59a3ba1631cf377c4d4680",
+    "evaluate.cjs": "edefefb68942e9d265e1c790194ae74f52809d7cf675879a789c90b0a0a83a9b",
+    "metrics.cjs": "4debb9ab6feff5c69d00effc5f612b590941c22ad723e666346285cbfe96fe45",
+    "demo-catalog.cjs": "6d677af2cbd8e579763b02a6dc8c4f89d2770b04428746a92802a5d83aa17cbc",
+    "local-models.py": "b58153a236af83535a314a1ca97ce1a0ec5762a8b05a2a8032bfa13413434023",
+    "../backend/src/modules/product-search/ranking.ts": "b85903e7265ed29d1d54e6b7bd0b3d748f415e32484e6c47028fc4cfdb1fb1ac",
+    "../backend/src/modules/product-search/category-intent.ts": "75f4eee668f289c3dab08eae8eb1bc5069618b5953a1a98c5211aaa7dba70008",
+    "../backend/src/modules/products/application/services/public-catalog.service.ts": "bbbf5782b7e60f535a9ce86b3837b168259a9baeeacaac1a3a4f36dd7e504698",
+    "../backend/src/modules/products/infrastructure/search/opensearch-product.service.ts": "81cd0b43ea540a920e3618b9c5f8e15d1551cae4ed3b3fd92a98ef57da0f7d37"
+  }
+}

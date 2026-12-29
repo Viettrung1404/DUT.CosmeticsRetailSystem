@@ -1,0 +1,17 @@
+{
+  "batch": "128494bca9b92836ce605d7e455ee12a955b76971f7c92f73c5e8ae93acad557",
+  "tags": "d7ed332e95822b953a4337070a3069688c18e018fc8a6447ae9cb3bbf3bb556b",
+  "spec": "9f6b980c57c91356dff5c9bf2cf6c6aebd901de8cb678f9fa4ded20f39da1da0",
+  "script": "cad7d3d9bfcec4f4028ae4e2b4860daea6a60feebd462eb6b1092af741f2ffab",
+  "kinds": {
+    "product": 98,
+    "service": 14,
+    "none": 8
+  },
+  "support": {
+    "pos": 204,
+    "neg": 10,
+    "neu": 13
+  },
+  "spans": 293
+}

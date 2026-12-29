@@ -1,0 +1,498 @@
+{
+  "summary": {
+    "queries": 100,
+    "empty": 20,
+    "firstMs": {
+      "p50": 1264,
+      "p95": 1376,
+      "max": 1589
+    },
+    "immediateRepeatMs": {
+      "p50": 28,
+      "p95": 63,
+      "max": 198
+    }
+  },
+  "checks": [
+    {
+      "id": "exact-1",
+      "count": 15,
+      "top": "004e0045-ffcd-58f6-a279-bfa1cc43dd87"
+    },
+    {
+      "id": "exact-2",
+      "count": 93,
+      "top": "00b59e76-1f2a-5e0f-aa66-cc6c9ed1593a"
+    },
+    {
+      "id": "exact-3",
+      "count": 102,
+      "top": "cb3a9a9d-9b7e-5abe-a3f3-13dc19ce233c"
+    },
+    {
+      "id": "exact-4",
+      "count": 55,
+      "top": "01882d29-e526-537e-a67b-450065990840"
+    },
+    {
+      "id": "exact-5",
+      "count": 80,
+      "top": "027747e8-b534-5c92-a23e-a3d4461d2bc1"
+    },
+    {
+      "id": "exact-6",
+      "count": 79,
+      "top": "02a3ad7c-d90d-502b-aaca-50d9a3642db4"
+    },
+    {
+      "id": "exact-7",
+      "count": 34,
+      "top": "055dba2f-5b0d-57d9-a6ce-54722e9855da"
+    },
+    {
+      "id": "exact-8",
+      "count": 100,
+      "top": "05ea57ad-21f4-536e-a209-646553d05823"
+    },
+    {
+      "id": "exact-9",
+      "count": 14,
+      "top": "0686529d-c981-5a4e-aaf0-f2a4a49dd1b8"
+    },
+    {
+      "id": "exact-10",
+      "count": 12,
+      "top": "075d8912-ab49-5386-a0d6-d750e5b914a7"
+    },
+    {
+      "id": "brand-1",
+      "count": 15,
+      "top": "d2ab3b69-289f-5d67-a4a3-af7918b19f2d"
+    },
+    {
+      "id": "brand-2",
+      "count": 57,
+      "top": "494566f0-ac33-5696-a9b0-c3f1fee3d45f"
+    },
+    {
+      "id": "brand-3",
+      "count": 100,
+      "top": "014ac285-d428-5620-a349-955fcf064e2d"
+    },
+    {
+      "id": "brand-4",
+      "count": 68,
+      "top": "bb28fe87-27b7-517b-aa19-e2724c4ffb63"
+    },
+    {
+      "id": "brand-5",
+      "count": 77,
+      "top": "027747e8-b534-5c92-a23e-a3d4461d2bc1"
+    },
+    {
+      "id": "brand-6",
+      "count": 89,
+      "top": "02a3ad7c-d90d-502b-aaca-50d9a3642db4"
+    },
+    {
+      "id": "brand-7",
+      "count": 86,
+      "top": "05ea57ad-21f4-536e-a209-646553d05823"
+    },
+    {
+      "id": "brand-8",
+      "count": 14,
+      "top": "723e28d6-31f5-5bbe-a472-769fa0492996"
+    },
+    {
+      "id": "brand-9",
+      "count": 12,
+      "top": "075d8912-ab49-5386-a0d6-d750e5b914a7"
+    },
+    {
+      "id": "brand-10",
+      "count": 12,
+      "top": "076b4a03-71f4-5aa0-ac65-10b10ccddad7"
+    },
+    {
+      "id": "ingredient-1",
+      "count": 1,
+      "top": "a6872a86-ec65-5e1c-a6ac-a68c7d5a7b14"
+    },
+    {
+      "id": "ingredient-2",
+      "count": 16,
+      "top": "e8f2ed0c-ba39-5dcf-aa63-974155b9c177"
+    },
+    {
+      "id": "ingredient-3",
+      "count": 39,
+      "top": "e8f2ed0c-ba39-5dcf-aa63-974155b9c177"
+    },
+    {
+      "id": "ingredient-4",
+      "count": 16,
+      "top": "e8f2ed0c-ba39-5dcf-aa63-974155b9c177"
+    },
+    {
+      "id": "ingredient-5",
+      "count": 59,
+      "top": "e8f2ed0c-ba39-5dcf-aa63-974155b9c177"
+    },
+    {
+      "id": "ingredient-6",
+      "count": 15,
+      "top": "a6872a86-ec65-5e1c-a6ac-a68c7d5a7b14"
+    },
+    {
+      "id": "ingredient-7",
+      "count": 16,
+      "top": "5b05fe21-72e4-5361-aba7-5fc4b0c76df6"
+    },
+    {
+      "id": "ingredient-8",
+      "count": 52,
+      "top": "4f7ed497-56b7-5dac-a2e9-9c141904c876"
+    },
+    {
+      "id": "ingredient-9",
+      "count": 16,
+      "top": "2edf644a-0bf9-5a98-ae4f-e9d1eca2653a"
+    },
+    {
+      "id": "ingredient-10",
+      "count": 73,
+      "top": "4f7ed497-56b7-5dac-a2e9-9c141904c876"
+    },
+    {
+      "id": "needs-1",
+      "count": 100,
+      "top": "9a3040af-3e26-5a47-abe6-cf75e5b28735"
+    },
+    {
+      "id": "needs-2",
+      "count": 102,
+      "top": "cc0c6428-1d6e-5e06-a6f3-c33c492a33d0"
+    },
+    {
+      "id": "needs-3",
+      "count": 105,
+      "top": "597e8498-6682-5162-a735-6c8521c9820f"
+    },
+    {
+      "id": "needs-4",
+      "count": 103,
+      "top": "9a3040af-3e26-5a47-abe6-cf75e5b28735"
+    },
+    {
+      "id": "needs-5",
+      "count": 102,
+      "top": "9a3040af-3e26-5a47-abe6-cf75e5b28735"
+    },
+    {
+      "id": "needs-6",
+      "count": 45,
+      "top": "18019eb2-c49c-5a5e-a245-1b805ce03705"
+    },
+    {
+      "id": "needs-7",
+      "count": 71,
+      "top": "ec0f18eb-9c03-56be-a48a-b66a45fa89f5"
+    },
+    {
+      "id": "needs-8",
+      "count": 89,
+      "top": "dff8b0a6-9be3-5f6d-a698-a4b9e5f3b71c"
+    },
+    {
+      "id": "needs-9",
+      "count": 51,
+      "top": "dff8b0a6-9be3-5f6d-a698-a4b9e5f3b71c"
+    },
+    {
+      "id": "needs-10",
+      "count": 101,
+      "top": "ec0f18eb-9c03-56be-a48a-b66a45fa89f5"
+    },
+    {
+      "id": "needs-11",
+      "count": 29,
+      "top": "5cfae6f1-d5b8-5569-a8e2-7f7f7a162059"
+    },
+    {
+      "id": "needs-12",
+      "count": 58,
+      "top": "5cfae6f1-d5b8-5569-a8e2-7f7f7a162059"
+    },
+    {
+      "id": "needs-13",
+      "count": 89,
+      "top": "8e70a3d7-a790-5dd1-a3e4-b49dd177dde8"
+    },
+    {
+      "id": "needs-14",
+      "count": 34,
+      "top": "5cfae6f1-d5b8-5569-a8e2-7f7f7a162059"
+    },
+    {
+      "id": "needs-15",
+      "count": 100,
+      "top": "8e70a3d7-a790-5dd1-a3e4-b49dd177dde8"
+    },
+    {
+      "id": "multi-1",
+      "count": 0
+    },
+    {
+      "id": "multi-2",
+      "count": 0
+    },
+    {
+      "id": "multi-3",
+      "count": 0
+    },
+    {
+      "id": "multi-4",
+      "count": 1,
+      "top": "7036144d-8905-5d5a-a465-ff0cde339ece"
+    },
+    {
+      "id": "multi-5",
+      "count": 1,
+      "top": "7036144d-8905-5d5a-a465-ff0cde339ece"
+    },
+    {
+      "id": "multi-6",
+      "count": 1,
+      "top": "868e79b3-42d6-56a9-ae9b-a969ad1255fb"
+    },
+    {
+      "id": "multi-7",
+      "count": 1,
+      "top": "868e79b3-42d6-56a9-ae9b-a969ad1255fb"
+    },
+    {
+      "id": "multi-8",
+      "count": 1,
+      "top": "868e79b3-42d6-56a9-ae9b-a969ad1255fb"
+    },
+    {
+      "id": "multi-9",
+      "count": 7,
+      "top": "a9ce7bf0-6571-5e5a-a153-fe2c2acfa3e2"
+    },
+    {
+      "id": "multi-10",
+      "count": 16,
+      "top": "828dd130-aa84-59db-af3c-7425a950e267"
+    },
+    {
+      "id": "multi-11",
+      "count": 3,
+      "top": "ab11ff09-8486-5fd7-abfc-ab5704375d77"
+    },
+    {
+      "id": "multi-12",
+      "count": 3,
+      "top": "0947275d-6653-55d0-ac52-82a079f287c8"
+    },
+    {
+      "id": "multi-13",
+      "count": 7,
+      "top": "b6e74e6d-df84-5bcd-a223-f1d97347511e"
+    },
+    {
+      "id": "multi-14",
+      "count": 10,
+      "top": "cd9bdc05-65d1-515c-a136-20b9cfa8c76f"
+    },
+    {
+      "id": "multi-15",
+      "count": 10,
+      "top": "911f92fd-13b1-5827-a08d-c0dc5b27a87b"
+    },
+    {
+      "id": "multi-16",
+      "count": 0
+    },
+    {
+      "id": "multi-17",
+      "count": 0
+    },
+    {
+      "id": "multi-18",
+      "count": 0
+    },
+    {
+      "id": "multi-19",
+      "count": 0
+    },
+    {
+      "id": "multi-20",
+      "count": 0
+    },
+    {
+      "id": "negative-1",
+      "count": 1,
+      "top": "7036144d-8905-5d5a-a465-ff0cde339ece"
+    },
+    {
+      "id": "negative-2",
+      "count": 1,
+      "top": "7036144d-8905-5d5a-a465-ff0cde339ece"
+    },
+    {
+      "id": "negative-3",
+      "count": 1,
+      "top": "dd35e72d-d12d-5b16-ade5-b364bdd446f7"
+    },
+    {
+      "id": "negative-4",
+      "count": 1,
+      "top": "dd35e72d-d12d-5b16-ade5-b364bdd446f7"
+    },
+    {
+      "id": "negative-5",
+      "count": 0
+    },
+    {
+      "id": "negative-6",
+      "count": 1,
+      "top": "7036144d-8905-5d5a-a465-ff0cde339ece"
+    },
+    {
+      "id": "negative-7",
+      "count": 1,
+      "top": "7036144d-8905-5d5a-a465-ff0cde339ece"
+    },
+    {
+      "id": "negative-8",
+      "count": 1,
+      "top": "dd35e72d-d12d-5b16-ade5-b364bdd446f7"
+    },
+    {
+      "id": "negative-9",
+      "count": 1,
+      "top": "dd35e72d-d12d-5b16-ade5-b364bdd446f7"
+    },
+    {
+      "id": "negative-10",
+      "count": 0
+    },
+    {
+      "id": "typo-1",
+      "count": 91,
+      "top": "1bbc52b3-ffb8-5320-aec2-0d13212663a9"
+    },
+    {
+      "id": "typo-2",
+      "count": 53,
+      "top": "1bbc52b3-ffb8-5320-aec2-0d13212663a9"
+    },
+    {
+      "id": "typo-3",
+      "count": 79,
+      "top": "1bbc52b3-ffb8-5320-aec2-0d13212663a9"
+    },
+    {
+      "id": "typo-4",
+      "count": 79,
+      "top": "1bbc52b3-ffb8-5320-aec2-0d13212663a9"
+    },
+    {
+      "id": "typo-5",
+      "count": 92,
+      "top": "1bbc52b3-ffb8-5320-aec2-0d13212663a9"
+    },
+    {
+      "id": "typo-6",
+      "count": 12,
+      "top": "1bde540c-7c4c-5de7-ae53-2f8879f11d0d"
+    },
+    {
+      "id": "typo-7",
+      "count": 24,
+      "top": "1bde540c-7c4c-5de7-ae53-2f8879f11d0d"
+    },
+    {
+      "id": "typo-8",
+      "count": 36,
+      "top": "1bde540c-7c4c-5de7-ae53-2f8879f11d0d"
+    },
+    {
+      "id": "typo-9",
+      "count": 36,
+      "top": "1bde540c-7c4c-5de7-ae53-2f8879f11d0d"
+    },
+    {
+      "id": "typo-10",
+      "count": 12,
+      "top": "1bde540c-7c4c-5de7-ae53-2f8879f11d0d"
+    },
+    {
+      "id": "typo-11",
+      "count": 17,
+      "top": "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84"
+    },
+    {
+      "id": "typo-12",
+      "count": 56,
+      "top": "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84"
+    },
+    {
+      "id": "typo-13",
+      "count": 81,
+      "top": "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84"
+    },
+    {
+      "id": "typo-14",
+      "count": 100,
+      "top": "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84"
+    },
+    {
+      "id": "typo-15",
+      "count": 17,
+      "top": "1d5f42c5-a2b0-5844-a5e3-15a7a284ba84"
+    },
+    {
+      "id": "no_match-1",
+      "count": 0
+    },
+    {
+      "id": "no_match-2",
+      "count": 0
+    },
+    {
+      "id": "no_match-3",
+      "count": 0
+    },
+    {
+      "id": "no_match-4",
+      "count": 0
+    },
+    {
+      "id": "no_match-5",
+      "count": 0
+    },
+    {
+      "id": "no_match-6",
+      "count": 0
+    },
+    {
+      "id": "no_match-7",
+      "count": 0
+    },
+    {
+      "id": "no_match-8",
+      "count": 0
+    },
+    {
+      "id": "no_match-9",
+      "count": 0
+    },
+    {
+      "id": "no_match-10",
+      "count": 0
+    }
+  ]
+}

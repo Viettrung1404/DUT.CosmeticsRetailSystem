@@ -1,0 +1,290 @@
+{
+  "synthetic": true,
+  "liveTraffic": false,
+  "observed24h": false,
+  "cloudCalls": 0,
+  "started": "2026-12-20T12:36:44.457Z",
+  "stages": {
+    "9A": {
+      "counts": {
+        "requests": 100,
+        "legacy": 100
+      },
+      "ms": {
+        "api": {
+          "samples": 100,
+          "p50": 6.7,
+          "p95": 8.82,
+          "p99": 11.16
+        },
+        "api_legacy": {
+          "samples": 100,
+          "p50": 6.7,
+          "p95": 8.82,
+          "p99": 11.16
+        }
+      },
+      "cacheHitRate": 0,
+      "emptyRate": 0,
+      "http429Rate": 0,
+      "http5xxRate": 0,
+      "fallbackRate": 0,
+      "disabled": false
+    },
+    "9B": {
+      "counts": {
+        "requests": 100,
+        "legacy": 95,
+        "fallback_shadow_budget": 5,
+        "shadow": 5,
+        "degraded": 5
+      },
+      "ms": {
+        "api": {
+          "samples": 100,
+          "p50": 6.32,
+          "p95": 7.16,
+          "p99": 7.56
+        },
+        "api_legacy": {
+          "samples": 95,
+          "p50": 6.32,
+          "p95": 7.16,
+          "p99": 7.56
+        },
+        "api_shadow": {
+          "samples": 5,
+          "p50": 6.66,
+          "p95": 8.07,
+          "p99": 8.07
+        }
+      },
+      "cacheHitRate": 0,
+      "emptyRate": 0,
+      "http429Rate": 0,
+      "http5xxRate": 0,
+      "fallbackRate": 0.05,
+      "disabled": false
+    },
+    "9C": {
+      "counts": {
+        "requests": 100,
+        "legacy": 100
+      },
+      "ms": {
+        "api": {
+          "samples": 100,
+          "p50": 6.15,
+          "p95": 7.12,
+          "p99": 7.84
+        },
+        "api_legacy": {
+          "samples": 100,
+          "p50": 6.16,
+          "p95": 7.12,
+          "p99": 7.84
+        }
+      },
+      "cacheHitRate": 0,
+      "emptyRate": 0,
+      "http429Rate": 0,
+      "http5xxRate": 0,
+      "fallbackRate": 0,
+      "disabled": false
+    },
+    "9D": {
+      "counts": {
+        "requests": 100,
+        "serve": 10,
+        "legacy": 90,
+        "empty": 1
+      },
+      "ms": {
+        "lexical": {
+          "samples": 10,
+          "p50": 0.25,
+          "p95": 0.71,
+          "p99": 0.71
+        },
+        "dense": {
+          "samples": 10,
+          "p50": 57.04,
+          "p95": 980.43,
+          "p99": 980.43
+        },
+        "fusion": {
+          "samples": 10,
+          "p50": 0.07,
+          "p95": 0.35,
+          "p99": 0.35
+        },
+        "rerank": {
+          "samples": 7,
+          "p50": 619.52,
+          "p95": 745.48,
+          "p99": 745.48
+        },
+        "api": {
+          "samples": 100,
+          "p50": 6.28,
+          "p95": 679.62,
+          "p99": 725.33
+        },
+        "api_serve": {
+          "samples": 10,
+          "p50": 679.62,
+          "p95": 1737.05,
+          "p99": 1737.05
+        },
+        "api_legacy": {
+          "samples": 90,
+          "p50": 6.24,
+          "p95": 7.69,
+          "p99": 9.16
+        }
+      },
+      "cacheHitRate": 0,
+      "emptyRate": 0.01,
+      "http429Rate": 0,
+      "http5xxRate": 0,
+      "fallbackRate": 0,
+      "disabled": false
+    },
+    "9E": {
+      "counts": {
+        "requests": 100,
+        "serve": 50,
+        "legacy": 50,
+        "empty": 9
+      },
+      "ms": {
+        "lexical": {
+          "samples": 45,
+          "p50": 0.25,
+          "p95": 0.85,
+          "p99": 0.94
+        },
+        "dense": {
+          "samples": 45,
+          "p50": 54.16,
+          "p95": 79.72,
+          "p99": 80.34
+        },
+        "fusion": {
+          "samples": 45,
+          "p50": 0.06,
+          "p95": 0.1,
+          "p99": 0.11
+        },
+        "rerank": {
+          "samples": 33,
+          "p50": 570.83,
+          "p95": 619.84,
+          "p99": 619.89
+        },
+        "api": {
+          "samples": 100,
+          "p50": 7.17,
+          "p95": 683.23,
+          "p99": 707.79
+        },
+        "api_serve": {
+          "samples": 50,
+          "p50": 332.53,
+          "p95": 685.5,
+          "p99": 711.23
+        },
+        "api_legacy": {
+          "samples": 50,
+          "p50": 6.57,
+          "p95": 7.53,
+          "p99": 7.9
+        }
+      },
+      "cacheHitRate": 0,
+      "emptyRate": 0.09,
+      "http429Rate": 0,
+      "http5xxRate": 0,
+      "fallbackRate": 0,
+      "disabled": false
+    },
+    "9F": {
+      "counts": {
+        "requests": 100,
+        "serve": 100,
+        "empty": 17
+      },
+      "ms": {
+        "lexical": {
+          "samples": 90,
+          "p50": 0.23,
+          "p95": 0.34,
+          "p99": 0.82
+        },
+        "dense": {
+          "samples": 90,
+          "p50": 54,
+          "p95": 79.37,
+          "p99": 81.26
+        },
+        "fusion": {
+          "samples": 90,
+          "p50": 0.06,
+          "p95": 0.09,
+          "p99": 0.12
+        },
+        "rerank": {
+          "samples": 69,
+          "p50": 617.33,
+          "p95": 619.81,
+          "p99": 694.5
+        },
+        "api": {
+          "samples": 100,
+          "p50": 610.61,
+          "p95": 706.67,
+          "p99": 712.31
+        },
+        "api_serve": {
+          "samples": 100,
+          "p50": 610.61,
+          "p95": 706.67,
+          "p99": 712.31
+        }
+      },
+      "cacheHitRate": 0,
+      "emptyRate": 0.17,
+      "http429Rate": 0,
+      "http5xxRate": 0,
+      "fallbackRate": 0,
+      "disabled": false
+    },
+    "rollback": {
+      "counts": {
+        "requests": 100,
+        "legacy": 100
+      },
+      "ms": {
+        "api": {
+          "samples": 100,
+          "p50": 6.34,
+          "p95": 7.66,
+          "p99": 8.57
+        },
+        "api_legacy": {
+          "samples": 100,
+          "p50": 6.34,
+          "p95": 7.66,
+          "p99": 8.57
+        }
+      },
+      "cacheHitRate": 0,
+      "emptyRate": 0,
+      "http429Rate": 0,
+      "http5xxRate": 0,
+      "fallbackRate": 0,
+      "disabled": false
+    }
+  },
+  "finished": "2026-12-20T12:37:57.189Z"
+}
