@@ -90,9 +90,12 @@ export class SearchProfiles {
     if (process.env.SEARCH_PROFILE_SYNC !== 'true' || this.running) return;
     this.running = true;
     try {
-      this.log.log(await this.sync());
+      const result = await this.sync();
+      this.log.log(result);
+      return result;
     } catch {
       this.log.warn('Search profile sync unavailable');
+      return null;
     } finally {
       this.running = false;
     }

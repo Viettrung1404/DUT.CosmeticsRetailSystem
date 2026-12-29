@@ -7,8 +7,9 @@ import {
 import { hash, numberSetting } from './ranking';
 import { count, fallback } from './monitor';
 
+import { allowance, reserveFree } from './free-budget';
+
 type Task = 'query' | 'profile' | 'rerank';
-const caps = { query: 1500, profile: 500, rerank: 2000 };
 const reranker = '@cf/baai/bge-reranker-base';
 export function scores(result: any, n: number): number[] {
   const list = result?.response;
@@ -36,16 +37,8 @@ export class SearchAI {
   constructor(private db: PrismaService) {}
   async shadowAvailable() {
     const day = new Date().toISOString().slice(0, 10);
-    const limit = Number(process.env.SEARCH_AI_DAILY_NEURON_LIMIT);
-    if (
-      process.env.SEARCH_AI_FREE_ONLY !== 'true' ||
-      process.env.SEARCH_FREE_VERIFIED_UTC !== day ||
-      !Number.isInteger(limit) ||
-      limit < 15 ||
-      limit > 4000 ||
-      Date.now() < this.openUntil
-    )
-      return false;
+    const caps = allowance(day);
+    if (caps.all < 15 || Date.now() < this.openUntil) return false;
     try {
       const rows = await this.db.$queryRaw<
         { task: string; reserved: number }[]
@@ -57,40 +50,13 @@ export class SearchAI {
           ? 15 * numberSetting('SEARCH_RERANK_TOP_K', 5, 20)
           : 0;
       return (
-        used('all') + Math.max(15, query + rank) <= limit &&
+        used('all') + Math.max(15, query + rank) <= caps.all &&
         used('query') + query <= caps.query &&
         used('rerank') + rank <= caps.rerank
       );
     } catch {
       return false;
     }
-  }
-  private async reserve(task: Task, amount: number) {
-    // Fail closed. The day-specific allowance is granted only after checking the account.
-    const day = new Date().toISOString().slice(0, 10);
-    const limit = Number(process.env.SEARCH_AI_DAILY_NEURON_LIMIT);
-    if (
-      process.env.SEARCH_AI_FREE_ONLY !== 'true' ||
-      process.env.SEARCH_FREE_VERIFIED_UTC !== day ||
-      !Number.isInteger(limit) ||
-      limit < amount ||
-      limit > 4000 ||
-      amount > caps[task]
-    )
-      return false;
-    return this.db.$transaction(async (tx) => {
-      for (const [bucket, cap] of [
-        ['all', limit],
-        [task, caps[task]],
-      ] as const) {
-        const count = await tx.$executeRaw`INSERT INTO product_search_budget(day,task,reserved)
-     VALUES (${day}::date,${bucket},${amount})
-     ON CONFLICT(day,task) DO UPDATE SET reserved=product_search_budget.reserved+excluded.reserved
-     WHERE product_search_budget.reserved+excluded.reserved<=${cap}`;
-        if (count !== 1) throw Error('quota');
-      }
-      return true;
-    });
   }
   private async run(
     task: Task,
@@ -123,7 +89,7 @@ export class SearchAI {
         // Conservative reservation per request. No refunds on provider failure.
         const amount = task === 'rerank' ? 15 * payload.contexts.length : 15;
         if (
-          !(await this.reserve(task, amount).catch((error) => {
+          !(await reserveFree(this.db, task, amount).catch((error) => {
             fallback(
               error instanceof Error && error.message === 'quota' ? 'quota' : 'budget_store',
             );
@@ -174,7 +140,7 @@ export class SearchAI {
       } catch (e) {
         if (e instanceof Error && ['AbortError', 'TimeoutError'].includes(e.name))
           fallback('timeout');
-        this.openUntil = Date.now() + 60000;
+        if (!(e instanceof Error && e.message === 'quota')) this.openUntil = Date.now() + 60000;
         this.logger.warn({
           task,
           fallback: true,

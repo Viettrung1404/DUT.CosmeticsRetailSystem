@@ -129,9 +129,9 @@ integration(
       couponDiscount: withCoupon ? 1000 : 0,
       pointsDiscount: points,
       pointsValueVnd: 1,
-      shippingFee: 30000,
+      shippingFee: 15000,
       taxAmount: 0,
-      totalAmount: 230000 - points - (withCoupon ? 1000 : 0),
+      totalAmount: 215000 - points - (withCoupon ? 1000 : 0),
       shippingAddress: {
         recipientName: 'Test',
         phone: '0901234567',

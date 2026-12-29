@@ -1,3 +1,4 @@
+import { workerHeartbeat } from '@modules/worker-heartbeat';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { ManageCampaignsUseCase } from '../../application/use-cases/manage-campaigns.use-case';
@@ -15,6 +16,7 @@ export class CampaignSendScheduler {
     this.running = true;
     try {
       const sent = await this.campaigns.sendDue();
+      workerHeartbeat('campaigns');
       if (sent > 0) this.logger.log(`Đã gửi ${sent} chiến dịch hẹn giờ`);
     } catch (error) {
       this.logger.error('Gửi chiến dịch hẹn giờ thất bại', error);

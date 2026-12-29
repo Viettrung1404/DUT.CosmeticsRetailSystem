@@ -42,6 +42,7 @@ export interface AdminDailyMetricAggregateRow {
 }
 
 export interface ProductEmbeddingCandidateRecord {
+  stamp: string;
   id: string;
   name: string;
   categoryName: string;
@@ -52,6 +53,7 @@ export interface ProductEmbeddingCandidateRecord {
 }
 
 export interface SaveProductEmbeddingInput {
+  stamp: string;
   productId: string;
   vectorLiteral: string;
 }
@@ -1703,6 +1705,7 @@ export class RecommendationRepository {
     const rows = await this.prisma.$queryRaw<
       Array<{
         id: string;
+        stamp: string;
         name: string;
         category_name: string | null;
         brand_name: string | null;
@@ -1713,6 +1716,7 @@ export class RecommendationRepository {
     >`
       SELECT
         p.id::text AS id,
+        p.updated_at::text AS stamp,
         p.name,
         c.name AS category_name,
         b.name AS brand_name,
@@ -1743,6 +1747,7 @@ export class RecommendationRepository {
 
     return rows.map((row) => ({
       id: row.id,
+      stamp: row.stamp,
       name: row.name,
       categoryName: row.category_name ?? 'Chăm sóc sắc đẹp',
       brandName: row.brand_name ?? null,
@@ -1769,9 +1774,10 @@ export class RecommendationRepository {
         embedding_updated_at = NOW()
       FROM UNNEST(
         ${productIds}::text[],
-        ${vectorLiterals}::text[]
-      ) AS u(product_id, vec)
-      WHERE p.id = u.product_id::uuid
+        ${vectorLiterals}::text[],
+        ${items.map(i => i.stamp)}::text[]
+      ) AS u(product_id, vec, stamp)
+      WHERE p.id = u.product_id::uuid AND p.is_active AND p.updated_at = u.stamp::timestamptz
     `;
 
     return Number(updated ?? items.length);

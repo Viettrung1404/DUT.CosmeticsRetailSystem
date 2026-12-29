@@ -1,3 +1,4 @@
+import { workerHeartbeat } from '@modules/worker-heartbeat';
 import { Injectable, Logger, OnApplicationShutdown } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 import { PrismaService } from '@infrastructure/database/prisma.service';
@@ -33,6 +34,7 @@ export class CatalogIndexWorker implements OnApplicationShutdown {
     this.active = this.processBatch();
     try {
       await this.active;
+      workerHeartbeat('catalog');
     } catch {
       this.logger.warn('Catalog indexing deferred; jobs remain durable');
     } finally {

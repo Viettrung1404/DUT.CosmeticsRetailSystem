@@ -1,3 +1,4 @@
+import { workerHeartbeat } from '@modules/worker-heartbeat';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { Prisma } from '@prisma/client';
@@ -27,6 +28,7 @@ export class ReservationCleanupScheduler {
     this.isRunning = true;
     try {
       const expiredCount = await this.processExpiredReservations();
+      workerHeartbeat('reservations');
       if (expiredCount > 0) {
         this.logger.log(
           `ReservationCleanupScheduler: Đã giải phóng thành công ${expiredCount} reservation hết hạn.`,

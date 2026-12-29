@@ -39,6 +39,12 @@ export class KnowledgeService {
     this.samples.push({ ms, decision });
     if (this.samples.length > 200) this.samples.shift();
   }
+  async backfillVectors() {
+    const docs = [...await this.read("policy"), ...await this.read("blog")];
+    return this.index.backfill(docs.flatMap(d => chunks(d)), async p =>
+      (await this.read(p.scope)).some(d => d.version === p.version),
+    );
+  }
   async published(scope?: "blog" | "policy") {
     const [cms, posts] = await Promise.all([
       scope === "blog"

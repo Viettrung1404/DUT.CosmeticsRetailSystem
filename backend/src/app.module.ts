@@ -1,3 +1,4 @@
+import { MaintenanceScheduler } from '@modules/maintenance.scheduler';
 import { KnowledgeService } from "@modules/customer-agent/knowledge.service";
 import { KnowledgeController } from "@modules/customer-agent/knowledge.controller";
 import { KnowledgeIndex } from "@modules/customer-agent/knowledge-index";
@@ -104,7 +105,7 @@ import { CustomerExperienceModule } from '@modules/customer-experience/customer-
     RecommendationsModule,
   ],
   providers: [
-    KnowledgeService, KnowledgeIndex, LiveAgentRuntime,
+    MaintenanceScheduler, KnowledgeService, KnowledgeIndex, LiveAgentRuntime,
     {provide:SHOPPING,useExisting:LiveAgentRuntime},
     { provide: APP_GUARD, useClass: TieredThrottlerGuard },
     {

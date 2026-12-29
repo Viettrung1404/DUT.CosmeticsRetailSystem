@@ -56,6 +56,7 @@ import { AdminRecommendationsController } from './presentation/admin-recommendat
     OrderPurchaseEventListener,
   ],
   exports: [
+    SyncProductEmbeddingsUseCase,
     RecommendationRepository,
     RecommendationCacheService,
     EmbeddingClientService,

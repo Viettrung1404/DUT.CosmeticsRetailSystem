@@ -57,6 +57,28 @@ export class KnowledgeIndex {
     }
     return missing;
   }
+  async backfill(ps: Chunk[], stillPublished: (p: Chunk) => Promise<boolean>) {
+    if (!enabled("DENSE") || !ps.length) return { saved: 0, deferred: 0 };
+    const rows = await this.db.$queryRaw<{version:string;section_id:string}[]>`
+      SELECT c.version,c.section_id FROM agent_chunks c
+      JOIN agent_documents d ON d.active_version=c.version
+      WHERE c.version=ANY(${[...new Set(ps.map(p => p.version))]}::text[])
+      AND (c.embedding IS NULL OR c.model IS DISTINCT FROM ${model})`;
+    const missing = new Set(rows.map(r => r.version + "-" + r.section_id));
+    let saved = 0;
+    for (const p of ps.filter(p => missing.has(key(p))).slice(0, 20)) {
+      if (!(await stillPublished(p))) continue;
+      const vector = await this.ai.embed(input(p), "profile");
+      if (!vector) break;
+      if (!(await stillPublished(p))) continue;
+      saved += await this.db.$executeRaw`
+        UPDATE agent_chunks c SET embedding=${formatHalfvecLiteral(vector)}::halfvec(1024), model=${model}
+        WHERE c.version=${p.version} AND c.section_id=${p.sectionId} AND c.content=${p.text}
+        AND (c.embedding IS NULL OR c.model IS DISTINCT FROM ${model})
+        AND EXISTS (SELECT 1 FROM agent_documents d WHERE d.active_version=c.version)`;
+    }
+    return { saved, deferred: missing.size - saved };
+  }
   async sync(ps: Chunk[]) {
     if (!ps.length) return;
     const index = this.index,

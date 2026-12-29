@@ -7,7 +7,6 @@ import {
 import { PrismaService } from '../../../../infrastructure/database/prisma.service';
 import {
   ReturnOrderStatus,
-  ReturnChannel,
   ReturnReasonCode,
 } from '../../domain/entities/return-policy.entity';
 import { OutboxWriterService } from '../../../async-infrastructure/outbox/outbox-writer.service';
@@ -72,43 +71,21 @@ export class RmaWorkflowService {
         status: ReturnOrderStatus.APPROVED,
         updatedAt: { lte: cutoffDate },
       },
-      include: {
-        receipts: true,
-        shipments: true,
-      },
     });
-
-    const defaultUser = await this.prisma.user.findFirst({ select: { id: true } });
-    const fallbackUserId = defaultUser?.id;
-
-    const toExpire: typeof candidates = [];
-
-    for (const rma of candidates) {
-      if (rma.returnChannel === ReturnChannel.STORE_DROPOFF) {
-        if (!rma.receipts || rma.receipts.length === 0) {
-          toExpire.push(rma);
-        }
-      } else {
-        const activeShipment = rma.shipments?.find(
-          (s) => s.shipmentType === 'RETURN_PICKUP',
-        );
-        if (
-          !activeShipment ||
-          ['PENDING', 'CREATED', 'CREATION_UNKNOWN'].includes(activeShipment.status)
-        ) {
-          toExpire.push(rma);
-        }
-      }
-    }
 
     const expiredReturnOrders: StaleRmaResult['expiredReturnOrders'] = [];
 
-    for (const rma of toExpire) {
+    for (const rma of candidates) {
       const now = new Date();
-      await this.prisma.$transaction(async (tx) => {
-        // Cập nhật trạng thái CANCELLED
-        await tx.returnOrder.update({
-          where: { id: rma.id },
+      const expired = await this.prisma.$transaction(async (tx) => {
+        // A receipt or a pickup with an uncertain outcome requires human review.
+        const result = await tx.returnOrder.updateMany({
+          where: {
+            id: rma.id, status: ReturnOrderStatus.APPROVED,
+            version: rma.version, updatedAt: { lte: cutoffDate },
+            receipts: { none: {} },
+            shipments: { none: { shipmentType: 'RETURN_PICKUP', status: { notIn: ['PENDING', 'CREATED'] } } },
+          },
           data: {
             status: ReturnOrderStatus.CANCELLED,
             adminNote: `[WORKFLOW_TIMEOUT] Quá hạn ${thresholdDays} ngày khách hàng không gửi sản phẩm đổi trả (TC-RMA-18).`,
@@ -116,13 +93,13 @@ export class RmaWorkflowService {
           },
         });
 
-        // Ghi nhật ký trạng thái
-        if (fallbackUserId || rma.handledBy) {
+        if (!result.count) return false;
+        if (rma.handledBy) {
           await tx.returnStatusHistory.create({
             data: {
               returnOrderId: rma.id,
               status: ReturnOrderStatus.CANCELLED,
-              changedBy: rma.handledBy || fallbackUserId!,
+              changedBy: rma.handledBy,
               note: `Hệ thống tự động hủy hồ sơ do quá hạn ${thresholdDays} ngày không bàn giao bưu kiện.`,
             },
           });
@@ -143,7 +120,9 @@ export class RmaWorkflowService {
             },
           },
         });
+        return true;
       });
+      if (!expired) continue;
 
       expiredReturnOrders.push({
         id: rma.id,
@@ -203,7 +182,20 @@ export class RmaWorkflowService {
         const diffMs = referenceDate.getTime() - receivedAt.getTime();
         const hoursOverdue = Math.floor(diffMs / (1000 * 60 * 60));
 
-        await this.prisma.$transaction(async (tx) => {
+        const recorded = await this.prisma.$transaction(async (tx) => {
+          const locked = await tx.$queryRaw<{id:string}[]>`
+            SELECT id FROM return_orders WHERE id=${rma.id}::uuid
+              AND status='RECEIVED' AND version=${rma.version} FOR UPDATE SKIP LOCKED`;
+          if (!locked.length) return false;
+          const current = await tx.returnOrder.findFirst({
+            where: { id: rma.id, inspections: {none:{}}, receipts: {none:{createdAt:{gt:receivedAt}}} },
+            select: {id:true},
+          });
+          if (!current || await tx.outboxEvent.findFirst({
+            where: {aggregateId:rma.id, eventType:'RMA_QC_SLA_BREACHED',
+              payload: {path:['receivedAt'], equals:receivedAt.toISOString()}},
+            select: {id:true},
+          })) return false;
           await tx.outboxEvent.create({
             data: {
               aggregateType: 'RETURN_ORDER',
@@ -219,7 +211,9 @@ export class RmaWorkflowService {
               },
             },
           });
+          return true;
         });
+        if (!recorded) continue;
 
         breachedReturnOrders.push({
           id: rma.id,

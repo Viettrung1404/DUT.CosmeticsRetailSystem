@@ -1,3 +1,4 @@
+import { workerHeartbeat } from '@modules/worker-heartbeat';
 import {
   Inject,
   Injectable,
@@ -30,6 +31,7 @@ export class EmailOutboxWorker implements OnModuleDestroy {
     for (let index = 0; index < free; index++) {
       let task: Promise<void>;
       task = this.deliverOne()
+        .then(() => workerHeartbeat('email'))
         .catch(() => this.logger.warn('Email poll failed'))
         .finally(() => {
           this.active.delete(task);

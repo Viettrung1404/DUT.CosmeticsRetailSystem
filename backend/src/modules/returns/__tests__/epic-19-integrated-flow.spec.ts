@@ -322,6 +322,8 @@ describe('EPIC 19 INTEGRATED FLOW: Long-Running RMA Cloudflare Workflows & Autom
 
       // Kích hoạt Workflow kiểm tra SLA 48h
       const res = await rmaWorkflowService.checkQcSlaBreaches(48);
+      const repeat = await rmaWorkflowService.checkQcSlaBreaches(48);
+      expect(repeat.breachedReturnOrders.some(r => r.id === returnOrder.id)).toBe(false);
 
       expect(res.breachCount).toBeGreaterThanOrEqual(1);
       const breached = res.breachedReturnOrders.find((it) => it.id === returnOrder.id);

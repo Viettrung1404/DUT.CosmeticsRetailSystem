@@ -11,6 +11,8 @@ describe('OrderStateAggregator (OMS State Machine & Delivery Aggregation)', () =
 
   beforeEach(async () => {
     prisma = {
+      $queryRaw: jest.fn().mockResolvedValue([{id:'locked'}]),
+      returnOrder: {findFirst:jest.fn()},
       payment: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
       order: {
         findUnique: jest.fn(),
@@ -193,6 +195,14 @@ describe('OrderStateAggregator (OMS State Machine & Delivery Aggregation)', () =
   // SCENARIO: DEC-03 Automatic 24h Completion
   // =========================================================================
   describe('Quy định DEC-03: Tự động hoàn tất đơn sau 24h giao thành công', () => {
+    it('skips changed, locked and disputed orders without recording completion', async () => {
+      prisma.order.findMany.mockResolvedValue([{id:'locked'},{id:'disputed'}]);
+      prisma.$queryRaw.mockResolvedValueOnce([]);
+      prisma.returnOrder.findFirst.mockResolvedValue({id:'dispute'});
+      expect(await aggregator.processAutoCompletion()).toBe(0);
+      expect(prisma.order.update).not.toHaveBeenCalled();
+      expect(outboxWriter.record).not.toHaveBeenCalled();
+    });
     it('processAutoCompletion phải quét và chuyển trạng thái COMPLETED cho đơn DELIVERED quá 24h', async () => {
       const now = new Date('2026-11-16T12:00:00Z');
       const orderId = 'order-delivered-old';

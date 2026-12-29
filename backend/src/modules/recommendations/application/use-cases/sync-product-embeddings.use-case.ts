@@ -3,7 +3,7 @@ import {
   buildProductEmbeddingText,
   formatHalfvecLiteral,
 } from '../../domain/product-embedding-text.util';
-import { EmbeddingClientService } from '../../infrastructure/embedding-client.service';
+import { EmbeddingClientService, FreeBudgetError } from '../../infrastructure/embedding-client.service';
 import { RecommendationCacheService } from '../../infrastructure/recommendation-cache.service';
 import { RecommendationRepository } from '../../infrastructure/recommendation.repository';
 
@@ -49,13 +49,6 @@ export class SyncProductEmbeddingsUseCase {
         let batchCount = 0;
 
         for (let i = 0; i < MAX_BATCHES_PER_RUN; i++) {
-          if (!this.embeddingClient.hasRemainingDailyBudget(EMBEDDING_BATCH_SIZE)) {
-            this.logger.warn(
-              'Stopping embedding sync early to respect Cloudflare Workers AI free-tier daily budget',
-            );
-            break;
-          }
-
           const candidates =
             await this.repository.findProductsNeedingEmbedding(
               model,
@@ -76,9 +69,14 @@ export class SyncProductEmbeddingsUseCase {
             }),
           );
 
-          const vectors = await this.embeddingClient.embedTexts(texts);
+          const vectors = await this.embeddingClient.embedTexts(texts).catch((err) => {
+            if (err instanceof FreeBudgetError) return null;
+            throw err;
+          });
+          if (!vectors) return { model, processed: totalProcessed, batches: batchCount, reason: 'BUDGET' };
           const records = candidates.map((product, idx) => ({
             productId: product.id,
+            stamp: product.stamp,
             vectorLiteral: formatHalfvecLiteral(vectors[idx]),
           }));
 

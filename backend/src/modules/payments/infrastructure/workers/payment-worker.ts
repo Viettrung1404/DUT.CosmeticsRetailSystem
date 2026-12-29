@@ -1,3 +1,4 @@
+import { workerHeartbeat } from '@modules/worker-heartbeat';
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 import { randomUUID } from 'crypto';
@@ -59,6 +60,7 @@ export class PaymentWorker implements OnModuleDestroy {
         false,
       );
       this.start(recovery, this.recovery);
+      workerHeartbeat('payments');
       if (!this.expiryTask)
         this.expiryTask = this.service
           .expire()

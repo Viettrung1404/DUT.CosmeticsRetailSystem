@@ -1,3 +1,4 @@
+import { workerHeartbeat } from '@modules/worker-heartbeat';
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { ManageContentUseCase } from '../../application/use-cases/manage-content.use-case';
@@ -12,6 +13,7 @@ export class BlogPublishScheduler {
   async handle() {
     try {
       const published = await this.content.publishDue();
+      workerHeartbeat('blogs');
       if (published > 0) this.logger.log(`Đã đăng ${published} bài viết hẹn giờ`);
     } catch (error) {
       this.logger.error('Đăng bài hẹn giờ thất bại', error);

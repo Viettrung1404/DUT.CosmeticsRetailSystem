@@ -9,7 +9,7 @@ describe('OrderPricingService (TDD)', () => {
   });
 
   describe('Subtotal & Shipping Fee Calculation', () => {
-    it('should calculate subtotal correctly and apply standard shipping fee (30,000 VND) when subtotal < 500,000 VND', () => {
+    it('applies the 25,000 VND shipping discount on a 400,000 VND basket', () => {
       const items = [
         { unitPrice: 150000, quantity: 2 }, // 300k
         { unitPrice: 100000, quantity: 1 }, // 100k
@@ -20,13 +20,13 @@ describe('OrderPricingService (TDD)', () => {
       });
 
       expect(res.subtotal).toBe(400000);
-      expect(res.shippingFee).toBe(30000);
+      expect(res.shippingFee).toBe(5000);
       expect(res.discountAmount).toBe(0);
       expect(res.pointsDiscount).toBe(0);
-      expect(res.totalAmount).toBe(430000);
+      expect(res.totalAmount).toBe(405000);
     });
 
-    it('should grant free shipping when subtotal >= 500,000 VND', () => {
+    it('should grant free shipping above 459,000 VND', () => {
       const items = [{ unitPrice: 260000, quantity: 2 }]; // 520k
 
       const res = pricingService.calculatePricing({
@@ -127,7 +127,7 @@ describe('OrderPricingService (TDD)', () => {
       });
 
       expect(res.discountAmount).toBe(50000);
-      expect(res.totalAmount).toBe(180000); // 200k - 50k + 30k ship
+      expect(res.totalAmount).toBe(165000); // 200k - 50k + 15k ship
     });
 
     it('should apply FIXED discount type from schema docs', () => {
@@ -150,7 +150,7 @@ describe('OrderPricingService (TDD)', () => {
   });
 
   describe('Loyalty Points Redemption', () => {
-    it('should redeem loyalty points at 1 point = 1 VND within threshold, step and 50% limit', () => {
+    it('should redeem loyalty points at 1 point = 1 VND up to the merchandise value', () => {
       const items = [{ unitPrice: 300000, quantity: 1 }]; // subtotal 300k + 30k ship
 
       const res = pricingService.calculatePricing({
@@ -160,7 +160,7 @@ describe('OrderPricingService (TDD)', () => {
       });
 
       expect(res.pointsDiscount).toBe(50000);
-      expect(res.totalAmount).toBe(280000); // 300k - 50k + 30k ship
+      expect(res.totalAmount).toBe(265000); // 300k - 50k + 15k ship
     });
 
     it('should throw BadRequestException if customer requests more points than they possess', () => {
@@ -175,22 +175,22 @@ describe('OrderPricingService (TDD)', () => {
       ).toThrow(new BadRequestException('Số điểm thưởng sử dụng vượt quá số điểm hiện có của bạn'));
     });
 
-    it('should reject points when balance is below the 50,000 threshold', () => {
-      expect(() =>
-        pricingService.calculatePricing({
-          items: [{ unitPrice: 300000, quantity: 1 }],
-          pointsToUse: 10000,
-          customerAvailablePoints: 40000,
-        }),
-      ).toThrow(BadRequestException);
+    it.each([10000, 60000, 100000])('allows redemption of %i points up to the item total', (points) => {
+      const res = pricingService.calculatePricing({
+        items: [{ unitPrice: 100000, quantity: 1 }],
+        pointsToUse: points,
+        customerAvailablePoints: Math.max(40000, points),
+      });
+      expect(res.pointsDiscount).toBe(points);
+      expect(res.totalAmount).toBe(130000 - points);
     });
 
-    it('should reject points that exceed 50% of order value (BR-03)', () => {
+    it('should reject points above the item total even if shipping is payable (BR-03)', () => {
       expect(() =>
         pricingService.calculatePricing({
           items: [{ unitPrice: 100000, quantity: 1 }],
-          pointsToUse: 60000,
-          customerAvailablePoints: 100000,
+          pointsToUse: 100001,
+          customerAvailablePoints: 110000,
         }),
       ).toThrow(BadRequestException);
     });

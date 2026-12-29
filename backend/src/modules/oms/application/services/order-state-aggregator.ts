@@ -294,8 +294,10 @@ export class OrderStateAggregator {
       where: {
         status: 'DELIVERED',
         updatedAt: { lte: thresholdDate },
+        returnOrders: { none: { status: { notIn: ['CANCELLED', 'REJECTED', 'COMPLETED'] } } },
       },
       select: { id: true },
+      orderBy: { updatedAt: 'asc' },
       take: limit,
     });
 
@@ -303,6 +305,14 @@ export class OrderStateAggregator {
 
     for (const order of eligibleOrders) {
       await this.prisma.$transaction(async (tx) => {
+        // Lock before rechecking: another sweep, cancellation or RMA may have won.
+        const locked = await tx.$queryRaw<{id:string}[]>`
+          SELECT id FROM orders WHERE id=${order.id}::uuid AND status='DELIVERED'
+          AND updated_at<=${thresholdDate} FOR UPDATE SKIP LOCKED`;
+        if (!locked.length || await tx.returnOrder.findFirst({
+          where: { orderId: order.id, status: { notIn: ['CANCELLED', 'REJECTED', 'COMPLETED'] } },
+          select: { id: true },
+        })) return;
         await this.computeOrderStatus(order.id, tx, {
           forceStatus: 'COMPLETED',
           note: 'Đơn hàng tự động hoàn tất sau 24h giao thành công không có khiếu nại (DEC-03)',

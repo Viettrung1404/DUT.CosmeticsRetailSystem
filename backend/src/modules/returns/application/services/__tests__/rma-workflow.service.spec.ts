@@ -20,10 +20,14 @@ describe('RmaWorkflowService Unit Tests (Epic 19)', () => {
       user: {
         findFirst: jest.fn().mockResolvedValue({ id: 'user-uuid-1' }),
       },
+      $queryRaw: jest.fn().mockResolvedValue([{id:'locked'}]),
       outboxEvent: {
+        findFirst: jest.fn(),
         create: jest.fn().mockResolvedValue({ id: 'outbox-uuid-1' }),
       },
       returnOrder: {
+        findFirst: jest.fn().mockResolvedValue({id:'ok'}),
+        updateMany: jest.fn().mockResolvedValue({count:1}),
         findMany: jest.fn(),
         update: jest.fn(),
       },
@@ -89,9 +93,9 @@ describe('RmaWorkflowService Unit Tests (Epic 19)', () => {
 
       expect(result.expiredCount).toBe(1);
       expect(result.expiredReturnOrders[0].id).toBe('rma-uuid-1');
-      expect(prisma.returnOrder.update).toHaveBeenCalledWith(
+      expect(prisma.returnOrder.updateMany).toHaveBeenCalledWith(
         expect.objectContaining({
-          where: { id: 'rma-uuid-1' },
+          where: expect.objectContaining({ id: 'rma-uuid-1', status:'APPROVED', receipts:{none:{}} }),
           data: expect.objectContaining({
             status: ReturnOrderStatus.CANCELLED,
             version: { increment: 1 },
@@ -107,11 +111,19 @@ describe('RmaWorkflowService Unit Tests (Epic 19)', () => {
       );
     });
 
+    it('leaves the outbox untouched when handover or another sweep wins the race', async () => {
+      prisma.returnOrder.findMany.mockResolvedValue([{id:'stale',version:2}]);
+      prisma.returnOrder.updateMany.mockResolvedValue({count:0});
+      expect((await service.expireStaleApprovedRmas()).expiredCount).toBe(0);
+      expect(prisma.outboxEvent.create).not.toHaveBeenCalled();
+      expect(prisma.returnStatusHistory.create).not.toHaveBeenCalled();
+    });
+
     it('2. Bỏ qua hồ sơ chưa quá hạn 7 ngày', async () => {
       prisma.returnOrder.findMany.mockResolvedValue([]);
       const result = await service.expireStaleApprovedRmas(7);
       expect(result.expiredCount).toBe(0);
-      expect(prisma.returnOrder.update).not.toHaveBeenCalled();
+      expect(prisma.returnOrder.updateMany).not.toHaveBeenCalled();
     });
   });
 
@@ -135,6 +147,9 @@ describe('RmaWorkflowService Unit Tests (Epic 19)', () => {
       const result = await service.checkQcSlaBreaches(48);
 
       expect(result.breachCount).toBe(1);
+      prisma.outboxEvent.findFirst.mockResolvedValue({id:'existing'});
+      expect((await service.checkQcSlaBreaches()).breachCount).toBe(0);
+      expect(prisma.outboxEvent.create).toHaveBeenCalledTimes(1);
       expect(result.breachedReturnOrders[0].hoursOverdue).toBeGreaterThanOrEqual(48);
       expect(prisma.outboxEvent.create).toHaveBeenCalledWith(
         expect.objectContaining({

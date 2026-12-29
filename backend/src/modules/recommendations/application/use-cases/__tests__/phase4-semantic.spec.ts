@@ -36,7 +36,9 @@ describe('Phase 4 AI Semantic Similarity & Embeddings', () => {
   });
 
   describe('EmbeddingClientService', () => {
+    const env = process.env;
     afterEach(() => {
+      process.env = env;
       viRestoreFetch();
     });
 
@@ -50,7 +52,7 @@ describe('Phase 4 AI Semantic Similarity & Embeddings', () => {
           const map: Record<string, string> = {
             CF_ACCOUNT_ID: 'cf-acc-1',
             CF_AI_API_TOKEN: 'cf-token-1',
-            CF_AI_MAX_NEURONS_PER_DAY: '50',
+
           };
           return map[key];
         }),
@@ -71,7 +73,15 @@ describe('Phase 4 AI Semantic Similarity & Embeddings', () => {
           ),
         );
 
-      const client = new EmbeddingClientService(configMock as any);
+      process.env = { ...env, SEARCH_AI_FREE_ONLY:'true', SEARCH_FREE_VERIFIED_UTC:new Date().toISOString().slice(0,10), SEARCH_AI_DAILY_NEURON_LIMIT:'4000', CF_AI_MAX_NEURONS_PER_DAY:'60' };
+      let used = 0;
+      const reserve = jest.fn((_sql, _day, bucket, amount, cap) => {
+        if (bucket === 'all') return 1;
+        if (used + amount > cap) return 0;
+        used += amount;
+        return 1;
+      });
+      const client = new EmbeddingClientService(configMock as any, { $transaction: (fn) => fn({$executeRaw:reserve}) } as never);
       jest.spyOn(client as any, 'sleep').mockResolvedValue(undefined);
 
       const vectors = await client.embedTexts(['prod 1', 'prod 2']);
@@ -79,7 +89,7 @@ describe('Phase 4 AI Semantic Similarity & Embeddings', () => {
       expect(vectors).toHaveLength(2);
       expect(vectors[0]).toHaveLength(1024);
 
-      // Budget is 50 neurons, already used 2*15 = 30 -> next 2 items (30) must be blocked safely
+      expect(used).toBe(60); // Both attempts cost 30 units.
       await expect(client.embedTexts(['prod 3', 'prod 4'])).rejects.toThrow(
         /budget/i,
       );
@@ -97,7 +107,7 @@ describe('Phase 4 AI Semantic Similarity & Embeddings', () => {
       const embeddingClient = {
         isConfigured: jest.fn().mockReturnValue(true),
         getModelName: jest.fn().mockReturnValue(DEFAULT_EMBEDDING_MODEL),
-        hasRemainingDailyBudget: jest.fn().mockReturnValue(true),
+
         embedTexts: jest
           .fn()
           .mockResolvedValue([makeVector(1), makeVector(2)]),
