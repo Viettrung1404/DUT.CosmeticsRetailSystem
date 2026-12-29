@@ -16,14 +16,16 @@ import {
   Modal,
   Select,
   Space,
-  Table,
   Tag,
   Typography,
   message,
 } from 'antd'
-import type { ColumnsType, TablePaginationConfig } from 'antd/es/table'
+import Table from '../../components/common/DataTable'
+import type { TablePaginationConfig } from 'antd/es/table'
+import type { DataColumn } from '../../components/common/DataTable'
 import dayjs, { type Dayjs } from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
+import { urlParam } from '../../lib/urlParams'
 import {
   closePosSession,
   getAdminPosSessions,
@@ -32,6 +34,11 @@ import {
   reconcilePosSession,
 } from '../../api/operationsApi'
 import type { PosSession, PosSessionQuery, PosSessionStatus } from '../../types/operations'
+import { StoreSelect } from '../../components/analytics/StatBlocks'
+import StatusTag from '../../components/common/StatusTag'
+import PageTitle from '../../components/common/PageTitle'
+
+import RowDetailDrawer, { openOnRowClick } from '../../components/common/RowDetailDrawer'
 
 const { RangePicker } = DatePicker
 const { Title, Text } = Typography
@@ -54,11 +61,12 @@ export default function PosSessionsPage() {
   const [loading, setLoading] = useState(false)
   const [sessions, setSessions] = useState<PosSession[]>([])
   const [total, setTotal] = useState(0)
-  const [query, setQuery] = useState<PosSessionQuery>({ page: 1, limit: 20, order: 'DESC' })
+  const [query, setQuery] = useState<PosSessionQuery>({ page: 1, limit: 20, order: 'DESC', status: urlParam('status') as PosSessionStatus | undefined })
   const [dates, setDates] = useState<[Dayjs | null, Dayjs | null] | null>(null)
   const [storeId, setStoreId] = useState('')
   const [reconcileTarget, setReconcileTarget] = useState<PosSession | null>(null)
   const [note, setNote] = useState('')
+  const [viewing, setViewing] = useState<PosSession | null>(null)
   const [currentStoreId, setCurrentStoreId] = useState('')
   const [currentSession, setCurrentSession] = useState<PosSession | null>(null)
   const [currentLoading, setCurrentLoading] = useState(false)
@@ -87,15 +95,15 @@ export default function PosSessionsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query.page, query.limit, query.status, query.fromDate, query.toDate, query.storeId])
 
-  const columns: ColumnsType<PosSession> = useMemo(() => [
-    { title: 'Mã ca', dataIndex: 'sessionCode', width: 185, render: (value: string) => <strong>{value}</strong> },
+  const columns: DataColumn<PosSession>[] = useMemo(() => [
+    { title: 'Mã ca', dataIndex: 'sessionCode', width: 185, render: (value: string, row) => <div><strong>{value}</strong><br /><Text type="secondary">{dayjs(row.openedAt).format('DD/MM/YYYY HH:mm')}</Text></div> },
     { title: 'Cửa hàng', width: 180, render: (_, row) => <div><strong>{row.store.name}</strong><br /><Text type="secondary">{row.store.code}</Text></div> },
     { title: 'Thu ngân', width: 150, render: (_, row) => row.cashier.fullName },
-    { title: 'Mở ca', dataIndex: 'openedAt', width: 145, render: (value: string) => dayjs(value).format('DD/MM/YYYY HH:mm') },
-    { title: 'Đóng ca', dataIndex: 'closedAt', width: 145, render: (value: string | null) => value ? dayjs(value).format('DD/MM/YYYY HH:mm') : '—' },
-    { title: 'Tiền đầu ca', dataIndex: 'openingCash', align: 'right', width: 135, render: (value: number) => money.format(value) },
-    { title: 'Tiền hệ thống', dataIndex: 'systemCash', align: 'right', width: 140, render: (value: number) => money.format(value) },
-    { title: 'Tiền đếm', dataIndex: 'countedCash', align: 'right', width: 135, render: (value: number | null) => value == null ? '—' : money.format(value) },
+    { defaultHidden: true, title: 'Mở ca', dataIndex: 'openedAt', width: 145, render: (value: string) => dayjs(value).format('DD/MM/YYYY HH:mm') },
+    { defaultHidden: true, title: 'Đóng ca', dataIndex: 'closedAt', width: 145, render: (value: string | null) => value ? dayjs(value).format('DD/MM/YYYY HH:mm') : '—' },
+    { defaultHidden: true, title: 'Tiền đầu ca', dataIndex: 'openingCash', align: 'right', width: 135, render: (value: number) => money.format(value) },
+    { defaultHidden: true, title: 'Tiền hệ thống', dataIndex: 'systemCash', align: 'right', width: 140, render: (value: number) => money.format(value) },
+    { defaultHidden: true, title: 'Tiền đếm', dataIndex: 'countedCash', align: 'right', width: 135, render: (value: number | null) => value == null ? '—' : money.format(value) },
     { title: 'Chênh lệch', dataIndex: 'difference', align: 'right', width: 135, render: (value: number | null) => value == null ? '—' : <Text type={value === 0 ? 'success' : 'danger'}>{money.format(value)}</Text> },
     { title: 'Trạng thái', dataIndex: 'status', width: 120, render: (value: PosSessionStatus) => <Tag color={statusColors[value]}>{statusLabels[value]}</Tag> },
     {
@@ -125,7 +133,7 @@ export default function PosSessionsPage() {
   const checkCurrentSession = async () => {
     const id = currentStoreId.trim()
     if (!id) {
-      messageApi.warning('Nhập Store UUID để kiểm tra ca đang mở')
+      messageApi.warning('Chọn cửa hàng để kiểm tra ca đang mở')
       return
     }
     setCurrentLoading(true)
@@ -135,7 +143,7 @@ export default function PosSessionsPage() {
       if (!result) messageApi.info('Cửa hàng hiện chưa có ca POS đang mở')
     } catch {
       setCurrentSession(null)
-      messageApi.error('Không thể kiểm tra ca hiện tại. Kiểm tra Store UUID và phạm vi dữ liệu.')
+      messageApi.error('Không thể kiểm tra ca hiện tại. Kiểm tra lại cửa hàng đã chọn.')
     } finally {
       setCurrentLoading(false)
     }
@@ -143,7 +151,7 @@ export default function PosSessionsPage() {
 
   const handleOpen = async () => {
     if (!currentStoreId.trim() || openingCash == null || openingCash < 0) {
-      messageApi.warning('Nhập Store UUID và tiền đầu ca hợp lệ')
+      messageApi.warning('Chọn cửa hàng và nhập tiền đầu ca hợp lệ')
       return
     }
     setActionLoading(true)
@@ -199,7 +207,7 @@ export default function PosSessionsPage() {
       {contextHolder}
       <div className="glowup-page-header">
         <div>
-          <Title level={2} className="glowup-page-title">Ca bán hàng POS</Title>
+          <PageTitle />
           <Text className="glowup-page-subtitle">Mở/đóng ca đang trực, theo dõi lịch sử và chốt đối soát ca POS.</Text>
         </div>
         <Button icon={<ReloadOutlined />} onClick={() => void load()}>Làm mới</Button>
@@ -207,13 +215,7 @@ export default function PosSessionsPage() {
 
       <Card title="Ca đang trực" style={{ marginBottom: 16 }}>
         <Space wrap style={{ marginBottom: 16 }}>
-          <Input
-            placeholder="Store UUID"
-            value={currentStoreId}
-            onChange={(e) => setCurrentStoreId(e.target.value)}
-            onPressEnter={() => void checkCurrentSession()}
-            style={{ width: 320 }}
-          />
+          <StoreSelect kind="retail" width={320} placeholder="Chọn cửa hàng" value={currentStoreId || undefined} onChange={(v) => setCurrentStoreId(v ?? '')} />
           <Button loading={currentLoading} onClick={() => void checkCurrentSession()}>Kiểm tra ca</Button>
           {!currentSession ? (
             <Button type="primary" icon={<LoginOutlined />} disabled={!currentStoreId.trim()} onClick={() => { setOpeningCash(null); setSessionNote(''); setOpenModal(true) }}>Mở ca</Button>
@@ -227,20 +229,20 @@ export default function PosSessionsPage() {
             <Descriptions.Item label="Mã ca">{currentSession.sessionCode}</Descriptions.Item>
             <Descriptions.Item label="Cửa hàng">{currentSession.store.name} ({currentSession.store.code})</Descriptions.Item>
             <Descriptions.Item label="Thu ngân">{currentSession.cashier.fullName}</Descriptions.Item>
-            <Descriptions.Item label="Trạng thái"><Tag color="green">Đang mở</Tag></Descriptions.Item>
+            <Descriptions.Item label="Trạng thái"><StatusTag code="OPEN" /></Descriptions.Item>
             <Descriptions.Item label="Tiền đầu ca">{money.format(currentSession.openingCash)}</Descriptions.Item>
             <Descriptions.Item label="Tiền hệ thống">{money.format(currentSession.systemCash)}</Descriptions.Item>
             <Descriptions.Item label="Mở lúc">{dayjs(currentSession.openedAt).format('DD/MM/YYYY HH:mm')}</Descriptions.Item>
             <Descriptions.Item label="Ghi chú">{currentSession.note || '—'}</Descriptions.Item>
           </Descriptions>
         ) : (
-          <Alert type="info" showIcon message="Nhập Store UUID và bấm Kiểm tra ca. Nếu chưa có ca đang mở, bạn có thể mở ca mới." />
+          <Alert type="info" showIcon message="Chọn cửa hàng và bấm Kiểm tra ca. Nếu chưa có ca đang mở, bạn có thể mở ca mới." />
         )}
       </Card>
 
       <Card className="glowup-toolbar-card" style={{ marginBottom: 16 }}>
         <Space wrap>
-          <Input placeholder="Store UUID" value={storeId} onChange={(e) => setStoreId(e.target.value)} onPressEnter={applyStore} style={{ width: 260 }} />
+          <StoreSelect width={260} value={storeId || undefined} onChange={(v) => setStoreId(v ?? '')} />
           <Select allowClear placeholder="Trạng thái" style={{ width: 150 }} value={query.status} onChange={(status) => setQuery((c) => ({ ...c, page: 1, status }))} options={Object.entries(statusLabels).map(([value, label]) => ({ value, label }))} />
           <RangePicker value={dates} format="DD/MM/YYYY" onChange={(range) => {
             const value = range as [Dayjs | null, Dayjs | null] | null
@@ -253,8 +255,21 @@ export default function PosSessionsPage() {
       </Card>
 
       <Card className="glowup-table-card" title="Lịch sử ca POS">
-        <Table<PosSession> rowKey="id" loading={loading} columns={columns} dataSource={sessions} scroll={{ x: 1580 }} pagination={{ current: query.page, pageSize: query.limit, total, showSizeChanger: true, showTotal: (value) => `${value} ca` }} onChange={onTableChange} />
+        <Table<PosSession> rowKey="id" loading={loading} columns={columns} dataSource={sessions} scroll={{ x: 900 }} onRow={(row) => openOnRowClick(() => setViewing(row))} pagination={{ current: query.page, pageSize: query.limit, total, showSizeChanger: true, showTotal: (value) => `${value} ca` }} onChange={onTableChange} />
       </Card>
+
+      <RowDetailDrawer title={`Ca ${viewing?.sessionCode ?? ''}`} open={Boolean(viewing)} onClose={() => setViewing(null)} items={viewing ? [
+        ['Cửa hàng', `${viewing.store.name} (${viewing.store.code})`],
+        ['Thu ngân', viewing.cashier.fullName],
+        ['Trạng thái', statusLabels[viewing.status]],
+        ['Mở ca', dayjs(viewing.openedAt).format('DD/MM/YYYY HH:mm')],
+        ['Đóng ca', viewing.closedAt ? dayjs(viewing.closedAt).format('DD/MM/YYYY HH:mm') : '—'],
+        ['Tiền đầu ca', money.format(viewing.openingCash)],
+        ['Tiền hệ thống', money.format(viewing.systemCash)],
+        ['Tiền đếm', viewing.countedCash == null ? '—' : money.format(viewing.countedCash)],
+        ['Chênh lệch', viewing.difference == null ? '—' : money.format(viewing.difference)],
+        ['Ghi chú', viewing.note || '—'],
+      ] : []} />
 
       <Modal title="Mở ca POS" open={openModal} onCancel={() => setOpenModal(false)} onOk={() => void handleOpen()} confirmLoading={actionLoading} okText="Mở ca">
         <Space direction="vertical" style={{ width: '100%' }} size={12}>

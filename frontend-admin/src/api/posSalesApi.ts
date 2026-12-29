@@ -1,6 +1,6 @@
 import { axiosClient } from './axiosClient'
 import type {
-  PosCustomer, PosOrderCreated, PosOrderInput, PosPayment, PosPreview,
+  PosBundle, PosCustomer, PosOrderCreated, PosOrderInput, PosPayment, PosPreview,
   PosProduct, PosReceipt, PosSearchResult, PosStore,
 } from '../types/posSales'
 
@@ -23,6 +23,12 @@ export async function searchPosProducts(storeId: string, q: string, page = 1, li
   // PageDto hợp lệ có { data: [...], meta }; không bỏ mất meta khi unwrap.
   if ('meta' in body && Array.isArray(body.data)) return body as PosSearchResult
   return unwrap<PosSearchResult>(body)
+}
+
+export async function getPosBundles(storeId: string): Promise<PosBundle[]> {
+  const response = await axiosClient.get('/pos/bundles', { params: { storeId, limit: 100 } })
+  const body = unwrap<{ data?: PosBundle[] } | PosBundle[]>(response.data)
+  return Array.isArray(body) ? body : (body.data ?? [])
 }
 
 export async function scanPosProduct(storeId: string, barcode: string): Promise<PosProduct> {

@@ -1,19 +1,20 @@
 import { Empty, Space, Typography } from 'antd'
+import { fmtPeriod } from '../../lib/format'
 const { Text } = Typography
 export function LinePlot({ data, xKey, yKey, height = 210 }: { data: Record<string, unknown>[]; xKey: string; yKey: string; height?: number }) {
   const valid = data.map((d) => Number(d[yKey] ?? 0))
-  if (!valid.length) return <Empty description="Chưa có số liệu" />
+  if (!valid.length || valid.every((v) => v === 0)) return <Empty description="Chưa có dữ liệu trong khoảng này" />
   const max = Math.max(...valid, 1), width = 700, pad = 35, bottom = height - 30
   const coords = valid.map((v, i) => [pad + i * (width - pad * 2) / Math.max(valid.length - 1, 1), bottom - v / max * (height - 55)])
   return <div style={{ overflowX: 'auto' }}><svg viewBox={`0 0 ${width} ${height}`} width="100%" height={height} role="img" aria-label={`Biểu đồ ${yKey}`}>
-    {[0, .25, .5, .75, 1].map(t => <g key={t}><line x1={pad} x2={width - pad} y1={bottom - t * (height - 55)} y2={bottom - t * (height - 55)} stroke="#d1d5db" strokeDasharray="3 5"/><text x="0" y={bottom - t*(height-55)+4} fontSize="10" fill="currentColor">{(max*t).toLocaleString('vi-VN', {notation:'compact'})}</text></g>)}
+    {[0, .25, .5, .75, 1].map(t => <g key={t}><line x1={pad} x2={width - pad} y1={bottom - t * (height - 55)} y2={bottom - t * (height - 55)} stroke="#d1d5db" strokeDasharray="3 5"/><text x="0" y={bottom - t*(height-55)+4} fontSize="12" fill="currentColor">{(max*t).toLocaleString('vi-VN', {notation:'compact'})}</text></g>)}
     <polyline points={coords.map(p=>p.join(',')).join(' ')} fill="none" stroke="#be123c" strokeWidth="3"/>
-    {coords.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r="4" fill="#be123c"><title>{String(data[i][xKey])}: {valid[i].toLocaleString('vi-VN')}</title></circle>)}
-    {data.map((d,i)=>i%Math.max(1,Math.ceil(data.length/7))===0?<text key={i} x={coords[i][0]} y={height-8} fontSize="10" textAnchor="middle" fill="currentColor">{String(d[xKey]??'').slice(-10)}</text>:null)}
+    {coords.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r="4" fill="#be123c"><title>{fmtPeriod(data[i][xKey])}: {valid[i].toLocaleString('vi-VN')}</title></circle>)}
+    {data.map((d,i)=>i%Math.max(1,Math.ceil(data.length/7))===0?<text key={i} x={coords[i][0]} y={height-8} fontSize="12" textAnchor="middle" fill="currentColor">{fmtPeriod(d[xKey])}</text>:null)}
   </svg></div>
 }
 export function BarPlot({ data, labelKey, valueKey }: {data:Record<string,unknown>[]; labelKey:string; valueKey:string}) {
-  if(!data.length)return <Empty description="Chưa có số liệu"/>
+  if(!data.length||data.every(d=>!Number(d[valueKey]??0)))return <Empty description="Chưa có dữ liệu trong khoảng này"/>
   const max=Math.max(1,...data.map(d=>Number(d[valueKey]??0)))
   return <Space direction="vertical" style={{width:'100%'}} size={10}>
     {data.slice(0,10).map((d,i)=><div key={i}><Text ellipsis style={{display:'block'}}>{String(d[labelKey]??'Không rõ')}</Text>
@@ -23,7 +24,7 @@ export function BarPlot({ data, labelKey, valueKey }: {data:Record<string,unknow
   </Space>
 }
 export function SharePlot({ data }: {data:{channel:string;percent:number;revenue:number}[]}) {
-  if (!data.length) return <Empty description="Chưa có số liệu"/>
+  if (!data.length) return <Empty description="Chưa có dữ liệu trong khoảng này"/>
   const colors=['#be123c','#2563eb','#16a34a','#ca8a04']
   return <Space direction="vertical" style={{width:'100%'}}>
     <div style={{height:24,display:'flex',borderRadius:8,overflow:'hidden'}}>
@@ -33,7 +34,7 @@ export function SharePlot({ data }: {data:{channel:string;percent:number;revenue
 }
 
 export function PiePlot({ data }: {data:{channel:string;percent:number;revenue:number}[]}) {
- if(!data.length)return <Empty description="Chưa có số liệu"/>
+ if(!data.length||data.every(d=>!d.percent))return <Empty description="Chưa có dữ liệu trong khoảng này"/>
  const colors=['#be123c','#2563eb','#16a34a','#ca8a04']
  const radius=60, circumference=2*Math.PI*radius
  let total=0

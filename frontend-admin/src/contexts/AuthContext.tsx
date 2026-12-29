@@ -1,72 +1,102 @@
 import {
   createContext,
+  useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type PropsWithChildren,
 } from 'react'
 import { loginRequest, logoutRequest } from '../api/authApi'
+import SessionChanged from '../components/common/SessionChanged'
+import {
+  clearSession,
+  hasStoredSession,
+  onSessionChange,
+  readSession,
+  refreshToken,
+  saveSession,
+  setTabUser,
+} from '../lib/session'
 import type { AuthUser, LoginPayload } from '../types/auth'
 
 interface AuthContextValue {
   user: AuthUser | null
   isAuthenticated: boolean
+  notice: string
   login: (payload: LoginPayload) => Promise<void>
   logout: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined)
 
-function readStoredUser(): AuthUser | null {
-  const raw = localStorage.getItem('glowup_user')
-  if (!raw) return null
-
-  try {
-    return JSON.parse(raw) as AuthUser
-  } catch {
-    localStorage.removeItem('glowup_user')
-    return null
-  }
+function readInitialUser() {
+  const user = readSession()
+  setTabUser(user?.id ?? null)
+  return user
 }
 
 export function AuthProvider({ children }: PropsWithChildren) {
-  const [user, setUser] = useState<AuthUser | null>(() => readStoredUser())
+  const [user, setUser] = useState<AuthUser | null>(readInitialUser)
+  const [otherUser, setOtherUser] = useState<AuthUser | null>(null)
+  const [notice, setNotice] = useState('')
 
-  const login = async (payload: LoginPayload) => {
-    const result = await loginRequest(payload)
+  const show = useCallback((next: AuthUser | null) => {
+    setTabUser(next?.id ?? null)
+    setUser(next)
+    setOtherUser(null)
+  }, [])
 
-    localStorage.setItem('glowup_access_token', result.accessToken)
-    localStorage.setItem('glowup_refresh_token', result.refreshToken)
-    localStorage.setItem('glowup_user', JSON.stringify(result.user))
-    setUser(result.user)
-  }
-
-  const logout = async () => {
-    const refreshToken = localStorage.getItem('glowup_refresh_token')
-
-    try {
-      if (refreshToken) await logoutRequest(refreshToken)
-    } finally {
-      localStorage.removeItem('glowup_access_token')
-      localStorage.removeItem('glowup_refresh_token')
-      localStorage.removeItem('glowup_user')
-      setUser(null)
-    }
-  }
-
-  const value = useMemo<AuthContextValue>(
-    () => ({
-      user,
-      isAuthenticated: Boolean(
-        user && localStorage.getItem('glowup_access_token'),
-      ),
-      login,
-      logout,
-    }),
-    [user],
+  useEffect(
+    () =>
+      onSessionChange(() => {
+        const stored = readSession()
+        if (!stored) {
+          if (hasStoredSession() || !user) return
+          setNotice('Phiên đăng nhập đã kết thúc. Vui lòng đăng nhập lại.')
+          show(null)
+        } else if (!user) {
+          show(stored)
+        } else {
+          setOtherUser(stored.id === user.id ? null : stored)
+        }
+      }),
+    [user, show],
   )
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  const login = useCallback(
+    async (payload: LoginPayload) => {
+      const result = await loginRequest(payload)
+      saveSession(result, result.user)
+      setNotice('')
+      show(result.user)
+    },
+    [show],
+  )
+
+  const logout = useCallback(async () => {
+    const token = refreshToken()
+    clearSession()
+    setNotice('')
+    show(null)
+    // Máy chủ không trả lời thì trên máy này vẫn đã đăng xuất
+    if (token) await logoutRequest(token).catch(() => undefined)
+  }, [show])
+
+  const value = useMemo<AuthContextValue>(
+    () => ({ user, isAuthenticated: Boolean(user), notice, login, logout }),
+    [user, notice, login, logout],
+  )
+
+  return (
+    <AuthContext.Provider value={value}>
+      {user && otherUser ? (
+        <SessionChanged previous={user} current={otherUser} onLogout={logout} />
+      ) : (
+        children
+      )}
+    </AuthContext.Provider>
+  )
 }
 
 export function useAuth() {

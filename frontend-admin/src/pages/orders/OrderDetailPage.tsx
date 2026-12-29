@@ -38,12 +38,15 @@ import {
   updateAdminOrderStatus,
 } from '../../api/ordersApi'
 import type { AdminOrderDetail, OrderStatus } from '../../types/orders'
+import { statusLabel } from '../../components/common/StatusTag'
+import { can } from '../../components/overview/useStores'
 
 const { Title, Text } = Typography
 const { TextArea } = Input
 
 const statusLabels: Record<string, string> = {
   PENDING: 'Chờ xác nhận',
+  PENDING_PAYMENT: 'Chờ thanh toán',
   CONFIRMED: 'Đã xác nhận',
   PROCESSING: 'Đang xử lý',
   SHIPPING: 'Đang giao',
@@ -54,6 +57,10 @@ const statusLabels: Record<string, string> = {
 
 const statusColors: Record<string, string> = {
   PENDING: 'gold', CONFIRMED: 'blue', PROCESSING: 'purple', SHIPPING: 'cyan', DELIVERED: 'geekblue', COMPLETED: 'green', CANCELLED: 'red',
+}
+
+const methodLabels: Record<string, string> = {
+  COD: 'Thu hộ khi giao (COD)', CASH: 'Tiền mặt', BANK_TRANSFER: 'Chuyển khoản', CARD: 'Thẻ', VNPAY: 'VNPay', MOMO: 'MoMo', ZALOPAY: 'ZaloPay',
 }
 
 const money = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' })
@@ -115,10 +122,12 @@ export default function OrderDetailPage() {
 
   const totals = useMemo(() => order ? [
     ['Tạm tính', order.subtotal],
-    ['Giảm giá', -order.discountAmount],
+    ['Giảm giá', order.discountAmount > 0 ? -order.discountAmount : 0],
     ['Phí vận chuyển', order.shippingFee],
     ['Thuế', order.taxAmount],
   ] as const : [], [order])
+
+  const mayUpdate = can('ORDER_STATUS_UPDATE')
 
   if (loading) return <div style={{ minHeight: 420, display: 'grid', placeItems: 'center' }}><Spin size="large" /></div>
   if (!order) return <Card><Empty description="Không tìm thấy đơn hàng" /><div style={{ textAlign: 'center' }}><Button onClick={() => navigate('/admin/orders')}>Quay lại danh sách</Button></div></Card>
@@ -133,12 +142,12 @@ export default function OrderDetailPage() {
             <Title level={2} className="glowup-page-title" style={{ marginBottom: 0 }}>Đơn {order.orderNumber}</Title>
             <Tag color={statusColors[order.status]}>{statusLabels[order.status] ?? order.status}</Tag>
           </Space>
-          <Text className="glowup-page-subtitle">Tạo lúc {dayjs(order.createdAt).format('DD/MM/YYYY HH:mm')} · {order.store.name}</Text>
+          <Text className="glowup-page-subtitle">Tạo lúc {dayjs(order.createdAt).format('DD/MM/YYYY HH:mm')} · {order.store.name} · {order.orderType === 'POS' ? 'Tại quầy' : 'Online'}</Text>
         </div>
         <Space wrap>
-          {order.actions.canConfirm && <Button type="primary" icon={<CheckCircleOutlined />} onClick={() => setConfirmOpen(true)}>Xác nhận đơn</Button>}
-          {order.actions.nextStatuses.length > 0 && <Button onClick={() => setStatusOpen(true)}>Cập nhật trạng thái</Button>}
-          {order.actions.canCancel && <Button danger icon={<CloseCircleOutlined />} onClick={() => setCancelOpen(true)}>Hủy đơn</Button>}
+          {mayUpdate && order.actions.canConfirm && <Button type="primary" icon={<CheckCircleOutlined />} onClick={() => setConfirmOpen(true)}>Xác nhận đơn</Button>}
+          {mayUpdate && order.actions.nextStatuses.length > 0 && <Button onClick={() => setStatusOpen(true)}>Cập nhật trạng thái</Button>}
+          {can('ORDER_CANCEL') && order.actions.canCancel && <Button danger icon={<CloseCircleOutlined />} onClick={() => setCancelOpen(true)}>Hủy đơn</Button>}
         </Space>
       </div>
 
@@ -190,7 +199,7 @@ export default function OrderDetailPage() {
           </Card>
 
           <Card className="glowup-panel" title={<Space><CreditCardOutlined /> Thanh toán</Space>} style={{ marginTop: 16 }}>
-            {order.payments.length ? order.payments.map((payment) => <div key={payment.id} style={{ marginBottom: 10 }}><Space style={{ width: '100%', justifyContent: 'space-between' }}><span>{payment.paymentMethod}</span><Tag>{payment.status}</Tag></Space><div><strong>{money.format(payment.amount)}</strong></div></div>) : <Text type="secondary">Chưa có giao dịch thanh toán</Text>}
+            {order.payments.length ? order.payments.map((payment) => <div key={payment.id} style={{ marginBottom: 10 }}><Space style={{ width: '100%', justifyContent: 'space-between' }}><span>{methodLabels[payment.paymentMethod] ?? payment.paymentMethod}</span><Tag>{statusLabel(payment.status)}</Tag></Space><div><strong>{money.format(payment.amount)}</strong></div></div>) : <Text type="secondary">Chưa có giao dịch thanh toán</Text>}
             <Divider />
             {totals.map(([label, value]) => <div key={label} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}><Text type="secondary">{label}</Text><span>{money.format(value)}</span></div>)}
             <Divider style={{ margin: '12px 0' }} />

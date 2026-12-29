@@ -7,7 +7,9 @@ import {
   SearchOutlined,
   TagsOutlined,
 } from '@ant-design/icons'
+import { ProCard } from '@ant-design/pro-components'
 import {
+  Alert,
   Button,
   Card,
   Col,
@@ -16,21 +18,22 @@ import {
   Image,
   Input,
   InputNumber,
-  Modal,
   Popconfirm,
   Row,
   Select,
   Space,
   Switch,
-  Table,
   Tag,
   Typography,
   Upload,
   message,
+  theme,
 } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { ColumnsType } from 'antd/es/table'
 import axios from 'axios'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { urlParam } from '../../lib/urlParams'
 import { getBrands } from '../../api/brandsApi'
 import { getCategoryTree } from '../../api/categoriesApi'
 import {
@@ -56,6 +59,9 @@ import type {
   ProductVariant,
   ProductVariantPayload,
 } from '../../types/catalog'
+import FormDrawer from '../../components/common/FormDrawer'
+import { Flag } from '../../components/common/StatusTag'
+import { DaiSoLieu, TrangKhung, TrangThaiTrong } from '../../components/khung'
 
 interface ProductFormValues extends Omit<ProductPayload, 'images' | 'variants'> {
   variants?: ProductVariantPayload[]
@@ -89,6 +95,15 @@ function flattenCategories(nodes: Category[]): Category[] {
   return nodes.flatMap((node) => [node, ...flattenCategories(node.children ?? [])])
 }
 
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section style={{ marginBottom: 24 }}>
+      <Typography.Text strong style={{ display: 'block', marginBottom: 12 }}>{title}</Typography.Text>
+      {children}
+    </section>
+  )
+}
+
 function money(value?: number | null) {
   if (value == null) return '—'
   return new Intl.NumberFormat('vi-VN', {
@@ -99,6 +114,7 @@ function money(value?: number | null) {
 }
 
 export default function ProductsPage() {
+  const { token } = theme.useToken()
   const [form] = Form.useForm<ProductFormValues>()
   const [variantForm] = Form.useForm<ProductVariantPayload>()
   const [items, setItems] = useState<Product[]>([])
@@ -110,7 +126,7 @@ export default function ProductsPage() {
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(20)
   const [total, setTotal] = useState(0)
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState(() => urlParam('search') ?? '')
   const [categoryId, setCategoryId] = useState<string>()
   const [brandId, setBrandId] = useState<string>()
   const [status, setStatus] = useState<boolean>()
@@ -402,27 +418,26 @@ export default function ProductsPage() {
         render: (_, row) => (
           <Space size={10}>
             {row.primaryImage ? (
-              <Image src={row.primaryImage} width={48} height={48} preview={false} style={{ objectFit: 'cover', borderRadius: 9 }} />
+              <Image src={row.primaryImage} width={28} height={28} preview={false} style={{ objectFit: 'cover', borderRadius: token.borderRadius }} />
             ) : (
-              <div style={{ width: 48, height: 48, borderRadius: 9, background: '#F3F4F6', border: '1px solid #E5E7EB' }} />
+              <div style={{ width: 28, height: 28, borderRadius: token.borderRadius, background: token.colorFillTertiary }} />
             )}
-            <div>
-              <Typography.Text strong style={{ color: '#111827' }}>{row.name}</Typography.Text>
-              <br />
-              <Typography.Text type="secondary" style={{ fontSize: 11 }}>SKU: {row.sku}</Typography.Text>
+            <div style={{ display: 'grid', minWidth: 0, maxWidth: 250 }}>
+              <Typography.Text strong ellipsis={{ tooltip: row.name }}>{row.name}</Typography.Text>
+              <span className="glowup-muted" style={{ whiteSpace: 'nowrap' }}>{row.sku}</span>
             </div>
           </Space>
         ),
       },
       { title: 'Danh mục', dataIndex: 'categoryName', width: 150, render: (value) => value || '—' },
-      { title: 'Thương hiệu', dataIndex: 'brandName', width: 150, render: (value) => value || '—' },
+      { title: 'Thương hiệu', dataIndex: 'brandName', width: 150, defaultHidden: true, render: (value) => value || '—' },
       {
         title: 'Giá bán',
         key: 'price',
         width: 145,
         render: (_, row) => (
           <div>
-            <div style={{ fontWeight: 700 }}>{money(row.salePrice ?? row.basePrice)}</div>
+            <div style={{ fontWeight: 800, fontSize: 15 }}>{money(row.salePrice ?? row.basePrice)}</div>
             {row.salePrice != null && <Typography.Text delete type="secondary">{money(row.basePrice)}</Typography.Text>}
           </div>
         ),
@@ -430,6 +445,7 @@ export default function ProductsPage() {
       {
         title: 'Biến thể',
         key: 'variants',
+        defaultHidden: true,
         width: 95,
         align: 'center',
         render: (_, row) => <Tag>{row.variants?.length ?? 0} SKU</Tag>,
@@ -438,7 +454,7 @@ export default function ProductsPage() {
         title: 'Trạng thái',
         dataIndex: 'isActive',
         width: 125,
-        render: (value) => value ? <Tag color="green">Đang bán</Tag> : <Tag>Đã ẩn</Tag>,
+        render: (value) => value ? <span className="glowup-calm"><i className="glowup-dot is-ok" />Đang bán</span> : <Flag tone="warn">Đã ẩn</Flag>,
       },
       {
         title: 'Thao tác',
@@ -473,76 +489,85 @@ export default function ProductsPage() {
   const watchedOption1 = Form.useWatch('option1Name', form)
   const watchedOption2 = Form.useWatch('option2Name', form)
   const watchedOption3 = Form.useWatch('option3Name', form)
-  const activeInPage = items.filter((item) => item.isActive).length
-  const hiddenInPage = items.length - activeInPage
-  const variantInPage = items.reduce((sum, item) => sum + (item.variants?.length ?? 0), 0)
+  const [statusCounts, setStatusCounts] = useState<{ active: number | null; hidden: number | null }>({ active: null, hidden: null })
+  useEffect(() => {
+    let alive = true
+    const base = { page: 1, limit: 1, search: search || undefined, categoryId, brandId }
+    getProducts({ ...base, isActive: true }).then((r) => alive && setStatusCounts((c) => ({ ...c, active: r.meta.itemCount }))).catch(() => alive && setStatusCounts((c) => ({ ...c, active: null })))
+    getProducts({ ...base, isActive: false }).then((r) => alive && setStatusCounts((c) => ({ ...c, hidden: r.meta.itemCount }))).catch(() => alive && setStatusCounts((c) => ({ ...c, hidden: null })))
+    return () => {
+      alive = false
+    }
+  }, [search, categoryId, brandId, items.length])
+  const countText = (n: number | null) => (n === null ? '—' : n.toLocaleString('vi-VN'))
 
   return (
     <>
-      <div className="glowup-page-header">
-        <div>
-          <Typography.Title level={2} className="glowup-page-title">Quản lý sản phẩm</Typography.Title>
-          <Typography.Text className="glowup-page-subtitle">
-            Quản lý catalog mỹ phẩm, giá bán, trạng thái và biến thể theo SKU.
-          </Typography.Text>
-        </div>
-        <Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>Thêm sản phẩm</Button>
-      </div>
-
-      <div className="glowup-stat-strip">
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Tổng sản phẩm</div><div className="glowup-stat-value">{total}</div><div className="glowup-stat-meta">Theo bộ lọc hiện tại</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Đang bán</div><div className="glowup-stat-value">{activeInPage}</div><div className="glowup-stat-meta">Trong trang đang xem</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Biến thể</div><div className="glowup-stat-value">{variantInPage}</div><div className="glowup-stat-meta">SKU con trong trang</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Đã ẩn</div><div className="glowup-stat-value">{hiddenInPage}</div><div className="glowup-stat-meta">Không còn hiển thị bán</div></div>
-      </div>
-
-      <Card className="glowup-toolbar-card" style={{ marginBottom: 14 }}>
-        <Space wrap>
-          <Input
-            allowClear
-            prefix={<SearchOutlined style={{ color: '#9CA3AF' }} />}
-            placeholder="Tìm tên sản phẩm hoặc SKU..."
-            style={{ width: 280 }}
-            onPressEnter={(event) => { setPage(1); setSearch(event.currentTarget.value.trim()) }}
-            onChange={(event) => { if (!event.target.value) { setPage(1); setSearch('') } }}
+      <TrangKhung
+        subTitle="Quản lý catalog mỹ phẩm, giá bán, trạng thái và biến thể theo SKU."
+        extra={<Button type="primary" icon={<PlusOutlined />} onClick={openCreate}>Thêm sản phẩm</Button>}
+      >
+        <div style={{ display: 'grid', gap: token.marginLG, gridTemplateColumns: 'minmax(0, 1fr)' }}>
+          <DaiSoLieu
+            items={[
+              { title: 'Tổng sản phẩm', value: total.toLocaleString('vi-VN'), note: 'Theo bộ lọc hiện tại' },
+              { title: 'Đang bán', value: countText(statusCounts.active), note: 'Theo tìm kiếm, danh mục, thương hiệu' },
+              { title: 'Đã ẩn', value: countText(statusCounts.hidden), note: 'Không còn hiển thị bán' },
+            ]}
           />
-          <Select allowClear showSearch optionFilterProp="label" placeholder="Danh mục" style={{ width: 190 }} options={categoryOptions} onChange={(value) => { setPage(1); setCategoryId(value) }} />
-          <Select allowClear showSearch optionFilterProp="label" placeholder="Thương hiệu" style={{ width: 190 }} options={brandOptions} onChange={(value) => { setPage(1); setBrandId(value) }} />
-          <Select allowClear placeholder="Trạng thái" style={{ width: 160 }} options={[{ label: 'Đang bán', value: true }, { label: 'Đã ẩn', value: false }]} onChange={(value) => { setPage(1); setStatus(value) }} />
-          <Button icon={<ReloadOutlined />} onClick={() => void load()}>Tải lại</Button>
-        </Space>
+          <ProCard variant="outlined">
+            <div style={{ display: 'grid', gap: token.margin, gridTemplateColumns: 'minmax(0, 1fr)' }}>
+              <Space wrap>
+                <Input
+                  allowClear
+                  defaultValue={search}
+                  prefix={<SearchOutlined />}
+                  placeholder="Tìm tên sản phẩm hoặc SKU..."
+                  style={{ width: 280 }}
+                  onPressEnter={(event) => { setPage(1); setSearch(event.currentTarget.value.trim()) }}
+                  onChange={(event) => { if (!event.target.value) { setPage(1); setSearch('') } }}
+                />
+                <Select allowClear showSearch optionFilterProp="label" placeholder="Danh mục" style={{ width: 190 }} options={categoryOptions} onChange={(value) => { setPage(1); setCategoryId(value) }} />
+                <Select allowClear showSearch optionFilterProp="label" placeholder="Thương hiệu" style={{ width: 190 }} options={brandOptions} onChange={(value) => { setPage(1); setBrandId(value) }} />
+                <Select allowClear placeholder="Trạng thái" style={{ width: 160 }} options={[{ label: 'Đang bán', value: true }, { label: 'Đã ẩn', value: false }]} onChange={(value) => { setPage(1); setStatus(value) }} />
+                <Button icon={<ReloadOutlined />} onClick={() => void load()}>Tải lại</Button>
+              </Space>
+              {selectedIds.length > 0 && (
+                <Alert
+                  showIcon
+                  type="info"
+                  title={`Đã chọn ${selectedIds.length} sản phẩm`}
+                  action={
+                    <Space wrap>
+                      <Button size="small" onClick={() => void bulkSetStatus(true)}>Bật kinh doanh</Button>
+                      <Button size="small" danger onClick={() => void bulkSetStatus(false)}>Ngừng kinh doanh</Button>
+                    </Space>
+                  }
+                />
+              )}
+              <Table<Product>
+                rowKey="id"
+                loading={loading}
+                columns={columns}
+                dataSource={items}
+                scroll={{ x: 1150 }}
+                locale={{ emptyText: <TrangThaiTrong lyDo={search || categoryId || brandId || status !== undefined ? 'Không có sản phẩm nào khớp bộ lọc hiện tại.' : 'Chưa có sản phẩm nào.'} goiY={<Button type="primary" onClick={openCreate}>Thêm sản phẩm</Button>} /> }}
+                rowSelection={{ selectedRowKeys: selectedIds, onChange: (keys) => setSelectedIds(keys.map(String)) }}
+                pagination={{
+                  current: page,
+                  pageSize: limit,
+                  total,
+                  showSizeChanger: true,
+                  showTotal: (value) => `Tổng ${value} sản phẩm`,
+                  onChange: (nextPage, nextLimit) => { setPage(nextPage); setLimit(nextLimit) },
+                }}
+              />
+            </div>
+          </ProCard>
+        </div>
+      </TrangKhung>
 
-        {selectedIds.length > 0 && (
-          <div className="glowup-bulk-bar">
-            <Typography.Text style={{ color: '#fff' }}>Đã chọn <strong>{selectedIds.length}</strong> sản phẩm</Typography.Text>
-            <Space wrap>
-              <Button size="small" onClick={() => void bulkSetStatus(true)}>Bật kinh doanh</Button>
-              <Button size="small" danger onClick={() => void bulkSetStatus(false)}>Ngừng kinh doanh</Button>
-            </Space>
-          </div>
-        )}
-      </Card>
-
-      <Card className="glowup-table-card">
-        <Table<Product>
-          rowKey="id"
-          loading={loading}
-          columns={columns}
-          dataSource={items}
-          scroll={{ x: 1150 }}
-          rowSelection={{ selectedRowKeys: selectedIds, onChange: (keys) => setSelectedIds(keys.map(String)) }}
-          pagination={{
-            current: page,
-            pageSize: limit,
-            total,
-            showSizeChanger: true,
-            showTotal: (value) => `Tổng ${value} sản phẩm`,
-            onChange: (nextPage, nextLimit) => { setPage(nextPage); setLimit(nextLimit) },
-          }}
-        />
-      </Card>
-
-      <Modal
+      <FormDrawer
         className="glowup-product-modal"
         title={editing ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới'}
         open={open}
@@ -560,7 +585,7 @@ export default function ProductsPage() {
             if (!editing && changed.name && !form.isFieldTouched('slug')) form.setFieldValue('slug', toSlug(changed.name))
           }}
         >
-          <Card className="glowup-panel" title="1. Thông tin sản phẩm" style={{ marginBottom: 14 }}>
+          <Section title="1. Thông tin sản phẩm">
             <Row gutter={14}>
               <Col xs={24} md={12}><Form.Item name="name" label="Tên sản phẩm" rules={[{ required: true, message: 'Nhập tên sản phẩm' }]}><Input maxLength={255} /></Form.Item></Col>
               <Col xs={24}><Form.Item name="tags" label="Nhãn sản phẩm (tags)"><Select mode="tags" tokenSeparators={[',']} maxCount={20} options={tagOptions.map(t => ({label:t,value:t}))} placeholder="Tìm hoặc thêm tag, Enter để lưu"/></Form.Item></Col>
@@ -571,9 +596,9 @@ export default function ProductsPage() {
             </Row>
             <Form.Item name="shortDescription" label="Mô tả ngắn"><Input.TextArea rows={2} /></Form.Item>
             <Form.Item name="description" label="Mô tả chi tiết"><RichTextEditor /></Form.Item>
-          </Card>
+          </Section>
 
-          <Card className="glowup-panel" title="2. Hình ảnh sản phẩm" style={{ marginBottom: 14 }}>
+          <Section title="2. Hình ảnh sản phẩm">
             <Upload.Dragger multiple accept="image/jpeg,image/png,image/webp" showUploadList={false} disabled={uploadingImages} beforeUpload={(file) => { void uploadProductImage(file as File); return false }}>
               <p className="ant-upload-drag-icon"><InboxOutlined /></p>
               <p className="ant-upload-text">Kéo thả hoặc bấm để tải ảnh sản phẩm</p>
@@ -590,11 +615,11 @@ export default function ProductsPage() {
                 </Card>
               ))}
             </div>
-          </Card>
+          </Section>
 
           <Row gutter={14}>
             <Col xs={24} lg={15}>
-              <Card className="glowup-panel" title="3. Giá bán & biến thể" style={{ marginBottom: 14 }}>
+              <Section title="3. Giá bán & biến thể">
                 <Row gutter={14}>
                   <Col xs={24} md={12}><Form.Item name="basePrice" label="Giá gốc" rules={[{ required: true, message: 'Nhập giá gốc' }]}><InputNumber min={0} style={{ width: '100%' }} addonAfter="₫" /></Form.Item></Col>
                   <Col xs={24} md={12}><Form.Item name="salePrice" label="Giá khuyến mãi"><InputNumber min={0} style={{ width: '100%' }} addonAfter="₫" /></Form.Item></Col>
@@ -630,10 +655,10 @@ export default function ProductsPage() {
                     )}
                   </Form.List>
                 )}
-              </Card>
+              </Section>
             </Col>
             <Col xs={24} lg={9}>
-              <Card className="glowup-panel" title="4. Phân loại & xuất bản" style={{ marginBottom: 14 }}>
+              <Section title="4. Phân loại & xuất bản">
                 <Space size="large">
                   <Form.Item name="isActive" label="Đang bán" valuePropName="checked"><Switch /></Form.Item>
                   <Form.Item name="isFeatured" label="Nổi bật" valuePropName="checked"><Switch /></Form.Item>
@@ -643,13 +668,13 @@ export default function ProductsPage() {
                 <Form.Item name="metaTitle" label="Meta title" style={{ marginTop: 12 }}><Input maxLength={255} /></Form.Item>
                 <Form.Item name="metaDescription" label="Meta description"><Input.TextArea rows={3} /></Form.Item>
                 <Form.Item name="metaKeywords" label="Meta keywords"><Input maxLength={255} placeholder="son môi, mỹ phẩm, ..." /></Form.Item>
-              </Card>
+              </Section>
             </Col>
           </Row>
         </Form>
-      </Modal>
+      </FormDrawer>
 
-      <Modal
+      <FormDrawer
         className="glowup-variant-modal"
         title={variantProduct ? `Quản lý biến thể — ${variantProduct.name}` : 'Quản lý biến thể'}
         open={!!variantProduct}
@@ -702,9 +727,9 @@ export default function ProductsPage() {
             },
           ]}
         />
-      </Modal>
+      </FormDrawer>
 
-      <Modal
+      <FormDrawer
         title={variantEditing ? 'Sửa biến thể' : 'Thêm biến thể'}
         open={variantOpen}
         onCancel={() => setVariantOpen(false)}
@@ -727,7 +752,7 @@ export default function ProductsPage() {
             <Col xs={24} md={8}><Form.Item name="isActive" label="Đang bán" valuePropName="checked"><Switch /></Form.Item></Col>
           </Row>
         </Form>
-      </Modal>
+      </FormDrawer>
     </>
   )
 }

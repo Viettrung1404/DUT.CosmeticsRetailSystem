@@ -7,8 +7,9 @@ body,
 
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #111827;
-  background: #f5f6f8;
+  --gu-fs: 14px;
+  color: #1f2937;
+  background: #e7eaf0;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -16,8 +17,9 @@ body,
 body {
   min-width: 320px;
   margin: 0;
-  background: #f5f6f8;
-  color: #111827;
+  background: #e7eaf0;
+  color: #1f2937;
+  font-size: var(--gu-fs);
 }
 
 * {
@@ -33,7 +35,7 @@ select {
 
 .glowup-admin-shell {
   min-height: 100vh;
-  background: #f5f6f8;
+  background: #e7eaf0;
 }
 
 .glowup-sider {
@@ -43,7 +45,7 @@ select {
   position: sticky !important;
   top: 0;
   height: 100vh;
-  overflow: auto;
+  overflow: hidden;
 }
 
 .glowup-brand {
@@ -83,18 +85,16 @@ select {
 .glowup-brand-subtitle {
   margin-top: 4px;
   color: #fb7185;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .glowup-nav-label {
   margin: 18px 20px 8px;
   color: #64748b;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .glowup-sider .ant-menu {
@@ -107,9 +107,9 @@ select {
   min-height: 42px;
   margin: 4px 0;
   border-radius: 8px;
-  color: #d1d5db;
-  font-size: 13px;
-  font-weight: 550;
+  color: #c9cfd8;
+  font-size: var(--gu-fs);
+  font-weight: 500;
 }
 
 .glowup-sider .ant-menu-item .anticon {
@@ -140,7 +140,8 @@ select {
   line-height: 64px !important;
   padding: 0 22px !important;
   background: #fff !important;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #d9dde4;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -162,13 +163,22 @@ select {
 .glowup-content {
   margin: 0 !important;
   padding: 22px 24px 36px !important;
-  background: #f5f6f8;
+  background: #e7eaf0;
   min-width: 0;
 }
 
 .glowup-breadcrumb {
   margin-bottom: 10px;
-  font-size: 12px;
+  font-size: var(--gu-fs);
+}
+
+.glowup-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .glowup-page-surface {
@@ -186,8 +196,9 @@ select {
 
 .glowup-page-title {
   margin: 0 !important;
-  color: #111827 !important;
-  font-size: 26px !important;
+  color: #0b1220 !important;
+  font-size: calc(var(--gu-fs) + 14px) !important;
+  font-weight: 700 !important;
   line-height: 1.2 !important;
   letter-spacing: -0.025em;
 }
@@ -196,13 +207,14 @@ select {
   display: block;
   margin-top: 5px;
   color: #6b7280;
-  font-size: 13px;
+  font-size: calc(var(--gu-fs) - 1px);
+  font-weight: 400;
 }
 
 .glowup-toolbar-card,
 .glowup-panel,
 .glowup-table-card {
-  border: 1px solid #e5e7eb !important;
+  border: 1px solid #dfe3ea !important;
   border-radius: 12px !important;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025), 0 8px 28px rgba(15, 23, 42, 0.035);
   overflow: hidden;
@@ -239,22 +251,21 @@ select {
 }
 
 .ant-table-wrapper .ant-table-thead > tr > th {
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
-  color: #4b5563;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-  border-bottom: 1px solid #e5e7eb;
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+  color: #374151;
+  font-size: var(--gu-fs);
+  font-weight: 600;
+  border-bottom: 1px solid #d9dde4;
 }
 
 .ant-table-wrapper .ant-table-tbody > tr > td {
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  line-height: 1.25;
   color: #374151;
   border-bottom-color: #eef2f7;
-  font-size: 13px;
+  font-size: var(--gu-fs);
 }
 
 .ant-table-wrapper .ant-table-row:hover > td {
@@ -263,7 +274,7 @@ select {
 
 .ant-tag {
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding-inline: 8px;
 }
@@ -288,7 +299,7 @@ select {
 
 .glowup-stat-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -301,25 +312,24 @@ select {
 }
 
 .glowup-stat-label {
-  color: #6b7280;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: #5b6472;
+  font-size: var(--gu-fs);
+  font-weight: 600;
 }
 
 .glowup-stat-value {
   margin-top: 8px;
   color: #111827;
-  font-size: 24px;
-  font-weight: 800;
+  font-size: calc(var(--gu-fs) + 12px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
 }
 
 .glowup-stat-meta {
   margin-top: 4px;
-  color: #9ca3af;
-  font-size: 11px;
+  color: #6b7280;
+  font-size: 12px;
 }
 
 .glowup-bulk-bar {
@@ -456,7 +466,7 @@ select {
   padding-top: 16px;
   border-top: 1px solid #eef2f7;
   color: #9ca3af;
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -528,4 +538,634 @@ select {
   .glowup-login-form-side {
     min-height: 100vh;
   }
+}
+
+/* ---- khung chung: menu, đầu trang, kéo giãn ---- */
+.glowup-sider .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.glowup-sider .ant-menu {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+.glowup-sider .ant-menu-submenu > .ant-menu-submenu-title {
+  min-height: 42px;
+  margin: 2px 0;
+  border-radius: 8px;
+  color: #e5e7eb;
+  font-size: var(--gu-fs);
+  font-weight: 600;
+}
+
+.glowup-sider .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: #fff;
+}
+
+.glowup-sider .ant-menu-submenu-selected > .ant-menu-submenu-title .anticon {
+  color: #fb7185;
+}
+
+.glowup-sider .ant-menu-sub.ant-menu-inline {
+  background: rgba(0, 0, 0, 0.22) !important;
+  border-radius: 8px;
+  padding: 2px 0;
+}
+
+.glowup-sider .ant-menu-sub .ant-menu-item {
+  min-height: 38px;
+  margin: 2px 6px;
+  width: calc(100% - 12px);
+}
+
+.glowup-sider .ant-menu-item-divider {
+  margin: 8px 6px;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.glowup-sider .ant-menu-item:not(.ant-menu-item-selected):hover,
+.glowup-sider .ant-menu-submenu-title:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+
+.glowup-sider .ant-menu-item-selected {
+  font-weight: 700;
+}
+
+.glowup-sider .ant-menu-inline-collapsed {
+  padding: 0 8px;
+}
+
+.glowup-user-panel {
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.glowup-user-name {
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--gu-fs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 170px;
+}
+
+.glowup-user-role {
+  color: #aeb6c2;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.glowup-sider-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 5;
+  background: transparent;
+  transition: background 0.15s;
+}
+
+.glowup-sider-resizer:hover,
+.is-resizing .glowup-sider-resizer {
+  background: rgba(251, 113, 133, 0.55);
+}
+
+.is-resizing,
+.is-resizing * {
+  user-select: none;
+  cursor: col-resize !important;
+}
+
+.is-resizing .ant-layout-sider {
+  transition: none !important;
+}
+
+.glowup-header-label {
+  color: #5b6472;
+  font-size: 12px;
+}
+
+.glowup-header-user {
+  color: #1f2937;
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- số tiền, mã, ghi chú ---- */
+.glowup-money,
+.ant-table-cell.glowup-money {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.glowup-muted {
+  color: #5b6472;
+  font-size: 12px;
+}
+
+.glowup-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* ---- khuôn đầu trang / lọc / chú thích ---- */
+.glowup-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #dfe3ea;
+  border-radius: 12px;
+}
+
+.glowup-filter-extra {
+  margin: -6px 0 16px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px dashed #d1d6df;
+  border-radius: 12px;
+}
+
+.glowup-explain {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-left: 4px solid #be123c;
+  background: #fff;
+  border-radius: 8px;
+  color: #1f2937;
+  font-size: var(--gu-fs);
+  line-height: 1.55;
+}
+
+.glowup-kpi {
+  background: #fff;
+  border: 1px solid #dfe3ea;
+  border-radius: 12px;
+  padding: 14px 16px;
+  height: 100%;
+}
+
+.glowup-kpi-label {
+  color: #5b6472;
+  font-size: var(--gu-fs);
+  font-weight: 600;
+}
+
+.glowup-kpi-value {
+  margin-top: 6px;
+  font-size: calc(var(--gu-fs) + 12px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.glowup-kpi-delta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #5b6472;
+}
+
+.glowup-delta-up {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.glowup-delta-down {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.glowup-formula {
+  font-size: 12px;
+  color: #5b6472;
+}
+
+.ant-table-wrapper .ant-table-cell-fix-right {
+  box-shadow: -6px 0 8px -8px rgba(15, 23, 42, 0.25);
+}
+
+/* ---- thanh cuộn menu: mảnh, tối, chỉ hiện khi rê chuột ---- */
+.glowup-sider .ant-menu {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.glowup-sider .ant-menu:hover {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.glowup-sider .ant-menu::-webkit-scrollbar {
+  width: 6px;
+  background: transparent;
+}
+
+.glowup-sider .ant-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glowup-sider .ant-menu::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 6px;
+}
+
+.glowup-sider .ant-menu:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.glowup-sider .ant-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* ---- thứ bậc thị giác: đầu khối khác thân khối, vùng lọc khác vùng bảng ---- */
+.ant-card .ant-card-head {
+  background: #f3f5f9;
+  border-bottom: 1px solid #dfe3ea;
+  border-radius: 12px 12px 0 0;
+}
+
+.ant-card .ant-card-head-title {
+  font-weight: 700;
+  color: #111827;
+}
+
+.glowup-panel .ant-card-body,
+.glowup-table-card .ant-card-body {
+  background: #fff;
+}
+
+.glowup-page-header {
+  margin-bottom: 20px;
+}
+
+.glowup-filter-row,
+.glowup-toolbar-card {
+  background: #f1f4f9 !important;
+  border-color: #d5dbe5 !important;
+}
+
+.glowup-filter-row .ant-input-affix-wrapper,
+.glowup-filter-row .ant-select-selector,
+.glowup-filter-row .ant-picker {
+  background: #fff;
+}
+
+.glowup-filter-extra {
+  background: #f8fafc;
+}
+
+.glowup-kpi {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.glowup-kpi-label,
+.glowup-stat-label {
+  color: #667085;
+  font-weight: 500;
+}
+
+.glowup-kpi-value,
+.glowup-stat-value {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.glowup-details {
+  margin-top: 4px;
+}
+
+.glowup-details > .ant-collapse-item {
+  margin-bottom: 10px;
+  border: 1px solid #dfe3ea;
+  border-radius: 12px !important;
+  background: #fff;
+  overflow: hidden;
+}
+
+.glowup-details > .ant-collapse-item > .ant-collapse-header {
+  background: #f3f5f9;
+  font-weight: 700;
+}
+
+.glowup-stat-strip,
+.glowup-panel,
+.glowup-table-card {
+  margin-bottom: 18px;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  background: #edf0f5 !important;
+}
+
+/* ---- danh sách gọn: trạng thái dịu / nổi, dải lọc nhanh, cột STT ---- */
+.glowup-calm {
+  color: #6b7280;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.glowup-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  vertical-align: middle;
+}
+
+.glowup-dot.is-ok {
+  background: #86c9a0;
+}
+
+.glowup-stt {
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+
+.glowup-table-tools {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 12px 0;
+  background: #fff;
+}
+
+.glowup-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+
+.glowup-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid #d5dbe5;
+  border-radius: 999px;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.glowup-chip b {
+  font-variant-numeric: tabular-nums;
+}
+
+.glowup-chip:hover {
+  border-color: #9aa6b8;
+}
+
+.glowup-chip.is-active {
+  box-shadow: 0 0 0 2px rgba(190, 18, 60, 0.25);
+  border-color: #be123c;
+}
+
+.glowup-chip.is-danger {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.glowup-chip.is-warn {
+  color: #b45309;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.glowup-chip.is-calm {
+  color: #6b7280;
+}
+
+/* mũi tên thu/mở nhóm menu: vùng bấm riêng, tách khỏi chữ */
+.glowup-sider .ant-menu-submenu > .ant-menu-submenu-title {
+  padding-inline-end: 0 !important;
+}
+
+.glowup-sider .ant-menu-submenu-arrow {
+  display: none !important;
+}
+
+.glowup-menu-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 8px 8px 0;
+  color: #aeb6c2;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.glowup-menu-arrow:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.glowup-sider .ant-menu-inline-collapsed .glowup-menu-arrow {
+  display: none;
+}
+
+/* mũi tên thu/mở nhóm menu: vùng bấm riêng, tách khỏi chữ */
+.glowup-sider .ant-menu-submenu > .ant-menu-submenu-title {
+  padding-inline-end: 0 !important;
+}
+
+.glowup-sider .ant-menu-submenu-arrow {
+  display: none !important;
+}
+
+.glowup-menu-arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 8px 8px 0;
+  color: #aeb6c2;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.glowup-menu-arrow:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.glowup-sider .ant-menu-inline-collapsed .glowup-menu-arrow {
+  display: none;
+}
+
+/* ---- thứ bậc chữ: cấp 1 tiêu đề trang · cấp 2 tiêu đề khối · cấp 3 nhãn mục · nội dung · chú thích ---- */
+.glowup-page-header {
+  margin-top: 6px;
+  margin-bottom: 22px;
+}
+
+.glowup-page-title {
+  line-height: 1.2 !important;
+  margin-bottom: 4px !important;
+}
+
+.glowup-page-subtitle {
+  margin-top: 0 !important;
+  color: #6b7280 !important;
+  font-size: calc(var(--gu-fs) - 1px) !important;
+  font-weight: 400 !important;
+}
+
+.ant-card .ant-card-head {
+  background: #eef1f6;
+}
+
+.ant-card .ant-card-head-title,
+.glowup-details > .ant-collapse-item > .ant-collapse-header .ant-typography {
+  font-size: calc(var(--gu-fs) + 4px) !important;
+  font-weight: 600 !important;
+  color: #0f172a;
+}
+
+.glowup-details > .ant-collapse-item > .ant-collapse-header {
+  background: #eef1f6;
+}
+
+.glowup-details > .ant-collapse-item > .ant-collapse-header .glowup-muted {
+  font-size: calc(var(--gu-fs) - 1px);
+  font-weight: 400;
+}
+
+.glowup-kpi-label,
+.glowup-stat-label,
+.glowup-h3 {
+  color: #4b5563;
+  font-size: calc(var(--gu-fs) + 1px);
+  font-weight: 600;
+}
+
+h3.ant-typography,
+h4.ant-typography,
+h5.ant-typography {
+  font-size: calc(var(--gu-fs) + 1px) !important;
+  font-weight: 600 !important;
+  color: #4b5563 !important;
+  margin-top: 20px !important;
+  margin-bottom: 8px !important;
+}
+
+.glowup-kpi-value,
+.glowup-stat-value {
+  margin-top: 8px;
+}
+
+.glowup-muted,
+.glowup-kpi-delta,
+.glowup-stat-meta {
+  font-size: calc(var(--gu-fs) - 1px);
+  font-weight: 400;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+}
+
+.glowup-details > .ant-collapse-item {
+  margin-bottom: 14px;
+}
+
+/* dòng bảng gọn: khoảng 14–16 dòng trên màn 1080 */
+.ant-table-wrapper .ant-table-tbody > tr > td .ant-btn {
+  height: 28px;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td .glowup-muted {
+  line-height: 1.25;
+}
+
+/* thẻ số gọn để bảng lên cao hơn */
+.glowup-stat-card {
+  padding: 10px 14px;
+}
+
+.glowup-stat-value {
+  margin-top: 2px;
+  font-size: calc(var(--gu-fs) + 8px);
+}
+
+.glowup-stat-strip {
+  margin-bottom: 12px;
+}
+
+.glowup-page-header {
+  margin-bottom: 14px;
+}
+
+.ant-table-wrapper .ant-table-tbody .ant-tag {
+  margin: 0;
+  line-height: 20px;
+}
+
+.glowup-next {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #dfe3ea;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.glowup-next-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.glowup-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.glowup-fact {
+  padding: 12px 16px;
+  border: 1px solid #dfe3ea;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.glowup-fact > b {
+  display: block;
+  margin: 2px 0;
 }

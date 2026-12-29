@@ -1,9 +1,12 @@
 import { EditOutlined, LockOutlined, PlusOutlined, ReloadOutlined, SafetyCertificateOutlined, UnlockOutlined } from '@ant-design/icons'
-import { Alert, Button, Card, Checkbox, Descriptions, Form, Input, Modal, Popconfirm, Select, Space, Table, Tag, Typography, message } from 'antd'
+import { Alert, Button, Card, Checkbox, Descriptions, Form, Input, Modal, Popconfirm, Select, Space, Tag, Typography, message } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createUser, getPermissions, getRoles, getUser, getUsers, setUserPermissions, setUserStores, updateUser } from '../../api/adminUsersApi'
 import type { AdminPermission, AdminRole, AdminStore, AdminUser, AdminUsersQuery, UpdateUserInput, UserInput, UserStatus } from '../../types/adminUsers'
+import { apiGet } from '../../api/sprint4Api'
+import PageTitle from '../../components/common/PageTitle'
 
 const { Title, Text } = Typography
 const statusLabels: Record<UserStatus, string> = { ACTIVE: 'Hoạt động', INACTIVE: 'Tạm khóa', BANNED: 'Cấm truy cập' }
@@ -16,7 +19,7 @@ function getErrorMessage(error: unknown): string {
   const value = response.response?.data?.message
   if (Array.isArray(value)) return value.join(', ')
   if (typeof value === 'string') return value
-  if (response.response?.status === 403) return 'Tài khoản không có quyền SYSTEM_USER_MANAGE'
+  if (response.response?.status === 403) return 'Tài khoản chưa được phân quyền quản lý người dùng'
   return 'Không thể kết nối hoặc xử lý yêu cầu'
 }
 function hasBit(mask: string, bit: number): boolean {
@@ -25,9 +28,6 @@ function hasBit(mask: string, bit: number): boolean {
 function permissionMode(user: AdminUser, p: AdminPermission): PermissionMode {
   return hasBit(user.extraPermissions, p.bitPosition) ? 'extra' :
     hasBit(user.revokedPermissions, p.bitPosition) ? 'revoke' : 'inherit'
-}
-function validStoreId(value: string): boolean {
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
 }
 
 export default function UsersPage() {
@@ -49,17 +49,16 @@ export default function UsersPage() {
   const [form] = Form.useForm<EditorValues>()
   const [storeOptions, setStoreOptions] = useState<AdminStore[]>([])
 
+  useEffect(() => {
+    apiGet<AdminStore[]>('/admin/stores').then((r) => setStoreOptions(r ?? [])).catch(() => {})
+  }, [])
+
   const load = useCallback(async (params: AdminUsersQuery) => {
     setLoading(true)
     try {
       const result = await getUsers(params)
       setUsers(result.data ?? [])
       setTotal(result.meta?.itemCount ?? 0)
-      setStoreOptions((existing) => {
-        const map = new Map(existing.map((s) => [s.id, s]))
-        result.data?.forEach((user) => user.stores.forEach((store) => map.set(store.id, store)))
-        return [...map.values()]
-      })
       setForbidden(false)
     } catch (error) {
       if ((error as { response?: { status?: number } }).response?.status === 403) setForbidden(true)
@@ -92,10 +91,11 @@ export default function UsersPage() {
           phone: values.phone?.trim() || undefined, roleId: values.roleId,
           storeIds: values.storeIds ?? [],
         } satisfies UserInput)
-        messageApi[result.activationEmailSent ? 'success' : 'warning'](
-          result.activationEmailSent ? 'Đã tạo tài khoản và gửi email kích hoạt' :
-            'Đã tạo tài khoản nhưng chưa gửi được email kích hoạt. Liên hệ Backend để cấu hình SMTP.',
-        )
+        if (result.activationEmailSent) messageApi.success('Đã tạo tài khoản và gửi email kích hoạt')
+        else Modal.warning({
+          title: 'Đã tạo tài khoản, nhưng chưa gửi được email',
+          content: `${values.email!.trim()} sẽ chưa nhận được thư đặt mật khẩu vì hệ thống chưa cấu hình gửi email. Tài khoản chưa đăng nhập được cho tới khi người này đặt mật khẩu.`,
+        })
       } else if (editor) {
         await updateUser(editor.id, {
           fullName: values.fullName.trim(), phone: values.phone?.trim() ?? '', roleId: values.roleId,
@@ -140,19 +140,10 @@ export default function UsersPage() {
       const fresh = await getUser(user.id)
       setStoreTarget(fresh)
       setStoreIds(fresh.stores.map((s) => s.id))
-      setStoreOptions((current) => {
-        const map = new Map(current.map((s) => [s.id, s]))
-        fresh.stores.forEach((store) => map.set(store.id, store))
-        return [...map.values()]
-      })
     } catch (error) { messageApi.error(getErrorMessage(error)) }
   }
   const saveStores = async () => {
     if (!storeTarget) return
-    if (storeIds.some((id) => !validStoreId(id))) {
-      messageApi.error('Vui lòng nhập UUID cửa hàng hợp lệ')
-      return
-    }
     setSaving(true)
     try {
       await setUserStores(storeTarget.id, [...new Set(storeIds)])
@@ -200,14 +191,14 @@ export default function UsersPage() {
   return <div>
     {contextHolder}
     <div className="glowup-page-header">
-      <div><Title level={2} className="glowup-page-title">Người dùng & phân quyền</Title>
+      <div><PageTitle />
         <Text className="glowup-page-subtitle">Quản lý tài khoản, vai trò, cửa hàng và quyền truy cập theo module.</Text></div>
       <Space><Button icon={<ReloadOutlined />} onClick={() => void load(query)}>Làm mới</Button>
         <Button type="primary" icon={<PlusOutlined />} onClick={() => openEditor('new')}>Tạo tài khoản</Button></Space>
     </div>
     {forbidden && <Alert type="warning" showIcon style={{ marginBottom: 16 }}
-      message="Bạn không có quyền SYSTEM_USER_MANAGE"
-      description="Chỉ quản trị viên có quyền quản lý người dùng mới được xem, cấp quyền và gán cửa hàng. Liên hệ người phụ trách Backend để cấp quyền phù hợp." />}
+      message="Bạn chưa được phân quyền quản lý người dùng"
+      description="Chỉ quản trị viên có quyền quản lý người dùng mới được xem, cấp quyền và gán cửa hàng. Liên hệ người phụ trách kỹ thuật để cấp quyền phù hợp." />}
     <Card className="glowup-toolbar-card" style={{ marginBottom: 16 }}>
       <Space wrap>
         <Input.Search placeholder="Tên, email hoặc số điện thoại" style={{ width: 280 }} value={search} onChange={(e) => setSearch(e.target.value)}
@@ -238,20 +229,16 @@ export default function UsersPage() {
         <Form.Item label="Vai trò" name="roleId" rules={[{ required: true, message: 'Chọn vai trò' }]}>
           <Select options={roles.filter((r) => r.name.toUpperCase() !== 'CUSTOMER').map((r) => ({ value: r.id, label: r.displayName }))} /></Form.Item>
         {editor === 'new' && <Form.Item label="Cửa hàng được gán (nếu có)" name="storeIds">
-          <Select mode="multiple" allowClear options={storeChoices} placeholder="Chọn cửa hàng đã biết" /></Form.Item>}
+          <Select mode="multiple" allowClear options={storeChoices} placeholder="Chọn cửa hàng" /></Form.Item>}
         {editor !== 'new' && editor && <Alert showIcon type="info" message="Sửa cửa hàng và phân quyền bằng các nút tương ứng ở danh sách." />}
-        {editor === 'new' && <Alert showIcon type="info" message="Hệ thống gửi email đặt mật khẩu sau khi tạo tài khoản. Cần Backend cấu hình SMTP." />}
+        {editor === 'new' && <Alert showIcon type="info" message="Sau khi tạo, hệ thống thử gửi email đặt mật khẩu và báo lại ngay có gửi được hay không." />}
       </Form>
     </Modal>
     <Modal title={`Gán cửa hàng — ${storeTarget?.fullName ?? ''}`} open={storeTarget !== null}
       onCancel={() => setStoreTarget(null)} onOk={() => void saveStores()} okText="Lưu cửa hàng" confirmLoading={saving}>
-      <Alert type="info" showIcon style={{ marginBottom: 16 }}
-        message="Các lựa chọn có sẵn được tổng hợp từ cửa hàng của những người dùng đã tải."
-        description="Nếu chưa có cửa hàng trong danh sách, hãy nhập UUID thật do Backend cung cấp. API sẽ xác minh cửa hàng tồn tại." />
-      <Select mode="tags" style={{ width: '100%' }} placeholder="Chọn hoặc nhập UUID cửa hàng"
+      <Select mode="multiple" optionFilterProp="label" style={{ width: '100%' }} placeholder="Chọn cửa hàng"
         value={storeIds} onChange={(values: string[]) => setStoreIds(values)}
-        options={storeChoices} tokenSeparators={[',']} />
-      {storeIds.some((id) => !validStoreId(id)) && <Text type="danger">Có UUID cửa hàng không hợp lệ</Text>}
+        options={storeChoices} />
     </Modal>
     <Modal title={`Phân quyền — ${permissionTarget?.fullName ?? ''}`} open={permissionTarget !== null}
       width={850} onCancel={() => setPermissionTarget(null)} onOk={() => void savePermissions()}

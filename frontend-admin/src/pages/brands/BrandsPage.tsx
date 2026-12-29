@@ -20,12 +20,12 @@ import {
   Select,
   Space,
   Switch,
-  Table,
   Tag,
   Typography,
   Upload,
   message,
 } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { ColumnsType } from 'antd/es/table'
 import axios from 'axios'
 import { useEffect, useMemo, useState } from 'react'
@@ -37,6 +37,7 @@ import {
 } from '../../api/brandsApi'
 import { uploadImage } from '../../api/uploadApi'
 import type { Brand, BrandPayload } from '../../types/catalog'
+import PageTitle from '../../components/common/PageTitle'
 
 function errorText(error: unknown) {
   if (axios.isAxiosError(error)) {
@@ -258,17 +259,19 @@ export default function BrandsPage() {
     [],
   )
 
-  const featuredCount = items.filter((item) => item.isFeatured).length
-  const activeCount = items.filter((item) => item.isActive).length
-  const countryCount = new Set(items.map((item) => item.countryOfOrigin).filter(Boolean)).size
+  const [everyBrand, setEveryBrand] = useState<typeof items>([])
+  useEffect(() => {
+    getBrands({ page: 1, limit: 100 }).then((r) => setEveryBrand(r.data)).catch(() => setEveryBrand([]))
+  }, [items.length, total])
+  const featuredCount = everyBrand.filter((item) => item.isFeatured).length
+  const activeCount = everyBrand.filter((item) => item.isActive).length
+  const countryCount = new Set(everyBrand.map((item) => item.countryOfOrigin).filter(Boolean)).size
 
   return (
     <>
       <div className="glowup-page-header">
         <div>
-          <Typography.Title level={2} className="glowup-page-title">
-            Quản lý thương hiệu
-          </Typography.Title>
+          <PageTitle />
           <Typography.Text className="glowup-page-subtitle">
             Quản lý các thương hiệu mỹ phẩm đối tác và trạng thái hiển thị trong hệ thống.
           </Typography.Text>
@@ -287,7 +290,7 @@ export default function BrandsPage() {
         <div className="glowup-stat-card">
           <div className="glowup-stat-label">Đang hoạt động</div>
           <div className="glowup-stat-value">{activeCount}</div>
-          <div className="glowup-stat-meta">Trong trang đang xem</div>
+          <div className="glowup-stat-meta">Toàn bộ thương hiệu</div>
         </div>
         <div className="glowup-stat-card">
           <div className="glowup-stat-label">Nổi bật</div>

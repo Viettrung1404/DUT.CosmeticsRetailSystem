@@ -1,9 +1,11 @@
-import { Button, Card, Checkbox, DatePicker, Form, Input, InputNumber, Modal, Popconfirm, Select, Space, Table, Tag, Typography, message } from 'antd'
+import { Button, Card, Checkbox, DatePicker, Form, Input, InputNumber, Modal, Popconfirm, Select, Space, Tag, Typography, message } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { TablePaginationConfig } from 'antd/es/table'
 import dayjs from 'dayjs'
 import { useCallback, useEffect, useState } from 'react'
 import RichTextEditor from '../../components/common/RichTextEditor'
 import { apiDelete, apiGet, apiPost, apiPut, errorText, type Page } from '../../api/sprint5Api'
+import PageTitle from '../../components/common/PageTitle'
 type Mode='pages'|'faqs'|'banners'
 interface Item { id:string; title?:string;slug?:string;content?:string;metaTitle?:string;metaDescription?:string;isPublished?:boolean;question?:string;answer?:string;category?:string;isActive?:boolean;sortOrder?:number;imageUrl?:string;linkUrl?:string;position?:string;startDate?:string|null;endDate?:string|null }
 const {Title,Text}=Typography
@@ -30,7 +32,7 @@ export default function CmsPage({mode}:{mode:Mode}){
  const next=[...items];[next[pos],next[dest]]=[next[dest],next[pos]]
  try{await apiPut(`/admin/${mode}/reorder`,{ids:next.map(i=>i.id)});msg.success('Đã cập nhật vị trí');await load()}catch(e){msg.error(errorText(e))}}
  return <div>{holder}
- <div className="glowup-page-header"><div><Title level={2} className="glowup-page-title">{labels[mode]}</Title><Text className="glowup-page-subtitle">Quản trị nội dung hiển thị trên website và ứng dụng khách hàng.</Text></div><Space><Button onClick={()=>void load()}>Làm mới</Button><Button type="primary" onClick={()=>void open('new')}>Thêm mới</Button></Space></div>
+ <div className="glowup-page-header"><div><PageTitle /><Text className="glowup-page-subtitle">Quản trị nội dung hiển thị trên website và ứng dụng khách hàng.</Text></div><Space><Button onClick={()=>void load()}>Làm mới</Button><Button type="primary" onClick={()=>void open('new')}>Thêm mới</Button></Space></div>
  <Card className="glowup-table-card"><Table<Item> rowKey="id" loading={loading} dataSource={items} scroll={{x:850}}
  pagination={{current:query.page,pageSize:query.limit,total,showSizeChanger:true}} onChange={(p:TablePaginationConfig)=>setQuery(q=>({...q,page:p.current??1,limit:p.pageSize??20}))}
  columns={[{title:'Tên / nội dung',render:(_,r)=><div><strong>{r.title??r.question??r.position??'Không có tiêu đề'}</strong><div><Text type="secondary">{r.slug??r.category??r.linkUrl??''}</Text></div></div>},

@@ -38,6 +38,7 @@ import {
   updateCategory,
 } from '../../api/categoriesApi'
 import type { Category, CategoryPayload } from '../../types/catalog'
+import PageTitle from '../../components/common/PageTitle'
 
 function errorText(error: unknown) {
   if (axios.isAxiosError(error)) {
@@ -296,9 +297,7 @@ export default function CategoriesPage() {
     <>
       <div className="glowup-page-header">
         <div>
-          <Typography.Title level={2} className="glowup-page-title">
-            Quản lý danh mục
-          </Typography.Title>
+          <PageTitle />
           <Typography.Text className="glowup-page-subtitle">
             Tổ chức cây phân cấp danh mục đa tầng cho toàn bộ sản phẩm mỹ phẩm.
           </Typography.Text>
@@ -463,7 +462,7 @@ export default function CategoriesPage() {
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <Popconfirm
                     title="Ẩn danh mục?"
-                    description="Backend sẽ chặn nếu còn danh mục con đang hoạt động."
+                    description="Hệ thống sẽ chặn nếu còn danh mục con đang hoạt động."
                     onConfirm={async () => {
                       try {
                         await deleteCategory(selected.id)

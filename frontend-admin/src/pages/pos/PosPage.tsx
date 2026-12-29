@@ -2,19 +2,21 @@ import {
   CameraOutlined, DeleteOutlined, FullscreenExitOutlined, FullscreenOutlined,
   PlusOutlined, PrinterOutlined, ReloadOutlined, SearchOutlined, ShoppingCartOutlined,
 } from '@ant-design/icons'
-import { Alert, Button, Card, Col, Divider, Input, InputNumber, Modal, Row, Select, Space, Spin, Table, Tag, Typography, message } from 'antd'
+import { Alert, Button, Card, Col, Divider, Input, InputNumber, Modal, Row, Select, Space, Spin, Tag, Typography, message } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { ColumnsType } from 'antd/es/table'
 import axios from 'axios'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getCurrentPosSession } from '../../api/operationsApi'
 import {
-  createPosCustomer, createPosOrder, getPosMyStores, getPosReceipt,
+  createPosCustomer, createPosOrder, getPosBundles, getPosMyStores, getPosReceipt,
   lookupPosCustomer, previewPosOrder, scanPosProduct, searchPosProducts,
 } from '../../api/posSalesApi'
 import type { PosSession } from '../../types/operations'
-import type { PosCartItem, PosCustomer, PosOrderInput, PosPreview, PosProduct, PosReceipt, PosStore } from '../../types/posSales'
+import type { PosBundle, PosCartBundle, PosCartItem, PosCustomer, PosOrderInput, PosPreview, PosProduct, PosReceipt, PosStore } from '../../types/posSales'
 import PosBarcodeScanner from './PosBarcodeScanner'
+import PageTitle from '../../components/common/PageTitle'
 
 const { Title, Text } = Typography
 const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value)
@@ -40,6 +42,8 @@ export default function PosPage() {
   const [page, setPage] = useState(1)
   const [total, setTotal] = useState(0)
   const [cart, setCart] = useState<PosCartItem[]>([])
+  const [bundles, setBundles] = useState<PosBundle[]>([])
+  const [bundleCart, setBundleCart] = useState<PosCartBundle[]>([])
   const [customerPhone, setCustomerPhone] = useState('')
   const [customerName, setCustomerName] = useState('')
   const [customer, setCustomer] = useState<PosCustomer | null>(null)
@@ -76,10 +80,11 @@ export default function PosPage() {
   const payload: PosOrderInput = useMemo(() => ({
     storeId,
     items: cart.map(line => ({ variantId: line.product.variantId, quantity: line.quantity })),
+    ...(bundleCart.length ? { bundles: bundleCart.map(line => ({ bundleId: line.bundle.id, quantity: line.quantity })) } : {}),
     ...(customer ? { customerId: customer.id } : {}),
     ...(couponCode.trim() ? { couponCode: couponCode.trim() } : {}),
     ...(pointsToUse > 0 ? { pointsToUse } : {}),
-  }), [storeId, cart, customer, couponCode, pointsToUse])
+  }), [storeId, cart, bundleCart, customer, couponCode, pointsToUse])
   const signature = JSON.stringify(payload)
   const previewValid = preview !== null && previewKey === signature
   const totalReceived = cash + card + transfer
@@ -109,11 +114,21 @@ export default function PosPage() {
     return () => { active = false }
   }, [storeId])
 
+  const loadBundles = useCallback(async (id: string) => {
+    if (!id) { setBundles([]); return }
+    try { setBundles(await getPosBundles(id)) }
+    catch { setBundles([]) }
+  }, [])
+
+  useEffect(() => { void loadBundles(storeId) }, [storeId, loadBundles])
+
   const chooseStore = (id: string) => {
     setStoreId(id)
     setSession(null)
     setProducts([])
     setCart([])
+    setBundleCart([])
+    setBundles([])
     setCustomer(null)
     setCustomerPhone('')
     setCouponCode('')
@@ -156,6 +171,31 @@ export default function PosPage() {
       if (old.length >= 100) { messageApi.warning('Giỏ hàng tối đa 100 dòng.'); return old }
       return [...old, { product, quantity: 1 }]
     })
+  }
+
+  const addBundle = (bundle: PosBundle) => {
+    const limit = bundle.availableBundles ?? 0
+    if (bundle.hasDiscontinuedItem || limit <= 0) {
+      messageApi.warning(bundle.hasDiscontinuedItem ? 'Combo có món đã ngừng kinh doanh.' : 'Combo đã hết hàng.')
+      return
+    }
+    setBundleCart(old => {
+      const existing = old.find(line => line.bundle.id === bundle.id)
+      if (existing) {
+        if (existing.quantity >= limit) { messageApi.warning('Không thể thêm quá số combo còn bán được.'); return old }
+        return old.map(line => line.bundle.id === bundle.id ? { ...line, bundle, quantity: line.quantity + 1 } : line)
+      }
+      return [...old, { bundle, quantity: 1 }]
+    })
+  }
+
+  const updateBundleQuantity = (bundleId: string, count: number | null) => {
+    const quantity = integer(count)
+    setBundleCart(old => old.flatMap(line => {
+      if (line.bundle.id !== bundleId) return [line]
+      if (quantity === 0) return []
+      return [{ ...line, quantity: Math.min(999, quantity, line.bundle.availableBundles ?? 0) }]
+    }))
   }
 
   const onScanned = useCallback((value: string) => {
@@ -217,7 +257,7 @@ export default function PosPage() {
 
   const quote = async () => {
     if (!storeId || !session) { messageApi.warning('Phải mở ca bán tại cửa hàng này trước khi thanh toán.'); return }
-    if (!cart.length) { messageApi.warning('Giỏ hàng đang trống.'); return }
+    if (!cart.length && !bundleCart.length) { messageApi.warning('Giỏ hàng đang trống.'); return }
     if ((couponCode.trim() || pointsToUse > 0) && !customer) {
       messageApi.warning('Cần chọn khách hàng khi dùng voucher hoặc điểm.')
       return
@@ -256,6 +296,7 @@ export default function PosPage() {
       setLastOrderNumber(result.orderNumber)
       setPayOpen(false)
       setCart([])
+      setBundleCart([])
       setPreview(null)
       setCouponCode('')
       setPointsToUse(0)
@@ -270,6 +311,7 @@ export default function PosPage() {
         messageApi.warning('Đơn đã thành công nhưng chưa tải được hóa đơn: ' + errorMessage(receiptError))
       }
       await refreshSession()
+      void loadBundles(storeId)
     } catch (e) { messageApi.error(errorMessage(e)) }
     finally { setBusy(false) }
   }
@@ -304,7 +346,7 @@ export default function PosPage() {
       {contextHolder}
       <div className="glowup-page-header">
         <div>
-          <Title level={2} className="glowup-page-title">Bán hàng tại quầy · POS</Title>
+          <PageTitle />
           <Text type="secondary">Tìm sản phẩm, áp ưu đãi, thu tiền và in biên lai ngay tại cửa hàng.</Text>
         </div>
         <Space wrap>
@@ -324,7 +366,7 @@ export default function PosPage() {
             {session
               ? <Tag color="green">Ca đang mở: {session.sessionCode}</Tag>
               : <Tag color="orange">Chưa có ca mở</Tag>}
-            {!stores.length && <Text type="secondary">Không có cửa hàng được gán hoặc chưa có quyền ORDER_POS_CREATE.</Text>}
+            {!stores.length && <Text type="secondary">Không có cửa hàng được gán hoặc chưa được phân quyền bán tại quầy.</Text>}
           </Space>
           {!session && storeId && (
             <Alert type="warning" showIcon message="Chưa mở ca bán hàng" description={<span>Hãy mở ca tại <Link to="/admin/pos/sessions">Quản lý ca POS</Link> trước khi checkout.</span>} />
@@ -349,6 +391,29 @@ export default function PosPage() {
               locale={{ emptyText: 'Nhập tên hoặc SKU để tìm sản phẩm đang bán.' }} />
           </Card>
 
+          <Card className="glowup-table-card" title={'Combo đang bán (' + bundles.length + ')'} style={{ marginBottom: 16 }}>
+            <Table<PosBundle> rowKey="id" size="small" dataSource={bundles} pagination={{ pageSize: 5, hideOnSinglePage: true }}
+              locale={{ emptyText: storeId ? 'Cửa hàng này chưa có combo đang bán.' : 'Chọn cửa hàng để xem combo.' }}
+              columns={[
+                { title: 'Combo', key: 'name', render: (_, b) => (
+                  <Space direction="vertical" size={0}>
+                    <Text strong>{b.name}</Text>
+                    <Text type="secondary" ellipsis={{ tooltip: b.items.map(i => i.productName + ' ×' + i.quantity).join(' · ') }} style={{ maxWidth: 320 }}>
+                      {b.items.map(i => i.productName + ' ×' + i.quantity).join(' · ')}
+                    </Text>
+                  </Space>
+                ) },
+                { title: 'Giá combo', dataIndex: 'price', width: 125, render: (v: number, b) => (
+                  <Space direction="vertical" size={0}><span>{money(v)}</span><Text type="secondary" delete>{money(b.listTotal)}</Text></Space>
+                ) },
+                { title: 'Còn bán', dataIndex: 'availableBundles', width: 90, align: 'right', render: (v: number | null) => v ?? '—' },
+                { title: '', key: 'action', width: 95, render: (_, b) => (
+                  <Button size="small" type="primary" icon={<PlusOutlined />} disabled={b.hasDiscontinuedItem || (b.availableBundles ?? 0) <= 0}
+                    onClick={() => addBundle(b)}>Thêm</Button>
+                ) },
+              ]} />
+          </Card>
+
           <Card title="Khách hàng & ưu đãi">
             <Space direction="vertical" style={{ width: '100%' }}>
               <Space wrap>
@@ -368,14 +433,35 @@ export default function PosPage() {
                 <InputNumber min={0} step={10000} precision={0} disabled={!customer} value={pointsToUse}
                   onChange={v => setPointsToUse(integer(v))} style={{ width: 150 }} />
               </Space>
-              <Text type="secondary">Khuyến mãi tự động và giới hạn điểm được tính tại backend khi bấm Xem trước thanh toán.</Text>
+              <Text type="secondary">Khuyến mãi tự động và giới hạn điểm được hệ thống tính khi bấm Xem trước thanh toán.</Text>
             </Space>
           </Card>
         </Col>
 
         <Col xs={24} xl={10}>
-          <Card title={<Space><ShoppingCartOutlined /> Giỏ hàng ({cart.length})</Space>}>
-            {cart.length === 0 ? <Text type="secondary">Chọn sản phẩm từ danh sách bên trái.</Text> : cart.map(item => (
+          <Card title={<Space><ShoppingCartOutlined /> Giỏ hàng ({cart.length + bundleCart.length})</Space>}>
+            {cart.length === 0 && bundleCart.length === 0 && <Text type="secondary">Chọn sản phẩm hoặc combo từ danh sách bên trái.</Text>}
+            {bundleCart.map(line => (
+              <div key={line.bundle.id} style={{ borderBottom: '1px solid #f0f0f0', padding: '10px 0' }}>
+                <Space direction="vertical" style={{ width: '100%' }}>
+                  <Space style={{ justifyContent: 'space-between', width: '100%' }}>
+                    <div>
+                      <Space size={6}><Tag color="magenta">Combo</Tag><Text strong>{line.bundle.name}</Text></Space>
+                      {line.bundle.items.map(i => (
+                        <div key={i.variantId}><Text type="secondary">{i.productName}{i.variantName ? ' (' + i.variantName + ')' : ''} ×{i.quantity * line.quantity}</Text></div>
+                      ))}
+                    </div>
+                    <Button type="text" danger icon={<DeleteOutlined />} onClick={() => updateBundleQuantity(line.bundle.id, 0)} aria-label="Xóa combo" />
+                  </Space>
+                  <Space style={{ justifyContent: 'space-between', width: '100%' }}>
+                    <InputNumber min={1} max={Math.min(999, line.bundle.availableBundles ?? 1)} precision={0} value={line.quantity}
+                      onChange={v => updateBundleQuantity(line.bundle.id, v)} style={{ width: 100 }} />
+                    <Text strong>{money(line.quantity * line.bundle.price)}</Text>
+                  </Space>
+                </Space>
+              </div>
+            ))}
+            {cart.map(item => (
               <div key={item.product.variantId} style={{ borderBottom: '1px solid #f0f0f0', padding: '10px 0' }}>
                 <Space direction="vertical" style={{ width: '100%' }}>
                   <Space style={{ justifyContent: 'space-between', width: '100%' }}>
@@ -394,10 +480,10 @@ export default function PosPage() {
             <Space direction="vertical" style={{ width: '100%' }}>
               <Space style={{ justifyContent: 'space-between', width: '100%' }}>
                 <Text>Tạm tính tham khảo</Text>
-                <Text strong>{money(cart.reduce((sum, item) => sum + item.quantity * item.product.price, 0))}</Text>
+                <Text strong>{money(cart.reduce((sum, item) => sum + item.quantity * item.product.price, 0) + bundleCart.reduce((sum, line) => sum + line.quantity * line.bundle.price, 0))}</Text>
               </Space>
-              <Text type="secondary">Giá chính thức (sau giảm giá/điểm) được backend tính trong bước thanh toán.</Text>
-              <Button type="primary" block size="large" disabled={!session || cart.length === 0} loading={busy} onClick={() => void quote()}>
+              <Text type="secondary">Giá chính thức (sau giảm giá/điểm) được hệ thống tính trong bước thanh toán.</Text>
+              <Button type="primary" block size="large" disabled={!session || (cart.length === 0 && bundleCart.length === 0)} loading={busy} onClick={() => void quote()}>
                 Xem trước & thanh toán
               </Button>
               {lastOrderId && (
@@ -447,7 +533,7 @@ export default function PosPage() {
             {totalReceived < preview.total && <Alert type="warning" showIcon message="Chưa thu đủ tiền" />}
             {change > cash && <Alert type="error" showIcon message="Chỉ tiền mặt được phép thu dư để trả lại tiền thừa." />}
             <Input.TextArea rows={2} maxLength={500} placeholder="Ghi chú đơn POS (không bắt buộc)" value={note} onChange={e => setNote(e.target.value)} />
-            <Alert type="info" showIcon message="Giao dịch thật" description="Xác nhận sẽ ghi đơn hàng, thanh toán và trừ tồn kho trên backend. Chỉ bấm một lần." />
+            <Alert type="info" showIcon message="Giao dịch thật" description="Xác nhận sẽ ghi đơn hàng, thanh toán và trừ tồn kho trong hệ thống. Chỉ bấm một lần." />
           </Space>
         ) : <Alert type="warning" message="Giỏ hoặc ưu đãi đã thay đổi. Hãy đóng và xem trước thanh toán lại." />}
       </Modal>

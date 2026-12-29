@@ -6,6 +6,9 @@ import { adjustInventory, receivePurchaseOrder } from '../../api/operationsApi'
 import type { AdjustInventoryInput, ReceivePurchaseOrderInput } from '../../types/operations'
 import { getPurchaseOrderDetail, getReceivablePurchaseOrders } from '../../api/purchaseOrdersApi'
 import type { PurchaseOrder } from '../../api/purchaseOrdersApi'
+import RecordSelect, { BatchSelect } from '../../components/common/RecordSelect'
+import { StoreSelect } from '../../components/analytics/StatBlocks'
+import PageTitle from '../../components/common/PageTitle'
 
 const { Title, Text } = Typography
 
@@ -127,8 +130,8 @@ export default function InventoryReceivePage() {
       {contextHolder}
       <div className="glowup-page-header">
         <div>
-          <Title level={2} className="glowup-page-title">Nhập / điều chỉnh kho</Title>
-          <Text className="glowup-page-subtitle">Nhận hàng theo PO hoặc điều chỉnh tồn kho theo đúng API Sprint 3 hiện có.</Text>
+          <PageTitle />
+          <Text className="glowup-page-subtitle">Nhận hàng theo đơn mua, hoặc sửa số tồn khi hàng vỡ, mất, đếm lệch.</Text>
         </div>
       </div>
 
@@ -159,8 +162,8 @@ export default function InventoryReceivePage() {
                 <Space direction="vertical" style={{ width: '100%' }} size={12}>
                   {fields.map(({ key, name }) => (
                     <Card key={key} size="small" title={`Dòng nhận hàng #${name + 1}`} extra={fields.length > 1 ? <Button type="text" danger icon={<MinusCircleOutlined />} onClick={() => remove(name)} /> : null}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1.3fr 1.3fr 1.3fr', gap: 12 }}>
-                        <Form.Item name={[name, 'purchaseOrderItemId']} label="PO Item ID" rules={[{ required: true }]}><Select showSearch optionFilterProp="label" placeholder="Chọn dòng trong PO" options={selectedPo?.items.map(item => ({
+                      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(80px, 0.7fr) repeat(3, minmax(130px, 1fr))', gap: 12 }}>
+                        <Form.Item name={[name, 'purchaseOrderItemId']} label="Mặt hàng trong đơn" rules={[{ required: true }]}><Select showSearch optionFilterProp="label" placeholder="Chọn dòng trong PO" options={selectedPo?.items.map(item => ({
                           value: item.id, label: item.productName + ' (' + item.sku + '), còn ' + (item.quantityOrdered - item.quantityReceived),
                         })) ?? []} /></Form.Item>
                         <Form.Item name={[name, 'quantity']} label="SL nhận" rules={[{ required: true }]}><InputNumber min={1} precision={0} style={{ width: '100%' }} /></Form.Item>
@@ -183,10 +186,10 @@ export default function InventoryReceivePage() {
         <Card title="Điều chỉnh tồn kho">
           <Form form={adjustForm} layout="vertical" onFinish={submitAdjust}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-              <Form.Item name="storeId" label="Store ID" rules={[{ required: true }]}><Input placeholder="UUID cửa hàng / kho" /></Form.Item>
-              <Form.Item name="productVariantId" label="Product Variant ID" rules={[{ required: true }]}><Input placeholder="UUID biến thể" /></Form.Item>
+              <Form.Item name="storeId" label="Cửa hàng / kho" rules={[{ required: true, message: 'Chọn cửa hàng / kho' }]}><StoreSelect width={360} placeholder="Chọn cửa hàng hoặc kho" onChange={(v) => adjustForm.setFieldsValue({ storeId: v, batchId: undefined })} /></Form.Item>
+              <Form.Item name="productVariantId" label="Mặt hàng" rules={[{ required: true, message: 'Chọn mặt hàng' }]}><RecordSelect kind="variant" placeholder="Tìm tên hoặc mã hàng" onChange={(v) => adjustForm.setFieldsValue({ productVariantId: v as string, batchId: undefined })} /></Form.Item>
               <Form.Item name="quantity" label="Số lượng điều chỉnh" extra="Âm = xuất, dương = nhập" rules={[{ required: true }]}><InputNumber precision={0} style={{ width: '100%' }} /></Form.Item>
-              <Form.Item name="batchId" label="Batch ID (nếu xuất đúng lô)"><Input placeholder="Bỏ trống để backend tự FEFO" /></Form.Item>
+              <Form.Item noStyle shouldUpdate>{({ getFieldValue }) => <Form.Item name="batchId" label="Lô (nếu xuất đúng lô)"><BatchSelect storeId={getFieldValue('storeId') as string | undefined} variantId={getFieldValue('productVariantId') as string | undefined} placeholder="Bỏ trống: tự chọn lô hết hạn trước" /></Form.Item>}</Form.Item>
               <Form.Item name="batchNumber" label="Số lô mới (nếu nhập)"><Input /></Form.Item>
               <Form.Item name="expiryDate" label="Hạn dùng lô mới"><DatePicker style={{ width: '100%' }} /></Form.Item>
               <Form.Item name="manufactureDate" label="Ngày sản xuất"><DatePicker style={{ width: '100%' }} /></Form.Item>

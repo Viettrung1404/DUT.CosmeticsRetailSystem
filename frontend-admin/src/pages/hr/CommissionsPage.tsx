@@ -1,7 +1,9 @@
-import { Button, Card, InputNumber, Popconfirm, Select, Space, Table, Tag, Typography, message } from 'antd'
+import { Button, Card, InputNumber, Popconfirm, Select, Space, Tag, Typography, message } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { TablePaginationConfig } from 'antd/es/table'
 import { useCallback, useEffect, useState } from 'react'
 import { apiGet, apiPost, errorText, money } from '../../api/sprint4Api'
+import PageTitle from '../../components/common/PageTitle'
 interface Commission { id:string; employeeName:string; employeeCode:string; orderNumber:string; amount:number; rate:number; periodMonth:number; periodYear:number; status:string }
 interface Summary { employeeId:string; employeeName:string; orderCount:number; totalAmount:number }
 interface Result { items:Commission[]; summary:Summary[]; meta:{itemCount:number} }
@@ -13,7 +15,7 @@ export default function CommissionsPage(){
  const load=useCallback(async()=>{setLoading(true);try{const p=await apiGet<Result>('/admin/commissions',query);setRows(p.items??[]);setSummary(p.summary??[]);setTotal(p.meta?.itemCount??0)}catch(e){msg.error(errorText(e))}finally{setLoading(false)}},[query,msg])
  useEffect(()=>{void load()},[load])
  const finalize=async()=>{setBusy(true);try{const v=await apiPost<{finalizedCount:number}>('/admin/commissions/finalize',{month:query.month,year:query.year});msg.success(`Chốt hoa hồng thành công: ${v.finalizedCount??0} dòng`);await load()}catch(e){msg.error(errorText(e))}finally{setBusy(false)}}
- return <div>{holder}<div className="glowup-page-header"><div><Title level={2} className="glowup-page-title">Hoa hồng nhân viên</Title><Text className="glowup-page-subtitle">Đối chiếu hoa hồng theo nhân viên và chốt tháng đã kết thúc.</Text></div><Space><Button onClick={()=>void load()}>Làm mới</Button>
+ return <div>{holder}<div className="glowup-page-header"><div><PageTitle /><Text className="glowup-page-subtitle">Đối chiếu hoa hồng theo nhân viên và chốt tháng đã kết thúc.</Text></div><Space><Button onClick={()=>void load()}>Làm mới</Button>
  <Popconfirm title="Chốt hoa hồng tháng đã kết thúc?" description="Không thể chốt lại tháng đã chốt." onConfirm={()=>void finalize()}><Button type="primary" loading={busy}>Chốt tháng</Button></Popconfirm></Space></div>
  <Card className="glowup-toolbar-card" style={{marginBottom:16}}><Space wrap>
  <Select style={{width:110}} value={query.month} options={Array.from({length:12},(_,i)=>({value:i+1,label:`Tháng ${i+1}`}))} onChange={month=>setQuery(q=>({...q,page:1,month}))}/>

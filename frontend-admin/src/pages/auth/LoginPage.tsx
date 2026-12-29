@@ -1,7 +1,7 @@
 import { LockOutlined, MailOutlined } from '@ant-design/icons'
-import { Alert, Button, Card, Checkbox, Form, Input, Typography } from 'antd'
+import { Alert, Button, Card, Checkbox, Form, Input, Select, Typography } from 'antd'
 import axios from 'axios'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 import './LoginPage.css'
@@ -14,15 +14,41 @@ interface LoginValues {
   remember?: boolean
 }
 
+interface DemoAccount {
+  label: string
+  email: string
+  password: string
+}
+
+function readDemoAccounts(): DemoAccount[] {
+  const raw = import.meta.env.VITE_DEMO_ACCOUNTS as string | undefined
+  if (!raw || !raw.trim()) return []
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter(
+      (a): a is DemoAccount =>
+        !!a &&
+        typeof a.label === 'string' &&
+        typeof a.email === 'string' &&
+        typeof a.password === 'string',
+    )
+  } catch {
+    return []
+  }
+}
+
 export default function LoginPage() {
-  const { login, isAuthenticated } = useAuth()
+  const { login, isAuthenticated, notice } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [errorMessage, setErrorMessage] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [form] = Form.useForm<LoginValues>()
+  const demoAccounts = useMemo(readDemoAccounts, [])
 
   if (isAuthenticated) {
-    return <Navigate to="/admin/products" replace />
+    return <Navigate to="/admin" replace />
   }
 
   const onFinish = async (values: LoginValues) => {
@@ -33,7 +59,7 @@ export default function LoginPage() {
       await login({ email: values.email, password: values.password })
       const destination =
         (location.state as { from?: { pathname?: string } } | null)?.from
-          ?.pathname ?? '/admin/products'
+          ?.pathname ?? '/admin'
       navigate(destination, { replace: true })
     } catch (error) {
       if (axios.isAxiosError(error)) {
@@ -70,9 +96,6 @@ export default function LoginPage() {
           <span className="glowup-cosmetic glowup-cosmetic-jar" />
         </div>
 
-        <div className="glowup-login-art-caption">
-          Quản trị sản phẩm · Danh mục · Thương hiệu
-        </div>
       </aside>
 
       <main className="glowup-login-form-side glowup-login-form-side-simple">
@@ -92,6 +115,10 @@ export default function LoginPage() {
             <Text type="secondary">Đăng nhập để truy cập hệ thống quản lý GlowUp</Text>
           </div>
 
+          {notice && !errorMessage && (
+            <Alert type="info" showIcon message={notice} className="glowup-login-error" />
+          )}
+
           {errorMessage && (
             <Alert
               type="error"
@@ -102,6 +129,7 @@ export default function LoginPage() {
           )}
 
           <Form<LoginValues>
+            form={form}
             layout="vertical"
             onFinish={onFinish}
             requiredMark={false}
@@ -154,6 +182,24 @@ export default function LoginPage() {
               Đăng nhập
             </Button>
           </Form>
+
+          {demoAccounts.length > 0 && (
+            <Select
+              size="small"
+              className="glowup-demo-select"
+              placeholder="Dùng tài khoản thử nghiệm…"
+              value={null}
+              options={demoAccounts.map((acc) => ({
+                value: acc.email,
+                label: `${acc.label} — ${acc.email}`,
+              }))}
+              onChange={(email: string) => {
+                const acc = demoAccounts.find((x) => x.email === email)
+                if (!acc) return
+                form.setFieldsValue({ email: acc.email, password: acc.password })
+              }}
+            />
+          )}
         </Card>
       </main>
     </div>

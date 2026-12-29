@@ -3,29 +3,37 @@ import {
   EyeOutlined,
   ReloadOutlined,
   SearchOutlined,
-  ShoppingCartOutlined,
 } from '@ant-design/icons'
+import { ProCard } from '@ant-design/pro-components'
 import {
+  Alert,
   Button,
-  Card,
   DatePicker,
   Input,
   Select,
   Space,
-  Table,
   Tag,
+  Tooltip,
   Typography,
   message,
+  theme,
 } from 'antd'
-import type { ColumnsType, TablePaginationConfig } from 'antd/es/table'
+import Table from '../../components/common/DataTable'
+import type { TablePaginationConfig } from 'antd/es/table'
+import type { DataColumn } from '../../components/common/DataTable'
 import dayjs, { type Dayjs } from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
+import { urlParam } from '../../lib/urlParams'
 import { useNavigate } from 'react-router-dom'
 import { getAdminOrders } from '../../api/ordersApi'
 import type { AdminOrderListItem, AdminOrderQuery, OrderStoreSummary } from '../../types/orders'
+import { Flag } from '../../components/common/StatusTag'
+import StatusTag from '../../components/common/StatusTag'
+import { StoreSelect } from '../../components/analytics/StatBlocks'
+import { DaiSoLieu, TrangKhung, TrangThaiTrong } from '../../components/khung'
 
 const { RangePicker } = DatePicker
-const { Title, Text } = Typography
+const { Text } = Typography
 
 const statusLabels: Record<string, string> = {
   PENDING: 'Chờ xác nhận',
@@ -47,6 +55,16 @@ const statusColors: Record<string, string> = {
   CANCELLED: 'red',
 }
 
+const methodLabels: Record<string, string> = {
+  COD: 'Thu hộ khi giao (COD)',
+  CASH: 'Tiền mặt',
+  BANK_TRANSFER: 'Chuyển khoản',
+  CARD: 'Thẻ',
+  VNPAY: 'VNPay',
+  MOMO: 'MoMo',
+  ZALOPAY: 'ZaloPay',
+}
+
 const money = new Intl.NumberFormat('vi-VN', {
   style: 'currency',
   currency: 'VND',
@@ -62,17 +80,21 @@ function mergeStores(current: OrderStoreSummary[], items: AdminOrderListItem[]) 
 
 export default function OrdersPage() {
   const navigate = useNavigate()
+  const { token } = theme.useToken()
   const [messageApi, contextHolder] = message.useMessage()
+  const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [orders, setOrders] = useState<AdminOrderListItem[]>([])
   const [knownStores, setKnownStores] = useState<OrderStoreSummary[]>([])
   const [total, setTotal] = useState(0)
-  const [query, setQuery] = useState<AdminOrderQuery>({ page: 1, limit: 20, order: 'DESC' })
+  const [query, setQuery] = useState<AdminOrderQuery>({ page: 1, limit: 20, order: 'DESC', status: urlParam('status') as AdminOrderQuery['status'], storeId: urlParam('storeId') })
   const [keyword, setKeyword] = useState('')
+  const [moreFilters, setMoreFilters] = useState(false)
   const [dates, setDates] = useState<[Dayjs | null, Dayjs | null] | null>(null)
 
   const loadOrders = async (next: AdminOrderQuery = query) => {
     setLoading(true)
+    setError('')
     try {
       const result = await getAdminOrders(next)
       const items = result.data ?? []
@@ -80,7 +102,7 @@ export default function OrdersPage() {
       setKnownStores((current) => mergeStores(current, items))
       setTotal(Number(result.meta?.itemCount ?? 0))
     } catch {
-      messageApi.error('Không thể tải danh sách đơn hàng')
+      setError('Không thể tải danh sách đơn hàng. Kiểm tra kết nối rồi thử lại.')
     } finally {
       setLoading(false)
     }
@@ -96,6 +118,18 @@ export default function OrdersPage() {
     setQuery(next)
     void loadOrders(next)
   }
+
+  const [flow, setFlow] = useState<{ pending: number | null; shipping: number | null }>({ pending: null, shipping: null })
+  useEffect(() => {
+    let alive = true
+    const base = { ...query, page: 1, limit: 1 }
+    getAdminOrders({ ...base, status: 'PENDING' }).then((r) => alive && setFlow((f) => ({ ...f, pending: Number(r.meta?.itemCount ?? 0) }))).catch(() => alive && setFlow((f) => ({ ...f, pending: null })))
+    getAdminOrders({ ...base, status: 'SHIPPING' }).then((r) => alive && setFlow((f) => ({ ...f, shipping: Number(r.meta?.itemCount ?? 0) }))).catch(() => alive && setFlow((f) => ({ ...f, shipping: null })))
+    return () => {
+      alive = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query.storeId, query.orderType, query.fromDate, query.toDate, query.search])
 
   const resetFilters = () => {
     setKeyword('')
@@ -129,46 +163,58 @@ export default function OrdersPage() {
     URL.revokeObjectURL(url)
   }
 
-  const columns: ColumnsType<AdminOrderListItem> = useMemo(() => [
+  const columns: DataColumn<AdminOrderListItem>[] = useMemo(() => [
     {
       title: 'Mã đơn',
       dataIndex: 'orderNumber',
-      width: 150,
+      width: 190,
       render: (value: string, record) => (
-        <Button type="link" style={{ padding: 0, fontWeight: 700 }} onClick={() => navigate(`/admin/orders/${record.id}`)}>
-          {value}
-        </Button>
+        <Tooltip title={value}>
+          <Button type="link" className="glowup-code" style={{ padding: 0, maxWidth: 170, fontWeight: 700 }} onClick={() => navigate(`/admin/orders/${record.id}`)}>
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</span>
+          </Button>
+        </Tooltip>
       ),
     },
     {
       title: 'Khách hàng',
       render: (_, record) => (
         <div>
-          <div style={{ fontWeight: 600 }}>{record.customer?.fullName ?? 'Khách lẻ'}</div>
-          <Text type="secondary" style={{ fontSize: 12 }}>{record.customer?.phone ?? record.customer?.email ?? '—'}</Text>
+          <Text strong ellipsis={{ tooltip: record.customer?.fullName ?? 'Khách lẻ' }} style={{ display: 'block', maxWidth: 200 }}>{record.customer?.fullName ?? 'Khách lẻ'}</Text>
+          <span className="glowup-muted">{record.customer?.phone ?? record.customer?.email ?? '—'}</span>
         </div>
       ),
     },
-    { title: 'Cửa hàng', dataIndex: ['store', 'name'], width: 170 },
+    { title: 'Cửa hàng', dataIndex: ['store', 'name'], width: 170, defaultHidden: true },
     {
       title: 'Loại',
+      defaultHidden: true,
       dataIndex: 'orderType',
       width: 95,
-      render: (value: string) => <Tag>{value}</Tag>,
+      render: (value: string) => <Tag>{value === 'POS' ? 'Tại quầy' : value === 'ONLINE' ? 'Online' : value}</Tag>,
     },
     {
       title: 'Trạng thái',
       dataIndex: 'status',
       width: 130,
-      render: (value: string) => <Tag color={statusColors[value]}>{statusLabels[value] ?? value}</Tag>,
+      render: (value: string, record) => {
+        const hours = (Date.now() - new Date(record.createdAt).getTime()) / 3600000
+        return (
+          <Space size={4} wrap>
+            <StatusTag code={value} />
+            {value === 'PENDING' && hours >= 24 && <Flag tone="danger">Chờ {Math.floor(hours)} giờ</Flag>}
+          </Space>
+        )
+      },
     },
     {
       title: 'Thanh toán',
-      width: 125,
+      defaultHidden: true,
+      width: 175,
       render: (_, record) => (
         <div>
-          <div>{record.paymentMethod ?? '—'}</div>
-          <Text type="secondary" style={{ fontSize: 11 }}>{record.paymentStatus ?? '—'}</Text>
+          <div>{methodLabels[record.paymentMethod ?? ''] ?? record.paymentMethod ?? '—'}</div>
+          <StatusTag code={record.paymentStatus} />
         </div>
       ),
     },
@@ -178,6 +224,7 @@ export default function OrdersPage() {
       width: 145,
       align: 'right',
       sorter: true,
+      className: 'glowup-money',
       render: (value: number) => <strong>{money.format(value)}</strong>,
     },
     {
@@ -205,97 +252,60 @@ export default function OrdersPage() {
   }
 
   return (
-    <div>
+    <TrangKhung
+      subTitle="Theo dõi, lọc và xử lý toàn bộ đơn hàng trong hệ thống GlowUp."
+      extra={[
+        <Button key="rf" icon={<ReloadOutlined />} onClick={() => void loadOrders()}>Làm mới</Button>,
+        <Button key="xl" icon={<DownloadOutlined />} onClick={exportExcel}>Xuất Excel</Button>,
+      ]}
+    >
       {contextHolder}
-      <div className="glowup-page-header">
-        <div>
-          <Title level={2} className="glowup-page-title">Quản lý đơn hàng</Title>
-          <Text className="glowup-page-subtitle">Theo dõi, lọc và xử lý toàn bộ đơn hàng trong hệ thống GlowUp.</Text>
-        </div>
-        <Space>
-          <Button icon={<ReloadOutlined />} onClick={() => void loadOrders()}>Làm mới</Button>
-          <Button icon={<DownloadOutlined />} onClick={exportExcel}>Xuất Excel</Button>
-        </Space>
-      </div>
-
-      <div className="glowup-stat-strip">
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Đơn đang hiển thị</div><div className="glowup-stat-value">{total.toLocaleString('vi-VN')}</div><div className="glowup-stat-meta">Theo bộ lọc hiện tại</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Chờ xác nhận</div><div className="glowup-stat-value">{orders.filter((item) => item.status === 'PENDING').length}</div><div className="glowup-stat-meta">Cần xử lý sớm</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Đang giao</div><div className="glowup-stat-value">{orders.filter((item) => item.status === 'SHIPPING').length}</div><div className="glowup-stat-meta">Đơn trong trang hiện tại</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Giá trị trang</div><div className="glowup-stat-value" style={{ fontSize: 20 }}>{money.format(orders.reduce((sum, item) => sum + Number(item.totalAmount || 0), 0))}</div><div className="glowup-stat-meta">Tổng giá trị đang hiển thị</div></div>
-      </div>
-
-      <Card className="glowup-toolbar-card" style={{ marginBottom: 16 }}>
-        <Space wrap size={10} style={{ width: '100%' }}>
-          <Input
-            allowClear
-            prefix={<SearchOutlined />}
-            placeholder="Tìm theo mã đơn..."
-            value={keyword}
-            onChange={(event) => setKeyword(event.target.value)}
-            onPressEnter={applySearch}
-            style={{ width: 220 }}
-          />
-          <Select
-            allowClear
-            placeholder="Trạng thái"
-            style={{ width: 165 }}
-            value={query.status}
-            onChange={(status) => setQuery((current) => ({ ...current, page: 1, status }))}
-            options={Object.entries(statusLabels).map(([value, label]) => ({ value, label }))}
-          />
-          <Select
-            allowClear
-            placeholder="Loại đơn"
-            style={{ width: 130 }}
-            value={query.orderType}
-            onChange={(orderType) => setQuery((current) => ({ ...current, page: 1, orderType }))}
-            options={[{ value: 'ONLINE', label: 'Online' }, { value: 'POS', label: 'POS' }]}
-          />
-          <Select
-            allowClear
-            showSearch
-            optionFilterProp="label"
-            placeholder="Cửa hàng"
-            style={{ width: 205 }}
-            value={query.storeId}
-            onChange={(storeId) => setQuery((current) => ({ ...current, page: 1, storeId }))}
-            options={knownStores.map((store) => ({
-              value: store.id,
-              label: `${store.name}${store.code ? ` (${store.code})` : ''}`,
-            }))}
-            notFoundContent="Chưa có cửa hàng trong dữ liệu đã tải"
-          />
-          <RangePicker
-            value={dates}
-            format="DD/MM/YYYY"
-            onChange={(range) => {
-              const value = range as [Dayjs | null, Dayjs | null] | null
-              setDates(value)
-              setQuery((current) => ({
-                ...current,
-                page: 1,
-                fromDate: value?.[0]?.format('YYYY-MM-DD'),
-                toDate: value?.[1]?.format('YYYY-MM-DD'),
-              }))
-            }}
-          />
-          <Button type="primary" icon={<SearchOutlined />} onClick={applySearch}>Tìm kiếm</Button>
-          <Button onClick={resetFilters}>Xóa lọc</Button>
-        </Space>
-      </Card>
-
-      <Card className="glowup-table-card" title={<Space><ShoppingCartOutlined /> Danh sách đơn hàng</Space>}>
-        <Table<AdminOrderListItem>
-          rowKey="id"
-          loading={loading}
-          columns={columns}
-          dataSource={orders}
-          scroll={{ x: 1250 }}
-          pagination={{ current: query.page ?? 1, pageSize: query.limit ?? 20, total, showSizeChanger: true, showTotal: (value) => `${value} đơn hàng` }}
-          onChange={onTableChange}
+      <div style={{ display: 'grid', gap: token.marginLG, gridTemplateColumns: 'minmax(0, 1fr)' }}>
+        <DaiSoLieu
+          items={[
+            { title: 'Đơn đang hiển thị', value: total.toLocaleString('vi-VN'), note: 'Theo bộ lọc hiện tại' },
+            { title: 'Chờ xác nhận', value: flow.pending === null ? '—' : flow.pending.toLocaleString('vi-VN'), note: 'Theo bộ lọc, cần xử lý sớm' },
+            { title: 'Đang giao', value: flow.shipping === null ? '—' : flow.shipping.toLocaleString('vi-VN'), note: 'Theo bộ lọc' },
+          ]}
         />
-      </Card>
-    </div>
+        <ProCard variant="outlined">
+          <div style={{ display: 'grid', gap: token.margin, gridTemplateColumns: 'minmax(0, 1fr)' }}>
+            <Space wrap>
+              <Input allowClear prefix={<SearchOutlined />} placeholder="Tìm theo mã đơn..." value={keyword} onChange={(event) => setKeyword(event.target.value)} onPressEnter={applySearch} style={{ width: 220 }} />
+              <Select allowClear placeholder="Trạng thái" style={{ width: 165 }} value={query.status} onChange={(status) => setQuery((current) => ({ ...current, page: 1, status }))} options={Object.entries(statusLabels).map(([value, label]) => ({ value, label }))} />
+              <StoreSelect value={query.storeId} onChange={(storeId) => setQuery((current) => ({ ...current, page: 1, storeId }))} width={210} />
+              <Button type="primary" icon={<SearchOutlined />} onClick={applySearch}>Tìm kiếm</Button>
+              <Button type="link" onClick={() => setMoreFilters((v) => !v)}>{moreFilters ? 'Ẩn bớt' : 'Lọc thêm'}</Button>
+            </Space>
+            {moreFilters && (
+              <Space wrap>
+                <Select allowClear placeholder="Loại đơn" style={{ width: 140 }} value={query.orderType} onChange={(orderType) => setQuery((current) => ({ ...current, page: 1, orderType }))} options={[{ value: 'ONLINE', label: 'Online' }, { value: 'POS', label: 'Tại quầy' }]} />
+                <RangePicker
+                  value={dates}
+                  format="DD/MM/YYYY"
+                  onChange={(range) => {
+                    const value = range as [Dayjs | null, Dayjs | null] | null
+                    setDates(value)
+                    setQuery((current) => ({ ...current, page: 1, fromDate: value?.[0]?.format('YYYY-MM-DD'), toDate: value?.[1]?.format('YYYY-MM-DD') }))
+                  }}
+                />
+                <Button onClick={resetFilters}>Xóa lọc</Button>
+              </Space>
+            )}
+            {error && <Alert showIcon type="error" title={error} action={<Button size="small" onClick={() => void loadOrders()}>Thử lại</Button>} />}
+            <Table<AdminOrderListItem>
+              rowKey="id"
+              loading={loading}
+              columns={columns}
+              dataSource={orders}
+              scroll={{ x: 980 }}
+              locale={{ emptyText: <TrangThaiTrong lyDo={query.status || query.search || query.storeId || query.orderType || query.fromDate ? 'Không có đơn nào khớp bộ lọc hiện tại.' : 'Chưa có đơn hàng nào.'} /> }}
+              pagination={{ current: query.page ?? 1, pageSize: query.limit ?? 20, total, showSizeChanger: true, showTotal: (value) => `${value} đơn hàng` }}
+              onChange={onTableChange}
+            />
+          </div>
+        </ProCard>
+      </div>
+    </TrangKhung>
   )
 }
