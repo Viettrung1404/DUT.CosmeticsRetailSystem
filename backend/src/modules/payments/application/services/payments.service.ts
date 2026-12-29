@@ -22,6 +22,7 @@ import {
 } from '../../infrastructure/gateways/gateway-adapters';
 import { cancelReservedOrder } from '@core/services/cancel-reserved-order';
 import { assertGatewayReady } from '../../domain/gateway-readiness';
+import { sepayTestQr } from '../../domain/sepay-test-qr';
 import { ConcurrencyLimiter } from '@core/utils/concurrency-limiter';
 import { GatewayCallNotStartedError } from '../../domain/gateway-call-not-started.error';
 import { guestSessionHash } from '@modules/orders/domain/guest-checkout';
@@ -108,7 +109,9 @@ export class PaymentsService {
       status: p.status,
       paymentUrl: p.paymentUrl,
       walletDeeplink: p.walletDeeplink,
-      qrCodeData: p.qrCodeData,
+      qrCodeData: p.paymentMethod === 'SEPAY' && p.status === 'PAYABLE'
+        ? sepayTestQr(p.qrCodeData, p.requestSnapshot)
+        : p.qrCodeData,
       returnUrl: p.returnUrl,
       expiresAt: p.expiresAt,
     };
@@ -536,6 +539,7 @@ export class PaymentsService {
         status: string;
         paymentStatus: string;
         hostedTest: boolean;
+        testAttempt: unknown;
         orderStatus: string;
         paymentUrl: string | null;
         walletDeeplink: string | null;
@@ -549,6 +553,11 @@ export class PaymentsService {
     >`
       SELECT p.id AS "paymentId",p.order_id AS "orderId",p.payment_method AS method,p.status,p.status AS "paymentStatus",o.status AS "orderStatus",
         COALESCE(p.request_snapshot->>'hostedTest'='true',false) AS "hostedTest",
+        CASE WHEN p.payment_method='SEPAY' AND p.status='PAYABLE'
+          AND p.request_snapshot->>'hostedTest'='true' AND p.request_snapshot->>'mode'='sandbox'
+          AND NOT p.verification_pending AND clock_timestamp()<p.expires_at
+          AND o.status IN ('PENDING_PAYMENT','PENDING')
+          THEN p.request_snapshot END AS "testAttempt",
         CASE WHEN o.status IN ('PENDING_PAYMENT','PENDING') AND clock_timestamp()<p.expires_at AND p.status IN ('PAYABLE','UNKNOWN','INITIATING') THEN p.payment_url END AS "paymentUrl",
         CASE WHEN o.status IN ('PENDING_PAYMENT','PENDING') AND clock_timestamp()<p.expires_at AND p.status IN ('PAYABLE','UNKNOWN','INITIATING') THEN p.wallet_deeplink END AS "walletDeeplink",
         CASE WHEN o.status IN ('PENDING_PAYMENT','PENDING') AND clock_timestamp()<p.expires_at AND p.status IN ('PAYABLE','UNKNOWN','INITIATING') THEN p.qr_code_data END AS "qrCodeData",
@@ -561,6 +570,7 @@ export class PaymentsService {
         OR (${guestHash ?? null}::text IS NOT NULL AND o.customer_id IS NULL AND o.pricing_snapshot->'guest'->>'sessionHash'=${guestHash ?? null})
       )`;
     if (!result) throw new NotFoundException('Không tìm thấy thanh toán');
-    return result;
+    const { testAttempt, ...status } = result;
+    return { ...status, qrCodeData: sepayTestQr(status.qrCodeData, testAttempt) };
   }
 }

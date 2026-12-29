@@ -79,14 +79,14 @@ export function SepayQr({
       <div className="sepay-grid">
         <div className="sepay-qr-panel">
           <h3>
-            {transfer.hostedTest
+            {transfer.hostedTest && !transfer.imageUrl
               ? "SePay Test"
               : sandbox
                 ? "Mã VietQR thử nghiệm"
                 : "Quét mã bằng ứng dụng ngân hàng"}
           </h3>
           <div className="sepay-qr-frame">
-            {transfer.hostedTest ? (
+            {!transfer.imageUrl ? (
               <div className="sepay-qr-placeholder">
                 <FlaskConical size={48} aria-hidden="true" />
                 <strong>Giao dịch mô phỏng</strong>
@@ -95,7 +95,11 @@ export function SepayQr({
             ) : imageFailed ? (
               <div className="sepay-qr-placeholder">
                 <QrCode size={48} aria-hidden="true" />
-                <p>Chưa tải được mã QR. Bạn có thể chuyển khoản theo thông tin bên cạnh.</p>
+                <p>
+                  {sandbox
+                    ? "Chưa tải được mã QR. Bạn có thể dùng thông tin bên cạnh để mô phỏng trên SePay Test."
+                    : "Chưa tải được mã QR. Bạn có thể chuyển khoản theo thông tin bên cạnh."}
+                </p>
                 <button
                   type="button"
                   className="button"
@@ -185,8 +189,9 @@ export function SepayQr({
       <footer className="sepay-waiting">
         <ShieldCheck size={18} aria-hidden="true" />
         <p>
-          Trang tự cập nhật khi hệ thống xác nhận tiền về. Nếu đã chuyển khoản, vui lòng chờ và
-          không thanh toán thêm.
+          {sandbox
+            ? "Trang tự cập nhật khi SePay xác nhận giao dịch thử nghiệm. Không chuyển tiền thật."
+            : "Trang tự cập nhật khi hệ thống xác nhận tiền về. Nếu đã chuyển khoản, vui lòng chờ và không thanh toán thêm."}
         </p>
       </footer>
     </section>
