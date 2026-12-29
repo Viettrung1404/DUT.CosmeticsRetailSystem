@@ -54,7 +54,7 @@ export class PrismaBatchRepository implements IBatchRepository {
       this.prisma.batch.findMany({
         where,
         include: INCLUDE,
-        orderBy: [{ expiryDate: 'asc' }, { batchNumber: 'asc' }],
+        orderBy: [{ expiryDate: 'asc' }, { batchNumber: 'asc' }, { id: 'asc' }],
         skip: filter.skip,
         take: filter.take,
       }),

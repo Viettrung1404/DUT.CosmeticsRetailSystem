@@ -125,7 +125,7 @@ export class PrismaPromotionRepository implements IPromotionRepository {
       this.prisma.promotion.findMany({
         where,
         include: COUNT,
-        orderBy: { startDate: 'desc' },
+        orderBy: [{ startDate: 'desc' }, { id: 'asc' }],
         skip: filter.skip,
         take: filter.take,
       }),
@@ -271,7 +271,7 @@ export class PrismaPromotionRepository implements IPromotionRepository {
     const [rows, total] = await this.prisma.$transaction([
       this.prisma.coupon.findMany({
         where,
-        orderBy: { createdAt: 'desc' },
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
         skip: filter.skip,
         take: filter.take,
       }),
