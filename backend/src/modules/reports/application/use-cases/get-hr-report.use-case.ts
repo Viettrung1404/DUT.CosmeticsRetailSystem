@@ -18,8 +18,8 @@ export class GetHrReportUseCase {
   ) {}
 
   // Tỷ lệ nghỉ việc = nhân viên RESIGNED / tổng hồ sơ hiện có (bảng employees chưa lưu ngày nghỉ)
-  async execute(userId: string, input: { storeId?: string; from?: string; to?: string }) {
-    const range = resolveRange(new Date(), input.from, input.to);
+  async execute(userId: string, input: { storeId?: string; from?: string; to?: string }, now = new Date()) {
+    const range = resolveRange(now, input.from, input.to);
     const storeIds = await this.scope.stores(userId, input.storeId);
     const permissions = await this.getPermissions.execute(userId);
 

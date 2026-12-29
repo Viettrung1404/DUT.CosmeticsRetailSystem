@@ -26,10 +26,9 @@ export class GetForecastUseCase {
   ) {}
 
   // Lịch sử là 12 tháng trọn vẹn trước tháng hiện tại (tháng đang chạy chưa đủ nên bỏ ra)
-  async execute(userId: string, input: { months?: number; storeId?: string; method?: ForecastMethod }) {
+  async execute(userId: string, input: { months?: number; storeId?: string; method?: ForecastMethod }, now = new Date()) {
     const months = input.months ?? 3;
     const method = input.method ?? 'sma';
-    const now = new Date();
     const currentMonth = toVnDay(now).slice(0, 7);
     const firstMonth = addMonths(currentMonth, -HISTORY_MONTHS);
     const base = await this.scope.filter(userId, { storeId: input.storeId }, now);

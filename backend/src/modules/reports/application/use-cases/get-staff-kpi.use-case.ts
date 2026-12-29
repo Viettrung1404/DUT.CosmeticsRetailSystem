@@ -12,8 +12,8 @@ export class GetStaffKpiUseCase {
     private readonly scope: ReportScopeService,
   ) {}
 
-  async execute(userId: string, input: ReportScopeInput) {
-    const filter = await this.scope.filter(userId, input);
+  async execute(userId: string, input: ReportScopeInput, now = new Date()) {
+    const filter = await this.scope.filter(userId, input, now);
     const rows = await this.repository.staffPerformance(filter);
     return {
       from: filter.fromDay,

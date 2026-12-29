@@ -125,6 +125,11 @@ describe('resolveRange', () => {
     expect(r.from.toISOString()).toBe('2026-10-03T17:00:00.000Z');
   });
 
+  it('kỳ chứa hôm nay chỉ tính tới bây giờ, kỳ đã qua tính hết ngày', () => {
+    expect(resolveRange(now).to).toEqual(now);
+    expect(resolveRange(now, '2026-11-01', '2026-11-01').to.toISOString()).toBe('2026-11-01T17:00:00.000Z');
+  });
+
   it('từ ngày sau đến ngày → 400', () => {
     expect(() => resolveRange(now, '2026-11-05', '2026-11-01')).toThrow(BadRequestException);
   });
