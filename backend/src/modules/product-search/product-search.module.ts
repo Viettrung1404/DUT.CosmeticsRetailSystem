@@ -3,5 +3,5 @@ import { SearchAI } from './search-ai.service';
 import { SearchProfiles } from './profiles.service';
 import { ProductSearch } from './search.service';
 
-@Module({ providers: [ProductSearch, SearchAI, SearchProfiles], exports: [ProductSearch] })
+@Module({ providers: [ProductSearch, SearchAI, SearchProfiles], exports: [ProductSearch, SearchAI] })
 export class ProductSearchModule {}

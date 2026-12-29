@@ -33,6 +33,7 @@ import { CustomerEventIntegration } from './application/admin-integration.servic
   ],
   exports: [
     CustomerOnlyGuard,
+    TrackingService,
     CustomerCommands,
     ReturnsService,
     WishlistEnrichmentInterceptor,

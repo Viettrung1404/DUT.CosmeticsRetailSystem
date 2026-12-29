@@ -10,7 +10,7 @@ import { AllExceptionsFilter } from '@core/filters/http-exception.filter';
 import { TransformResponseInterceptor } from '@core/interceptors/transform-response.interceptor';
 import { documentResponseEnvelopes } from '@core/common/openapi';
 
-async function bootstrap() {
+export async function bootstrap() {
   const logger = new Logger('Bootstrap');
   const app = await NestFactory.create(AppModule, { rawBody: true });
   app.enableShutdownHooks(['SIGINT', 'SIGTERM']);
@@ -101,6 +101,7 @@ async function bootstrap() {
     `🚀 Ứng dụng GlowUp Backend đang chạy tại: http://localhost:${port}/${globalPrefix}`,
   );
   if (swaggerEnabled) logger.log(`📚 Swagger API Docs: http://localhost:${port}/api/docs`);
+  return app;
 }
 
-bootstrap();
+if (require.main === module) void bootstrap();

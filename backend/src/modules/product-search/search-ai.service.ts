@@ -100,7 +100,7 @@ export class SearchAI {
     const { CF_ACCOUNT_ID: account, CF_AI_API_TOKEN: token } = process.env;
     const model = task === 'rerank' ? reranker : DEFAULT_EMBEDDING_MODEL;
     const body = JSON.stringify(payload);
-    const key = hash(task + model + body);
+    const key = hash('cf-v1:' + task + model + body);
     count('lookups');
     try {
       const hit = this.cache.get(key);

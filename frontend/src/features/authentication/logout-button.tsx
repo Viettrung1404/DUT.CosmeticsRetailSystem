@@ -1,4 +1,5 @@
 "use client";
+import { invalidateAgent } from "@/features/customer-agent/session";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { authPost, authMessage } from "./client";
@@ -19,6 +20,7 @@ export function LogoutButton() {
           setBusy(true);
           setError("");
           try {
+            invalidateAgent();
             await authPost("logout", {});
             await getWebBehaviorTracker().resetAnonymousIdOnLogout().catch(() => {});
             await sessionChanged(query, "/login");

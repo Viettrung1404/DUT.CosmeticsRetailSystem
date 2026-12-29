@@ -85,6 +85,6 @@ import { OmsModule } from '@modules/oms/oms.module';
     UpdateAdminOrderStatusUseCase,
     CancelAdminOrderUseCase,
   ],
-  exports: [ORDER_REPOSITORY, ADMIN_ORDER_REPOSITORY, PreviewOrderUseCase, CreateOrderUseCase],
+  exports: [ORDER_REPOSITORY, ADMIN_ORDER_REPOSITORY, PreviewOrderUseCase, CreateOrderUseCase, GetCustomerOrdersUseCase],
 })
 export class OrdersModule {}

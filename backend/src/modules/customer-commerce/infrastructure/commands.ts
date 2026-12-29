@@ -20,6 +20,16 @@ function canonical(value: any): any {
     );
   return value;
 }
+export function commandHash(input: unknown) {
+  return createHash('sha256').update(JSON.stringify(canonical(input))).digest('hex');
+}
+
+export async function lockCommand(tx: Tx, userId: string, operation: string, key: string) {
+  const identity = `${userId}:${operation}:${key}`;
+  await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${identity}, 0))::text`;
+  return { userId_operation_idempotencyKey: { userId, operation, idempotencyKey: key } };
+}
+
 export const json = (value: unknown): Prisma.InputJsonValue =>
   JSON.parse(JSON.stringify(value));
 export async function customerContext(tx: Tx | PrismaClient, userId: string) {
@@ -65,21 +75,11 @@ export class CustomerCommands {
         message: 'Idempotency-Key phải dài 8–128 ký tự',
       });
     }
-    const requestHash = createHash('sha256')
-      .update(JSON.stringify(canonical(input)))
-      .digest('hex');
+    const requestHash = commandHash(input);
     return this.prisma.transaction(
       async (tx) => {
         const customerId = await customerContext(tx, userId);
-        const identity = `${userId}:${operation}:${key}`;
-        await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${identity}, 0))::text`;
-        const where = {
-          userId_operation_idempotencyKey: {
-            userId,
-            operation,
-            idempotencyKey: key,
-          },
-        };
+        const where = await lockCommand(tx, userId, operation, key);
         const previous = await tx.commandReceipt.findUnique({ where });
         if (previous) {
           if (previous.requestHash !== requestHash)

@@ -9,6 +9,11 @@ export const REQUEST_ID_HEADER = 'x-request-id';
 @Injectable()
 export class CorrelationIdMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction): void {
+    if (/\/agent\/(?:chat|wishlist\/chat|confirm|cancel)\/?$/i.test(req.path)) {
+      res.setHeader('Cache-Control', 'private, no-store');
+      delete req.headers[CORRELATION_ID_HEADER];
+      delete req.headers[REQUEST_ID_HEADER];
+    }
     // 1. Trích xuất Correlation ID từ header hoặc sinh UUID v4 mới
     const rawHeader =
       req.headers[CORRELATION_ID_HEADER] ||

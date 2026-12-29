@@ -1,3 +1,4 @@
+import { invalidateAgent } from '../agent/session';
 import { create } from 'zustand';
 import * as SecureStore from '../utils/secureStore';
 import apiClient from '../api/apiClient';
@@ -97,6 +98,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: async () => {
+    invalidateAgent();
     try {
       const refreshToken = await SecureStore.getItemAsync('userRefreshToken');
       if (refreshToken && apiClient?.post) {

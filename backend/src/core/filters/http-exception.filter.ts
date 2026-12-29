@@ -17,6 +17,25 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
     const request = ctx.getRequest<Request>();
+    // This branch must run before validation details or raw exceptions reach the logger.
+    if (/\/agent\/(?:chat|wishlist\/chat|confirm|cancel)\/?$/i.test(request.path)) {
+      response.setHeader('Cache-Control', 'private, no-store');
+      const s = exception instanceof HttpException ? exception.getStatus() : 503;
+      const body = exception instanceof HttpException ? exception.getResponse() : null;
+      const code = body && typeof body === 'object' && 'code' in body ? body.code : '';
+      const safe: Record<number, string> = {
+        400: 'INVALID_INPUT', 401: 'SESSION_EXPIRED', 403: 'CUSTOMER_REQUIRED',
+        404: 'ORDER_UNAVAILABLE', 409: code === 'REQUEST_CONFLICT' ? code : 'TURN_CONFLICT',
+        413: 'BODY_TOO_LARGE', 429: 'RATE_LIMITED',
+        503: code === 'TURN_UNCERTAIN' || code === 'AGENT_DISABLED' ? code : 'SESSION_UNAVAILABLE',
+      };
+      if (!/\/agent\/chat\/?$/i.test(request.path)) {
+        safe[404]='DRAFT_UNAVAILABLE';
+        safe[410]='DRAFT_EXPIRED';
+        safe[409]=['ALREADY_CONFIRMED','CANCELLED','SUPERSEDED','REQUEST_CONFLICT','PRODUCT_CHANGED','KEY_CONFLICT'].includes(String(code))?String(code):'TURN_CONFLICT';
+      }
+      return response.status(safe[s] ? s : 503).json({ code: safe[s] ?? safe[503] });
+    }
 
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
     let message: string | object = 'Đã xảy ra lỗi, vui lòng thử lại sau';

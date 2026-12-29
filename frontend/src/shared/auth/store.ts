@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { createClient } from "redis";
 import { ApiError } from "@/shared/api/errors";
 
@@ -53,10 +53,66 @@ export async function closeSessionStore() {
   if (client?.isOpen) await client.close();
   client = undefined;
 }
+// The additional index exists only in the isolated order lab. No account data
+// or credential is placed in the private conversation store.
+const unlinkOrders = `
+local binding = redis.call('GET', KEYS[1]..':orders')
+if binding then
+  local idx=redis.call('GET',binding..':index')
+  if idx then redis.call('HDEL',idx,binding) end
+  redis.call('DEL',binding,binding..':box',binding..':index',KEYS[1]..':orders')
+end
+`;
+function orderLab() {
+  return (
+    process.env.NODE_ENV !== "production" &&
+    (process.env.AGENT_ORDER_LAB === "1" || process.env.AGENT_WISHLIST_LAB === "1")
+  );
+}
+function webKey(id: string) {
+  const prefix = process.env.SESSION_KEY_PREFIX || "glowup:web:session:";
+  if (!/^[a-zA-Z0-9:_-]+:$/.test(prefix)) throw new ApiError(503, "SESSION_UNAVAILABLE");
+  return `${prefix}{${createHash("sha256").update(id).digest("hex")}}`;
+}
+export async function bindOrderSession(
+  id: string,
+  value: { version: number; accessToken: string; expiresAt: number },
+  key: string,
+) {
+  if (!orderLab() || !validId(id)) throw new ApiError(401, "SESSION_EXPIRED");
+  const name =
+    "orders:" +
+    createHmac("sha256", key)
+      .update("web:" + value.accessToken)
+      .digest("hex");
+  const client = await redis();
+  const ok = await client.eval(
+    `
+    local raw=redis.call('GET',KEYS[1])
+    if not raw then return 0 end
+    local current=cjson.decode(raw)
+    if current.version~=tonumber(ARGV[1]) or current.state~='active' then return 0 end
+    local link=redis.call('GET',KEYS[1]..':orders')
+    if link and link~=KEYS[2] then return 0 end
+    if not link then
+      if redis.call('EXISTS',KEYS[2])==1 then return 0 end
+      redis.call('SET',KEYS[1]..':orders',KEYS[2],'PXAT',ARGV[2])
+      redis.call('SET',KEYS[2],ARGV[3],'PXAT',ARGV[2])
+    end
+    return redis.call('EXISTS',KEYS[2])
+  `,
+    {
+      keys: [webKey(id), name],
+      arguments: [String(value.version), String(value.expiresAt), opaqueId()],
+    },
+  );
+  if (ok !== 1) throw new ApiError(401, "SESSION_EXPIRED");
+}
 const casScript = `
 if redis.call('GET', KEYS[2]) ~= ARGV[1] then return 0 end
 local current = redis.call('GET', KEYS[1])
 if not current or cjson.decode(current).version ~= tonumber(ARGV[2]) then return 0 end
+if ARGV[5]=='1' then ${unlinkOrders} end
 redis.call('SET', KEYS[1], ARGV[3], 'PXAT', ARGV[4])
 return 1`;
 const releaseScript = `if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end`;
@@ -64,7 +120,7 @@ const releaseScript = `if redis.call('GET', KEYS[1]) == ARGV[1] then return redi
 export function createRedisStore(): SessionStore {
   const prefix = process.env.SESSION_KEY_PREFIX || "glowup:web:session:";
   if (!/^[a-zA-Z0-9:_-]+:$/.test(prefix)) throw new ApiError(503, "SESSION_UNAVAILABLE");
-  const key = (id: string) => `${prefix}{${createHash("sha256").update(id).digest("hex")}}`;
+  const key = webKey;
   async function run<T>(
     fn: (connection: Awaited<ReturnType<typeof redis>>) => Promise<T>,
   ): Promise<T> {
@@ -92,7 +148,12 @@ export function createRedisStore(): SessionStore {
       }),
     remove: (id) =>
       run(async (c) => {
-        await c.del(key(id));
+        if (orderLab())
+          await c.eval(unlinkOrders + " return redis.call('DEL',KEYS[1])", {
+            keys: [key(id)],
+            arguments: [],
+          });
+        else await c.del(key(id));
       }),
     lock: (id, owner, ttl) =>
       run(
@@ -111,7 +172,13 @@ export function createRedisStore(): SessionStore {
         async (c) =>
           (await c.eval(casScript, {
             keys: [key(id), `${key(id)}:lock`],
-            arguments: [owner, String(version), JSON.stringify(value), String(expiresAt)],
+            arguments: [
+              owner,
+              String(version),
+              JSON.stringify(value),
+              String(expiresAt),
+              orderLab() ? "1" : "0",
+            ],
           })) === 1,
       ),
   };

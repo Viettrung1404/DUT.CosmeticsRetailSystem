@@ -5,6 +5,11 @@ import { BlogQueryDto } from '../presentation/experience.dto';
 import { publicHtml, publicUrl } from '../domain/public-content';
 import { UpstashRedisService } from '@core/cache/upstash-redis.service';
 
+const visibleFaqs = {
+  where: { isActive: true },
+  orderBy: [{ sortOrder: 'asc' as const }, { id: 'asc' as const }],
+  take: 200,
+};
 const blogSelect = {
   id: true,
   title: true,
@@ -25,6 +30,23 @@ export class ContentService {
     @Optional() private readonly cache?: VersionedPublicCacheService,
     @Optional() private readonly redis?: UpstashRedisService,
   ) {}
+  // Internal read only. A new snapshot is required even while the public cache is warm.
+  async policySnapshot(slugs: readonly string[]) {
+    const [pages, faqs] = await this.db.$transaction(
+      [
+        this.db.page.findMany({
+          where: { slug: { in: [...slugs] }, isPublished: true },
+          select: { id: true, slug: true, title: true, content: true, updatedAt: true },
+        }),
+        this.db.faq.findMany({
+          ...visibleFaqs,
+          select: { id: true, question: true, answer: true, category: true, updatedAt: true },
+        }),
+      ],
+      { isolationLevel: 'RepeatableRead' },
+    );
+    return { pages, faqs };
+  }
   async page(slug: string) {
     return this.cache
       ? this.cache.remember(`page:${encodeURIComponent(slug)}`, () =>
@@ -129,9 +151,7 @@ export class ContentService {
   }
   private async loadFaqs() {
     const rows = await this.db.faq.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
-      take: 200,
+      ...visibleFaqs,
       select: { id: true, question: true, answer: true, category: true },
     });
     const groups = new Map<

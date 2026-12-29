@@ -1,0 +1,101 @@
+[
+  {
+    "key": "chinh-sach-doi-tra",
+    "title": "Hỗ trợ đổi trả",
+    "html": "<p>Thời hạn gửi yêu cầu đổi trả phụ thuộc lý do và phiên bản chính sách của đơn. Theo chính sách hiện hành, tính từ khi giao hàng theo ghi nhận của hệ thống, hàng hỏng khi vận chuyển có hạn 2 ngày, giao nhầm hoặc đổi ý 7 ngày, sản phẩm lỗi hoặc dị ứng 14 ngày, hàng hết hạn 30 ngày. Mở đơn đã giao hoặc hoàn tất để kiểm tra lý do, số lượng, tình trạng sử dụng và bằng chứng cần cung cấp cho từng mặt hàng trước khi gửi yêu cầu.</p><p>Yêu cầu được kiểm tra trước khi chấp thuận. Giữ nguyên bao bì, phụ kiện và thông tin lô nếu còn; tình trạng thực nhận quyết định khả năng nhập lại kho hoặc phương án xử lý.</p><p>Số tiền được tính theo phần giá trị thực trả của mặt hàng, sau phân bổ ưu đãi và điểm. Điểm và quyền lợi được đối soát khi yêu cầu hoàn tất; đổi sang mặt hàng khác cần xác nhận báo giá mới.</p>"
+  },
+  {
+    "key": "chinh-sach-bao-mat",
+    "title": "Thông tin tài khoản và quyền riêng tư",
+    "html": "<p>GlowUp sử dụng thông tin tài khoản, địa chỉ và đơn mua để phục vụ đăng nhập, giao hàng, chăm sóc sau bán hàng và chương trình thành viên.</p><p>Bạn nên sử dụng mật khẩu riêng, không chia sẻ mã xác thực và đăng xuất trên thiết bị dùng chung. Chỉ cập nhật địa chỉ nhận hàng trong phiên đăng nhập của chính bạn.</p><p>Khi cần tra cứu hoặc đề nghị xử lý thông tin của mình, gửi yêu cầu hỗ trợ từ tài khoản để được xác minh. Không công khai địa chỉ, số điện thoại hoặc thông tin giao dịch trong đánh giá sản phẩm.</p>"
+  },
+  {
+    "key": "chinh-sach-giao-hang",
+    "title": "Giao hàng và phí vận chuyển",
+    "html": "<p>Phí vận chuyển chuẩn là 30.000 đồng. Tính trên tiền hàng sau ưu đãi, mã giảm giá và điểm, GlowUp hỗ trợ 15.000 đồng từ 129.000 đồng, hỗ trợ 25.000 đồng từ 359.000 đồng và miễn phí từ 459.000 đồng. Chương trình miễn phí riêng có thể áp dụng. Phí thực tế theo báo giá tại bước thanh toán.</p><p>Địa chỉ và số điện thoại nhận hàng phải đầy đủ để hỗ trợ bàn giao. Phí và tổng tiền được hiển thị ở bước xác nhận đơn trước khi bạn đặt hàng.</p><p>Bạn có thể theo dõi các mốc xác nhận, xử lý, đang giao và đã giao trong tài khoản. Thời gian nhận hàng phụ thuộc khu vực và tình trạng bàn giao; GlowUp không cam kết thời gian khi đơn chưa được xác nhận.</p>"
+  },
+  {
+    "key": "F1",
+    "title": "Làm thế nào để kiểm tra hạn sử dụng (EXP) và hạn mở nắp (PAO)?",
+    "category": "Cam kết chính hãng & Nguồn gốc",
+    "answer": "<p>Hạn sử dụng (EXP) được in dập nổi hoặc in laser rõ nét trên bao bì gốc và tem phụ tiếng Việt. Với mỹ phẩm đã mở nắp niêm phong, hãy lưu ý ký hiệu chiếc hộp mở nắp (PAO - Period After Opening) như 6M (6 tháng), 12M (12 tháng). Đây là khoảng thời gian hoạt chất phát huy hiệu quả dưỡng da tối ưu nhất.</p>"
+  },
+  {
+    "key": "F3",
+    "title": "Vì sao bao bì hoặc mùi hương sản phẩm có thể khác đôi chút so với trước đây?",
+    "category": "Cam kết chính hãng & Nguồn gốc",
+    "answer": "<p>Các thương hiệu mỹ phẩm thường xuyên cải tiến bao bì hoặc tinh chỉnh công thức (reformulation) để tăng hiệu quả và tuân thủ quy chuẩn dược mỹ phẩm mới. Ngoài ra, các sản phẩm thuần chay hoặc chứa chiết xuất thiên nhiên có thể có độ đậm nhạt mùi tự nhiên giữa các đợt thu hoạch nguyên liệu.</p>"
+  },
+  {
+    "key": "F4",
+    "title": "GlowUp có hỗ trợ giao nhanh hỏa tốc 2H (GlowUp Now 2H) không?",
+    "category": "Giao nhận & Đồng kiểm",
+    "answer": "<p>Giao hỏa tốc 2 giờ là thời gian dự kiến. Hệ thống cần xác định được địa chỉ giao và tìm được chi nhánh trong phạm vi 10 km, đang mở cửa, còn khả năng xử lý và đủ hàng cho cả đơn. Bạn kiểm tra xem tùy chọn hỏa tốc có khả dụng và xem phí ở bước thanh toán. Giờ đặt hàng không bảo đảm giao đúng 120 phút.</p>"
+  },
+  {
+    "key": "F5",
+    "title": "Tôi có được mở hộp kiểm tra hàng (đồng kiểm) khi shipper giao tới không?",
+    "category": "Giao nhận & Đồng kiểm",
+    "answer": "<p>Có. GlowUp áp dụng chính sách ĐỒNG KIỂM 100%. Quý khách có quyền mở thùng carton kiểm tra ngoại quan (đúng sản phẩm, đúng biến thể, nguyên vẹn tem seal, không móp méo đổ vỡ) trước khi ký nhận hoặc thanh toán tiền thu hộ COD cho nhân viên giao hàng.</p>"
+  },
+  {
+    "key": "F7",
+    "title": "Phí vận chuyển toàn quốc và chính sách Freeship tính như thế nào?",
+    "category": "Giao nhận & Đồng kiểm",
+    "answer": "<p>Phí vận chuyển chuẩn là 30.000 đồng. Tính trên tiền hàng sau ưu đãi, mã giảm giá và điểm, GlowUp hỗ trợ 15.000 đồng từ 129.000 đồng, hỗ trợ 25.000 đồng từ 359.000 đồng và miễn phí từ 459.000 đồng. Chương trình miễn phí riêng có thể áp dụng. Phí thực tế theo báo giá tại bước thanh toán.</p>"
+  },
+  {
+    "key": "F8",
+    "title": "GlowUp có chính sách bảo hành gì nếu da tôi bị kích ứng hoặc dị ứng mỹ phẩm?",
+    "category": "Chính sách đổi trả & Làn da",
+    "answer": "<p>Nếu nghi kích ứng hoặc dị ứng, bạn nên ngừng sử dụng và hỏi chuyên gia y tế khi cần. Theo chính sách hiện hành, yêu cầu trả do dị ứng có thời hạn 14 ngày tính từ mốc giao hàng hệ thống ghi nhận, cần ít nhất một ảnh và lượng đã dùng không quá 20%. Hồ sơ cần được xét duyệt thủ công. Bạn mở đơn để kiểm tra điều kiện của từng sản phẩm theo phiên bản chính sách áp dụng. Việc gửi yêu cầu không bảo đảm được hoàn tiền.</p>"
+  },
+  {
+    "key": "F9",
+    "title": "Nếu sản phẩm bị lỗi vòi xịt, nứt vỡ hoặc giao nhầm thì đổi trả thế nào?",
+    "category": "Chính sách đổi trả & Làn da",
+    "answer": "<p>Thời hạn yêu cầu đổi trả được tính từ mốc giao hàng hệ thống ghi nhận. Theo chính sách hiện hành, hàng vỡ hỏng khi vận chuyển có hạn 2 ngày, cần ảnh và video, chưa qua sử dụng. Giao nhầm có hạn 7 ngày, cần ảnh, chưa qua sử dụng. Lỗi sản phẩm có hạn 14 ngày, cần ảnh và video, đã dùng không quá 10% và phải xét duyệt thủ công. Mở chi tiết đơn để xem điều kiện áp dụng từng sản phẩm. Không tự động đổi mới khi gửi yêu cầu.</p>"
+  },
+  {
+    "key": "F10",
+    "title": "Điều kiện để đổi trả sản phẩm do không ưng ý hoặc đổi ý là gì?",
+    "category": "Chính sách đổi trả & Làn da",
+    "answer": "<p>Sản phẩm đổi trả do nhu cầu cá nhân cần giữ nguyên màng co seal, tem niêm phong của nhà sản xuất, chưa qua sử dụng, kèm đầy đủ vỏ hộp và quà tặng (nếu có). Quý khách có thể gửi yêu cầu đổi trả ngay trên mục Quản lý đơn hàng trong tài khoản.</p>"
+  },
+  {
+    "key": "F11",
+    "title": "Thời gian nhận lại tiền hoàn sau khi hủy đơn hoặc đổi trả là bao lâu?",
+    "category": "Chính sách đổi trả & Làn da",
+    "answer": "<p>Không có thời hạn nhận tiền hoàn cố định cho mọi trường hợp. Thời điểm tiền về còn phụ thuộc tình trạng xử lý và phương thức thanh toán. Với đơn hủy hoặc đổi trả, bạn kiểm tra trạng thái trong tài khoản và liên hệ hỗ trợ nếu cần đối soát. Gửi yêu cầu khác với việc đã hoàn tiền thành công.</p>"
+  },
+  {
+    "key": "F12",
+    "title": "Cách thức tích lũy điểm thưởng GlowUp Xu và các hạng thành viên?",
+    "category": "Thành viên & Tích điểm GlowUp Xu",
+    "answer": "<p>Điểm thưởng của đơn đủ điều kiện được tính bằng tổng tiền đơn nhân tỷ lệ tích điểm và hệ số hạng thành viên, làm tròn xuống. Cấu hình hiện tại dùng tỷ lệ 1% và hệ số 1 cho cả bốn hạng Bronze, Silver, Gold và Diamond. Bạn xem số điểm thực nhận trong lịch sử tích điểm của tài khoản.</p>"
+  },
+  {
+    "key": "F13",
+    "title": "1 điểm GlowUp Xu quy đổi được bao nhiêu tiền và cách dùng ra sao?",
+    "category": "Thành viên & Tích điểm GlowUp Xu",
+    "answer": "<p>Khi quy đổi, 1 điểm GlowUp Xu bằng 1 đồng. Bạn cần đăng nhập để dùng điểm khi thanh toán trên web. Có thể dùng cùng mã giảm giá hợp lệ. Số điểm dùng không vượt quá số dư và phần tiền hàng còn lại sau khuyến mãi và mã giảm giá. Điểm không trừ vào cước vận chuyển.</p>"
+  },
+  {
+    "key": "F15",
+    "title": "Điểm tích lũy có bị hết hạn sử dụng không?",
+    "category": "Thành viên & Tích điểm GlowUp Xu",
+    "answer": "<p>Bạn kiểm tra thời hạn của từng giao dịch trong lịch sử điểm của tài khoản. Nếu giao dịch không ghi ngày hết hạn, hãy liên hệ hỗ trợ để xác minh. Không có căn cứ áp dụng một thời hạn cố định cho mọi lần tích điểm hoặc cam kết nhắc hạn tự động.</p>"
+  },
+  {
+    "key": "F18",
+    "title": "Giá bán tại Showroom có đồng nhất với trên Website không?",
+    "category": "Showroom & Dịch vụ Soi da",
+    "answer": "<p>Bạn nên đối chiếu giá của cùng phiên bản sản phẩm và ưu đãi tại bước thanh toán trên website với báo giá tại quầy. Hệ thống tính khuyến mãi theo sản phẩm, số lượng và điều kiện của mã ở thời điểm mua. Không nên mặc định giá cuối cùng, quà và mã giảm giá luôn đồng nhất giữa website và showroom.</p>"
+  },
+  {
+    "key": "F19",
+    "title": "Dịch vụ Đặt hàng Online - Nhận tại Showroom (Click & Collect) hoạt động thế nào?",
+    "category": "Showroom & Dịch vụ Soi da",
+    "answer": "<p>Nhận tại showroom chỉ áp dụng khi có tùy chọn nhận tại cửa hàng cho đơn của bạn. Bạn cần đăng nhập, chọn cửa hàng nếu hệ thống cho phép và kiểm tra xác nhận của cửa hàng trước khi đến. Đơn khách chưa đăng nhập không hỗ trợ nhận tại showroom. Thời gian chuẩn bị cần được xác minh theo đơn.</p>"
+  }
+]

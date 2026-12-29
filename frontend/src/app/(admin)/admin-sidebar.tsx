@@ -27,6 +27,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
+  { name: "Tri thức trợ lý", href: "/admin/knowledge", icon: ShieldCheck },
   {
     name: "Tổng quan Dashboard",
     href: "/admin",
@@ -113,9 +114,7 @@ export function AdminSidebar({ onClose }: { onClose?: () => void } = {}) {
           Phân Hệ Vận Hành
         </p>
         {NAV_ITEMS.map((item) => {
-          const isActive = item.exact
-            ? pathname === item.href
-            : pathname.startsWith(item.href);
+          const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href);
           const Icon = item.icon;
 
           return (
@@ -130,7 +129,9 @@ export function AdminSidebar({ onClose }: { onClose?: () => void } = {}) {
               }`}
             >
               <div className="flex items-center gap-3 truncate">
-                <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-slate-400"}`} />
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-slate-400"}`}
+                />
                 <span className="truncate">{item.name}</span>
               </div>
               {isActive && <ChevronRight className="w-3.5 h-3.5 text-rose-200 shrink-0" />}

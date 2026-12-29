@@ -9,6 +9,7 @@ import {
   establishSession,
   sessionId,
   sessionTtl,
+  rotateOrderEpoch,
   upstream,
 } from "@/shared/auth/server";
 import { failure, json, mutationBody } from "@/shared/auth/http";
@@ -55,6 +56,7 @@ export async function POST(request: Request, context: { params: Promise<{ action
           }
         }
       } finally {
+        rotateOrderEpoch(jar);
         jar.set(cookieName(), "", { ...cookieOptions(), maxAge: 0 });
       }
       return json({ revoked });

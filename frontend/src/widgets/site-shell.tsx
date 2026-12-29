@@ -124,8 +124,7 @@ export function SiteHeader({
       <header className="site-header">
         <div className="announcement">
           <div className="site-container announcement-inner">
-            Mua là có quà · Đơn từ 129k→ Freeship 15k · Đơn từ 359k → Freeship 25k · Đơn từ 459k →
-            Freeship toàn quốc · Mua online nhận tại cửa hàng
+            Mua là có quà · Sau ưu đãi và điểm · Hỗ trợ phí giao 15k từ 129k, 25k từ 359k · Miễn phí từ 459k · Mua online nhận tại cửa hàng
           </div>
         </div>
         <div className="header-main site-container">

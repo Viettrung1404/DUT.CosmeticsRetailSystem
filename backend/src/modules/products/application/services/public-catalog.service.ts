@@ -10,6 +10,8 @@ import { OpenSearchProductService } from '../../infrastructure/search/opensearch
 import { RolloutHealth } from '@modules/product-search/rollout';
 import { ProductSearch, Retrieval, route } from '@modules/product-search/search.service';
 import { Candidate, understand } from '@modules/product-search/ranking';
+// Internal provenance only. JSON responses keep the existing price fallback.
+export const verifiedVariantPrice = Symbol('verifiedVariantPrice');
 interface PublicOffer {
   isFlashSale?: boolean;
   slotStartHour?: number | null;
@@ -372,6 +374,27 @@ export class PublicCatalogService {
       { id: string; productId: string; price: Prisma.Decimal }[]
     >`SELECT id, product_id AS "productId", sprint5_variant_price(id,${tier}::numeric) AS price FROM product_variants WHERE product_id=ANY(${productIds}::uuid[]) AND is_active=true`;
   }
+  // Public shopping uses only confirmed single-unit prices. Promotion metadata
+  // is not consumed, and price reads can run concurrently with product hydration.
+  async advisorCandidates(query:string){
+    return this.intelligent?.retrieve(query,async(q,size)=>this.searchService?.isAvailable?this.searchService.search(q,0,size):null);
+  }
+  async advisorOrder(rows:import("../../../product-search/ranking").Candidate[], result:import("../../../product-search/search.service").Retrieval){
+    return this.intelligent?.rank(rows,result,true)??rows;
+  }
+  async shoppingSelection(productIds: string[]) {
+    const [rows, prices] = await Promise.all([
+      this.db.product.findMany({
+        where: { id: { in: productIds }, isActive: true, category: { isActive: true },
+          variants: { some: { isActive: true } },
+          OR: [{ brandId: null }, { brand: { isActive: true } }] },
+        include: productIncludeConfig,
+      }),
+      this.variantPrices(productIds, await this.tier()),
+    ]);
+    return rows.map(row => this.present(row, prices));
+  }
+
   async byIds(productIds: string[], userId?: string) {
     const rows = await this.db.product.findMany({
       where: { id: { in: productIds }, isActive: true, category: { isActive: true },
@@ -395,12 +418,14 @@ export class PublicCatalogService {
     const product = ProductResponseDto.fromDomain(ProductMapper.toDomain(raw));
     const variants = product.variants
       .filter((v) => v.isActive)
-      .map((v) => ({
-        ...v,
-        effectivePrice: Number(
-          prices.find((p) => p.id === v.id)?.price ?? v.price,
-        ),
-      }));
+      .map((v) => {
+        const price = prices.find((p) => p.id === v.id)?.price;
+        return {
+          ...v,
+          [verifiedVariantPrice]: price != null,
+          effectivePrice: Number(price ?? v.price),
+        };
+      });
     const values = variants.map((v) => v.effectivePrice);
     const promotions = offers
       .filter(

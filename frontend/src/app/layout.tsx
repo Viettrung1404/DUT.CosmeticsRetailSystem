@@ -3,6 +3,8 @@ import { Be_Vietnam_Pro, Montserrat } from "next/font/google";
 import { getServerEnv } from "@/shared/config/env";
 import { PAGE_TITLE_TEMPLATE } from "@/shared/config/metadata";
 import { Providers } from "./providers";
+import { ChatWidget } from "@/features/customer-agent/chat-widget";
+import { labKey, liveKey } from "@/features/customer-agent/server";
 import "./globals.css";
 import "@/features/catalog/content.css";
 import "@/features/account/commerce.css";
@@ -40,7 +42,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="vi" className={`${bodyFont.variable} ${headingFont.variable}`}>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          {(liveKey() || labKey()) && <ChatWidget demo={!!labKey()} />}
+        </Providers>
       </body>
     </html>
   );

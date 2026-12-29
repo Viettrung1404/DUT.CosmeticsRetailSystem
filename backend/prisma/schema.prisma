@@ -228,6 +228,54 @@ model Brand {
   @@map("brands")
 }
 
+model AgentDocument {
+  sourceId      String @id @map("source_id")
+  activeVersion String? @map("active_version")
+  changedAt     DateTime @default(now()) @map("changed_at") @db.Timestamptz
+  versions      AgentVersion[] @relation("Versions")
+  active        AgentVersion? @relation("Active", fields: [sourceId, activeVersion], references: [sourceId, version], onDelete: NoAction, onUpdate: NoAction, map: "agent_active_source")
+  @@map("agent_documents")
+}
+
+model AgentVersion {
+  version   String @id
+  sourceId  String @map("source_id")
+  snapshot  Json @db.JsonB
+  indexed   Boolean @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  owner     AgentDocument @relation("Versions", fields: [sourceId], references: [sourceId], onDelete: NoAction, onUpdate: NoAction)
+  activeIn  AgentDocument[] @relation("Active")
+  chunks    AgentChunk[]
+  @@unique([sourceId, version])
+  @@map("agent_versions")
+}
+
+model AgentChunk {
+  version     String
+  sectionId   String @map("section_id")
+  parentId    String @map("parent_id")
+  scope       String
+  headingPath Json @map("heading_path") @db.JsonB
+  content     String
+  embedding   Unsupported("halfvec(1024)")?
+  model       String?
+  source      AgentVersion @relation(fields: [version], references: [version], onDelete: NoAction, onUpdate: NoAction)
+  @@id([version, sectionId])
+  @@map("agent_chunks")
+}
+
+model AgentReviewEvent {
+  id        BigInt @id @default(autoincrement())
+  actor     String @db.Uuid
+  action    String
+  sourceId  String @map("source_id")
+  version   String
+  snapshot  Json @db.JsonB
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  @@index([sourceId, createdAt(sort: Desc)], map: "agent_review_source")
+  @@map("agent_review_events")
+}
+
 model ProductSearchProfile {
   productId String @id @map("product_id") @db.Uuid
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
@@ -1447,6 +1495,58 @@ model Wishlist {
   @@unique([customerId, productId])
   @@index([customerId, createdAt, id])
   @@map("wishlists")
+}
+
+// State checks and the partial unique index are defined in the migration.
+model AgentWishScope {
+  scope         String @id
+  userId        String @map("user_id") @db.Uuid
+  customerId    String @map("customer_id") @db.Uuid
+  binding       String
+  thread        String
+  sourceVersion BigInt @map("source_version")
+  version       BigInt
+  generation    String @db.Uuid
+  expiresAt     DateTime @map("expires_at") @db.Timestamptz
+  turns         AgentWishTurn[]
+  drafts        AgentWishDraft[]
+
+  @@index([expiresAt], map: "agent_wish_expiry")
+  @@map("agent_wish_scopes")
+}
+
+model AgentWishTurn {
+  scope      String
+  thread     String
+  requestId  String @map("request_id")
+  inputHash  String @map("input_hash")
+  generation String @db.Uuid
+  answer     Json @db.JsonB
+  owner      AgentWishScope @relation(fields: [scope], references: [scope], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([scope, thread, requestId])
+  @@map("agent_wish_turns")
+}
+
+model AgentWishDraft {
+  id         String @id @db.Uuid
+  scope      String
+  thread     String
+  generation String @db.Uuid
+  productId  String @map("product_id") @db.Uuid
+  ref        String
+  slug       String
+  name       String
+  desired    Boolean @default(true)
+  createdAt  DateTime @map("created_at") @db.Timestamptz
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz
+  state      String @default("PENDING")
+  endedAt    DateTime? @map("ended_at") @db.Timestamptz
+  receiptId  String? @unique @map("receipt_id") @db.Uuid
+  owner      AgentWishScope @relation(fields: [scope], references: [scope], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([scope, thread], map: "agent_wish_history")
+  @@map("agent_wish_drafts")
 }
 
 model Review {

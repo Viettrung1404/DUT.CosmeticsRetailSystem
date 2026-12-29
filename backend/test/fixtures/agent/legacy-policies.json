@@ -1,0 +1,206 @@
+[
+  {
+    "sourceId": "page-fc0e6b26bba1903e592d8333f65803d21531ee6a4837301654bf3fe6297d1174",
+    "updatedAt": "2026-10-27T15:47:01.092Z",
+    "version": "970f4741fae23d940debd49798739689093905e6b9406da87b3146963f62eabb",
+    "url": "/chinh-sach-giao-hang",
+    "title": "Giao hàng và phí vận chuyển",
+    "html": "<p>Phí vận chuyển tiêu chuẩn là 30.000 đồng cho đơn dưới 500.000 đồng sau ưu đãi. Đơn đạt ngưỡng được miễn phí; chương trình miễn phí vận chuyển riêng có thể có điều kiện khác.</p><p>Địa chỉ và số điện thoại nhận hàng phải đầy đủ để hỗ trợ bàn giao. Phí và tổng tiền được hiển thị ở bước xác nhận đơn trước khi bạn đặt hàng.</p><p>Bạn có thể theo dõi các mốc xác nhận, xử lý, đang giao và đã giao trong tài khoản. Thời gian nhận hàng phụ thuộc khu vực và tình trạng bàn giao; GlowUp không cam kết thời gian khi đơn chưa được xác nhận.</p>"
+  },
+  {
+    "sourceId": "page-a9d52f9293aca72bbe5af5190cccd708de23f0b011028bc891545a369ed82f50",
+    "updatedAt": "2026-10-27T15:47:01.092Z",
+    "version": "609f4d0886e37f6bf33635475e55b140beb9048a572676a286684d2dd1bc234b",
+    "url": "/chinh-sach-doi-tra",
+    "title": "Hỗ trợ đổi trả",
+    "html": "<p>Bạn có thể tạo yêu cầu đổi trả trong vòng bảy ngày kể từ khi đơn hoàn tất. Chọn đơn và số lượng sản phẩm cần xử lý, trình bày lý do và cung cấp thông tin đối chiếu khi được yêu cầu.</p><p>Yêu cầu được kiểm tra trước khi chấp thuận. Giữ nguyên bao bì, phụ kiện và thông tin lô nếu còn; tình trạng thực nhận quyết định khả năng nhập lại kho hoặc phương án xử lý.</p><p>Số tiền được tính theo phần giá trị thực trả của mặt hàng, sau phân bổ ưu đãi và điểm. Điểm và quyền lợi được đối soát khi yêu cầu hoàn tất; đổi sang mặt hàng khác cần xác nhận báo giá mới.</p>"
+  },
+  {
+    "sourceId": "page-b847b27a3a66b4dfeb25b40edd3b25e60e13edad684c834c750948ceb49192e5",
+    "updatedAt": "2026-10-27T15:47:01.092Z",
+    "version": "79cbf3a4f9051e0eb8f2b5871337699fecef4ec77000af8de4a9c5171ccb6576",
+    "url": "/chinh-sach-bao-mat",
+    "title": "Thông tin tài khoản và quyền riêng tư",
+    "html": "<p>GlowUp sử dụng thông tin tài khoản, địa chỉ và đơn mua để phục vụ đăng nhập, giao hàng, chăm sóc sau bán hàng và chương trình thành viên.</p><p>Bạn nên sử dụng mật khẩu riêng, không chia sẻ mã xác thực và đăng xuất trên thiết bị dùng chung. Chỉ cập nhật địa chỉ nhận hàng trong phiên đăng nhập của chính bạn.</p><p>Khi cần tra cứu hoặc đề nghị xử lý thông tin của mình, gửi yêu cầu hỗ trợ từ tài khoản để được xác minh. Không công khai địa chỉ, số điện thoại hoặc thông tin giao dịch trong đánh giá sản phẩm.</p>"
+  },
+  {
+    "sourceId": "faq-a82fc4224a1212c1dbcfc2bd2f967db3753ae4c7a4db5850aff2805b3a8914ef",
+    "updatedAt": "2026-11-22T06:48:16.703Z",
+    "version": "f3979290c5120ecaa4ed3b0b4c03bf17e14ec0d217518dd14802bc50cae5ad52",
+    "url": "/faq",
+    "title": "Làm sao GlowUp đảm bảo 100% sản phẩm là hàng chính hãng?",
+    "html": "<p>GlowUp hợp tác trực tiếp với các thương hiệu mỹ phẩm và nhà phân phối độc quyền chính thức tại Việt Nam (L'Oréal, Cocoon, Banila Co, Clio, Goodal...). 100% sản phẩm có hóa đơn VAT và chứng từ nhập khẩu chính ngạch. GlowUp cam kết đền bù 200% nếu phát hiện sản phẩm không chính hãng.</p>",
+    "category": "Cam kết chính hãng & Nguồn gốc"
+  },
+  {
+    "sourceId": "faq-b11104060a33fa3fe77ffdaa5a1d65c3ddcc102cd9f06ab262657835ad4558ea",
+    "updatedAt": "2026-11-22T06:48:17.184Z",
+    "version": "d3c92793f73cf5206d9b41c46e18d9786f65fb68a0850d55cd16982bc5a00b36",
+    "url": "/faq",
+    "title": "Làm thế nào để kiểm tra hạn sử dụng (EXP) và hạn mở nắp (PAO)?",
+    "html": "<p>Hạn sử dụng (EXP) được in dập nổi hoặc in laser rõ nét trên bao bì gốc và tem phụ tiếng Việt. Với mỹ phẩm đã mở nắp niêm phong, hãy lưu ý ký hiệu chiếc hộp mở nắp (PAO - Period After Opening) như 6M (6 tháng), 12M (12 tháng). Đây là khoảng thời gian hoạt chất phát huy hiệu quả dưỡng da tối ưu nhất.</p>",
+    "category": "Cam kết chính hãng & Nguồn gốc"
+  },
+  {
+    "sourceId": "faq-339283e1e52a2ced7ff0578d8f3ce191f7a6e8d69ace8fcf97cdbaeec34d29e2",
+    "updatedAt": "2026-11-22T06:48:17.420Z",
+    "version": "67d32690ddc5c82b16de7e136e6d3e0c5d81aa0676e55160fbc61bc5616ba04d",
+    "url": "/faq",
+    "title": "Sản phẩm có đầy đủ tem phụ tiếng Việt và tem niêm phong không?",
+    "html": "<p>Theo quy chuẩn của Bộ Y Tế, mọi sản phẩm nhập khẩu chính ngạch tại GlowUp đều có tem phụ tiếng Việt thể hiện rõ thành phần công thức, công dụng, hướng dẫn sử dụng, hạn dùng và đơn vị nhập khẩu. Sản phẩm còn có tem chống hàng giả hoặc tem niêm phong hologram của nhãn hàng.</p>",
+    "category": "Cam kết chính hãng & Nguồn gốc"
+  },
+  {
+    "sourceId": "faq-cf0abcd4649cc94937cf800ceb2aed76a48cbf071d257a48354ba87d2fb1e38b",
+    "updatedAt": "2026-11-22T06:48:17.655Z",
+    "version": "d45deb9a69763800641646bbc5a9912d08fda0942d05a9c8a81c7b9402775e78",
+    "url": "/faq",
+    "title": "Vì sao bao bì hoặc mùi hương sản phẩm có thể khác đôi chút so với trước đây?",
+    "html": "<p>Các thương hiệu mỹ phẩm thường xuyên cải tiến bao bì hoặc tinh chỉnh công thức (reformulation) để tăng hiệu quả và tuân thủ quy chuẩn dược mỹ phẩm mới. Ngoài ra, các sản phẩm thuần chay hoặc chứa chiết xuất thiên nhiên có thể có độ đậm nhạt mùi tự nhiên giữa các đợt thu hoạch nguyên liệu.</p>",
+    "category": "Cam kết chính hãng & Nguồn gốc"
+  },
+  {
+    "sourceId": "faq-b698e1582cb3e5118e05d154b6276e93174cc2a8c9c93ac984b6d43e348e5294",
+    "updatedAt": "2026-11-22T06:48:17.892Z",
+    "version": "f794d71c1c8dd56c08aef0d8abf76068cfbeaf7357cdd1dafcf99f0f275d08f5",
+    "url": "/faq",
+    "title": "GlowUp có hỗ trợ giao nhanh hỏa tốc 2H (GlowUp Now 2H) không?",
+    "html": "<p>Có. Dịch vụ GlowUp Now 2H áp dụng cho đơn hàng giao tại các quận nội thành có showroom hoặc kho hàng của GlowUp. Đơn đặt trước 18:00 sẽ được chuẩn bị ưu tiên và giao tận tay quý khách chỉ trong vòng 120 phút.</p>",
+    "category": "Giao nhận & Đồng kiểm"
+  },
+  {
+    "sourceId": "faq-2f45517e604007b3356279eba644afd956db5e5a947d5269d608846b961e956c",
+    "updatedAt": "2026-11-22T06:48:18.129Z",
+    "version": "60fa5db945006c144465be9d5e7466aeb279063844316ea3e6c0397442966833",
+    "url": "/faq",
+    "title": "Tôi có được mở hộp kiểm tra hàng (đồng kiểm) khi shipper giao tới không?",
+    "html": "<p>Có. GlowUp áp dụng chính sách ĐỒNG KIỂM 100%. Quý khách có quyền mở thùng carton kiểm tra ngoại quan (đúng sản phẩm, đúng biến thể, nguyên vẹn tem seal, không móp méo đổ vỡ) trước khi ký nhận hoặc thanh toán tiền thu hộ COD cho nhân viên giao hàng.</p>",
+    "category": "Giao nhận & Đồng kiểm"
+  },
+  {
+    "sourceId": "faq-7a8e65763e08b5771455226ef34adfd5ff10d3f4ffec97f4ed2b0711a0ed2d13",
+    "updatedAt": "2026-11-22T06:48:18.366Z",
+    "version": "f2914433dab889c663a77a51a8238336964e063c8c83a624294a81063ffc24cd",
+    "url": "/faq",
+    "title": "Quy cách đóng gói mỹ phẩm của GlowUp như thế nào để tránh va đập vỡ hỏng?",
+    "html": "<p>Mỗi sản phẩm đều được quấn 3-4 lớp màng xốp khí chống sốc chuyên dụng, đặt trong thùng carton chịu lực và dán băng keo niêm phong thương hiệu GlowUp. Các sản phẩm nhạy cảm nhiệt độ như Serum Vitamin C hay Retinol luôn được bảo quản trong kho lạnh tiêu chuẩn dưới 25°C trước khi giao.</p>",
+    "category": "Giao nhận & Đồng kiểm"
+  },
+  {
+    "sourceId": "faq-72016eda6e90be6cf9e9afdf9a13971f405b86b09bfee1a9c31039c9d47f77c6",
+    "updatedAt": "2026-11-22T06:48:18.607Z",
+    "version": "f473a384b460404ec37bd4ea90aada8cfe302751a4ea74ffa3193b21ad90ad94",
+    "url": "/faq",
+    "title": "Phí vận chuyển toàn quốc và chính sách Freeship tính như thế nào?",
+    "html": "<p>GlowUp miễn phí giao hàng tiêu chuẩn toàn quốc cho đơn hàng từ 299.000đ sau ưu đãi. Với đơn hàng dưới 299.000đ, phí giao hàng đồng giá toàn quốc chỉ từ 25.000đ đến 30.000đ tùy khu vực.</p>",
+    "category": "Giao nhận & Đồng kiểm"
+  },
+  {
+    "sourceId": "faq-6d70be7c76b2608fa8bc7511d2225a57af96141aa6deb34ab58a2434ea8ca73a",
+    "updatedAt": "2026-11-22T06:48:18.845Z",
+    "version": "92ddcdb52d41cf0cce811050f28ec4f8b6d08dfe8e0d0326496a4d3cca4d0b0d",
+    "url": "/faq",
+    "title": "GlowUp có chính sách bảo hành gì nếu da tôi bị kích ứng hoặc dị ứng mỹ phẩm?",
+    "html": "<p>GlowUp áp dụng chính sách Bảo Hiểm An Tâm Làn Da trong 7 ngày kể từ khi nhận hàng. Nếu bạn gặp tình trạng ửng đỏ, ngứa rát bất thường nghi do kích ứng sản phẩm, hãy ngừng sử dụng và liên hệ ngay Hotline hoặc Zalo OA. Đội ngũ dược sĩ GlowUp sẽ tư vấn dịu da và tiếp nhận đổi trả hoặc hoàn tiền chu đáo.</p>",
+    "category": "Chính sách đổi trả & Làn da"
+  },
+  {
+    "sourceId": "faq-494b1faefc6ac544b7ba723f7e2a7aef6a6f44534c28c0a9d2464c3d18175a30",
+    "updatedAt": "2026-11-22T06:48:19.081Z",
+    "version": "99de86f0d95828de7413f2b3b8ebaa635b9b2219df975129f71b541dc6c3b3e5",
+    "url": "/faq",
+    "title": "Nếu sản phẩm bị lỗi vòi xịt, nứt vỡ hoặc giao nhầm thì đổi trả thế nào?",
+    "html": "<p>GlowUp áp dụng chính sách 1 ĐỔI 1 TẬN NHÀ HOÀN TOÀN MIỄN PHÍ trong vòng 7 ngày. Nhân viên giao hàng sẽ mang sản phẩm mới tinh đến đổi tận tay và thu hồi sản phẩm lỗi, quý khách không cần phải mang ra bưu điện hay chịu bất kỳ chi phí phát sinh nào.</p>",
+    "category": "Chính sách đổi trả & Làn da"
+  },
+  {
+    "sourceId": "faq-5b8ab3eaf1280019b485f72cf51202c08fcbb715a37653a091655b10172937e5",
+    "updatedAt": "2026-11-22T06:48:19.319Z",
+    "version": "c755a48f443e22cf811c28e31115385dfe369050c6f8adb3c056a882196cd27f",
+    "url": "/faq",
+    "title": "Điều kiện để đổi trả sản phẩm do không ưng ý hoặc đổi ý là gì?",
+    "html": "<p>Sản phẩm đổi trả do nhu cầu cá nhân cần giữ nguyên màng co seal, tem niêm phong của nhà sản xuất, chưa qua sử dụng, kèm đầy đủ vỏ hộp và quà tặng (nếu có). Quý khách có thể gửi yêu cầu đổi trả ngay trên mục Quản lý đơn hàng trong tài khoản.</p>",
+    "category": "Chính sách đổi trả & Làn da"
+  },
+  {
+    "sourceId": "faq-e8af245089f7f8ce4c4cd9a6f80198955833bb1e8ac9ddfdbd6546a26fadb417",
+    "updatedAt": "2026-11-22T06:48:19.557Z",
+    "version": "c7c084e9cced0f7b0e14ce2f7c2e30301ca9526a2bbee46caca0396cfa075ee1",
+    "url": "/faq",
+    "title": "Thời gian nhận lại tiền hoàn sau khi hủy đơn hoặc đổi trả là bao lâu?",
+    "html": "<p>Với đơn thanh toán online (VNPAY / Thẻ ATM / Ví điện tử), tiền hoàn sẽ về tài khoản nguồn trong vòng 1 - 3 ngày làm việc. Với đơn thanh toán COD, GlowUp sẽ chuyển khoản trực tiếp vào tài khoản ngân hàng của bạn trong vòng 24h sau khi tiếp nhận sản phẩm hoàn về kho.</p>",
+    "category": "Chính sách đổi trả & Làn da"
+  },
+  {
+    "sourceId": "faq-74beb7ac15744ef161a938771a8936311fca047fcd529c344152eedc60e2f700",
+    "updatedAt": "2026-11-22T06:48:19.794Z",
+    "version": "4128002ffacb52dfb1f622e0f8f13d98e306ffd6691cddb378f8077349cbab09",
+    "url": "/faq",
+    "title": "Cách thức tích lũy điểm thưởng GlowUp Xu và các hạng thành viên?",
+    "html": "<p>Mỗi khi mua sắm online hoặc tại showroom, quý khách sẽ được tích lũy điểm thưởng từ 1% đến 5% giá trị đơn hàng tùy theo hạng: Bạc (Silver), Vàng (Gold) và Kim Cương (Diamond). Điểm tích lũy được tự động cập nhật ngay khi đơn hàng hoàn tất.</p>",
+    "category": "Thành viên & Tích điểm GlowUp Xu"
+  },
+  {
+    "sourceId": "faq-a8fb0fe09d29b313eb614e78fdd881517567bb72d90d8236384d52bd2f96b352",
+    "updatedAt": "2026-11-22T06:48:20.030Z",
+    "version": "199297ae5a08660c6225294d5d366e440573e9a5b6c0f8239e85f88e2bb8054e",
+    "url": "/faq",
+    "title": "1 điểm GlowUp Xu quy đổi được bao nhiêu tiền và cách dùng ra sao?",
+    "html": "<p>1 điểm GlowUp Xu tương đương 1 VNĐ. Khi thanh toán đơn hàng mới, quý khách có thể chọn dùng điểm tích lũy để trừ trực tiếp vào tổng tiền thanh toán mà không cần điều kiện đơn hàng tối thiểu, có thể dùng đồng thời với mã voucher.</p>",
+    "category": "Thành viên & Tích điểm GlowUp Xu"
+  },
+  {
+    "sourceId": "faq-e589a6bba2663da13bc1321a3fdf0a22da016efaa752eef0be690226499641e9",
+    "updatedAt": "2026-11-22T06:48:20.269Z",
+    "version": "e46da46d65efe222a3572364a2b7d280752b75c92c5dc3535a0974053a21d779",
+    "url": "/faq",
+    "title": "Thành viên GlowUp được nhận quà tặng sinh nhật như thế nào?",
+    "html": "<p>Trong tháng sinh nhật, quý khách sẽ nhận được một mã voucher giảm 20% độc quyền (tối đa 200.000đ) gửi vào ví ưu đãi, kèm một phần quà mỹ phẩm mini size đặc biệt khi ghé trải nghiệm mua hàng tại bất kỳ showroom GlowUp nào.</p>",
+    "category": "Thành viên & Tích điểm GlowUp Xu"
+  },
+  {
+    "sourceId": "faq-7de103d7d1895a256e0efaee3101cf9b2c01ce7a10b94cafd66599996f67cba8",
+    "updatedAt": "2026-11-22T06:48:20.504Z",
+    "version": "6b6684ad641f4d6f84cd3955f60bfbeaee699b739fb9c560196f5e5f9297abcf",
+    "url": "/faq",
+    "title": "Điểm tích lũy có bị hết hạn sử dụng không?",
+    "html": "<p>Điểm tích lũy GlowUp Xu có thời hạn sử dụng trong vòng 365 ngày kể từ ngày giao dịch thành công. Hệ thống sẽ gửi thông báo email hoặc tin nhắn nhắc nhở trước 30 ngày nếu quý khách có số điểm sắp hết hạn.</p>",
+    "category": "Thành viên & Tích điểm GlowUp Xu"
+  },
+  {
+    "sourceId": "faq-49b1389c9bbe07d43e690eaa70e39654d2cc7e786ccf313579ea70499daceead",
+    "updatedAt": "2026-11-22T06:48:20.741Z",
+    "version": "672aa7488f43365f7aa2c20e5f59154ce85a634583c7b7f509ddc9004383e74d",
+    "url": "/faq",
+    "title": "Dịch vụ soi da chuyên sâu tại Showroom GlowUp có tính phí không?",
+    "html": "<p>Dịch vụ soi da phân tích đa tầng bằng máy soi da chuyên dụng tại tất cả showroom GlowUp là hoàn toàn MIỄN PHÍ 100%. Máy sẽ phân tích độ ẩm, sắc tố melanin, mật độ collagen và tình trạng bã nhờn, kèm lời khuyên routine chuẩn khoa học từ chuyên viên mà không bắt buộc phải mua hàng.</p>",
+    "category": "Showroom & Dịch vụ Soi da"
+  },
+  {
+    "sourceId": "faq-28d9fb38e7961b6d66cf80dd308acba2e0ba33965f3d2660828c863e406a2ae5",
+    "updatedAt": "2026-11-22T06:48:20.978Z",
+    "version": "acc16cdd0f7e2c7ec71b37663ef278a038e1cc194b06d519a0099e732e1e0241",
+    "url": "/faq",
+    "title": "Tôi có thể đến cửa hàng dùng thử mẫu thử (tester) trước khi mua không?",
+    "html": "<p>Có. 100% dòng sản phẩm son môi, cushion, phấn mắt, kem dưỡng và kem chống nắng tại quầy trưng bày đều có mẫu thử Tester chính hãng, kèm cọ, bông mút và cồn khử khuẩn dùng một lần để quý khách an tâm trải nghiệm.</p>",
+    "category": "Showroom & Dịch vụ Soi da"
+  },
+  {
+    "sourceId": "faq-413fc6742f34cabe8a2e07e5e92851c1b533ae0016dd84d71b8f61f45c123e45",
+    "updatedAt": "2026-11-22T06:48:21.215Z",
+    "version": "24c89f906b81d2bd1126b210e413c29ac678ad8e37d6227502ee23de9f3e910a",
+    "url": "/faq",
+    "title": "Giá bán tại Showroom có đồng nhất với trên Website không?",
+    "html": "<p>Toàn bộ giá bán niêm yết, chương trình khuyến mãi tháng, quà tặng tặng kèm và voucher giảm giá đều được áp dụng đồng bộ thời gian thực giữa Website và hệ thống Showroom GlowUp.</p>",
+    "category": "Showroom & Dịch vụ Soi da"
+  },
+  {
+    "sourceId": "faq-2705c02991e1ba133c858ce2afac49b67d1643bd5cc66228a3afde9e43dab9e8",
+    "updatedAt": "2026-11-22T06:48:21.452Z",
+    "version": "f1dab4d777ceb0b4debcde4476c697ce4bba4371bb92ddded191612774187cb0",
+    "url": "/faq",
+    "title": "Dịch vụ Đặt hàng Online - Nhận tại Showroom (Click & Collect) hoạt động thế nào?",
+    "html": "<p>Tại bước thanh toán, quý khách có thể chọn phương thức Nhận tại showroom gần nhất. Đội ngũ cửa hàng sẽ chuẩn bị đơn hàng trong vòng 30 phút và gửi tin nhắn thông báo khi gói hàng sẵn sàng để quý khách ghé nhận tiện lợi.</p>",
+    "category": "Showroom & Dịch vụ Soi da"
+  }
+]

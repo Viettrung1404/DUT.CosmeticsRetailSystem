@@ -26,9 +26,21 @@ export class RmaEligibilityService {
     customerId: string,
     now: Date = new Date(),
   ): Promise<OrderEligibilityResultDto> {
-    const order = await this.prisma.order.findUnique({
-      where: { id: orderId },
-      include: {
+    return this.evaluate(orderId, customerId, now);
+  }
+
+  /** Private assistant read: restrict the initial load and retain the source line set. */
+  async checkOwned(orderId: string, customerId: string, now = new Date()) {
+    if (!customerId || !orderId) throw new NotFoundException('ORDER_UNAVAILABLE');
+    const lineIds: string[] = [];
+    const data = await this.evaluate(orderId, customerId, now, lineIds);
+    return { data, lineIds };
+  }
+
+  private async evaluate(
+    orderId: string, customerId: string, now: Date, ownedLines?: string[],
+  ): Promise<OrderEligibilityResultDto> {
+    const include = {
         items: {
           include: {
             variant: {
@@ -57,9 +69,14 @@ export class RmaEligibilityService {
             rules: true,
           },
         },
-      },
-    });
-
+    } as const;
+    const order = ownedLines
+      ? await this.prisma.order.findFirst({ where: { id: orderId, customerId }, include })
+      : await this.prisma.order.findUnique({ where: { id: orderId }, include });
+    if (ownedLines) {
+      if (!order || order.customerId !== customerId) throw new NotFoundException('ORDER_UNAVAILABLE');
+      ownedLines.push(...order.items.map(item => item.id));
+    }
     if (!order) {
       throw new NotFoundException(`Không tìm thấy đơn hàng với ID: ${orderId}`);
     }
@@ -146,6 +163,7 @@ export class RmaEligibilityService {
     const existingReturnOrders = await this.prisma.returnOrder.findMany({
       where: {
         orderId: order.id,
+        ...(ownedLines ? { customerId } : {}),
         status: { notIn: ['REJECTED', 'CANCELLED'] },
       },
       include: {
@@ -206,6 +224,8 @@ export class RmaEligibilityService {
         }
       }
 
+      // A missing policy cannot substantiate an expired return window.
+      if (ownedLines && !reasonCodeMap.size) throw new Error('RETURN_RULES_UNAVAILABLE');
       for (const rule of reasonCodeMap.values()) {
         if (elapsedDays <= rule.windowDays) {
           const daysRemaining = Math.max(

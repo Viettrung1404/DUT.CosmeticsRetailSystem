@@ -30,6 +30,8 @@ import StaffNavigator from './StaffNavigator';
 
 import { COLORS } from '../constants/theme';
 
+declare const process: { env: { EXPO_PUBLIC_AGENT_LAB?: string } };
+const agentLab = __DEV__ && process.env.EXPO_PUBLIC_AGENT_LAB === '1';
 const Stack = createNativeStackNavigator();
 
 const linking: any = {
@@ -61,10 +63,10 @@ export default function AppNavigator() {
   const { isLoading, checkAuth } = useAuthStore();
 
   useEffect(() => {
-    checkAuth();
+    if (!agentLab) checkAuth();
   }, []);
 
-  if (isLoading) {
+  if (!agentLab && isLoading) {
     return (
       <View
         style={{
@@ -80,12 +82,18 @@ export default function AppNavigator() {
   }
 
   return (
-    <NavigationContainer linking={linking}>
+    <NavigationContainer linking={agentLab ? undefined : linking}>
       <Stack.Navigator
-        initialRouteName="MainTabs"
+        initialRouteName={agentLab ? 'CustomerAgent' : 'MainTabs'}
         screenOptions={{ headerShown: false }}
       >
         {/* 1. Root Tab Navigation (Khách vãng lai và Thành viên đều duyệt được) */}
+        {agentLab && (
+          <Stack.Screen
+            name="CustomerAgent"
+            getComponent={() => require('../screens/agent/CustomerAgentScreen').default}
+          />
+        )}
         <Stack.Screen name="MainTabs" component={MainTabs} />
 
         {/* 2. Mua sắm & Khám phá */}

@@ -60,6 +60,15 @@ export function sessionTtl() {
     throw new ApiError(503, "SESSION_CONFIGURATION_REQUIRED");
   return seconds;
 }
+// A rotating, non-authenticating marker lets an old tab discard responses
+// without exposing any session identifier or credential to the browser.
+export function rotateOrderEpoch(jar: Awaited<ReturnType<typeof cookies>>) {
+  if (
+    process.env.NODE_ENV !== "production" &&
+    (process.env.AGENT_ORDER_LAB === "1" || process.env.AGENT_WISHLIST_LAB === "1")
+  )
+    jar.set("glowup-order-epoch", crypto.randomUUID(), { path: "/", sameSite: "strict" });
+}
 export async function establishSession(
   data: z.infer<typeof tokensSchema> & { user: z.infer<typeof userSchema> },
   startedAt: number,
@@ -72,6 +81,7 @@ export async function establishSession(
   const value: Session = { ...data, state: "active", version: 0, expiresAt };
   await store.create(id, value, expiresAt);
   if (validId(old)) await store.remove(old);
+  rotateOrderEpoch(jar);
   jar.set(cookieName(), id, { ...cookieOptions(), expires: new Date(expiresAt) });
   return id;
 }

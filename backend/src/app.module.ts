@@ -1,3 +1,7 @@
+import { KnowledgeService } from "@modules/customer-agent/knowledge.service";
+import { KnowledgeController } from "@modules/customer-agent/knowledge.controller";
+import { KnowledgeIndex } from "@modules/customer-agent/knowledge-index";
+import { ProductSearchModule } from "@modules/product-search/product-search.module";
 import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
@@ -40,9 +44,16 @@ import { FulfillmentModule } from '@modules/fulfillment/fulfillment.module';
 import { ShippingModule } from '@modules/shipping/shipping.module';
 import { RecommendationsModule } from '@modules/recommendations/recommendations.module';
 import { CorrelationIdMiddleware } from '@core/middlewares/correlation-id.middleware';
+import { ChatController } from '@modules/customer-agent/chat.controller';
+import { WishController } from '@modules/customer-agent/wishlist.controller';
+import { OrderController } from '@modules/customer-agent/order.controller';
+import { LiveAgentRuntime } from '@modules/customer-agent/live-runtime';
+import { SHOPPING } from '@modules/customer-agent/chat.controller';
+import { CustomerExperienceModule } from '@modules/customer-experience/customer-experience.module';
 
 @Module({
-  imports: [
+  controllers: [KnowledgeController,ChatController, OrderController, WishController],
+  imports: [ProductSearchModule,
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env'],
@@ -68,6 +79,7 @@ import { CorrelationIdMiddleware } from '@core/middlewares/correlation-id.middle
     PosModule,
     InventoryModule,
     ProductsModule,
+    CustomerExperienceModule,
     PermissionsModule,
     CategoriesModule,
     BrandsModule,
@@ -92,6 +104,8 @@ import { CorrelationIdMiddleware } from '@core/middlewares/correlation-id.middle
     RecommendationsModule,
   ],
   providers: [
+    KnowledgeService, KnowledgeIndex, LiveAgentRuntime,
+    {provide:SHOPPING,useExisting:LiveAgentRuntime},
     { provide: APP_GUARD, useClass: TieredThrottlerGuard },
     {
       provide: APP_GUARD,

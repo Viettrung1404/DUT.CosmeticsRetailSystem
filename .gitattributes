@@ -1,0 +1,2 @@
+# Evaluation fixtures are verified byte-for-byte on every platform.
+docs/3-planning/glowup-kit/eval/*.jsonl text eol=lf

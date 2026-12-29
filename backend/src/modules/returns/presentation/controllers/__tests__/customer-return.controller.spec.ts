@@ -26,7 +26,7 @@ describe('EP13-T03: CustomerReturnController Unit Tests', () => {
       returnOrder: {
         count: jest.fn().mockResolvedValue(1),
         findMany: jest.fn().mockResolvedValue([{ id: mockReturnId, returnCode: 'RET-001' }]),
-        findUnique: jest.fn(),
+        findFirst: jest.fn(),
       },
     };
 
@@ -120,20 +120,23 @@ describe('EP13-T03: CustomerReturnController Unit Tests', () => {
 
   it('6. should return return detail when customer owns the return record', async () => {
     const req = { user: { customerId: mockCustomerId } };
-    prisma.returnOrder.findUnique.mockResolvedValue({
+    prisma.returnOrder.findFirst.mockResolvedValue({
       id: mockReturnId,
       customerId: mockCustomerId,
       returnCode: 'RET-001',
     });
 
     const result = await controller.getReturnDetail(mockReturnId, req);
+    expect(prisma.returnOrder.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { returnCode: mockReturnId } }),
+    );
     expect(result).toBeDefined();
     expect(result.id).toBe(mockReturnId);
   });
 
   it('7. should throw ForbiddenException when return record belongs to another customer', async () => {
     const req = { user: { customerId: mockCustomerId } };
-    prisma.returnOrder.findUnique.mockResolvedValue({
+    prisma.returnOrder.findFirst.mockResolvedValue({
       id: mockReturnId,
       customerId: 'other-customer-id',
     });
@@ -145,7 +148,7 @@ describe('EP13-T03: CustomerReturnController Unit Tests', () => {
 
   it('8. should throw NotFoundException when return record does not exist', async () => {
     const req = { user: { customerId: mockCustomerId } };
-    prisma.returnOrder.findUnique.mockResolvedValue(null);
+    prisma.returnOrder.findFirst.mockResolvedValue(null);
 
     await expect(controller.getReturnDetail('non-existent-id', req)).rejects.toThrow(
       NotFoundException,

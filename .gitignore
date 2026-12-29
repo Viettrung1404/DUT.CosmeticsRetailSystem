@@ -19,3 +19,8 @@ node_modules/
 /docs/intelligent-product-search/phases/phase-07/held-ranks.json
 /docs/intelligent-product-search/phases/phase-07/v1-labels.json
 /docs/intelligent-product-search/phases/phase-07/results.json
+
+# Local OpenSpec workspace and Customer Agent evaluation artifacts
+/openspec/
+/docs/3-planning/customer-agent/evidence/
+/docs/3-planning/customer-agent/p13/

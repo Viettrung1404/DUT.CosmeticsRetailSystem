@@ -1,10 +1,21 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Inject, Injectable, Optional, UnauthorizedException } from '@nestjs/common';
 import { PrismaService } from '@infrastructure/database/prisma.service';
 import { IUserSessionRepository } from '../../domain/repositories/user-session.repository.interface';
 
+export const SESSION_INVALIDATED = Symbol('session-invalidated');
+export type SessionInvalidation = (scope: {
+  userId: string;
+  id?: string;
+  except?: string;
+}) => Promise<void>;
+
 @Injectable()
 export class PrismaUserSessionRepository implements IUserSessionRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Optional() @Inject(SESSION_INVALIDATED)
+    private readonly invalidate?: SessionInvalidation,
+  ) {}
 
   async create(data: {
     userId: string;
@@ -69,6 +80,7 @@ export class PrismaUserSessionRepository implements IUserSessionRepository {
         data: { isRevoked: true },
       });
     });
+    await this.invalidate?.({ userId: session.userId, id });
   }
 
   async rotateActive(
@@ -102,7 +114,7 @@ export class PrismaUserSessionRepository implements IUserSessionRepository {
   }
 
   async consume(id: string, userId: string, refreshToken: string): Promise<boolean> {
-    return this.prisma.transaction(async (tx) => {
+    const consumed = await this.prisma.transaction(async (tx) => {
       // Match logout and password changes: lock the user before writing sessions.
       await tx.$queryRaw`SELECT id FROM users WHERE id=${userId}::uuid FOR UPDATE`;
       const result = await tx.userSession.updateMany({
@@ -111,6 +123,8 @@ export class PrismaUserSessionRepository implements IUserSessionRepository {
       });
       return result.count === 1;
     });
+    if (consumed) await this.invalidate?.({ userId, id });
+    return consumed;
   }
 
   async revokeAllByUserId(userId: string): Promise<void> {
@@ -124,6 +138,7 @@ export class PrismaUserSessionRepository implements IUserSessionRepository {
         data: { isRevoked: true },
       });
     });
+    await this.invalidate?.({ userId });
   }
 
   async revokeAllByUserIdExcept(
@@ -141,5 +156,6 @@ export class PrismaUserSessionRepository implements IUserSessionRepository {
         data: { isRevoked: true },
       });
     });
+    await this.invalidate?.({ userId, except: exceptSessionId });
   }
 }
