@@ -1,7 +1,9 @@
-import { Button, Card, Input, Modal, Popconfirm, Select, Space, Table, Tag, Typography, message } from 'antd'
+import { Button, Card, Input, Modal, Popconfirm, Select, Space, Tag, Typography, message } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { TablePaginationConfig } from 'antd/es/table'
 import { useCallback, useEffect, useState } from 'react'
 import { apiGet, apiPut, errorText, type Page } from '../../api/sprint5Api'
+import PageTitle from '../../components/common/PageTitle'
 interface Review {id:string;productName:string;customerName:string|null;rating:number;title:string|null;content:string|null;isApproved:boolean;isVerifiedPurchase:boolean;adminReply:string|null;createdAt:string}
 const {Title,Text}=Typography
 export default function ReviewsPage(){
@@ -11,7 +13,7 @@ export default function ReviewsPage(){
  const load=useCallback(async()=>{setLoading(true);try{const p=await apiGet<Page<Review>>('/admin/reviews',query);setRows(p.data??[]);setTotal(p.meta?.itemCount??0)}catch(e){msg.error(errorText(e))}finally{setLoading(false)}},[query,msg])
  useEffect(()=>{void load()},[load])
  const act=async(row:Review,kind:'approve'|'reject'|'reply',content?:string)=>{setBusy(true);try{await apiPut(`/admin/reviews/${row.id}/${kind}`,{reply:content??undefined});msg.success('Đã cập nhật đánh giá');setTarget(null);await load()}catch(e){msg.error(errorText(e))}finally{setBusy(false)}}
- return <div>{holder}<div className="glowup-page-header"><div><Title level={2} className="glowup-page-title">Đánh giá sản phẩm</Title><Text className="glowup-page-subtitle">Duyệt, ẩn và phản hồi đánh giá. Backend tự tính lại rating sản phẩm.</Text></div><Button onClick={()=>void load()}>Làm mới</Button></div>
+ return <div>{holder}<div className="glowup-page-header"><div><PageTitle /><Text className="glowup-page-subtitle">Duyệt, ẩn và phản hồi đánh giá. Hệ thống tự tính lại rating sản phẩm.</Text></div><Button onClick={()=>void load()}>Làm mới</Button></div>
  <Card className="glowup-toolbar-card" style={{marginBottom:16}}><Space wrap><Select allowClear placeholder="Duyệt / chờ" style={{width:180}} value={query.isApproved} options={[{label:'Đã duyệt',value:true},{label:'Chưa duyệt',value:false}]} onChange={isApproved=>setQuery(q=>({...q,page:1,isApproved}))}/>
  <Select allowClear placeholder="Số sao" style={{width:135}} value={query.rating} options={[1,2,3,4,5].map(i=>({label:`${i} sao`,value:i}))} onChange={rating=>setQuery(q=>({...q,page:1,rating}))}/></Space></Card>
  <Card className="glowup-table-card"><Table<Review> rowKey="id" dataSource={rows} loading={loading} scroll={{x:1100}} pagination={{current:query.page,pageSize:query.limit,total,showSizeChanger:true}} onChange={(p:TablePaginationConfig)=>setQuery(q=>({...q,page:p.current??1,limit:p.pageSize??20}))}

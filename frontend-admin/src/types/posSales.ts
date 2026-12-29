@@ -22,12 +22,31 @@ export type PosCustomer = {
   totalPoints: number
   tier?: { id?: string; name?: string } | null
 }
+export type PosBundleItem = {
+  variantId: string
+  productName: string
+  variantName: string | null
+  sku: string
+  quantity: number
+}
+export type PosBundle = {
+  id: string
+  code: string
+  name: string
+  price: number
+  listTotal: number
+  availableBundles: number | null
+  hasDiscontinuedItem: boolean
+  items: PosBundleItem[]
+}
 export type PosCartItem = { product: PosProduct; quantity: number }
+export type PosCartBundle = { bundle: PosBundle; quantity: number }
 export type PosPaymentMethod = 'CASH' | 'CARD' | 'TRANSFER'
 export type PosPayment = { method: PosPaymentMethod; amount: number }
 export type PosOrderInput = {
   storeId: string
   items: Array<{ variantId: string; quantity: number }>
+  bundles?: Array<{ bundleId: string; quantity: number }>
   customerId?: string
   couponCode?: string
   pointsToUse?: number
@@ -45,6 +64,7 @@ export type PosPricedLine = {
   couponDiscount: number
   pointsDiscount: number
   lineTotal: number
+  bundleId?: string | null
 }
 export type PosPreview = {
   lines: PosPricedLine[]

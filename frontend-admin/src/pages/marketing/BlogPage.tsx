@@ -1,9 +1,11 @@
-import { Button, Card, DatePicker, Form, Input, Modal, Popconfirm, Select, Space, Table, Tag, Typography, message } from 'antd'
+import { Button, Card, DatePicker, Form, Input, Modal, Popconfirm, Select, Space, Tag, Typography, message } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { TablePaginationConfig } from 'antd/es/table'
 import dayjs from 'dayjs'
 import { useCallback, useEffect, useState } from 'react'
 import RichTextEditor from '../../components/common/RichTextEditor'
 import { apiDelete, apiGet, apiPost, apiPut, errorText, type Page } from '../../api/sprint5Api'
+import PageTitle from '../../components/common/PageTitle'
 interface Post {id:string;title:string;slug:string;content:string;status:string;excerpt:string|null;featuredImage:string|null;blogCategoryId:string|null;metaTitle:string|null;metaDescription:string|null;createdAt:string}
 interface Category {id:string;name:string;slug:string;description:string|null}
 const {Title,Text}=Typography
@@ -29,7 +31,7 @@ export default function BlogPage(){
  else await apiPost('/admin/blog/categories',{name:catName.trim()})
  setCatName('');setEditingCategory(null);await loadCategories();msg.success('Đã lưu danh mục')}catch(e){msg.error(errorText(e))}}
  const deleteCategory=async(c:Category)=>{try{await apiDelete(`/admin/blog/categories/${c.id}`);msg.success('Đã xóa danh mục');await loadCategories()}catch(e){msg.error(errorText(e))}}
- return <div>{holder}<div className="glowup-page-header"><div><Title level={2} className="glowup-page-title">Quản lý Blog</Title><Text className="glowup-page-subtitle">Soạn bài, chỉnh sửa SEO và lên lịch xuất bản.</Text></div><Space><Button onClick={()=>void load()}>Làm mới</Button><Button onClick={()=>setCatOpen(true)}>Danh mục blog</Button><Button type="primary" onClick={()=>void open('new')}>Viết bài</Button></Space></div>
+ return <div>{holder}<div className="glowup-page-header"><div><PageTitle /><Text className="glowup-page-subtitle">Soạn bài, chỉnh sửa SEO và lên lịch xuất bản.</Text></div><Space><Button onClick={()=>void load()}>Làm mới</Button><Button onClick={()=>setCatOpen(true)}>Danh mục blog</Button><Button type="primary" onClick={()=>void open('new')}>Viết bài</Button></Space></div>
  <Card className="glowup-toolbar-card" style={{marginBottom:16}}><Space wrap>
  <Input.Search value={search} onChange={e=>setSearch(e.target.value)} onSearch={()=>setQuery(q=>({...q,page:1,search:search||undefined}))} style={{width:280}} placeholder="Tìm bài viết"/>
  <Select value={query.status} allowClear placeholder="Trạng thái" style={{width:170}} options={['DRAFT','SCHEDULED','PUBLISHED','ARCHIVED'].map(x=>({value:x,label:x}))} onChange={status=>setQuery(q=>({...q,page:1,status}))}/></Space></Card>
@@ -62,7 +64,7 @@ export default function BlogPage(){
  <Table<Category> rowKey="id" dataSource={categories} size="small" pagination={{pageSize:10}} columns={[
  {title:'Danh mục',dataIndex:'name'},{title:'Slug',dataIndex:'slug'},
  {title:'Thao tác',render:(_,c)=><Space><Button size="small" onClick={()=>{setEditingCategory(c);setCatName(c.name)}}>Sửa</Button>
- <Popconfirm title="Xóa danh mục? Backend không cho xóa khi đang có bài viết." onConfirm={()=>void deleteCategory(c)}><Button size="small" danger>Xóa</Button></Popconfirm></Space>}
+ <Popconfirm title="Xóa danh mục? Hệ thống không cho xóa khi đang có bài viết." onConfirm={()=>void deleteCategory(c)}><Button size="small" danger>Xóa</Button></Popconfirm></Space>}
  ]}/>
  </Modal>
  </div>

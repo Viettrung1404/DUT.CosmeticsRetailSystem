@@ -1,4 +1,5 @@
 import { axiosClient } from './axiosClient'
+import { rememberReportNow } from '../lib/reportClock'
 
 export interface Page<T> { data: T[]; meta: { itemCount: number; page?: number } }
 export function unbox<T>(payload: unknown): T {
@@ -6,7 +7,10 @@ export function unbox<T>(payload: unknown): T {
   return payload as T
 }
 export async function apiGet<T>(url: string, params?: object): Promise<T> {
-  const response = await axiosClient.get(url, { params }); return unbox<T>(response.data)
+  const response = await axiosClient.get(url, { params })
+  const result = unbox<T>(response.data)
+  rememberReportNow(result)
+  return result
 }
 export async function apiPost<T>(url: string, body?: object): Promise<T> {
   const response = await axiosClient.post(url, body); return unbox<T>(response.data)

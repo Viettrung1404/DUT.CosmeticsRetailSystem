@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ant-design/icons": "^6.1.0",
+    "@ant-design/pro-components": "^3.1.16-0",
     "@hookform/resolvers": "^5.2.2",
     "antd": "^6.1.0",
     "axios": "^1.12.2",
@@ -19,6 +20,7 @@
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.63.0",
     "react-router-dom": "^7.9.4",
+    "recharts": "^3.11.3",
     "zod": "^4.1.12"
   },
   "devDependencies": {

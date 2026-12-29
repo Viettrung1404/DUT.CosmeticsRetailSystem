@@ -1,8 +1,11 @@
-import { Alert, Button, Card, DatePicker, Form, Input, Modal, Popconfirm, Select, Space, Statistic, Row, Col, Table, Tabs, Typography, message } from 'antd'
+import { Alert, Button, Card, DatePicker, Form, Input, Modal, Popconfirm, Select, Space, Statistic, Row, Col, Tabs, Typography, message } from 'antd'
+import Table from '../../components/common/DataTable'
 import { useEffect, useState } from 'react'
 import dayjs from 'dayjs'
 import { apiGet, apiPost, apiPut, apiDelete, errorText, type Page } from '../../api/sprint5Api'
 import { BarPlot } from '../../components/analytics/MiniCharts'
+import RecordSelect from '../../components/common/RecordSelect'
+import PageTitle from '../../components/common/PageTitle'
 type Item=Record<string,any>
 const groups=['CHAMPIONS','LOYAL','NEW','AT_RISK','LOST','NEEDS_ATTENTION']
 export default function EmailCampaignsPage(){
@@ -14,13 +17,15 @@ export default function EmailCampaignsPage(){
  useEffect(()=>{let active=true;setBusy(true);setError('');setList([])
  apiGet<Page<Item>>(endpoint,{page,limit:20,...(tab==='campaigns'?{channel:'EMAIL'}:{})}).then(v=>{if(active){setList(v.data);setTotal(v.meta.itemCount)}}).catch(e=>{if(active)setError(errorText(e))}).finally(()=>{if(active)setBusy(false)})
  return()=>{active=false}},[endpoint,tab,page,reload])
+ const [tiers,setTiers]=useState<{id:string;name:string}[]>([])
+ useEffect(()=>{apiGet<{tiers:{id:string;name:string}[]}>('/admin/settings/loyalty').then(r=>setTiers(r.tiers??[])).catch(()=>{})},[])
  const open=async(row:Item={})=>{setEditor({...row});form.resetFields();const value=row.audienceValue??{};form.setFieldsValue(tab==='templates'?{name:row.name,title:row.subject,content:row.html}:{name:row.name,title:row.title,content:row.content,audience:row.audienceType==='ALL'?'all':value.rfmSegments?.length?'rfm':value.tierIds?.length?'tier':value.customerTags?.length?'tags':'individual',recipients:value.rfmSegments??value.tierIds??value.customerTags??value.customerIds??[]})
  if(tab==='campaigns')try{setTemplates((await apiGet<Page<Item>>('/admin/email-templates',{page:1,limit:100})).data)}catch(e){msg.error(errorText(e))}}
  const run=async(fn:()=>Promise<unknown>)=>{setSaving(true);try{await fn();msg.success('Thao tác thành công');refresh(x=>x+1);return true}catch(e){msg.error(errorText(e));return false}finally{setSaving(false)}}
  const save=async()=>{let v:Item;try{v=await form.validateFields()}catch{return}
  const body=tab==='templates'?{name:v.name,subject:v.title,html:v.content}:{name:v.name,title:v.title,content:v.content,channel:'EMAIL',audienceType:v.audience==='all'?'ALL':v.audience==='tier'?'TIER':'CUSTOMERS',...(v.audience==='all'?{}:{audienceValue:{[({rfm:'rfmSegments',tier:'tierIds',tags:'customerTags',individual:'customerIds'} as Record<string,string>)[v.audience]]:v.recipients}})}
  if(await run(()=>editor?.id?apiPut(endpoint+'/'+editor.id,body):apiPost(endpoint,body)))setEditor(null)}
- return <Space direction="vertical" size={16} style={{width:'100%'}}>{holder}<Typography.Title level={2}>Email Marketing</Typography.Title>
+ return <Space direction="vertical" size={16} style={{width:'100%'}}>{holder}<PageTitle />
  <Alert type="warning" showIcon message="Gửi và hẹn giờ có thể gửi thư thật. Chỉ thử với tài khoản thử nghiệm được phép."/>
  <Tabs activeKey={tab} onChange={v=>{setTab(v);setPage(1)}} items={[{key:'campaigns',label:'Chiến dịch'},{key:'templates',label:'Mẫu Email'}]}/>
  <Space><Button type="primary" onClick={()=>void open()}>Tạo {tab==='campaigns'?'chiến dịch':'mẫu email'}</Button><Button onClick={()=>refresh(x=>x+1)}>Làm mới</Button></Space>{error&&<Alert type="error" message={error}/>}
@@ -39,7 +44,7 @@ export default function EmailCampaignsPage(){
  <Form.Item name="name" label="Tên" rules={[{required:true,whitespace:true,max:tab==='campaigns'?200:150}]}><Input/></Form.Item>
  <Form.Item name="title" label="Tiêu đề email" rules={[{required:true,whitespace:true,max:255}]}><Input/></Form.Item>
  {tab==='campaigns'&&<><Form.Item name="audience" label="Đối tượng nhận" rules={[{required:true}]}><Select options={[{value:'individual',label:'Khách hàng cụ thể'},{value:'rfm',label:'Nhóm RFM'},{value:'tier',label:'Hạng thành viên'},{value:'tags',label:'Nhãn khách hàng'},{value:'all',label:'Tất cả khách đang hoạt động'}]} onChange={()=>form.setFieldValue('recipients',[])}/></Form.Item>
- {audience&&audience!=='all'&&<Form.Item name="recipients" label="Đối tượng" rules={[{required:true,type:'array',min:1}]}><Select mode={audience==='rfm'?'multiple':'tags'} options={audience==='rfm'?groups.map(v=>({value:v,label:v})):[]} tokenSeparators={[',']} placeholder={audience==='tags'?'Nhãn khách hàng':audience==='rfm'?'Chọn nhóm':'Nhập UUID'}/></Form.Item>}</>}
+ {audience&&audience!=='all'&&<Form.Item name="recipients" label="Đối tượng" rules={[{required:true,type:'array',min:1}]}>{audience==='individual'?<RecordSelect kind="customer" multiple placeholder="Tìm tên, số điện thoại hoặc email"/>:<Select mode={audience==='tags'?'tags':'multiple'} optionFilterProp="label" options={audience==='rfm'?groups.map(v=>({value:v,label:v})):audience==='tier'?tiers.map(t=>({value:t.id,label:t.name})):[]} tokenSeparators={[',']} placeholder={audience==='tags'?'Nhãn khách hàng':audience==='rfm'?'Chọn nhóm':'Chọn hạng thành viên'}/>}</Form.Item>}</>}
  <Form.Item name="content" label="Nội dung HTML (hỗ trợ {{fullName}}, {{email}})" rules={[{required:true,whitespace:true,max:50000}]}><Input.TextArea rows={10}/></Form.Item>
  <Typography.Text strong>Xem trước (không chạy script, không tải tài nguyên ngoài)</Typography.Text><iframe title="Email preview" sandbox="" style={{width:'100%',height:240,border:'1px solid #ddd'}} srcDoc={'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">'+String(html??'')}/>
  </Form></Modal>

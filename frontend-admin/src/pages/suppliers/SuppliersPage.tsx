@@ -1,7 +1,11 @@
-import { Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Table, Tag, Typography, message } from 'antd'
+import { Button, Card, Form, Input, Modal, Popconfirm, Select, Space, Tag, Typography, message } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { TablePaginationConfig } from 'antd/es/table'
 import { useCallback, useEffect, useState } from 'react'
-import { apiGet, apiPost, apiPut, errorText, type Page } from '../../api/sprint4Api'
+import { apiGet, apiPost, apiPut, errorText, money, type Page } from '../../api/sprint4Api'
+import FormDrawer from '../../components/common/FormDrawer'
+import { Flag } from '../../components/common/StatusTag'
+import PageTitle from '../../components/common/PageTitle'
 
 interface Supplier { id: string; name: string; contactPerson: string | null; email: string | null; phone: string | null; address: string | null; taxCode: string | null; paymentTerms: string | null; rating: number | null; isActive: boolean }
 interface SupplierForm { name: string; contactPerson?: string; email?: string; phone?: string; address?: string; taxCode?: string; paymentTerms?: string; isActive?: boolean }
@@ -18,6 +22,12 @@ export default function SuppliersPage() {
   const [busy, setBusy] = useState(false)
   const [form] = Form.useForm<SupplierForm>()
   const [balance, setBalance] = useState<{ supplier: Supplier; data: Balance } | null>(null)
+  const [debts, setDebts] = useState<Map<string, { balance: number; overdue: number }>>(new Map())
+  useEffect(() => {
+    apiGet<{ supplierDebt: { suppliers: { supplierId: string; balance: number; overdue: number }[] } | null }>('/admin/reports/cash-outflow')
+      .then((r) => setDebts(new Map((r.supplierDebt?.suppliers ?? []).map((d) => [d.supplierId, d]))))
+      .catch(() => setDebts(new Map()))
+  }, [])
   const load = useCallback(async () => {
     setLoading(true)
     try { const page = await apiGet<Page<Supplier>>('/admin/suppliers', query); setRows(page.data ?? []); setTotal(page.meta?.itemCount ?? 0) }
@@ -58,7 +68,7 @@ export default function SuppliersPage() {
     catch (error) { msg.error(errorText(error)) }
   }
   return <div>{holder}
-    <div className="glowup-page-header"><div><Title level={2} className="glowup-page-title">Nhà cung cấp</Title>
+    <div className="glowup-page-header"><div><PageTitle />
       <Text className="glowup-page-subtitle">Danh bạ đối tác, tình trạng hợp tác, đánh giá và công nợ.</Text></div>
       <Space><Button onClick={() => void load()}>Làm mới</Button><Button type="primary" onClick={() => open('new')}>Thêm nhà cung cấp</Button></Space></div>
     <Card className="glowup-toolbar-card" style={{ marginBottom: 16 }}><Space wrap>
@@ -75,6 +85,13 @@ export default function SuppliersPage() {
       columns={[
         { title: 'Nhà cung cấp', dataIndex: 'name', render: (v: string, s) => <div><strong>{v}</strong><div><Text type="secondary">{s.taxCode || '—'}</Text></div></div> },
         { title: 'Liên hệ', render: (_, s) => <div>{s.contactPerson || '—'}<div>{s.phone || s.email || ''}</div></div> },
+        { title: 'Công nợ', key: 'debt', render: (_, s) => {
+          const d = debts.get(s.id)
+          if (!d) return <span className="glowup-calm">—</span>
+          if (d.overdue > 0) return <Flag tone="danger">Quá hạn {money(d.overdue)}</Flag>
+          if (d.balance >= 50_000_000) return <Flag tone="warn">Nợ {money(d.balance)}</Flag>
+          return <span className="glowup-muted">{money(d.balance)}</span>
+        } },
         { title: 'Đánh giá', dataIndex: 'rating', render: (v: number | null, s) => <Select size="small" placeholder="Chấm điểm" style={{ width: 110 }} value={v ?? undefined}
           options={[1,2,3,4,5].map((x) => ({ label: `${x} / 5`, value: x }))} onChange={(rating) => void rate(s, rating)} /> },
         { title: 'Trạng thái', dataIndex: 'isActive', render: (v: boolean) => <Tag color={v ? 'green' : 'default'}>{v ? 'Hợp tác' : 'Ngừng'}</Tag> },
@@ -86,7 +103,7 @@ export default function SuppliersPage() {
           </Popconfirm>
         </Space> },
       ]} /></Card>
-    <Modal title={selected === 'new' ? 'Thêm nhà cung cấp' : 'Sửa nhà cung cấp'} open={selected !== null}
+    <FormDrawer title={selected === 'new' ? 'Thêm nhà cung cấp' : 'Sửa nhà cung cấp'} open={selected !== null}
       onCancel={() => setSelected(null)} onOk={() => void save()} confirmLoading={busy} okText="Lưu" width={650}>
       <Form form={form} layout="vertical">
         <Form.Item label="Tên nhà cung cấp" name="name" rules={[{ required: true, min: 2, max: 200 }]}><Input maxLength={200} /></Form.Item>
@@ -97,8 +114,8 @@ export default function SuppliersPage() {
         <Form.Item label="Địa chỉ" name="address"><Input.TextArea maxLength={500} /></Form.Item>
         <Form.Item label="Điều khoản thanh toán" name="paymentTerms"><Input.TextArea maxLength={500} /></Form.Item>
       </Form>
-    </Modal>
-    <Modal title={balance ? `Công nợ: ${balance.supplier.name}` : 'Công nợ'} open={Boolean(balance)}
+    </FormDrawer>
+    <FormDrawer title={balance ? `Công nợ: ${balance.supplier.name}` : 'Công nợ'} open={Boolean(balance)}
       onCancel={() => setBalance(null)} footer={<Button onClick={() => setBalance(null)}>Đóng</Button>}>
       {balance && <Space direction="vertical">
         <Text>Đã nhận: {Number(balance.data.totalReceived).toLocaleString('vi-VN')} đ</Text>
@@ -106,6 +123,6 @@ export default function SuppliersPage() {
         <Text strong>Dư nợ: {Number(balance.data.balance).toLocaleString('vi-VN')} đ</Text>
         {balance.data.receiptsWithoutInvoice > 0 && <Text type="warning">{balance.data.receiptsWithoutInvoice} phiếu nhận chưa có hóa đơn</Text>}
       </Space>}
-    </Modal>
+    </FormDrawer>
   </div>
 }

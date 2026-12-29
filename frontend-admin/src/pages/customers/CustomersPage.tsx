@@ -16,11 +16,11 @@ import {
   Select,
   Space,
   Spin,
-  Table,
   Tag,
   Typography,
   message,
 } from 'antd'
+import Table from '../../components/common/DataTable'
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table'
 import dayjs from 'dayjs'
 import { useEffect, useMemo, useState } from 'react'
@@ -32,6 +32,8 @@ import type {
   AdminOrderListItem,
   OrderStoreSummary,
 } from '../../types/orders'
+import { Flag } from '../../components/common/StatusTag'
+import PageTitle from '../../components/common/PageTitle'
 
 const { Title, Text } = Typography
 const money = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' })
@@ -158,7 +160,7 @@ export default function CustomersPage() {
       ),
     },
     {
-      title: 'Tài khoản',
+      title: 'Tài khoản', defaultHidden: true,
       dataIndex: 'hasAccount',
       width: 110,
       render: (value: boolean) => <Tag color={value ? 'green' : 'default'}>{value ? 'Đã đăng ký' : 'Khách POS'}</Tag>,
@@ -167,7 +169,7 @@ export default function CustomersPage() {
       title: 'Hạng',
       dataIndex: 'loyaltyTier',
       width: 120,
-      render: (tier: AdminCustomerListItem['loyaltyTier']) => tier ? <Tag icon={<TrophyOutlined />} color="magenta">{tier.name}</Tag> : '—',
+      render: (tier: AdminCustomerListItem['loyaltyTier']) => !tier ? '—' : /gold|diamond|platinum|vip/i.test(tier.name) ? <Flag tone="warn"><TrophyOutlined /> {tier.name}</Flag> : <span className="glowup-calm">{tier.name}</span>,
     },
     {
       title: 'Đơn hàng',
@@ -193,7 +195,7 @@ export default function CustomersPage() {
       render: (value: number) => <strong>{money.format(value)}</strong>,
     },
     {
-      title: 'Tham gia',
+      title: 'Tham gia', defaultHidden: true,
       dataIndex: 'createdAt',
       width: 125,
       sorter: true,
@@ -219,15 +221,13 @@ export default function CustomersPage() {
   }
 
   const totalSpentOnPage = customers.reduce((sum, item) => sum + Number(item.totalSpent || 0), 0)
-  const totalOrdersOnPage = customers.reduce((sum, item) => sum + Number(item.totalOrders || 0), 0)
-  const registeredOnPage = customers.filter((item) => item.hasAccount).length
 
   return (
     <div>
       {contextHolder}
       <div className="glowup-page-header">
         <div>
-          <Title level={2} className="glowup-page-title">Quản lý khách hàng</Title>
+          <PageTitle />
           <Text className="glowup-page-subtitle">Theo dõi hồ sơ, hạng thành viên và lịch sử mua hàng của khách GlowUp.</Text>
         </div>
         <Button icon={<ReloadOutlined />} onClick={() => void loadCustomers()}>Làm mới</Button>
@@ -235,9 +235,6 @@ export default function CustomersPage() {
 
       <div className="glowup-stat-strip">
         <div className="glowup-stat-card"><div className="glowup-stat-label">Tổng khách hàng</div><div className="glowup-stat-value">{total.toLocaleString('vi-VN')}</div><div className="glowup-stat-meta">Theo bộ lọc hiện tại</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Có tài khoản</div><div className="glowup-stat-value">{registeredOnPage}</div><div className="glowup-stat-meta">Trong trang hiện tại</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Đơn hàng</div><div className="glowup-stat-value">{totalOrdersOnPage}</div><div className="glowup-stat-meta">Tổng đơn của khách đang hiển thị</div></div>
-        <div className="glowup-stat-card"><div className="glowup-stat-label">Doanh số khách hàng</div><div className="glowup-stat-value" style={{ fontSize: 20 }}>{money.format(totalSpentOnPage)}</div><div className="glowup-stat-meta">Trong trang hiện tại</div></div>
       </div>
 
       <Card className="glowup-toolbar-card" style={{ marginBottom: 16 }}>
@@ -329,6 +326,7 @@ export default function CustomersPage() {
               <Descriptions.Item label="Điểm">{selected.totalPoints.toLocaleString('vi-VN')}</Descriptions.Item>
               <Descriptions.Item label="Tổng chi tiêu">{money.format(selected.totalSpent)}</Descriptions.Item>
               <Descriptions.Item label="Tổng đơn">{selected.totalOrders.toLocaleString('vi-VN')}</Descriptions.Item>
+              <Descriptions.Item label="Tham gia">{dayjs(selected.createdAt).format('DD/MM/YYYY')}</Descriptions.Item>
             </Descriptions>
 
             <Title level={5} style={{ marginTop: 24 }}>Lịch sử đơn hàng</Title>

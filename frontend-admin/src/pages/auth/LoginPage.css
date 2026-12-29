@@ -1,10 +1,14 @@
 .glowup-login-page-simple {
-  grid-template-columns: minmax(360px, 40%) 1fr;
-  background: #f3f4f6;
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
 }
 
 .glowup-login-art {
-  position: relative;
+  position: absolute;
+  inset: 0;
   min-height: 100vh;
   overflow: hidden;
   padding: 34px 38px;
@@ -36,6 +40,15 @@
   z-index: 1;
 }
 
+.glowup-login-art-brand .glowup-brand-mark {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  box-shadow: 0 2px 6px rgba(136, 19, 55, 0.25);
+}
+
 .glowup-login-art-brand {
   display: flex;
   align-items: center;
@@ -43,17 +56,18 @@
 }
 
 .glowup-login-art-name {
-  font-size: 16px;
+  color: #111827;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.1;
 }
 
 .glowup-login-art-subtitle {
-  margin-top: 3px;
-  color: #fda4af;
-  font-size: 9px;
+  margin-top: 4px;
+  color: #9f1239;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -63,7 +77,9 @@
   align-items: flex-end;
   justify-content: center;
   gap: 24px;
-  opacity: 0.88;
+  opacity: 0.4;
+  align-self: flex-end;
+  margin-right: 6%;
   filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.24));
 }
 
@@ -136,20 +152,25 @@
 
 .glowup-login-art-caption {
   color: #94a3b8;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 
 .glowup-login-form-side-simple {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   padding: 28px;
-  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
 }
 
 .glowup-login-card-simple {
   width: min(420px, 100%);
   border-radius: 12px !important;
-  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
 }
 
 .glowup-login-card-simple .ant-card-body {
@@ -165,6 +186,8 @@
 }
 
 .glowup-login-form-icon {
+  letter-spacing: 0;
+  text-shadow: none;
   width: 30px;
   height: 30px;
   border-radius: 8px;
@@ -172,7 +195,7 @@
   place-items: center;
   background: #fff1f2;
   color: #be123c;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -217,7 +240,7 @@
 
 .glowup-login-form .ant-form-item-label > label {
   color: #374151;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -254,31 +277,76 @@
   font-weight: 700;
 }
 
-@media (max-width: 920px) {
-  .glowup-login-page-simple {
-    grid-template-columns: 34% 1fr;
-  }
-
+@media (max-width: 768px) {
   .glowup-login-art {
-    padding: 28px 24px;
+    padding: 22px 18px;
   }
 
-  .glowup-login-art-scene {
-    transform: scale(0.8);
-  }
-}
-
-@media (max-width: 720px) {
-  .glowup-login-page-simple {
-    display: block;
-  }
-
-  .glowup-login-art {
+  .glowup-login-art-scene,
+  .glowup-login-art-caption {
     display: none;
   }
 
   .glowup-login-form-side-simple {
-    min-height: 100vh;
     padding: 20px 14px;
   }
+}
+
+.glowup-demo-select {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.glowup-login-page-simple {
+  background: linear-gradient(155deg, #f6f1f3 0%, #efe7ea 100%);
+}
+
+.glowup-login-art {
+  color: #1f2937;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(190, 18, 60, 0.08), transparent 26%),
+    radial-gradient(circle at 10% 92%, rgba(190, 18, 60, 0.06), transparent 28%);
+}
+
+.glowup-login-art::before {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+
+.glowup-login-art-scene {
+  opacity: 0.7;
+  filter: none;
+}
+
+.glowup-login-art-scene::before {
+  border-color: rgba(190, 18, 60, 0.14);
+  background: radial-gradient(circle, rgba(190, 18, 60, 0.04), transparent 64%);
+}
+
+.glowup-cosmetic {
+  border: 1.5px solid rgba(190, 18, 60, 0.28);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: none;
+}
+
+.glowup-cosmetic::before {
+  border-color: rgba(190, 18, 60, 0.28) !important;
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+.glowup-login-card-simple {
+  border: 1px solid #e8dde1 !important;
+  box-shadow: 0 12px 36px rgba(120, 40, 60, 0.1) !important;
+}
+
+.ant-input-affix-wrapper input::placeholder,
+.ant-select-selection-placeholder {
+  color: #6b7280 !important;
+}
+
+.glowup-demo-select [class*='placeholder'] {
+  color: #6b7280 !important;
 }

@@ -25,6 +25,12 @@ const EmployeesPage = lazy(() => import('./pages/hr/EmployeesPage'))
 const AttendancePage = lazy(() => import('./pages/hr/AttendancePage'))
 const CommissionsPage = lazy(() => import('./pages/hr/CommissionsPage'))
 const AdminDashboardPage = lazy(() => import('./pages/dashboard/AdminDashboardPage'))
+const SalesOverviewPage = lazy(() => import('./pages/overview/SalesOverviewPage'))
+const CatalogOverviewPage = lazy(() => import('./pages/overview/CatalogOverviewPage'))
+const InventoryOverviewPage = lazy(() => import('./pages/overview/InventoryOverviewPage'))
+const SuppliersOverviewPage = lazy(() => import('./pages/overview/SuppliersOverviewPage'))
+const HrOverviewPage = lazy(() => import('./pages/overview/HrOverviewPage'))
+const MarketingOverviewPage = lazy(() => import('./pages/overview/MarketingOverviewPage'))
 const ReportsPage = lazy(() => import('./pages/reports/ReportsPage'))
 const PromotionsPage = lazy(() => import('./pages/marketing/PromotionsPage'))
 const CouponsPage = lazy(() => import('./pages/marketing/CouponsPage'))
@@ -32,9 +38,14 @@ const ReviewsPage = lazy(() => import('./pages/marketing/ReviewsPage'))
 const CmsPage = lazy(() => import('./pages/marketing/CmsPage'))
 const BlogPage = lazy(() => import('./pages/marketing/BlogPage'))
 const PushPage = lazy(() => import('./pages/marketing/PushPage'))
+const BundlesPage = lazy(() => import('./pages/products/BundlesPage'))
+const BundleReportPage = lazy(() => import('./pages/reports/BundleReportPage'))
 const ImportProductsPage = lazy(() => import('./pages/products/ImportProductsPage'))
 import ProtectedRoute from './routes/ProtectedRoute'
+import HomeRedirect from './components/common/HomeRedirect'
 
+const BreakEvenPage = lazy(() => import('./pages/reports/BreakEvenPage'))
+const StockReportsPage = lazy(() => import('./pages/reports/StockReportsPage'))
 const AdvancedReportsPage = lazy(() => import('./pages/reports/AdvancedReportsPage'))
 const EmailCampaignsPage = lazy(() => import('./pages/marketing/EmailCampaignsPage'))
 const SeoSettingsPage = lazy(() => import('./pages/settings/SeoSettingsPage'))
@@ -45,11 +56,29 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route index element={<HomeRedirect />} />
           <Route path="products" element={<ProductsPage />} />
           <Route path="dashboard" element={<AdminDashboardPage />} />
+          <Route path="sales/overview" element={<SalesOverviewPage />} />
+          <Route path="catalog/overview" element={<CatalogOverviewPage />} />
+          <Route path="inventory/overview" element={<InventoryOverviewPage />} />
+          <Route path="suppliers/overview" element={<SuppliersOverviewPage />} />
+          <Route path="hr/overview" element={<HrOverviewPage />} />
+          <Route path="marketing/overview" element={<MarketingOverviewPage />} />
           <Route path="reports/revenue" element={<ReportsPage mode="revenue" />} />
+          <Route path="reports/break-even" element={<BreakEvenPage />} />
+          <Route path="reports/stock-coverage" element={<StockReportsPage mode="stock-coverage" />} />
+          <Route path="reports/abc" element={<StockReportsPage mode="abc" />} />
+          <Route path="reports/inventory-capital" element={<StockReportsPage mode="inventory-capital" />} />
+          <Route path="reports/dead-stock" element={<StockReportsPage mode="dead-stock" />} />
+          <Route path="reports/clearance" element={<StockReportsPage mode="clearance" />} />
+          <Route path="reports/cash-outflow" element={<StockReportsPage mode="cash-outflow" />} />
+          <Route path="reports/co-purchase" element={<StockReportsPage mode="co-purchase" />} />
+          <Route path="reports/seasonal-forecast" element={<StockReportsPage mode="seasonal-forecast" />} />
+          <Route path="reports/repurchase" element={<StockReportsPage mode="repurchase" />} />
           <Route path="reports/products" element={<ReportsPage mode="products" />} />
+          <Route path="reports/bundles" element={<BundleReportPage />} />
+          <Route path="bundles" element={<BundlesPage />} />
           <Route path="reports/customers" element={<AdvancedReportsPage mode="rfm" />} />
           <Route path="customers/segments" element={<AdvancedReportsPage mode="segments" />} />
           <Route path="reports/trends" element={<AdvancedReportsPage mode="trends" />} />
