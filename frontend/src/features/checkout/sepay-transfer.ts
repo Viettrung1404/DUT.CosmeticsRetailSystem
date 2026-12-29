@@ -7,11 +7,20 @@ const transferSchema = z.object({
   amount: z.number().int().positive(),
   content: z.string().regex(/^GU[A-F0-9]{32}$/),
   mode: z.enum(["sandbox", "live"]),
+  hostedTest: z.literal(false).optional(),
+});
+const hostedSchema = transferSchema.pick({ amount: true, content: true }).extend({
+  hostedTest: z.literal(true),
+  mode: z.literal("sandbox"),
 });
 
 export function parseSepayTransfer(raw: string | null | undefined) {
   try {
-    const result = transferSchema.safeParse(JSON.parse(raw || "null"));
+    const input = JSON.parse(raw || "null");
+    const demo = hostedSchema.safeParse(input);
+    if (demo.success)
+      return { ...demo.data, bank: "", accountName: "", accountNumber: "", imageUrl: "" };
+    const result = transferSchema.safeParse(input);
     if (!result.success) return null;
     const data = result.data;
     // Build the image URL from validated fields, never render an arbitrary URL from storage.

@@ -173,6 +173,27 @@ describe('SePay bank transfers', () => {
     ).toThrow();
     expect(() => sepayApiBase({ SEPAY_MODE: 'anything' })).toThrow();
   });
+  it('isolates the hosted demo from live transfers and tags the payment snapshot', async () => {
+    const demo = {
+      ...env,
+      NODE_ENV: 'production',
+      DEPLOYMENT_TIER: 'demo',
+      SEPAY_HOSTED_TEST: 'true',
+    };
+    expect(sepayApiBase(demo)).toBe('https://userapi-sandbox.sepay.vn/v2');
+    const testAdapter = new SepayAdapter(demo, jest.fn());
+    const result = await testAdapter.create(testAdapter.prepare(attempt));
+    expect(JSON.parse(result.qrCodeData!)).toEqual({
+      hostedTest: true, mode: 'sandbox', amount: attempt.amount, content: reference,
+    });
+    expect(new SepayAdapter(demo, jest.fn()).prepare(attempt)).toMatchObject({
+      mode: 'sandbox',
+      hostedTest: true,
+    });
+    expect(() => sepayApiBase({ ...demo, DEPLOYMENT_TIER: 'production' })).toThrow();
+    expect(() => sepayApiBase({ ...demo, SEPAY_HOSTED_TEST: undefined })).toThrow();
+    expect(() => sepayApiBase({ ...demo, SEPAY_MODE: 'live' })).toThrow();
+  });
   it('limits API calls and sends tokens only to the fixed provider origin', async () => {
     const fetchMock = jest
       .spyOn(global, 'fetch')

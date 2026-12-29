@@ -122,6 +122,12 @@ export class PaymentsService {
     }[o.gateway];
     const snapshot = p.requestSnapshot as Record<string, unknown> | null;
     if (
+      o.gateway === 'SEPAY' &&
+      ((snapshot?.hostedTest === true) !== (process.env.SEPAY_HOSTED_TEST === 'true') ||
+        (snapshot?.mode && snapshot.mode !== process.env.SEPAY_MODE))
+    )
+      throw new BadRequestException('SePay environment mismatch');
+    if (
       snapshot?.[field] !== undefined &&
       String(snapshot[field]) !== String(o.merchantId ?? o.payload[field])
     )
@@ -434,7 +440,7 @@ export class PaymentsService {
           SELECT ${randomUUID()}::uuid,${payment.orderId}::uuid,${payment.id}::uuid,${o.amount},'Thanh toán muộn hoặc thừa; chờ hoàn tiền thủ công','PENDING',${compensationKey},clock_timestamp() WHERE ${refund}
           AND NOT EXISTS (SELECT 1 FROM refunds r JOIN payments rp ON rp.id=r.payment_id WHERE r.payment_id=${payment.id}::uuid AND r.event_key=${`CANCEL:${payment.orderId}:${payment.id}`} AND rp.transaction_id=${o.transactionId})
           ON CONFLICT(compensation_key) DO NOTHING`;
-        if (confirmed) {
+        if (confirmed && (payment.requestSnapshot as Record<string, unknown> | null)?.hostedTest !== true) {
           const trigger = o.gateway === 'SEPAY' ? 'PAYMENT_RECEIVED' : 'CONFIRMED';
           confirmedPurchaseTrigger = trigger;
           await enqueueRecommendationPurchase(tx, { orderId: payment.orderId, trigger });
@@ -470,7 +476,11 @@ export class PaymentsService {
   async expire(): Promise<number> {
     const rows = await this.db.$queryRaw<
       { id: string }[]
-    >`SELECT o.id FROM orders o WHERE o.status IN ('PENDING_PAYMENT','PENDING') AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.id AND p.payment_method IN ('SEPAY','VNPAY','MOMO','ZALOPAY')) AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.id AND p.status='COMPLETED') AND o.created_at + interval '15 minutes' <= clock_timestamp() ORDER BY o.created_at LIMIT 50`;
+    >`SELECT o.id FROM orders o WHERE o.status IN ('PENDING_PAYMENT','PENDING')
+      AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.id AND p.payment_method IN ('SEPAY','VNPAY','MOMO','ZALOPAY')
+        AND (${process.env.SEPAY_HOSTED_TEST !== 'true'} OR
+          (p.payment_method='SEPAY' AND (p.request_snapshot->>'hostedTest'='true' OR p.merchant_reference IS NULL))))
+      AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.id AND p.status='COMPLETED') AND o.created_at + interval '15 minutes' <= clock_timestamp() ORDER BY o.created_at LIMIT 50`;
     let count = 0;
     for (const row of rows) {
       try {
@@ -525,6 +535,7 @@ export class PaymentsService {
         method: string;
         status: string;
         paymentStatus: string;
+        hostedTest: boolean;
         orderStatus: string;
         paymentUrl: string | null;
         walletDeeplink: string | null;
@@ -537,6 +548,7 @@ export class PaymentsService {
       }>
     >`
       SELECT p.id AS "paymentId",p.order_id AS "orderId",p.payment_method AS method,p.status,p.status AS "paymentStatus",o.status AS "orderStatus",
+        COALESCE(p.request_snapshot->>'hostedTest'='true',false) AS "hostedTest",
         CASE WHEN o.status IN ('PENDING_PAYMENT','PENDING') AND clock_timestamp()<p.expires_at AND p.status IN ('PAYABLE','UNKNOWN','INITIATING') THEN p.payment_url END AS "paymentUrl",
         CASE WHEN o.status IN ('PENDING_PAYMENT','PENDING') AND clock_timestamp()<p.expires_at AND p.status IN ('PAYABLE','UNKNOWN','INITIATING') THEN p.wallet_deeplink END AS "walletDeeplink",
         CASE WHEN o.status IN ('PENDING_PAYMENT','PENDING') AND clock_timestamp()<p.expires_at AND p.status IN ('PAYABLE','UNKNOWN','INITIATING') THEN p.qr_code_data END AS "qrCodeData",

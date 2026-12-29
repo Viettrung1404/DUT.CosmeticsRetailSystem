@@ -110,6 +110,7 @@ export function CheckoutPage() {
     staleTime: 30000,
   });
   const sepayAvailable = paymentMethods.data?.SEPAY === true;
+  const sepayTest = paymentMethods.data?.sepayTest === true;
   const session = useQuery({
     queryKey: ["session"],
     queryFn: async ({ signal }) => {
@@ -165,9 +166,10 @@ export function CheckoutPage() {
   const previewSerial = useRef(0);
 
   // Real-time shipping quotes states
-  const [shippingQuotes, setShippingQuotes] = useState<z.infer<
-    typeof shippingQuoteResponseSchema
-  > | null>(null);
+  const [shippingResult, setShippingResult] = useState<{
+    key: string;
+    quotes: z.infer<typeof shippingQuoteResponseSchema>;
+  } | null>(null);
   const [selectedShippingOptionId, setSelectedShippingOptionId] = useState<string>("");
   const [shippingQuotesLoading, setShippingQuotesLoading] = useState(false);
   const [shippingQuotesError, setShippingQuotesError] = useState("");
@@ -227,23 +229,23 @@ export function CheckoutPage() {
     address.city;
   const hasShippingAddress = !!(address.city && (address.district || address.ward));
   const shippingAddressKey = `${address.city}|${effectiveDistrict}|${address.ward ?? ""}|${address.addressLine ?? ""}|${address.latitude ?? ""}|${address.longitude ?? ""}`;
+  const shippingKey = JSON.stringify([itemsKey, shippingAddressKey]);
+  const shippingQuotes = shippingResult?.key === shippingKey ? shippingResult.quotes : null;
 
   const fetchShippingQuotes = useCallback(async () => {
+    shippingAbortControllerRef.current?.abort();
+    shippingAbortControllerRef.current = null;
+    setShippingQuotesError("");
     if (!hasShippingAddress || !items.length) {
-      setShippingQuotes(null);
+      setShippingResult(null);
       setSelectedShippingOptionId("");
       setShippingQuotesLoading(false);
       return;
     }
-    if (shippingAbortControllerRef.current) {
-      shippingAbortControllerRef.current.abort();
-    }
     const controller = new AbortController();
     shippingAbortControllerRef.current = controller;
-    const timeoutId = window.setTimeout(() => controller.abort(), 6000);
 
     setShippingQuotesLoading(true);
-    setShippingQuotesError("");
     setQuoteExpired(false);
     try {
       const quotes = await requestBff(
@@ -266,7 +268,7 @@ export function CheckoutPage() {
         },
       );
       if (controller.signal.aborted) return;
-      setShippingQuotes(quotes);
+      setShippingResult({ key: shippingKey, quotes });
       const available = quotes.options.filter((o) => o.isAvailable);
       const defaultOption =
         available[0] ||
@@ -279,15 +281,22 @@ export function CheckoutPage() {
         return defaultOption ? defaultOption.id || defaultOption.serviceCode : "";
       });
     } catch (err) {
-      if (controller.signal.aborted) return;
-      setShippingQuotesError(apiErrorMessage(err));
+      if (shippingAbortControllerRef.current !== controller) return;
+      setShippingResult(null);
+      setSelectedShippingOptionId("");
+      setShippingQuotesError(
+        err instanceof ApiError && err.code === "REQUEST_TIMEOUT"
+          ? "Tính phí vận chuyển quá thời gian. Vui lòng thử lại."
+          : apiErrorMessage(err),
+      );
     } finally {
-      window.clearTimeout(timeoutId);
-      if (!controller.signal.aborted) {
+      if (shippingAbortControllerRef.current === controller) {
+        shippingAbortControllerRef.current = null;
         setShippingQuotesLoading(false);
       }
     }
   }, [
+    shippingKey,
     hasShippingAddress,
     items,
     setSelectedShippingOptionId,
@@ -304,8 +313,12 @@ export function CheckoutPage() {
     const timer = window.setTimeout(() => {
       void fetchShippingQuotes();
     }, 150);
-    return () => window.clearTimeout(timer);
-  }, [itemsKey, shippingAddressKey, fetchShippingQuotes]);
+    return () => {
+      window.clearTimeout(timer);
+      shippingAbortControllerRef.current?.abort();
+      shippingAbortControllerRef.current = null;
+    };
+  }, [fetchShippingQuotes]);
 
   const selectedShippingOption = useMemo(() => {
     if (!shippingQuotes) return null;
@@ -799,12 +812,16 @@ export function CheckoutPage() {
                 <QrCode size={24} />
               </span>
               <div>
-                <strong>Chuyển khoản VietQR qua SePay</strong>
+                <strong>
+                  {sepayTest ? "SePay · Thử nghiệm" : "Chuyển khoản VietQR qua SePay"}
+                </strong>
                 <small>
                   {paymentMethods.isPending
                     ? "Đang kiểm tra phương thức thanh toán…"
                     : sepayAvailable
-                      ? "Quét QR bằng ứng dụng ngân hàng. Đơn tự cập nhật khi tiền về."
+                      ? sepayTest
+                        ? "Chỉ mô phỏng trên SePay Test. Không chuyển tiền thật, không giao hàng."
+                        : "Quét QR bằng ứng dụng ngân hàng. Đơn tự cập nhật khi tiền về."
                       : "Hiện chưa khả dụng. Vui lòng chọn thanh toán khi nhận hàng."}
                 </small>
               </div>
@@ -993,6 +1010,7 @@ export function CheckoutPage() {
               busy ||
               !!priceReview ||
               shippingQuotesLoading ||
+              (hasShippingAddress && !selectedShippingOption?.isAvailable) ||
               quoteExpired ||
               !!orderId ||
               !isAddressValid ||
@@ -1015,7 +1033,9 @@ export function CheckoutPage() {
                         ? "Đang tính tiền…"
                         : method === "COD"
                           ? "Đặt hàng COD"
-                          : "Thanh toán bằng QR SePay"}
+                          : sepayTest
+                            ? "Tạo đơn thử nghiệm SePay"
+                            : "Thanh toán bằng QR SePay"}
                   <ArrowRight size={18} />
                 </button>
                 {!isAddressValid && (

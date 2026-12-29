@@ -4,10 +4,8 @@ compatibility_date = "2024-11-12"
 
 [vars]
 ENVIRONMENT = "production"
-GHN_WEBHOOK_SECRET = "ghn-webhook-secret-prod"
-AHAMOVE_WEBHOOK_SECRET = "ahamove-webhook-secret-prod"
-NESTJS_INTERNAL_URL = "https://senseless-marcia-benefic.ngrok-free.dev"
-INTERNAL_DISPATCH_SECRET = "glowup-internal-auth-secret-key"
+NESTJS_INTERNAL_URL = "https://glowup-dut-api.onrender.com"
+# Set JWT_SECRET, INTERNAL_DISPATCH_SECRET, GHN_WEBHOOK_SECRET and AHAMOVE_WEBHOOK_SECRET with Wrangler secrets.
 
 # Queue Producer Binding (EP09-T02)
 [[queues.producers]]

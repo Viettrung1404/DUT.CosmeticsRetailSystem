@@ -78,9 +78,21 @@ export function SepayQr({
       )}
       <div className="sepay-grid">
         <div className="sepay-qr-panel">
-          <h3>{sandbox ? "Mã VietQR thử nghiệm" : "Quét mã bằng ứng dụng ngân hàng"}</h3>
+          <h3>
+            {transfer.hostedTest
+              ? "SePay Test"
+              : sandbox
+                ? "Mã VietQR thử nghiệm"
+                : "Quét mã bằng ứng dụng ngân hàng"}
+          </h3>
           <div className="sepay-qr-frame">
-            {imageFailed ? (
+            {transfer.hostedTest ? (
+              <div className="sepay-qr-placeholder">
+                <FlaskConical size={48} aria-hidden="true" />
+                <strong>Giao dịch mô phỏng</strong>
+                <span>Chỉ dùng số tiền và nội dung trong SePay Test.</span>
+              </div>
+            ) : imageFailed ? (
               <div className="sepay-qr-placeholder">
                 <QrCode size={48} aria-hidden="true" />
                 <p>Chưa tải được mã QR. Bạn có thể chuyển khoản theo thông tin bên cạnh.</p>
@@ -132,7 +144,7 @@ export function SepayQr({
         <div className="sepay-details">
           <h3>Thông tin chuyển khoản{sandbox ? " thử nghiệm" : ""}</h3>
           <dl>
-            {fields.map((field) => (
+            {(transfer.hostedTest ? fields.slice(-2) : fields).map((field) => (
               <div className="sepay-detail" key={field.label}>
                 <dt>{field.label}</dt>
                 <dd>

@@ -13,6 +13,14 @@ Các bước 1–3 đã có mã nguồn. Bước 4 cần tài khoản và thông
 
 Đây là tích hợp chuyển khoản ngân hàng, không phải sản phẩm hosted checkout/thẻ quốc tế của SePay. Bank API dùng HTTPS REST trực tiếp theo tài liệu chính thức, không cần SDK cổng thanh toán.
 
+## Bản demo công khai
+
+Với bản demo riêng chạy bản dựng production, đặt đồng thời `DEPLOYMENT_TIER=demo`, `SEPAY_HOSTED_TEST=true` và `SEPAY_MODE=sandbox`. Chỉ cấp token, tài khoản và webhook Test cho bản này. Vẫn cần bật worker và phương thức SePay. Chế độ này từ chối Live. Production thông thường vẫn từ chối sandbox.
+
+Checkout đánh dấu thử nghiệm. Trang thanh toán chỉ đưa số tiền và mã GU để nhập trên SePay Test, không tạo QR ngân hàng. Worker chỉ truy vấn giao dịch có dấu thử nghiệm của bản demo. Đơn đã xác minh mô phỏng không được xác nhận giao hàng và không phát sự kiện mua thành công. Đơn demo vẫn giữ tồn cho đến khi hết hạn hoặc được xử lý. Không dùng chung dữ liệu bán hàng thật với bản demo.
+
+Để tắt trên bản demo, đặt `SEPAY_ENABLED=false` trước, chờ đối soát hết các giao dịch thử rồi tắt worker nếu không còn cổng thanh toán khác. Không chuyển trực tiếp bản demo sang Live.
+
 ## Cấu hình backend
 
 Điền trong `backend/.env` (không commit token/secret):
@@ -46,7 +54,7 @@ Hai môi trường cách ly:
 | `sandbox` | `https://userapi-sandbox.sepay.vn/v2` | Token/tài khoản Test mode, mô phỏng trên dashboard |
 | `live` | `https://userapi.sepay.vn/v2` | Token/tài khoản Live, chuyển khoản thật |
 
-Backend từ chối sandbox khi `NODE_ENV=production`. UI sandbox hiển thị QR thử nghiệm và thông tin mô phỏng, có cảnh báo không chuyển tiền thật và liên kết dashboard SePay. Dùng chức năng mô phỏng giao dịch Test mode; tài khoản giả lập không dùng để chuyển tiền bằng ứng dụng ngân hàng. Chạy kiểm thử sandbox ở môi trường development/test. Đổi mode/tài khoản khi không còn lượt thanh toán cũ đang chờ: cấu hình tài khoản trong request snapshot được đối chiếu lại khi xử lý, không tự chuyển đơn cũ sang tài khoản mới.
+Backend từ chối sandbox khi `NODE_ENV=production` trừ bản demo riêng nêu trên. UI sandbox local hiển thị QR thử nghiệm và thông tin mô phỏng, có cảnh báo không chuyển tiền thật và liên kết dashboard SePay. Dùng chức năng mô phỏng giao dịch Test mode. Tài khoản giả lập không dùng để chuyển tiền bằng ứng dụng ngân hàng. Chỉ đổi chế độ hoặc tài khoản khi không còn lượt thanh toán cũ đang chờ.
 
 ## Bật nhận tiền thật bằng VietQR trên website
 

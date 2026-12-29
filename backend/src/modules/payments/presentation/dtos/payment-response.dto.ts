@@ -3,6 +3,7 @@ import { OrderStatus } from '@core/domain/orders/order-status.enum';
 export class PaymentMethodsDto {
   @ApiProperty() COD: boolean;
   @ApiProperty() SEPAY: boolean;
+  @ApiProperty({ required: false }) sepayTest?: boolean;
 }
 
 export class PaymentResultDto {
@@ -31,6 +32,7 @@ export class PaymentResultDto {
   expiresAt: Date | null;
 }
 export class PaymentStatusDto extends PaymentResultDto {
+  @ApiProperty({ required: false }) hostedTest?: boolean;
   @ApiProperty() paymentStatus: string;
   @ApiProperty({
     enum: OrderStatus,

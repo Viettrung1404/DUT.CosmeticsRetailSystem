@@ -71,7 +71,9 @@ export function PaymentResult() {
             : review
               ? "Giao dịch cần được kiểm tra"
               : successful
-                ? "Thanh toán thành công!"
+                ? status?.hostedTest
+                  ? "Mô phỏng thanh toán thành công"
+                  : "Thanh toán thành công!"
                 : failed
                   ? "Thanh toán không thành công"
                   : !status
@@ -88,9 +90,11 @@ export function PaymentResult() {
             : review
               ? "Giao dịch đang cần được bộ phận hỗ trợ kiểm tra. Vui lòng xem trạng thái đơn hàng trước khi thanh toán thêm."
               : successful
-                ? status?.orderStatus === "PENDING"
-                  ? "Đã nhận đủ thanh toán. Đơn hàng đang chờ cửa hàng xác nhận."
-                  : "Giao dịch của bạn đã được hệ thống xác nhận. Cảm ơn bạn đã mua sắm tại GlowUp."
+                ? status?.hostedTest
+                  ? "SePay Test đã xác minh giao dịch mô phỏng. Không thu tiền hay giao hàng thật."
+                  : status?.orderStatus === "PENDING"
+                    ? "Đã nhận đủ thanh toán. Đơn hàng đang chờ cửa hàng xác nhận."
+                    : "Giao dịch của bạn đã được hệ thống xác nhận. Cảm ơn bạn đã mua sắm tại GlowUp."
                 : failed
                   ? status?.orderStatus === "CANCELLED"
                     ? "Đơn hàng đã hủy hoặc hết hạn. Nếu đã chuyển khoản, vui lòng liên hệ cửa hàng để tra soát."

@@ -235,6 +235,8 @@ export class PrismaAdminOrderRepository implements IAdminOrderRepository {
       const sepayPaid = online?.paymentMethod === 'SEPAY' && await tx.payment.findFirst({
         where: { orderId: order.id, paymentMethod: 'SEPAY', status: 'COMPLETED', verificationPending: false, charges: { some: { fulfilled: true, verifiedAt: { not: null } } } },
       });
+      if (sepayPaid && (sepayPaid.requestSnapshot as Record<string, unknown> | null)?.hostedTest === true)
+        throw new BadRequestException('Đơn SePay thử nghiệm không được xác nhận giao hàng');
       const pendingRefund = sepayPaid && await tx.refund.count({ where: { orderId: order.id, status: 'PENDING' } });
       if (online && (!sepayPaid || pendingRefund))
         throw new BadRequestException(

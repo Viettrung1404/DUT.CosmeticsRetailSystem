@@ -18,7 +18,11 @@ export type SepayGet = (url: string) => Promise<Record<string, any>>;
 export function sepayApiBase(env: Record<string, string | undefined>): string {
   if (!['sandbox', 'live'].includes(env.SEPAY_MODE || ''))
     throw new ServiceUnavailableException('SEPAY_MODE must be sandbox or live');
-  if (env.NODE_ENV === 'production' && env.SEPAY_MODE !== 'live')
+  const demo = env.DEPLOYMENT_TIER === 'demo';
+  const hostedTest = env.SEPAY_HOSTED_TEST === 'true';
+  if (demo !== hostedTest || (demo && env.SEPAY_MODE !== 'sandbox'))
+    throw new ServiceUnavailableException('Invalid SePay demo configuration');
+  if (env.NODE_ENV === 'production' && !demo && env.SEPAY_MODE !== 'live')
     throw new ServiceUnavailableException(
       'SePay sandbox is disabled in production',
     );
@@ -89,9 +93,23 @@ export class SepayAdapter implements GatewayAdapter {
       amount: a.amount,
       content: a.merchantReference,
       mode: this.env.SEPAY_MODE,
+      ...(this.env.SEPAY_HOSTED_TEST === 'true' ? { hostedTest: true } : {}),
     };
   }
   async create(request: Record<string, any>): Promise<Creation> {
+    if (request.hostedTest === true) {
+      if (request.mode !== 'sandbox' || this.env.SEPAY_HOSTED_TEST !== 'true')
+        throw new ServiceUnavailableException('Invalid hosted payment mode');
+      return {
+        status: 'PAYABLE',
+        paymentUrl: null,
+        walletDeeplink: null,
+        qrCodeData: JSON.stringify({
+          hostedTest: true, mode: 'sandbox', amount: request.amount, content: request.content,
+        }),
+        payload: {},
+      };
+    }
     const image = new URL('https://vietqr.app/img');
     for (const [key, value] of Object.entries({
       acc: request.accountNumber,

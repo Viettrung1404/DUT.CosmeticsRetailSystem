@@ -5,11 +5,31 @@ import { parseSepayTransfer } from "../../src/features/checkout/sepay-transfer";
 import {
   createOrderInputSchema,
   paymentStatusSchema,
+  previewInputSchema,
+  shippingQuoteInputSchema,
   shippingQuoteResponseSchema,
   shippingSchema,
 } from "../../src/features/checkout/contracts";
 import { isCurrentAddress } from "../../src/features/addresses/vietnam-divisions";
 import { paymentMethodsSchema } from "../../src/features/checkout/payment-methods";
+
+describe("Shipping quote payload", () => {
+  it("keeps buy-now attribution for orders but sends only variant and quantity to shipping", () => {
+    const item = { variantId: "d6ea0f8e-a935-503b-aedd-52e156dc727f", quantity: 1 };
+    const items = [{ ...item, attributionSource: "catalog" }];
+    const shippingAddress = {
+      provinceCity: "Thành phố Đà Nẵng",
+      district: "Hải Châu",
+      ward: "Phường Hải Châu",
+    };
+    expect(shippingQuoteInputSchema.parse({ items, shippingAddress })).toEqual({
+      items: [item],
+      shippingAddress,
+    });
+    expect(previewInputSchema.parse({ items }).items).toEqual(items);
+    expect(createOrderInputSchema.shape.items.parse(items)).toEqual(items);
+  });
+});
 
 describe("SePay checkout", () => {
   const reference = `GU${"A".repeat(32)}`;
@@ -41,6 +61,17 @@ describe("SePay checkout", () => {
       expect(parseSepayTransfer(raw)).toBeNull();
   });
   it("uses SePay availability and accepts QR data in the server status contract", () => {
+    const demo = {
+      mode: "sandbox",
+      hostedTest: true,
+      amount: 205000,
+      content: "GU" + "A".repeat(32),
+    };
+    expect(parseSepayTransfer(JSON.stringify(demo))).toMatchObject({ ...demo, imageUrl: "" });
+    expect(parseSepayTransfer(JSON.stringify({ ...demo, mode: "live" }))).toBeNull();
+    expect(paymentMethodsSchema.parse({ COD: true, SEPAY: true, sepayTest: true }).sepayTest).toBe(
+      true,
+    );
     expect(paymentMethodsSchema.parse({ COD: true, SEPAY: false })).toEqual({
       COD: true,
       SEPAY: false,
@@ -209,7 +240,8 @@ describe("FE-01: Real-time Shipping Quotes Checkout", () => {
     const parsed = shippingSchema.safeParse(guestAddress);
     expect(parsed.success).toBe(true);
 
-    const isCurrent = isCurrentAddress(guestAddress) || isCurrentAddress({ ...guestAddress, district: "" });
+    const isCurrent =
+      isCurrentAddress(guestAddress) || isCurrentAddress({ ...guestAddress, district: "" });
     expect(isCurrent).toBe(true);
   });
 });

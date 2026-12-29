@@ -5,6 +5,21 @@ import { PrismaService } from '@infrastructure/database/prisma.service';
 import { PaymentsService } from '../../../application/services/payments.service';
 import { VnpayQueryError } from '../../../domain/vnpay-query.error';
 describe('Payment worker scheduling', () => {
+  it('limits demo verification to hosted SePay Test attempts', async () => {
+    const saved = process.env.SEPAY_HOSTED_TEST;
+    try {
+      process.env.SEPAY_HOSTED_TEST = 'true';
+      const db = { $queryRaw: jest.fn().mockResolvedValue([]) };
+      const worker = new PaymentWorker(db as any, {} as any);
+      await worker.claim(3, false);
+      const [query, allowAll] = db.$queryRaw.mock.calls[0];
+      expect(allowAll).toBe(false);
+      expect(query.join('')).toContain("p.payment_method='SEPAY' AND p.request_snapshot->>'hostedTest'='true' AND p.request_snapshot->>'mode'='sandbox'");
+    } finally {
+      if (saved === undefined) delete process.env.SEPAY_HOSTED_TEST;
+      else process.env.SEPAY_HOSTED_TEST = saved;
+    }
+  });
   const originalWorker = process.env.PAYMENT_WORKER_ENABLED;
   beforeEach(() => { process.env.PAYMENT_WORKER_ENABLED = 'true'; });
   afterEach(() => {

@@ -14,6 +14,7 @@ interface GoogleIdentity {
     client_id: string;
     callback: (response: { credential?: string }) => void;
     auto_select: boolean;
+    use_fedcm_for_button: boolean;
     ux_mode: "popup";
   }): void;
   renderButton(
@@ -115,6 +116,7 @@ export function SocialAuth({
       identity.initialize({
         client_id: providers.google.clientId,
         auto_select: false,
+        use_fedcm_for_button: true,
         ux_mode: "popup",
         callback: (response) => {
           if (response.credential) void exchangeRef.current("google", response.credential);

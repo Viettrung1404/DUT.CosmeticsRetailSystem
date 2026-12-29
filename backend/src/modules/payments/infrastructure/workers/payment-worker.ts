@@ -25,6 +25,8 @@ export class PaymentWorker implements OnModuleDestroy {
     const token = randomUUID();
     return this.db.$queryRaw`WITH picked AS (
       SELECT p.id FROM payments p WHERE p.merchant_reference IS NOT NULL AND p.next_query_at<=clock_timestamp()
+      AND (${process.env.SEPAY_HOSTED_TEST !== 'true'} OR
+        (p.payment_method='SEPAY' AND p.request_snapshot->>'hostedTest'='true' AND p.request_snapshot->>'mode'='sandbox'))
       AND (p.lease_until IS NULL OR p.lease_until<=clock_timestamp())
       AND (${urgent} = (p.verification_pending AND EXISTS (SELECT 1 FROM payment_webhook_inbox i WHERE i.payment_id=p.id AND i.processed_at IS NULL)))
       ORDER BY p.expires_at ASC NULLS LAST, p.next_query_at ASC FOR UPDATE SKIP LOCKED LIMIT ${limit}

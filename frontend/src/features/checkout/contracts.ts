@@ -41,7 +41,10 @@ export const shippingQuoteResponseSchema = z.object({
 });
 
 export const shippingQuoteInputSchema = z.object({
-  items: orderItemsSchema,
+  // ShippingQuoteItemDto only accepts these two fields. Keep attribution for order creation.
+  items: orderItemsSchema.transform((items) =>
+    items.map(({ variantId, quantity }) => ({ variantId, quantity })),
+  ),
   shippingAddress: z.object({
     provinceCity: z.string().min(1),
     district: z.string().min(1),
@@ -145,6 +148,7 @@ export const paymentSchema = z.object({
   expiresAt: z.string().nullable().optional(),
 });
 export const paymentStatusSchema = paymentSchema.extend({
+  hostedTest: z.boolean().optional(),
   paymentStatus: z.string(),
   orderStatus: z.string(),
   verificationPending: z.boolean(),

@@ -65,7 +65,12 @@ export class PaymentsController {
   })
   @ApiOkResponse({ type: PaymentMethodsDto })
   methods(): PaymentMethodsDto {
-    return { COD: true, SEPAY: gatewayAvailable('SEPAY') };
+    const available = gatewayAvailable('SEPAY');
+    return {
+      COD: true,
+      SEPAY: available,
+      ...(available && process.env.SEPAY_MODE === 'sandbox' ? { sepayTest: true } : {}),
+    };
   }
 
   @Post(':gateway/create')
