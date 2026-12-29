@@ -39,8 +39,9 @@ import { AdminReturnAnalyticsController } from './presentation/controllers/admin
   ],
   controllers: [
     CustomerReturnController,
-    AdminReturnController,
+    // Register queues/inspection before :id/inspection consumes "queues" as an ID.
     AdminRmaQueueController,
+    AdminReturnController,
     AdminRmaWorkflowController,
     AdminReturnAbuseController,
     AdminReturnAnalyticsController,
