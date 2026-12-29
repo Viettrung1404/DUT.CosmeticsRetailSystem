@@ -14,11 +14,21 @@ import {
   PromotionData,
   PromotionView,
 } from '../../domain/repositories/promotion.repository.interface';
+import { STORE_SHIPPING_POLICY } from '@modules/customer-experience/domain/pricing-engine';
+import {
+  buildMeta,
+  DAY_MS,
+  grossProfitOf,
+  incrementalGrossProfit,
+  promotionRoiOf,
+} from '@modules/reports/application/utils/report-calculations';
+import { formatMoney } from '@modules/reports/application/utils/report-explanations';
 
 // 8 ký tự in hoa + số, bỏ 0/O/1/I cho khỏi đọc nhầm
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH = 8;
 const MAX_BULK = 500;
+const IN_PLAN_MESSAGE = 'Chương trình này thuộc một đợt khuyến mãi; hãy đổi ngày hoặc hủy cả đợt ở khối "Đợt khuyến mãi sắp tới"';
 
 export const randomCouponCode = (prefix = ''): string => {
   let code = prefix;
@@ -26,12 +36,27 @@ export const randomCouponCode = (prefix = ''): string => {
   return code;
 };
 
-// Đơn đã xác nhận và chưa hủy / trả; không dựa trạng thái thanh toán
-export const PROMOTION_REVENUE_STATUSES = ['CONFIRMED', 'PROCESSING', 'SHIPPING', 'DELIVERED', 'COMPLETED'];
+// Doanh thu ghi nhận lúc đơn hoàn tất (online) hoặc lúc bán (POS), như báo cáo doanh thu
+export const PROMOTION_REVENUE_STATUSES = ['COMPLETED', 'RETURNED'];
 
-// ROI = (doanh thu - tiền giảm) / tiền giảm; không có tiền giảm thì chưa tính được
-export const promotionRoi = (revenue: number, discount: number): number | null =>
-  discount > 0 ? Math.round(((revenue - discount) / discount) * 10000) / 10000 : null;
+const explainPromotion = (
+  days: number,
+  periodProfit: number,
+  baselineProfit: number,
+  incremental: number,
+  discount: number,
+  roi: number | null,
+): string => {
+  const head = `Lãi gộp ${formatMoney(periodProfit)} so với ${formatMoney(baselineProfit)} của ${days} ngày liền trước`;
+  const change = incremental >= 0 ? `tăng thêm ${formatMoney(incremental)}` : `giảm ${formatMoney(-incremental)}`;
+  const verdict = incremental > 0 ? 'đợt có lãi' : incremental < 0 ? 'đợt lỗ' : 'đợt hòa vốn';
+  const after = discount > 0 ? ` sau khi đã trừ ${formatMoney(discount)} tiền giảm` : '';
+  const per =
+    roi === null
+      ? '; chưa ghi nhận tiền giảm nên chưa tính được ROI'
+      : `; mỗi 1đ giảm ${roi >= 0 ? 'mang về' : 'làm mất'} ${(Math.round(Math.abs(roi) * 100) / 100).toString().replace('.', ',')}đ lãi gộp ${roi >= 0 ? 'thêm' : ''}`.trimEnd();
+  return `${head} → ${change}${after} → ${verdict}${per}.`;
+};
 
 const checkDiscount = (type: string, value: number, endDate: Date, startDate: Date) => {
   if (type === 'PERCENTAGE' && value > 100) {
@@ -71,14 +96,79 @@ export class ManagePromotionsUseCase {
     return row;
   }
 
-  async promotionStats(id: string) {
+  async promotionStats(id: string, now = new Date(), storeIds?: string[]) {
     const promotion = await this.promotion(id);
-    const totals = await this.repository.getPromotionUsageTotals(id, PROMOTION_REVENUE_STATUSES);
+    const end = promotion.endDate < now ? promotion.endDate : now;
+    const durationMs = end.getTime() - promotion.startDate.getTime();
+    const started = durationMs > 0;
+    const days = started ? Math.max(1, Math.round(durationMs / DAY_MS)) : 0;
+    const baselineFrom = new Date(promotion.startDate.getTime() - Math.max(durationMs, 0));
+    const perf = await this.repository.getPromotionPerformance({
+      promotionId: promotion.id,
+      type: promotion.type,
+      applicableProducts: promotion.applicableProducts,
+      applicableCategories: promotion.applicableCategories,
+      from: promotion.startDate,
+      to: started ? end : promotion.startDate,
+      baselineFrom,
+      baselineTo: promotion.startDate,
+      storeIds,
+    });
+
+    const freeShipping = promotion.type === 'FREE_SHIPPING';
+    const discountTotal = freeShipping ? perf.shippingWaivedOrders * STORE_SHIPPING_POLICY.fee : perf.discountTotal;
+    const period = grossProfitOf(perf.inPeriod.revenue, perf.inPeriod.cost);
+    const baseline = grossProfitOf(perf.baseline.revenue, perf.baseline.cost);
+    const incremental = incrementalGrossProfit(period.grossProfit, baseline.grossProfit);
+    const roi = promotionRoiOf(incremental, discountTotal);
+
+    const limitations: string[] = [];
+    if (!started) limitations.push('Khuyến mãi chưa bắt đầu nên chưa có số liệu.');
+    if (started && perf.baseline.revenue === 0) {
+      limitations.push(`${days} ngày liền trước ngày bắt đầu không có doanh thu cùng phạm vi, lãi gộp tăng thêm chỉ phản ánh số bán trong đợt.`);
+    }
+    if (freeShipping) {
+      limitations.push(
+        `Tiền giảm của miễn phí ship = số đơn được miễn × phí ship chuẩn ${formatMoney(STORE_SHIPPING_POLICY.fee)} (đơn ghi phí ship 0 và tiền hàng dưới ngưỡng miễn phí); hệ thống không lưu số tiền ship đã miễn từng đơn.`,
+      );
+    } else {
+      limitations.push('Đơn tại quầy gộp phần giảm của khuyến mãi và mã giảm giá trong một cột, nên tiền giảm của đơn quầy có thể cao hơn thực tế khi dùng thêm mã.');
+    }
+
+    if (storeIds) limitations.push('Chỉ tính đơn của cửa hàng bạn được xem.');
+
     return {
       promotionId: promotion.id,
       name: promotion.name,
-      ...totals,
-      roi: promotionRoi(totals.grossRevenue, totals.discountTotal),
+      type: promotion.type,
+      period: {
+        from: promotion.startDate,
+        to: started ? end : null,
+        days,
+        baselineFrom: started ? baselineFrom : null,
+        baselineTo: started ? promotion.startDate : null,
+      },
+      orderCount: perf.orderCount,
+      unitCount: perf.unitCount,
+      discountTotal,
+      grossRevenue: perf.grossRevenue,
+      netRevenue: perf.netRevenue,
+      periodRevenue: perf.inPeriod.revenue,
+      periodCost: perf.inPeriod.cost,
+      periodGrossProfit: period.grossProfit,
+      baselineRevenue: perf.baseline.revenue,
+      baselineCost: perf.baseline.cost,
+      baselineGrossProfit: baseline.grossProfit,
+      incrementalGrossProfit: incremental,
+      roi,
+      explanation: started ? explainPromotion(days, period.grossProfit, baseline.grossProfit, incremental, discountTotal, roi) : limitations[0],
+      limitations,
+      meta: buildMeta(
+        'tri_thuc',
+        ['F1', 'F2', 'F3', 'F13', 'F14'],
+        freeShipping ? ['G11'] : [],
+        started ? `${days} ngày liền trước ngày bắt đầu khuyến mãi` : undefined,
+      ),
     };
   }
 
@@ -90,6 +180,7 @@ export class ManagePromotionsUseCase {
 
   async updatePromotion(id: string, data: Partial<PromotionData>): Promise<PromotionView> {
     const current = await this.promotion(id);
+    if (current.planId) throw new ConflictException(IN_PLAN_MESSAGE);
     const merged = { ...current, ...data };
     checkDiscount(merged.type, merged.value, merged.endDate, merged.startDate);
     // Đã có đơn dùng thì không đổi cách giảm, tránh lệch với đơn cũ
@@ -104,7 +195,7 @@ export class ManagePromotionsUseCase {
   }
 
   async setPromotionActive(id: string, isActive: boolean): Promise<PromotionView> {
-    await this.promotion(id);
+    if ((await this.promotion(id)).planId) throw new ConflictException(IN_PLAN_MESSAGE);
     return this.repository.setPromotionActive(id, isActive);
   }
 

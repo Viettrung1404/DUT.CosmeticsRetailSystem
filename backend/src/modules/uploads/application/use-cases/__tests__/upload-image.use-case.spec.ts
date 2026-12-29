@@ -36,6 +36,11 @@ describe('UploadImageUseCase', () => {
     expect(url).toBe(`https://cdn.test/${key}`);
   });
 
+  it('nhận thư mục banners', async () => {
+    await useCase.execute(fileOf(PNG), 'banners');
+    expect(storage.upload.mock.calls[0][0]).toMatch(/^banners\//);
+  });
+
   it('hai lần upload cùng một ảnh cho ra hai tên file khác nhau', async () => {
     await useCase.execute(fileOf(PNG), 'brands');
     await useCase.execute(fileOf(PNG), 'brands');

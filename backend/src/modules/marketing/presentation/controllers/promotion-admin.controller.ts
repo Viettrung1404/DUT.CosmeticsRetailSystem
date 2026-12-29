@@ -11,6 +11,8 @@ import {
   RequireAnyPermission,
   RequirePermissions,
 } from '@core/decorators/require-permissions.decorator';
+import { CurrentUser } from '@core/decorators/current-user.decorator';
+import { GetPromotionStatsUseCase } from '../../application/use-cases/get-promotion-stats.use-case';
 import { ManagePromotionsUseCase } from '../../application/use-cases/manage-promotions.use-case';
 import {
   BulkCouponDto,
@@ -30,7 +32,10 @@ import { CouponResponseDto } from '../dtos/marketing-response.dto';
 @ApiBearerAuth('JWT-auth')
 @Controller('admin')
 export class PromotionAdminController {
-  constructor(private readonly promotions: ManagePromotionsUseCase) {}
+  constructor(
+    private readonly promotions: ManagePromotionsUseCase,
+    private readonly promotionStats: GetPromotionStatsUseCase,
+  ) {}
 
   @Get('promotions')
   @RequireAnyPermission('MARKETING_PROMO_VIEW', 'MARKETING_PROMO_MANAGE')
@@ -60,15 +65,17 @@ export class PromotionAdminController {
   @RequireAnyPermission('MARKETING_PROMO_VIEW', 'MARKETING_PROMO_MANAGE')
   @ApiOperation({
     summary:
-      'Admin - Thống kê khuyến mãi: số đơn, tiền giảm, doanh thu, ROI = (doanh thu - tiền giảm) / tiền giảm',
+      'Admin - Thống kê khuyến mãi: số đơn, tiền giảm, lãi gộp trong đợt so mốc, ROI = lãi gộp tăng thêm (đã trừ tiền giảm) / tiền giảm',
     description:
-      'Chỉ tính đơn CONFIRMED / PROCESSING / SHIPPING / DELIVERED / COMPLETED (không tính đơn chờ xác nhận, hủy, trả). ' +
-      'Số liệu lấy từ các dòng hàng gắn khuyến mãi: discountTotal = tổng tiền giảm; grossRevenue = tổng giá bán x số lượng trước giảm (dùng làm "doanh thu" trong ROI); ' +
-      'netRevenue = tổng thực thu sau giảm. roi = null khi chưa có tiền giảm.',
+      'Chỉ tính đơn COMPLETED / RETURNED, ghi nhận lúc hoàn tất (POS lúc bán) và trừ hàng trả, như báo cáo doanh thu. ' +
+      'Đợt = từ ngày bắt đầu tới ngày kết thúc (hoặc hiện tại nếu chưa hết). Mốc so = cùng số ngày liền trước ngày bắt đầu, cùng các món / danh mục thuộc phạm vi khuyến mãi. ' +
+      'incrementalGrossProfit (F13) = lãi gộp trong đợt − lãi gộp mốc so; lãi gộp tính từ doanh thu thuần nên incrementalGrossProfit đã trừ tiền giảm: dương là có lãi, âm là lỗ. roi (F14) = incrementalGrossProfit / discountTotal, ngưỡng hòa là 0; null khi không có tiền giảm. ' +
+      'FREE_SHIPPING: discountTotal = số đơn được miễn ship × phí ship chuẩn (giả định G11, xem limitations). explanation là câu giải thích tiếng Việt sinh từ số liệu. ' +
+      'Giá vốn, lãi gộp, lãi tăng thêm và ROI chỉ trả cho người có REPORT_REVENUE; người không có phạm vi toàn chuỗi chỉ thấy đơn của cửa hàng mình.',
   })
   @ApiOkResponse({ type: PromotionStatsResponseDto })
-  stats(@Param('id', ParseUUIDPipe) id: string) {
-    return this.promotions.promotionStats(id);
+  stats(@CurrentUser('userId') userId: string, @Param('id', ParseUUIDPipe) id: string) {
+    return this.promotionStats.execute(userId, id);
   }
 
   @Post('promotions')
