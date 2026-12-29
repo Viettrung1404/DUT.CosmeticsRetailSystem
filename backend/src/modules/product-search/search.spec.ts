@@ -245,6 +245,37 @@ it('does not call Cloudflare when plan or quota is unknown', async () => {
   expect(await ai.embed('test')).toBeNull();
   expect(fetch).not.toHaveBeenCalled();
 });
+it('allows a slow embedding without stacking a second network timeout on catalog search', async () => {
+  Object.assign(process.env, {
+    SEARCH_EMBEDDING_TIMEOUT_MS: '1750',
+    SEARCH_RERANK_ENABLED: 'true',
+    SEARCH_DENSE_ENABLED: 'true',
+    SEARCH_AI_DAILY_NEURON_LIMIT: '100',
+    SEARCH_AI_FREE_ONLY: 'true',
+    SEARCH_FREE_VERIFIED_UTC: new Date().toISOString().slice(0, 10),
+    CF_ACCOUNT_ID: 'mock',
+    CF_AI_API_TOKEN: 'mock',
+  });
+  const db = {
+    $transaction: (fn) => fn({ $executeRaw: jest.fn().mockResolvedValue(1) }),
+    $queryRaw: jest.fn().mockResolvedValue([{ id: 'a' }]),
+  };
+  const timeout = jest.spyOn(AbortSignal, 'timeout');
+  const vector = Array(1024).fill(0.02);
+  const fetch = jest.spyOn(global, 'fetch')
+    .mockResolvedValue(Response.json({ result: { data: [vector] } }));
+  const ai = new SearchAI(db as never);
+  const svc = new ProductSearch(db as never, ai);
+  const hit = await svc.retrieve('serum', async () => ({ ids: ['b'], total: 1 }));
+  expect(timeout).toHaveBeenCalledWith(1750);
+  expect(hit.dense).toBe(true);
+  const rank = jest.spyOn(ai, 'rerank').mockResolvedValue([0, 1]);
+  const rows = ['a', 'b'].map(id => ({ id, context: 'serum', category_id: 'c', effective_price: 1 }));
+  jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 1100);
+  expect(await svc.rank(rows, hit, true)).toEqual(rows);
+  expect(rank).not.toHaveBeenCalled();
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
 it('deduplicates Vietnamese reranking, caches scores and stops calls after timeout', async () => {
   Object.assign(process.env, {
     SEARCH_AI_DAILY_NEURON_LIMIT: '100',

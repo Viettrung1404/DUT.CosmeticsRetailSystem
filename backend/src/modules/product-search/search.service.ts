@@ -16,6 +16,7 @@ export type Retrieval = {
   query: string;
   dense: boolean;
   lexical: boolean;
+  startedAt?: number;
 };
 export function route(identity: string | undefined, _q: string) {
   const state = trace.getStore();
@@ -128,7 +129,7 @@ export class ProductSearch {
       dense: dense !== null,
       candidates: ids.length,
     });
-    return { ids, intent, query, dense: dense !== null, lexical: lex !== null };
+    return { ids, intent, query, dense: dense !== null, lexical: lex !== null, startedAt: start };
   }
   async rank<T extends Candidate>(rows: T[], result: Retrieval, relevance: boolean) {
     const ordered = relevance ? prioritize(rows, result.intent) : rows;
@@ -139,6 +140,12 @@ export class ProductSearch {
       ordered.length < 2
     )
       return ordered;
+    // Leave 200 ms for catalog hydration within the 2 s reranked search target.
+    const timeout = numberSetting('SEARCH_RERANK_TIMEOUT_MS', 800, 1200);
+    if (result.startedAt !== undefined && Date.now() - result.startedAt + timeout > 1800) {
+      fallback('rerank_latency');
+      return ordered;
+    }
     const n = numberSetting('SEARCH_RERANK_TOP_K', 5, 20);
     const head = ordered.slice(0, n);
     const contexts = head.map((r) => r.context || '');

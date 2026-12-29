@@ -138,7 +138,7 @@ export class SearchAI {
           task === 'profile'
             ? 15000
             : task === 'query'
-              ? numberSetting('SEARCH_EMBEDDING_TIMEOUT_MS', 700, 1200)
+              ? numberSetting('SEARCH_EMBEDDING_TIMEOUT_MS', 700, 1750)
               : numberSetting('SEARCH_RERANK_TIMEOUT_MS', 800, 1200);
         count('cloudflare_calls');
         count('calls_' + task);
