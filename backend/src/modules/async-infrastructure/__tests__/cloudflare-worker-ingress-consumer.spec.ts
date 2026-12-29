@@ -487,6 +487,35 @@ describe('EP09-T02 & EP09-T03: Cloudflare Worker Ingress & Queue Consumer', () =
       expect(msg2.ack).toHaveBeenCalled();
     });
 
+    it('queues an authenticated checkout receipt and acknowledges redelivery without calling logistics', async () => {
+      const id = randomUUID();
+      const body = JSON.stringify({ id, eventType:'CHECKOUT_COMMITTED', payload:{ email:'private-test' } });
+      const post = (token: string) => workerHandler.fetch(new Request('https://example.test/produce',{
+        method:'POST', headers:{Authorization:'Bearer ' + token},body,
+      }), mockEnv);
+      const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+      const fetchMock = jest.fn();
+      global.fetch = fetchMock;
+      try {
+        expect((await post('wrong')).status).toBe(401);
+        expect(sentMessages).toHaveLength(0);
+        expect((await post(mockEnv.INTERNAL_DISPATCH_SECRET!)).ok).toBe(true);
+        expect(sentMessages).toEqual([{eventType:'CHECKOUT_COMMITTED',id}]);
+        const msg = {body:sentMessages[0], ack:jest.fn(), retry:jest.fn()};
+        const batch = {queue:'glowup-logistics-webhooks',messages:[msg]} as any;
+        await workerHandler.queue(batch, mockEnv);
+        await workerHandler.queue(batch, mockEnv);
+        expect(msg.ack).toHaveBeenCalledTimes(2);
+        expect(msg.retry).not.toHaveBeenCalled();
+        expect(fetchMock).not.toHaveBeenCalled();
+        expect(log).toHaveBeenCalledWith('checkout_queue enqueued CHECKOUT_COMMITTED ' + id);
+        expect(log).toHaveBeenCalledWith('checkout_queue acknowledged CHECKOUT_COMMITTED ' + id);
+        expect(JSON.stringify(log.mock.calls)).not.toContain('private-test');
+      } finally {
+        log.mockRestore();
+      }
+    });
+
     it('summarizes health and failed jobs without input data or credentials', async () => {
       const log = jest.spyOn(console, 'log').mockImplementation(() => {});
       try {

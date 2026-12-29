@@ -1,5 +1,6 @@
 import {
   Env,
+  CheckoutReceipt,
   LogisticsWebhookMessage,
   MessageBatch,
   RecommendationEventsQueueMessage,
@@ -10,7 +11,7 @@ import {
  * Rút message theo lô có kiểm soát (max_batch_size = 10) và gọi về NestJS Internal API
  */
 export async function handleQueueBatch(
-  batch: MessageBatch<LogisticsWebhookMessage>,
+  batch: MessageBatch<LogisticsWebhookMessage | CheckoutReceipt>,
   env: Env,
 ): Promise<void> {
   const internalBaseUrl = env.NESTJS_INTERNAL_URL || 'https://api.glowup.vn';
@@ -18,18 +19,28 @@ export async function handleQueueBatch(
   const internalToken = env.INTERNAL_DISPATCH_SECRET || 'glowup-internal-auth-secret-key';
 
   for (const msg of batch.messages) {
+    if ('eventType' in msg.body && !('carrierCode' in msg.body)) {
+      // Receipt-only handoff. A redelivery cannot change the order or issue a second email.
+      if ((msg.body.eventType === 'CHECKOUT_COMMITTED' || msg.body.eventType === 'CHECKOUT_PROBE')
+          && /^[0-9a-f-]{36}$/i.test(msg.body.id)) {
+        msg.ack();
+        console.log(`checkout_queue acknowledged ${msg.body.eventType} ${msg.body.id}`);
+        continue;
+      }
+    }
+    const envelope = msg.body as LogisticsWebhookMessage;
     try {
       const response = await fetch(internalUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'X-Internal-Token': internalToken,
-          'X-Carrier-Code': msg.body.carrierCode,
+          'X-Carrier-Code': envelope.carrierCode,
         },
         body: JSON.stringify({
-          carrierCode: msg.body.carrierCode,
-          payload: msg.body.payload,
-          headers: msg.body.headers,
+          carrierCode: envelope.carrierCode,
+          payload: envelope.payload,
+          headers: envelope.headers,
           queueMessageId: msg.id,
         }),
         signal: AbortSignal.timeout(10000),

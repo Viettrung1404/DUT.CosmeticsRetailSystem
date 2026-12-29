@@ -40,6 +40,11 @@ export interface Env {
   RECOMMENDATION_EVENTS_QUEUE?: Queue<RecommendationEventsQueueMessage>;
 }
 
+export interface CheckoutReceipt {
+  eventType: 'CHECKOUT_COMMITTED' | 'CHECKOUT_PROBE';
+  id: string;
+}
+
 export interface LogisticsWebhookMessage {
   id: string;
   carrierCode: 'GHN' | 'AHAMOVE' | 'GENERIC';

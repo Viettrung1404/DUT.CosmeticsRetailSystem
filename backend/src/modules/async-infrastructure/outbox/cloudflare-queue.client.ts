@@ -49,6 +49,10 @@ export class CloudflareQueueClient implements ICloudflareQueueClient {
   }
 
   async sendMessage(message: QueueMessage): Promise<QueueSendResult> {
+    const receipt = message.eventType === 'CHECKOUT_COMMITTED' || message.eventType === 'CHECKOUT_PROBE';
+    if (receipt && (this.isMockEnabled || !this.apiToken)) {
+      return {success: false, error: 'CHECKOUT_QUEUE_UNAVAILABLE'};
+    }
     if (this.isMockEnabled) {
       this.logger.debug(`[MOCK] Dispatched message to Cloudflare Queue: ${message.eventType} [${message.id}]`);
       return { success: true, messageId: `mock-msg-${message.id}`, statusCode: 200 };
@@ -65,9 +69,9 @@ export class CloudflareQueueClient implements ICloudflareQueueClient {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${this.apiToken}`,
           'X-Event-Type': message.eventType,
-          ...(correlationId ? { 'x-correlation-id': correlationId } : {}),
+          ...(!receipt && correlationId ? { 'x-correlation-id': correlationId } : {}),
         },
-        body: JSON.stringify(message),
+        body: JSON.stringify(receipt ? { id: message.id, eventType: message.eventType } : message),
         signal: AbortSignal.timeout(5000),
       });
 
@@ -82,6 +86,9 @@ export class CloudflareQueueClient implements ICloudflareQueueClient {
       }
 
       const resBody = await response.json().catch(() => ({}));
+      if (receipt && resBody?.success !== true) {
+        return { success: false, error: 'CHECKOUT_RECEIPT_NOT_CONFIRMED' };
+      }
       return {
         success: true,
         messageId: resBody?.messageId || resBody?.id || `cf-${Date.now()}`,

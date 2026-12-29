@@ -14,7 +14,8 @@ describe('BE-03: CommerceCheckoutService - Real Shipping Quotes Integration', ()
   let availableStock = 10;
   let mockStores: any;
   let mockShippingQuoteService: any;
-  let mockOutbox: { createMany: jest.Mock };
+  let mockOutbox: { createMany: jest.Mock; create: jest.Mock };
+  const relay = {triggerRelayNow:jest.fn()};
 
   const validQuoteVersion = 'a'.repeat(64);
   const inputOrder = {
@@ -34,7 +35,8 @@ describe('BE-03: CommerceCheckoutService - Real Shipping Quotes Integration', ()
 
   beforeEach(() => {
     availableStock = 10;
-    mockOutbox = { createMany: jest.fn().mockResolvedValue({ count: 1 }) };
+    relay.triggerRelayNow.mockClear();
+    mockOutbox = { create: jest.fn(), createMany: jest.fn().mockResolvedValue({ count: 1 }) };
     mockDb = {
       customer: {
         findUniqueOrThrow: jest.fn().mockResolvedValue({ userId: 'user-123' }),
@@ -174,7 +176,30 @@ describe('BE-03: CommerceCheckoutService - Real Shipping Quotes Integration', ()
       mockCommands,
       mockStores,
       mockShippingQuoteService,
+      relay as never,
     );
+  });
+
+  it('stages only demo receipts and wakes the relay after checkout succeeds', async () => {
+    const env = process.env;
+    try {
+      process.env = {...env, DEPLOYMENT_TIER:'demo', CHECKOUT_QUEUE_RECEIPTS:'true'};
+      const input = {...inputOrder, quoteGroupId:undefined, shippingOptionId:undefined};
+      const order = await service.create(input as any);
+      expect(mockOutbox.create).toHaveBeenCalledWith({
+        data:{aggregateType:'ORDER',aggregateId:order.id,eventType:'CHECKOUT_COMMITTED',payload:{}},
+      });
+      expect(relay.triggerRelayNow).toHaveBeenCalledTimes(1);
+      expect(relay.triggerRelayNow.mock.invocationCallOrder[0]).toBeGreaterThan(mockOutbox.create.mock.invocationCallOrder[0]);
+      mockCommands.execute.mockRejectedValueOnce(Error('rollback'));
+      await expect(service.create(input as any)).rejects.toThrow('rollback');
+      expect(relay.triggerRelayNow).toHaveBeenCalledTimes(1);
+      process.env.DEPLOYMENT_TIER='production';
+      await service.create(input as any);
+      expect(mockOutbox.create).toHaveBeenCalledTimes(1);
+    } finally {
+      process.env = env;
+    }
   });
 
   it('uses the quoted warehouse when it differs from the default, and applies the quoted fee', async () => {

@@ -1,5 +1,6 @@
 import {
   CronController,
+  CheckoutReceipt,
   Env,
   LogisticsWebhookMessage,
   MessageBatch,
@@ -171,7 +172,7 @@ export default {
    * Queue Consumer Handler
    */
   async queue(
-    batch: MessageBatch<LogisticsWebhookMessage | RecommendationEventsQueueMessage>,
+    batch: MessageBatch<LogisticsWebhookMessage | RecommendationEventsQueueMessage | CheckoutReceipt>,
     env: Env,
   ): Promise<void> {
     if (
@@ -184,7 +185,7 @@ export default {
       );
     }
 
-    return handleQueueBatch(batch as MessageBatch<LogisticsWebhookMessage>, env);
+    return handleQueueBatch(batch as MessageBatch<LogisticsWebhookMessage | CheckoutReceipt>, env);
   },
 
   /**
@@ -457,7 +458,7 @@ async function handleOutboxProduce(request: Request, env: Env): Promise<Response
   const authHeader = request.headers.get('authorization') || '';
   const token = authHeader.replace(/^Bearer\s+/i, '');
 
-  if (env.INTERNAL_DISPATCH_SECRET && token !== env.INTERNAL_DISPATCH_SECRET) {
+  if (!env.INTERNAL_DISPATCH_SECRET || token !== env.INTERNAL_DISPATCH_SECRET) {
     return new Response(JSON.stringify({ error: 'UNAUTHORIZED' }), {
       status: 401,
       headers: { 'Content-Type': 'application/json' },
@@ -465,8 +466,17 @@ async function handleOutboxProduce(request: Request, env: Env): Promise<Response
   }
 
   try {
-    const body = await request.json();
-    await env.LOGISTICS_WEBHOOK_QUEUE.send(body);
+    const body = await request.json() as Partial<CheckoutReceipt>;
+    if (body?.eventType === 'CHECKOUT_COMMITTED' || body?.eventType === 'CHECKOUT_PROBE') {
+      if (typeof body.id !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(body.id)) {
+        return new Response(null, { status: 400 });
+      }
+      // Queue only the random outbox event ID. Never forward an order or its customer details.
+      await env.LOGISTICS_WEBHOOK_QUEUE.send({ eventType: body.eventType, id: body.id });
+      console.log(`checkout_queue enqueued ${body.eventType} ${body.id}`);
+    } else {
+      await env.LOGISTICS_WEBHOOK_QUEUE.send(body);
+    }
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },

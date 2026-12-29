@@ -1,3 +1,4 @@
+import { OutboxRelayScheduler } from '@modules/async-infrastructure/outbox/outbox-relay.scheduler';
 import {
   BadRequestException,
   ConflictException,
@@ -77,7 +78,11 @@ export class CommerceCheckoutService {
     private readonly commands: CustomerCommands,
     private readonly stores: StoreResolverService,
     @Optional() private readonly shippingQuoteService?: ShippingQuoteService,
+    @Optional() private readonly relay?: OutboxRelayScheduler,
   ) {}
+  private get queueReceipts() {
+    return process.env.DEPLOYMENT_TIER === "demo" && process.env.CHECKOUT_QUEUE_RECEIPTS === "true";
+  }
   private async selection(
     input: CheckoutSelection,
     tx: Prisma.TransactionClient = this.db,
@@ -178,6 +183,7 @@ export class CommerceCheckoutService {
       input,
       (tx, customerId) => this.commit(tx, input, customerId),
     );
+    if (this.queueReceipts) this.relay?.triggerRelayNow();
     if (paymentMethod !== "SEPAY") {
       emitOrderPurchased({ orderId: order.id, trigger: "ORDER_CREATED_COD" });
     }
@@ -258,6 +264,7 @@ export class CommerceCheckoutService {
       },
       { maxWait: 5000, timeout: 20000 },
     );
+    if (this.queueReceipts) this.relay?.triggerRelayNow();
     if (method !== "SEPAY") {
       emitOrderPurchased({ orderId: order.id, trigger: "ORDER_CREATED_COD" });
     }
@@ -809,6 +816,13 @@ export class CommerceCheckoutService {
     });
     if (paymentMethod !== "SEPAY") {
       await enqueueRecommendationPurchase(tx, { orderId: order.id, trigger: "ORDER_CREATED_COD" });
+    }
+    // One receipt per committed checkout, including guest and pending SePay orders.
+    // A replay only wakes the relay. Never send a queue message inside the transaction.
+    if (this.queueReceipts) {
+      await tx.outboxEvent.create({
+        data: { aggregateType: "ORDER", aggregateId: order.id, eventType: "CHECKOUT_COMMITTED", payload: {} },
+      });
     }
     const { pricingSnapshot: _privateSnapshot, ...publicOrder } = order;
     return new OrderEntity({

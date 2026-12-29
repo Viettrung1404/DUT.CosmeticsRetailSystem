@@ -74,6 +74,17 @@ describe('EP09-T01: Outbox Relay Worker & Cloudflare Queue Client', () => {
       expect(res.statusCode).toBe(200);
     });
 
+    it('sends only receipt identifiers and cannot claim mock delivery', async () => {
+      const message = {id:'receipt',aggregateType:'ORDER',aggregateId:'private',eventType:'CHECKOUT_COMMITTED',payload:{orderId:'private'}};
+      expect((await new CloudflareQueueClient({get:()=>''} as never).sendMessage(message)).success).toBe(false);
+      const real = new CloudflareQueueClient({get:(key:string) => key.endsWith('URL') ? 'https://example.test/produce' : 'test'} as never);
+      global.fetch = jest.fn().mockResolvedValue({ok:true,status:200,json:async()=>({success:true})});
+      expect((await real.sendMessage(message)).success).toBe(true);
+      expect(JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body)).toEqual({id:'receipt',eventType:'CHECKOUT_COMMITTED'});
+      global.fetch = jest.fn().mockResolvedValue({ok:true,status:200,json:async()=>({})});
+      expect((await real.sendMessage(message)).success).toBe(false);
+    });
+
     it('should handle HTTP 429 Rate Limit from Cloudflare Queue', async () => {
       configService = {
         get: jest.fn((key: string) => {

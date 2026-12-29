@@ -1,3 +1,4 @@
+import { AsyncInfrastructureModule } from '@modules/async-infrastructure/async-infrastructure.module';
 import { Module } from '@nestjs/common';
 import { CustomerExperienceModule } from '@modules/customer-experience/customer-experience.module';
 import { CustomerCommerceModule } from '@modules/customer-commerce/customer-commerce.module';
@@ -35,6 +36,7 @@ import { OmsModule } from '@modules/oms/oms.module';
 
 @Module({
   imports: [
+    AsyncInfrastructureModule,
     CartModule,
     PermissionsModule,
     CustomerExperienceModule,
