@@ -87,11 +87,7 @@ export async function handleScheduledCron(
   return { cron, called, failed };
 }
 
-export default {
-  /**
-   * HTTP Handler cho Webhook Ingress & Recommendation Tracking Ingress tại Edge
-   */
-  async fetch(request: Request, env: Env): Promise<Response> {
+async function ingress(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
@@ -152,6 +148,23 @@ export default {
       status: 404,
       headers: { 'Content-Type': 'application/json' },
     });
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const path = new URL(request.url).pathname;
+    const route = ['/', '/health', '/produce', '/events/batch', '/api/v1/recommendations/events/batch',
+      '/webhooks/ghn', '/api/v1/webhooks/ghn', '/webhooks/ahamove', '/api/v1/webhooks/ahamove']
+      .includes(path) ? path : 'other';
+    const start = Date.now();
+    let status = 500;
+    try {
+      const response = await ingress(request, env);
+      status = response.status;
+      return response;
+    } finally {
+      console.log({ event: 'glowup_http', route, status, ms: Date.now() - start });
+    }
   },
 
   /**
@@ -182,7 +195,9 @@ export default {
     env: Env,
     ctx?: WorkerExecutionContext,
   ): Promise<void> {
-    const work = handleScheduledCron(controller.cron, env);
+    const work = handleScheduledCron(controller.cron, env).then(({cron, called, failed}) => {
+      console.log({ event: 'glowup_cron', cron, called: called.length, failed });
+    });
     if (ctx?.waitUntil) {
       ctx.waitUntil(work);
       return;

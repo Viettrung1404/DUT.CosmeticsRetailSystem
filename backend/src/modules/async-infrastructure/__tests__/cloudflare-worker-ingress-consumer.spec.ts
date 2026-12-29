@@ -487,6 +487,24 @@ describe('EP09-T02 & EP09-T03: Cloudflare Worker Ingress & Queue Consumer', () =
       expect(msg2.ack).toHaveBeenCalled();
     });
 
+    it('summarizes health and failed jobs without input data or credentials', async () => {
+      const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+      try {
+        await workerHandler.fetch(new Request('https://example.test/health?ref=private-test', {
+          headers: { authorization: 'Bearer private-test' },
+        }), mockEnv);
+        await workerHandler.fetch(new Request('https://example.test/private-test'), mockEnv);
+        global.fetch = jest.fn().mockResolvedValue({ok: false, status: 503});
+        await workerHandler.scheduled({cron:'0 19 * * *',scheduledTime:Date.now()},mockEnv);
+        expect(log).toHaveBeenCalledWith(expect.objectContaining({event:'glowup_http',route:'/health',status:200}));
+        expect(log).toHaveBeenCalledWith(expect.objectContaining({event:'glowup_http',route:'other',status:404}));
+        expect(log).toHaveBeenCalledWith(expect.objectContaining({event:'glowup_cron',failed:['/api/v1/internal/recommendations/jobs/cleanup:503']}));
+        expect(JSON.stringify(log.mock.calls)).not.toMatch(/private-test|internal-secret-token-xyz/);
+      } finally {
+        log.mockRestore();
+      }
+    });
+
     it('executes the 3 free-tier cron triggers calling individual NestJS job endpoints', async () => {
       const fetchMock = jest.fn().mockResolvedValue({
         ok: true,

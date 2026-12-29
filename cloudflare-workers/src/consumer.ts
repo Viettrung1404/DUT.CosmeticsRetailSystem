@@ -35,6 +35,7 @@ export async function handleQueueBatch(
         signal: AbortSignal.timeout(10000),
       });
 
+      console.log({ event: 'glowup_queue', kind: 'logistics', status: response.status });
       if (response.ok) {
         // HTTP 2xx: Xử lý thành công -> ack để xóa khỏi queue
         msg.ack();
@@ -46,7 +47,7 @@ export async function handleQueueBatch(
         msg.ack();
       }
     } catch {
-      // Timeout hoặc lỗi kết nối mạng -> retry
+      console.warn({ event: 'glowup_queue', kind: 'logistics', status: 'network' });
       msg.retry();
     }
   }
@@ -91,6 +92,7 @@ export async function handleRecommendationEventsBatch(
       signal: AbortSignal.timeout(15000),
     });
 
+    console.log({ event: 'glowup_queue', kind: 'behavior', count: batches.length, status: response.status });
     if (response.ok) {
       for (const msg of batch.messages) {
         msg.ack();
@@ -120,6 +122,7 @@ export async function handleRecommendationEventsBatch(
     // Authentication/routing failures are configuration errors, not poison payloads.
     for (const msg of batch.messages) msg.retry();
   } catch {
+    console.warn({ event: 'glowup_queue', kind: 'behavior', count: batches.length, status: 'network' });
     for (const msg of batch.messages) {
       msg.retry();
     }
