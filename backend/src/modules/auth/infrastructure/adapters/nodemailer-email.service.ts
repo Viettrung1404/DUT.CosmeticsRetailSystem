@@ -9,6 +9,7 @@ export class NodemailerEmailService implements IEmailService {
   private transporter: nodemailer.Transporter | null = null;
   private readonly from: string;
   private readonly frontendUrl: string;
+  private readonly relayKey?: string;
 
   constructor(private readonly configService: ConfigService) {
     const host = this.configService.get<string>('SMTP_HOST');
@@ -16,7 +17,9 @@ export class NodemailerEmailService implements IEmailService {
     const user = this.configService.get<string>('SMTP_USER');
     const pass = this.configService.get<string>('SMTP_PASS');
     this.from = this.configService.get<string>('SMTP_FROM', 'GlowUp <noreply@glowup.vn>');
-    this.frontendUrl = this.configService.get<string>('FRONTEND_URL', 'http://localhost:3000');
+    this.frontendUrl = this.configService.get<string>('FRONTEND_URL', 'http://localhost:3000').replace(/\/+$/, '');
+    this.relayKey = this.configService.get<string>('AUTH_MAIL_RELAY_KEY');
+    if (this.relayKey) return;
 
     if (host && user && pass) {
       this.transporter = nodemailer.createTransport({
@@ -30,8 +33,29 @@ export class NodemailerEmailService implements IEmailService {
     }
   }
 
+  private async relay(kind: 'verify' | 'oauth' | 'reset' | 'welcome' | 'changed', to: string, token?: string) {
+    try {
+      if (!/^https:\/\/[a-z0-9.-]+$/.test(this.frontendUrl) ||
+          this.frontendUrl !== this.configService.get<string>('PUBLIC_WEB_URL') ||
+          !/^[a-f0-9]{64}$/.test(this.relayKey ?? '')) throw new Error();
+      const response = await fetch(`${this.frontendUrl}/api/internal/auth-mail`, {
+        method: 'POST',
+        redirect: 'error',
+        headers: { authorization: `Bearer ${this.relayKey}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ kind, to, token }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (response.status !== 204) throw new Error();
+    } catch {
+      // Preserve generic responses on registration and recovery, and allow OAuth to retry.
+      if (kind === 'oauth') throw new ServiceUnavailableException('OAUTH_EMAIL_DELIVERY_FAILED');
+      this.logger.error('Email delivery failed');
+    }
+  }
+
   async sendVerificationEmail(to: string, fullName: string, token: string): Promise<void> {
-    const verifyUrl = `${this.frontendUrl}/auth/verify-email?token=${token}`;
+    if (this.relayKey) return this.relay('verify', to, token);
+    const verifyUrl = `${this.frontendUrl}/verify-email?token=${token}`;
     const subject = 'Xác thực tài khoản GlowUp của bạn';
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
@@ -49,6 +73,7 @@ export class NodemailerEmailService implements IEmailService {
   }
 
   async sendOAuthVerificationEmail(to: string, token: string): Promise<void> {
+    if (this.relayKey) return this.relay('oauth', to, token);
     if (!this.transporter)
       throw new ServiceUnavailableException('OAUTH_EMAIL_DELIVERY_NOT_CONFIGURED');
     try {
@@ -64,6 +89,7 @@ export class NodemailerEmailService implements IEmailService {
   }
 
   async sendWelcomeEmail(to: string, fullName: string): Promise<void> {
+    if (this.relayKey) return this.relay('welcome', to);
     const subject = 'Chào mừng bạn đã trở thành thành viên GlowUp!';
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
@@ -79,7 +105,8 @@ export class NodemailerEmailService implements IEmailService {
   }
 
   async sendPasswordResetEmail(to: string, fullName: string, token: string): Promise<void> {
-    const resetUrl = `${this.frontendUrl}/auth/reset-password?token=${token}`;
+    if (this.relayKey) return this.relay('reset', to, token);
+    const resetUrl = `${this.frontendUrl}/reset-password?token=${token}`;
     const subject = 'Yêu cầu đặt lại mật khẩu - GlowUp';
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
@@ -97,6 +124,7 @@ export class NodemailerEmailService implements IEmailService {
   }
 
   async sendPasswordChangedEmail(to: string, fullName: string): Promise<void> {
+    if (this.relayKey) return this.relay('changed', to);
     const subject = 'Mật khẩu của bạn đã được thay đổi - GlowUp';
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
