@@ -43,6 +43,7 @@ export function OrderResult({ id }: { id: string }) {
       </p>
     );
   const payment = status.data;
+  const hostedTest = payment?.hostedTest === true;
   const completed = !paymentId || payment?.paymentStatus === "COMPLETED";
   const currentStatus = payment?.orderStatus ?? order.data.status;
   const cancelled = currentStatus === "CANCELLED";
@@ -59,26 +60,32 @@ export function OrderResult({ id }: { id: string }) {
           {completed && !cancelled ? <Check size={40} /> : <Clock3 size={40} />}
         </span>
         <h1>
-          {cancelled
-            ? "Đơn hàng đã được hủy"
-            : currentStatus === "PENDING_PAYMENT"
-              ? "Đơn hàng đang chờ thanh toán"
-              : completed && currentStatus === "PENDING"
-                ? "Đơn hàng đang chờ xác nhận"
-                : completed
-                  ? "Đặt hàng thành công!"
-                  : "Đơn hàng đã được tiếp nhận"}
+          {hostedTest
+            ? completed && !cancelled
+              ? "Đã xác minh giao dịch SePay Test"
+              : "Đơn thử nghiệm SePay"
+            : cancelled
+              ? "Đơn hàng đã được hủy"
+              : currentStatus === "PENDING_PAYMENT"
+                ? "Đơn hàng đang chờ thanh toán"
+                : completed && currentStatus === "PENDING"
+                  ? "Đơn hàng đang chờ xác nhận"
+                  : completed
+                    ? "Đặt hàng thành công!"
+                    : "Đơn hàng đã được tiếp nhận"}
         </h1>
         <p>
-          {cancelled
-            ? "Đơn hàng đã hủy. Nếu đã chuyển khoản, vui lòng liên hệ cửa hàng để tra soát và hoàn tiền."
-            : paymentId
-              ? payment?.paymentStatus === "COMPLETED"
-                ? "Hệ thống đã ghi nhận thanh toán. Vui lòng xem trạng thái đơn hàng bên dưới."
-                : payment?.paymentStatus === "FAILED" || payment?.paymentStatus === "CANCELLED"
-                  ? "Thanh toán chưa thành công. Bạn có thể kiểm tra và thử thanh toán lại."
-                  : "Hệ thống đang chờ xác nhận thanh toán."
-              : "Cảm ơn bạn đã tin tưởng GlowUp. Thanh toán khi nhận hàng theo đơn đã xác nhận."}
+          {hostedTest
+            ? "Đây là đơn mô phỏng. GlowUp không thu tiền và không giao hàng cho đơn này."
+            : cancelled
+              ? "Đơn hàng đã hủy. Nếu đã chuyển khoản, vui lòng liên hệ cửa hàng để tra soát và hoàn tiền."
+              : paymentId
+                ? payment?.paymentStatus === "COMPLETED"
+                  ? "Hệ thống đã ghi nhận thanh toán. Vui lòng xem trạng thái đơn hàng bên dưới."
+                  : payment?.paymentStatus === "FAILED" || payment?.paymentStatus === "CANCELLED"
+                    ? "Thanh toán chưa thành công. Bạn có thể kiểm tra và thử thanh toán lại."
+                    : "Hệ thống đang chờ xác nhận thanh toán."
+                : "Cảm ơn bạn đã tin tưởng GlowUp. Thanh toán khi nhận hàng theo đơn đã xác nhận."}
         </p>
         <div className="result-reference">
           <div>
@@ -89,7 +96,11 @@ export function OrderResult({ id }: { id: string }) {
             <small>Tổng thanh toán</small>
             <strong>{formatPrice(order.data.totalAmount)}</strong>
           </div>
-          <StatusBadge value={payment?.orderStatus ?? order.data.status} />
+          {hostedTest ? (
+            <span>SePay Test</span>
+          ) : (
+            <StatusBadge value={payment?.orderStatus ?? order.data.status} />
+          )}
         </div>
         <ContinueSepayPayment
           orderId={id}
@@ -107,7 +118,11 @@ export function OrderResult({ id }: { id: string }) {
           }
         />
         <div className="result-actions">
-          {!isGuest ? (
+          {hostedTest ? (
+            <Link className="button" href={`/payment/return?paymentId=${paymentId}`}>
+              Xem giao dịch thử nghiệm
+            </Link>
+          ) : !isGuest ? (
             <Link className="button" href={`/account/orders/${id}`}>
               Theo dõi đơn hàng
             </Link>
@@ -118,7 +133,7 @@ export function OrderResult({ id }: { id: string }) {
           )}
           <Link href="/products">Tiếp tục mua sắm</Link>
         </div>
-        {isGuest && (
+        {isGuest && !hostedTest && (
           <div
             style={{
               marginTop: 20,

@@ -14,6 +14,18 @@ import { isCurrentAddress } from "../../src/features/addresses/vietnam-divisions
 import { paymentMethodsSchema } from "../../src/features/checkout/payment-methods";
 
 describe("Shipping quote payload", () => {
+  it("reserves shipping selection for order creation and keeps pricing inputs for preview", () => {
+    const selection = { quoteGroupId: "group", shippingOptionId: "EXPRESS_2H" };
+    const pricing = {
+      items: [{ variantId: "d6ea0f8e-a935-503b-aedd-52e156dc727f", quantity: 1 }],
+      usePoints: 0,
+      couponCode: "TEST",
+    };
+    expect(previewInputSchema.parse({ ...pricing, ...selection })).toEqual(pricing);
+    expect(
+      createOrderInputSchema.pick({ quoteGroupId: true, shippingOptionId: true }).parse(selection),
+    ).toEqual(selection);
+  });
   it("keeps buy-now attribution for orders but sends only variant and quantity to shipping", () => {
     const item = { variantId: "d6ea0f8e-a935-503b-aedd-52e156dc727f", quantity: 1 };
     const items = [{ ...item, attributionSource: "catalog" }];

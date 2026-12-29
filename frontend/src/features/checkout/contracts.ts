@@ -10,7 +10,7 @@ export const orderItemsSchema = z
   )
   .min(1)
   .max(100);
-export const previewInputSchema = z
+const checkoutInputSchema = z
   .object({
     items: orderItemsSchema,
     couponCode: z.string().trim().max(50).optional(),
@@ -19,6 +19,15 @@ export const previewInputSchema = z
     shippingOptionId: z.string().optional(),
   })
   .strict();
+
+// PreviewOrderDto prices the basket. Only order creation validates the carrier quote.
+export const previewInputSchema = checkoutInputSchema.transform(
+  ({ items, couponCode, usePoints }) => ({
+    items,
+    couponCode,
+    usePoints,
+  }),
+);
 
 export const shippingQuoteOptionSchema = z.object({
   id: z.string().optional(),
@@ -130,7 +139,7 @@ export const orderSchema = z.object({
     .array(z.object({ id: z.uuid(), paymentMethod: z.string(), status: z.string() }))
     .optional(),
 });
-export const createOrderInputSchema = previewInputSchema
+export const createOrderInputSchema = checkoutInputSchema
   .extend({
     quoteVersion: previewSchema.shape.quoteVersion,
     shippingAddress: shippingSchema,
