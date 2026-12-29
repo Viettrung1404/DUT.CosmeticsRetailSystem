@@ -97,8 +97,8 @@ const ROLES = [
     id: 4,
     name: 'warehouse_staff',
     displayName: 'Nhân viên kho',
-    description: 'Làm tại kho tổng: lập đơn đặt hàng NCC, nhập kho, chuyển kho, kiểm kê, quản lý lô hạn dùng',
-    permissions: mask([0, 6, 7, 8, 9, 10, 32, 34, 48, 49, 12]),
+    description: 'Làm tại kho tổng: lập đơn đặt hàng NCC, nhập kho, chuyển kho, kiểm kê, quản lý lô hạn dùng, xử lý đơn online',
+    permissions: mask([0, 6, 7, 8, 9, 10, 32, 34, 48, 49, 12, 14]),
     dataScope: 'STORE',
   },
   {

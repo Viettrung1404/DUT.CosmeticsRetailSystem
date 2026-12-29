@@ -33,7 +33,7 @@ const promotion = (over: Partial<PromotionView> = {}): PromotionView => ({
 const promoRepo = (): jest.Mocked<IPromotionRepository> => ({
   findPromotions: jest.fn(),
   findPromotion: jest.fn().mockResolvedValue(promotion()),
-  getPromotionUsageTotals: jest.fn(),
+  getPromotionPerformance: jest.fn(),
   createPromotion: jest.fn(async (d) => promotion(d)),
   updatePromotion: jest.fn(async (_id, d) => promotion(d)),
   setPromotionActive: jest.fn(),

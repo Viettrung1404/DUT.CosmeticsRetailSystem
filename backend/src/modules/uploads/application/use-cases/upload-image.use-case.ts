@@ -5,7 +5,7 @@ import { FILE_STORAGE, IFileStorage } from '../ports/file-storage.port';
 export const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 export const MAX_IMAGE_SIZE_MESSAGE = 'Ảnh vượt quá dung lượng cho phép (tối đa 5 MB)';
 
-export const UPLOAD_FOLDERS = ['products', 'brands', 'categories'] as const;
+export const UPLOAD_FOLDERS = ['products', 'brands', 'categories', 'banners'] as const;
 export type UploadFolder = (typeof UPLOAD_FOLDERS)[number];
 
 export interface UploadImageInput {

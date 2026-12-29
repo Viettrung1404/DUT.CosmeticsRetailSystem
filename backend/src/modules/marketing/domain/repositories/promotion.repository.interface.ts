@@ -23,15 +23,42 @@ export interface PromotionView extends PromotionData {
   isActive: boolean;
   usedCount: number;
   couponCount: number;
+  // Thuộc một đợt khuyến mãi thì ngày, mức giảm, trạng thái do đợt quản lý
+  planId?: string | null;
   createdAt: Date;
 }
 
-export interface PromotionUsageTotals {
+export interface PromotionPerformanceQuery {
+  promotionId: string;
+  type: string;
+  applicableProducts: string[] | null;
+  applicableCategories: string[] | null;
+  from: Date;
+  to: Date;
+  baselineFrom: Date;
+  baselineTo: Date;
+  // undefined = mọi cửa hàng; mảng rỗng = không cửa hàng nào
+  storeIds?: string[];
+}
+
+export interface MoneyPair {
+  revenue: number;
+  cost: number;
+}
+
+// Số liệu thô của một đợt khuyến mãi; đơn COMPLETED/RETURNED, ghi nhận lúc hoàn tất, đã trừ hàng trả
+export interface PromotionPerformance {
+  // Dòng hàng gắn đúng khuyến mãi này
   orderCount: number;
   unitCount: number;
   discountTotal: number;
   grossRevenue: number;
   netRevenue: number;
+  // Mọi dòng thuộc phạm vi khuyến mãi (có hay không gắn khuyến mãi)
+  inPeriod: MoneyPair;
+  baseline: MoneyPair;
+  // Đơn FREE_SHIPPING có phí ship 0 mà tiền hàng chưa đủ ngưỡng miễn phí
+  shippingWaivedOrders: number;
 }
 
 export interface CouponData {
@@ -65,7 +92,7 @@ export interface IPromotionRepository {
     runningAt?: Date;
   }): Promise<{ items: PromotionView[]; total: number }>;
   findPromotion(id: string): Promise<PromotionView | null>;
-  getPromotionUsageTotals(id: string, orderStatuses: string[]): Promise<PromotionUsageTotals>;
+  getPromotionPerformance(query: PromotionPerformanceQuery): Promise<PromotionPerformance>;
   createPromotion(data: PromotionData): Promise<PromotionView>;
   updatePromotion(id: string, data: Partial<PromotionData>): Promise<PromotionView>;
   setPromotionActive(id: string, isActive: boolean): Promise<PromotionView>;

@@ -1623,6 +1623,22 @@ Giả sử:
 | created_at | TIMESTAMP WITH TIME ZONE | DEFAULT NOW() | Thời điểm tạo |
 | updated_at | TIMESTAMP WITH TIME ZONE | DEFAULT NOW() | Thời điểm cập nhật |
 
+Cột bổ sung `plan_id` (UUID, FK → `promotion_plans.id`, cho phép rỗng): chương trình thuộc đợt khuyến mãi nào.
+
+#### 49b. Bảng `promotion_plans`
+**Mô tả:** Một đợt khuyến mãi do Admin lập, gom nhiều chương trình `promotions` (mỗi nhóm hàng một mức giảm).
+
+| Cột | Kiểu | Ý nghĩa |
+|---|---|---|
+| `id` | UUID, PK | Khóa chính |
+| `name` | VARCHAR(200) | Tên đợt |
+| `start_day`, `end_day` | DATE | Ngày đầu, ngày cuối của đợt |
+| `status` | VARCHAR(20), mặc định `SENT` | `SENT` đã gửi cho các vai trò, `CANCELLED` đã hủy |
+| `note`, `change_note` | TEXT, VARCHAR(255) | Lời dặn của Admin; ghi chú khi đổi ngày hoặc hủy |
+| `details` | JSONB | Mức giảm, dự đoán số bán và phần chuẩn bị của từng vai trò lúc gửi |
+| `created_by` | UUID | Người lập |
+| `sent_at`, `created_at`, `updated_at` | TIMESTAMPTZ | Mốc thời gian |
+
 #### 50. Bảng `coupons`
 - **Mô tả:** Mã giảm giá phải nhập thủ công (Voucher Code). Hỗ trợ cả mã phát hành chung toàn chuỗi và voucher cấp riêng cho từng khách hàng cụ thể (đổi từ điểm thưởng CRM).
 
@@ -1930,7 +1946,7 @@ Hệ thống cần có dữ liệu hạt giống (Seed Data) ở các bảng dan
   - `id = 1`: `Admin` — `permissions = (1::BIGINT << 53) - 1` (Sở hữu trọn vẹn 53 bit quyền hệ thống từ bit 0 đến 52), `data_scope = 'ALL'`
   - `id = 2`: `Store Manager` (Cửa hàng trưởng) — `permissions` bao gồm các bit thuộc module Product, Inventory, Order, Staff, Basic Report kèm các quyền quản lý chuyển kho (bit 48), kiểm kê (bit 49), đổi trả hàng (bit 51), đứng quầy thu tiền (bit 16) và chốt ca POS (bit 19); `data_scope = 'STORE'`
   - `id = 3`: `Sales Staff` (NV bán hàng) — `permissions = 3.221.569` (bit 0, 6, 11, 13, 16, 20, 21; bit 6 chỉ để xem tồn kho cửa hàng mình), `data_scope = 'STORE'`
-  - `id = 4`: `Warehouse Staff` (NV kho, làm tại kho tổng) — `permissions` gồm bit 0, 6, 7, 8, 9, 10, 12 (chỉ xem đơn), 32 (lập đơn đặt hàng NCC), 34 kèm quyền chuyển kho (bit 48), kiểm kê kho (bit 49); không có bit 50 vì Quản lý cửa hàng đóng gói đơn online; `data_scope = 'STORE'`
+  - `id = 4`: `Warehouse Staff` (NV kho, làm tại kho tổng) — `permissions` gồm bit 0, 6, 7, 8, 9, 10, 12 (xem đơn), 14 (xử lý đơn online xuất từ kho tổng), 32 (lập đơn đặt hàng NCC), 34 kèm quyền chuyển kho (bit 48), kiểm kê kho (bit 49); không có bit 50 vì Quản lý cửa hàng đóng gói đơn online; `data_scope = 'STORE'`
   - `id = 5`: `Accountant` (Kế toán) — `permissions` gồm các bit tài chính, doanh thu, đối soát (bit 19), hoàn tiền qua cổng thanh toán / chuyển khoản (bit 17), xem bảng hoa hồng đã chốt để chi trả (bit 27, chỉ xem), thanh toán nhà cung cấp, xuất hóa đơn GTGT (bit 52), báo cáo tổng thể; `data_scope = 'ALL'`
   - `id = 6`: `Customer` (Khách mua hàng) — `permissions = 0` (không có quyền trang quản trị), `data_scope = 'SELF'` (mặc định lúc đăng ký)
 - **Permissions:** Nạp đầy đủ 53 bản ghi từ bit 0 đến bit 52 vào bảng `permissions` làm từ điển tra cứu cho màn hình phân quyền Admin UI.

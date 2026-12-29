@@ -1952,11 +1952,36 @@ model Promotion {
   createdAt            DateTime                @default(now()) @map("created_at") @db.Timestamptz
   updatedAt            DateTime                @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
 
+  planId String?        @map("plan_id") @db.Uuid
+  plan   PromotionPlan? @relation(fields: [planId], references: [id])
+
   coupons    Coupon[]
   orderItems OrderItem[]
 
   @@index([isActive, startDate, endDate])
+  @@index([planId])
   @@map("promotions")
+}
+
+// Một đợt khuyến mãi gom nhiều chương trình, mỗi nhóm hàng một mức giảm; details giữ số đã gửi cho từng vai trò
+model PromotionPlan {
+  id         String   @id @default(uuid()) @db.Uuid
+  name       String   @db.VarChar(200)
+  startDay   DateTime @map("start_day") @db.Date
+  endDay     DateTime @map("end_day") @db.Date
+  status     String   @default("SENT") @db.VarChar(20)
+  note       String?  @db.Text
+  changeNote String?  @map("change_note") @db.VarChar(255)
+  details    Json     @db.JsonB
+  createdBy  String   @map("created_by") @db.Uuid
+  sentAt     DateTime @map("sent_at") @db.Timestamptz
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  promotions Promotion[]
+
+  @@index([endDay])
+  @@map("promotion_plans")
 }
 
 model Coupon {
