@@ -3,10 +3,13 @@
 # the Docker network. Routing by path keeps ONE public domain for both:
 #   https://<ngrok-domain>/            -> frontend (Next.js :3001)
 #   https://<ngrok-domain>/api/v1/*     -> backend  (NestJS  :3000)
+#   https://<ngrok-domain>/quan-tri/    -> frontend-admin (React tĩnh :80)
 # That single domain is exactly what PAYMENT_PUBLIC_BASE_URL and
 # PAYMENT_WEB_RETURN_URL point at, so SePay webhooks + return URLs work.
 :80 {
 	@api path /api/v1/*
 	reverse_proxy @api backend:3000
+	@admin path /quan-tri /quan-tri/*
+	reverse_proxy @admin frontend-admin:80
 	reverse_proxy frontend:3001
 }
