@@ -19,6 +19,8 @@ export default async function OAuthPage({
     <AuthFrame variant="oauth">
       <OAuthForm
         code={code}
+        resumeCode={params.step === "code" || params.step === "link"}
+        resumeLink={params.step === "link"}
         returnTo={typeof params.returnTo === "string" ? params.returnTo : undefined}
       />
     </AuthFrame>

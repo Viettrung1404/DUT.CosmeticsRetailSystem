@@ -10,10 +10,23 @@ import { authPost, authMessage } from "./client";
 import { sessionChanged } from "./session-change";
 import { useHydrated } from "@/shared/lib/use-hydrated";
 import { safeReturnTo } from "@/shared/auth/contracts";
-export function OAuthForm({ code, returnTo }: { code: string | null; returnTo?: string }) {
+import { ApiError } from "@/shared/api/errors";
+export function OAuthForm({
+  code,
+  returnTo,
+  resumeCode = false,
+  resumeLink = false,
+}: {
+  code: string | null;
+  returnTo?: string;
+  resumeCode?: boolean;
+  resumeLink?: boolean;
+}) {
   const hydrated = useHydrated();
   const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
+  // A step hint only selects the field. The backend verifies the challenge, code and owner.
+  const [sent, setSent] = useState(resumeCode);
+  const [linkAfterEmail, setLinkAfterEmail] = useState(resumeLink);
   const [busy, setBusy] = useState(false);
   const { register, handleSubmit } = useForm<{ email: string; verificationToken: string }>();
   const query = useQueryClient();
@@ -38,7 +51,20 @@ export function OAuthForm({ code, returnTo }: { code: string | null; returnTo?: 
         </Link>
       </section>
     );
-  const linking = code === "ACCOUNT_LINK_REQUIRED";
+  const linking = code === "ACCOUNT_LINK_REQUIRED" || linkAfterEmail;
+  const continuation = sent
+    ? linkAfterEmail
+      ? "/oauth/continue?step=link"
+      : "/oauth/continue?step=code"
+    : "/oauth/continue";
+  function showCodeField(show: boolean) {
+    setSent(show);
+    setMessage("");
+    const url = new URL(window.location.href);
+    if (show) url.searchParams.set("step", linkAfterEmail ? "link" : "code");
+    else url.searchParams.delete("step");
+    window.history.replaceState(null, "", url);
+  }
   return (
     <section className="auth-form" aria-busy={!hydrated || busy}>
       <Image
@@ -64,12 +90,16 @@ export function OAuthForm({ code, returnTo }: { code: string | null; returnTo?: 
         </li>
       </ol>
       <p className="notice">
-        Nhập email để nhận mã xác nhận. Mã chỉ có hiệu lực trong thời gian xác thực, tối đa 10 phút.
+        {sent
+          ? "Dán mã 64 ký tự từ email GlowUp. Mã chỉ có hiệu lực trong phiên này, tối đa 10 phút."
+          : "Nhập email để nhận mã xác nhận. Mỗi phiên chỉ gửi một mã."}
       </p>
       {linking && (
         <p>
-          Đăng nhập vào tài khoản cần liên kết trước khi xác nhận.{" "}
-          <Link href="/login?returnTo=/oauth/continue">Đăng nhập tài khoản →</Link>
+          Nếu chưa đăng nhập, hãy dùng mật khẩu của tài khoản GlowUp cần liên kết.{" "}
+          <Link href={`/login?returnTo=${encodeURIComponent(continuation)}`}>
+            Đăng nhập tài khoản →
+          </Link>
         </p>
       )}
       {message && (
@@ -86,7 +116,7 @@ export function OAuthForm({ code, returnTo }: { code: string | null; returnTo?: 
             try {
               if (!sent) {
                 await authPost("oauth/email", { email: values.email });
-                setSent(true);
+                showCodeField(true);
                 setMessage("Email xác nhận đã được gửi.");
               } else {
                 const result = await authPost(linking ? "oauth/link" : "oauth/complete", {
@@ -98,7 +128,16 @@ export function OAuthForm({ code, returnTo }: { code: string | null; returnTo?: 
                 );
               }
             } catch (e) {
-              setMessage(authMessage(e));
+              if (!sent && e instanceof ApiError && e.code === "OAUTH_EMAIL_ALREADY_SENT") {
+                showCodeField(true);
+                setMessage("Vui lòng dùng mã đã gửi trong phiên này.");
+              } else if (sent && e instanceof ApiError && e.code === "ACCOUNT_LINK_REQUIRED") {
+                // The provider may omit email. Ownership can then be determined only after proof.
+                setLinkAfterEmail(true);
+                setMessage(
+                  "Email này đã có tài khoản GlowUp. Đăng nhập bằng mật khẩu rồi nhập lại mã để liên kết.",
+                );
+              } else setMessage(authMessage(e));
             } finally {
               setBusy(false);
             }
@@ -107,6 +146,7 @@ export function OAuthForm({ code, returnTo }: { code: string | null; returnTo?: 
       >
         {!sent ? (
           <FormField
+            key="email"
             id="oauth-email"
             label="Email tài khoản"
             type="email"
@@ -116,8 +156,9 @@ export function OAuthForm({ code, returnTo }: { code: string | null; returnTo?: 
           />
         ) : (
           <FormField
+            key="code"
             id="oauth-proof"
-            label="Mã xác nhận nhận qua email"
+            label="Mã xác nhận qua email"
             required
             minLength={64}
             maxLength={64}
@@ -129,6 +170,11 @@ export function OAuthForm({ code, returnTo }: { code: string | null; returnTo?: 
           {busy ? "Đang xử lý…" : sent ? "Xác nhận" : "Gửi email xác nhận"}
         </button>
       </form>
+      <div className="auth-links">
+        <button type="button" disabled={!hydrated || busy} onClick={() => showCodeField(!sent)}>
+          {sent ? "Quay lại bước nhập email" : "Tôi đã có mã"}
+        </button>
+      </div>
     </section>
   );
 }
