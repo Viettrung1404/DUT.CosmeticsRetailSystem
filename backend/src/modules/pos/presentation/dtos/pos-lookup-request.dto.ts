@@ -1,6 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsNotEmpty, IsString, IsUUID, Matches, MaxLength } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, IsUUID, Matches, MaxLength } from 'class-validator';
 import { PageOptionsDto } from '@core/common/pagination.dto';
 
 const PHONE_PATTERN = /^\+?\d{9,15}$/;
@@ -15,7 +15,7 @@ export class ScanProductQueryDto {
   readonly barcode: string;
 
   @ApiProperty({ description: 'Cửa hàng đang bán' })
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 }
 
@@ -28,7 +28,20 @@ export class SearchProductQueryDto extends PageOptionsDto {
   readonly q: string;
 
   @ApiProperty({ description: 'Cửa hàng đang bán' })
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
+  readonly storeId: string;
+}
+
+export class SearchBundleQueryDto extends PageOptionsDto {
+  @ApiPropertyOptional({ description: 'Tên hoặc mã combo' })
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(100)
+  readonly q?: string;
+
+  @ApiProperty({ description: 'Cửa hàng đang bán' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 }
 

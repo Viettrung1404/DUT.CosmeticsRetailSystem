@@ -2,7 +2,6 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import {
   ArrayMaxSize,
-  ArrayMinSize,
   IsArray,
   IsIn,
   IsInt,
@@ -20,7 +19,7 @@ const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? val
 
 export class PosOrderItemDto {
   @ApiProperty({ description: 'Biến thể sản phẩm (lấy từ API quét mã / tìm sản phẩm)' })
-  @IsUUID('4', { message: 'variantId không hợp lệ' })
+  @IsUUID('all', { message: 'variantId không hợp lệ' })
   readonly variantId: string;
 
   @ApiProperty({ example: 1 })
@@ -30,22 +29,41 @@ export class PosOrderItemDto {
   readonly quantity: number;
 }
 
+export class PosOrderBundleDto {
+  @ApiProperty({ description: 'Combo (lấy từ GET /admin/bundles)' })
+  @IsUUID('all', { message: 'bundleId không hợp lệ' })
+  readonly bundleId: string;
+
+  @ApiProperty({ example: 1, description: 'Số combo bán' })
+  @IsInt({ message: 'Số lượng phải là số nguyên' })
+  @Min(1, { message: 'Số lượng tối thiểu là 1' })
+  @Max(999, { message: 'Số lượng tối đa là 999' })
+  readonly quantity: number;
+}
+
 export class PreviewPosOrderDto {
   @ApiProperty({ description: 'Cửa hàng đang bán' })
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 
   @ApiProperty({ type: [PosOrderItemDto] })
   @IsArray()
-  @ArrayMinSize(1, { message: 'Giỏ hàng đang trống' })
   @ArrayMaxSize(100, { message: 'Giỏ hàng tối đa 100 dòng' })
   @ValidateNested({ each: true })
   @Type(() => PosOrderItemDto)
   readonly items: PosOrderItemDto[];
 
+  @ApiPropertyOptional({ type: [PosOrderBundleDto], description: 'Combo bán kèm; giỏ cần có món lẻ hoặc combo' })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(50, { message: 'Tối đa 50 combo trong một đơn' })
+  @ValidateNested({ each: true })
+  @Type(() => PosOrderBundleDto)
+  readonly bundles?: PosOrderBundleDto[];
+
   @ApiPropertyOptional({ description: 'Khách hàng (tra SĐT hoặc tạo nhanh); bắt buộc khi dùng voucher / điểm' })
   @IsOptional()
-  @IsUUID('4', { message: 'customerId không hợp lệ' })
+  @IsUUID('all', { message: 'customerId không hợp lệ' })
   readonly customerId?: string;
 
   @ApiPropertyOptional({ example: 'GIAM40K', description: 'Tối đa một mã giảm giá (BR-11)' })
