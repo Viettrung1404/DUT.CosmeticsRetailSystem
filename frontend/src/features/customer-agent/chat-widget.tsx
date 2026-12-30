@@ -41,7 +41,7 @@ export function ChatWidget({ demo = false }: { demo?: boolean }) {
 function Widget({ client, demo }: { client: Client; demo: boolean }) {
   const [open, setOpen] = useState(false);
   const [visited, setVisited] = useState(false);
-  const chat = useShopping(client);
+  const chat = useShopping(client, true);
   const turns = chat.history;
   const trigger = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);

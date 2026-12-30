@@ -1,3 +1,5 @@
+import { clearShoppingHistory } from "./history";
+
 // Only a change signal. The BFF still verifies every private request.
 export function epoch() {
   return typeof document === "undefined"
@@ -15,6 +17,7 @@ function openChannel() {
 }
 const listeners = new Set<() => void>();
 export function invalidateAgent() {
+  clearShoppingHistory();
   for (const clear of listeners) clear();
   const bc = openChannel();
   try {
@@ -30,10 +33,14 @@ export function watchSession(clear: (lost: boolean) => void) {
   const sync = () => {
     if (generation !== epoch()) {
       generation = epoch();
+      clearShoppingHistory();
       clear(false);
     }
   };
-  const expire = () => clear(true);
+  const expire = () => {
+    clearShoppingHistory();
+    clear(true);
+  };
   const hide = () => clear(false);
   listeners.add(expire);
   if (typeof document === "undefined")

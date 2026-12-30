@@ -5,6 +5,12 @@ import { openWish, type WishReply } from "./wishlist-contract";
 import type { Reply } from "./contract";
 import type { OrderAnswer } from "./order-contract";
 import { start, time } from "./routes";
+import {
+  clearShoppingHistory,
+  loadShoppingHistory,
+  saveShoppingHistory,
+  type HistoryTurn,
+} from "./history";
 
 export type Client = { post: Post; id: () => string; valid: () => boolean };
 export function useSession(post: Post, id: () => string) {
@@ -137,12 +143,38 @@ function useDeadline(at: number | undefined, reset: () => void) {
   }, [at, reset]);
 }
 const deadline = (item?: Timed) => (item ? Date.parse(item.expiresAt) : undefined);
-export function useShopping(client: Client) {
+export function useShopping(client: Client, persist = false) {
   const [saving, setSaving] = useState(false);
   const [value, setValue] = useState("");
   const [reply, setReply] = useState<Reply>();
   const [question, setQuestion] = useState("");
-  const [history, setHistory] = useState<{ id: string; question: string; reply: Reply }[]>([]);
+  const [history, setHistory] = useState<HistoryTurn[]>([]);
+  const [restored, setRestored] = useState(!persist);
+  const scope = useRef(epoch());
+  useEffect(() => {
+    if (!persist) return;
+    let active = true;
+    // Restore after hydration and before allowing sends; never overwrite saved turns with initial [].
+    queueMicrotask(() => {
+      if (!active) return;
+      if (scope.current !== epoch()) {
+        setRestored(true);
+        return;
+      }
+      const saved = loadShoppingHistory(scope.current);
+      setHistory(saved.history);
+      setReply(saved.reply);
+      setQuestion(saved.reply ? saved.history.at(-1)!.question : "");
+      setRestored(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [persist]);
+  useEffect(() => {
+    if (persist && restored && client.valid() && scope.current === epoch())
+      saveShoppingHistory(scope.current, history, reply);
+  }, [client, history, persist, reply, restored]);
   const pendingLabel = useRef("");
   const lane = useLane(
     client,
@@ -160,6 +192,7 @@ export function useShopping(client: Client) {
     },
   );
   function reset() {
+    if (persist && client.valid() && scope.current === epoch()) clearShoppingHistory();
     lane.reset(true);
     setSaving(false);
     setReply(undefined);
@@ -168,10 +201,23 @@ export function useShopping(client: Client) {
     pendingLabel.current = "";
     setHistory([]);
   }
-  useDeadline(deadline(reply), reset);
+  function expire() {
+    lane.reset(true);
+    setSaving(false);
+    setReply(undefined);
+    setQuestion("");
+    pendingLabel.current = "";
+  }
+  useDeadline(deadline(reply), persist ? expire : reset);
   function send(label: string, choiceId?: string) {
     const message = label.trim();
-    if (!message || saving || (choiceId && !reply?.choices.some((c) => c.id === choiceId))) return;
+    if (
+      !restored ||
+      !message ||
+      saving ||
+      (choiceId && !reply?.choices.some((c) => c.id === choiceId))
+    )
+      return;
     lane.submit(
       {
         path: "public/chat",
