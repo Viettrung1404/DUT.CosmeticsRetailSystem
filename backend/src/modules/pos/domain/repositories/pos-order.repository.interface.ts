@@ -11,6 +11,8 @@ export interface PosSaleContextQuery {
   storeId: string;
   cashierUserId: string;
   variantIds: string[];
+  // Combo được bán; repository nạp luôn biến thể thành phần vào context.variants
+  bundleIds: string[];
   customerId: string | null;
   couponCode: string | null;
   now: Date;

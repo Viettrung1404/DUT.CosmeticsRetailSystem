@@ -371,6 +371,9 @@ export class PromotionResponseDto {
   @ApiProperty({ type: [String], nullable: true })
   applicableCategories: string[] | null;
 
+  @ApiProperty({ nullable: true, type: String, description: 'Đợt khuyến mãi chứa chương trình này' })
+  planId?: string | null;
+
   @ApiProperty({ example: true })
   isActive: boolean;
 
@@ -384,6 +387,37 @@ export class PromotionResponseDto {
   createdAt: Date;
 }
 
+class PromotionPeriodDto {
+  @ApiProperty({ type: String, format: 'date-time' })
+  from: Date;
+
+  @ApiProperty({ type: String, format: 'date-time', nullable: true, description: 'Hết đợt hoặc hiện tại nếu đợt chưa kết thúc; null khi chưa bắt đầu' })
+  to: Date | null;
+
+  @ApiProperty({ example: 10 })
+  days: number;
+
+  @ApiProperty({ type: String, format: 'date-time', nullable: true, description: 'Đầu mốc so: cùng số ngày liền trước ngày bắt đầu' })
+  baselineFrom: Date | null;
+
+  @ApiProperty({ type: String, format: 'date-time', nullable: true })
+  baselineTo: Date | null;
+}
+
+class PromotionStatsMetaDto {
+  @ApiProperty({ enum: ['thong_tin', 'tri_thuc', 'de_xuat'], example: 'tri_thuc' })
+  layer: string;
+
+  @ApiProperty({ type: [String], example: ['F1', 'F2', 'F3', 'F13', 'F14'] })
+  formulas: string[];
+
+  @ApiProperty({ type: [String], example: [] })
+  assumptions: string[];
+
+  @ApiProperty({ required: false, example: '10 ngày liền trước ngày bắt đầu khuyến mãi' })
+  comparedTo?: string;
+}
+
 export class PromotionStatsResponseDto {
   @ApiProperty({ example: 'f1a2b3c4-0000-4000-8000-000000000039' })
   promotionId: string;
@@ -391,23 +425,59 @@ export class PromotionStatsResponseDto {
   @ApiProperty({ example: 'Giảm 10% dịp Black Friday' })
   name: string;
 
-  @ApiProperty({ example: 12 })
+  @ApiProperty({ enum: ['PERCENTAGE', 'FIXED_AMOUNT', 'FREE_SHIPPING'] })
+  type: string;
+
+  @ApiProperty({ type: PromotionPeriodDto })
+  period: PromotionPeriodDto;
+
+  @ApiProperty({ example: 12, description: 'Số đơn hoàn tất có dòng hàng gắn khuyến mãi (FREE_SHIPPING: đơn dùng khuyến mãi)' })
   orderCount: number;
 
   @ApiProperty({ example: 20 })
   unitCount: number;
 
-  @ApiProperty({ example: 150000, description: 'Tổng tiền giảm (VND)' })
+  @ApiProperty({ example: 150000, description: 'Tổng tiền giảm (VND); FREE_SHIPPING = số đơn được miễn × phí ship chuẩn' })
   discountTotal: number;
 
-  @ApiProperty({ example: 3500000, description: 'Doanh thu gộp (VND)' })
+  @ApiProperty({ example: 3500000, description: 'Doanh thu gộp dòng gắn khuyến mãi, trước giảm (VND)' })
   grossRevenue: number;
 
-  @ApiProperty({ example: 3350000, description: 'Doanh thu thuần (VND)' })
+  @ApiProperty({ example: 3350000, description: 'Doanh thu thuần dòng gắn khuyến mãi, đã trừ hàng trả (VND)' })
   netRevenue: number;
 
-  @ApiProperty({ example: 21.3, description: 'ROI do hệ thống tính theo promotionRoi (xem ManagePromotionsUseCase)' })
-  roi: number;
+  @ApiProperty({ example: 120000000, description: 'Doanh thu thuần trong đợt của mọi món thuộc phạm vi khuyến mãi' })
+  periodRevenue: number;
+
+  @ApiProperty({ required: false, example: 72000000, description: 'Giá vốn trong đợt (đã trừ giá vốn hàng trả)' })
+  periodCost?: number;
+
+  @ApiProperty({ required: false, example: 48000000 })
+  periodGrossProfit?: number;
+
+  @ApiProperty({ example: 100000000 })
+  baselineRevenue: number;
+
+  @ApiProperty({ required: false, example: 60000000 })
+  baselineCost?: number;
+
+  @ApiProperty({ required: false, example: 40000000 })
+  baselineGrossProfit?: number;
+
+  @ApiProperty({ required: false, example: 8000000, description: 'F13: lãi gộp trong đợt − lãi gộp mốc so; lãi gộp tính từ doanh thu thuần nên đã trừ tiền giảm; dương là có lãi, âm là lỗ' })
+  incrementalGrossProfit?: number;
+
+  @ApiProperty({ required: false, example: 0.8, nullable: true, type: Number, description: 'F14: lãi gộp tăng thêm (đã trừ tiền giảm) trên mỗi 1đ giảm; ngưỡng hòa là 0, dưới 0 là lỗ; null khi không có tiền giảm' })
+  roi?: number | null;
+
+  @ApiProperty({ example: 'Lãi gộp 48 tr so với 40 tr của 10 ngày liền trước → tăng thêm 8 tr sau khi đã trừ 10 tr tiền giảm → đợt có lãi; mỗi 1đ giảm mang về 0,8đ lãi gộp thêm.' })
+  explanation: string;
+
+  @ApiProperty({ type: [String], description: 'Giới hạn của số liệu' })
+  limitations: string[];
+
+  @ApiProperty({ type: PromotionStatsMetaDto })
+  meta: PromotionStatsMetaDto;
 }
 
 export class CouponResponseDto {

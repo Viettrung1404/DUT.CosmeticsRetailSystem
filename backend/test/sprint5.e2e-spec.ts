@@ -525,7 +525,7 @@ describe('Sprint 5 — isolated PostgreSQL and HTTP', () => {
         customerId: null, couponId: null, note: 'Readiness POS/web race', employee: null, pointRate: null, promotionIds: [],
         pricing: { lines: [{ variantId: variant.id, productId: product.id, productName: product.name, variantName: null, sku: variant.sku,
           quantity: 1, unitPrice: 100000, unitCost: 1000, gross: 100000, promotionId: null, promotionName: null,
-          promotionDiscount: 0, couponDiscount: 0, discountAmount: 0, pointsDiscount: 0, lineTotal: 100000 }],
+          promotionDiscount: 0, couponDiscount: 0, discountAmount: 0, pointsDiscount: 0, lineTotal: 100000, bundleId: null, bundleGroup: null, bundleQuantity: null }],
           subtotal: 100000, promotionDiscount: 0, couponDiscount: 0, pointsDiscount: 0, pointsUsed: 0, total: 100000 },
         settlement: { payments: [{ method: 'CASH', amount: 100000, tenderedAmount: 100000 }], totalReceived: 100000, change: 0 },
       });

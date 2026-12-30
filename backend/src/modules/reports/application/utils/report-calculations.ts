@@ -45,7 +45,9 @@ export const resolveRange = (now: Date, from?: string, to?: string): DateRange =
   if ((end.getTime() - start.getTime()) / DAY_MS > MAX_RANGE_DAYS) {
     throw new BadRequestException(`Khoảng ngày tối đa ${MAX_RANGE_DAYS} ngày`);
   }
-  return { fromDay, toDay, from: start, to: end };
+  // Kỳ chứa hôm nay chỉ tính tới bây giờ, không lấy đơn của phần ngày chưa tới
+  const upTo = toDay === toVnDay(now) && end > now ? now : end;
+  return { fromDay, toDay, from: start, to: upTo };
 };
 
 export type PeriodKind = 'day' | 'week' | 'month' | 'quarter' | 'year';
@@ -381,3 +383,187 @@ const csvCell = (value: unknown): string => {
 // CSV UTF-8 có BOM để Excel đọc đúng tiếng Việt
 export const toCsv = (headers: string[], rows: unknown[][]): string =>
   '﻿' + [headers, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+
+export type ReportLayer = 'thong_tin' | 'tri_thuc' | 'de_xuat';
+
+export interface ReportMeta {
+  layer: ReportLayer;
+  formulas: string[];
+  assumptions: string[];
+  comparedTo?: string;
+  // Thời điểm "bây giờ" báo cáo đang dùng (ISO), do controller gắn vào
+  now?: string;
+}
+
+export interface FormulaInfo {
+  code: string;
+  name: string;
+  expression: string;
+}
+
+// Sổ công thức F1–F16; mọi báo cáo tham chiếu theo mã, không tự định nghĩa lại
+export const FORMULAS: Record<string, FormulaInfo> = {
+  F1: { code: 'F1', name: 'Doanh thu thuần', expression: 'Σ(tổng đơn − phí ship − thuế) của đơn hoàn tất, ghi nhận lúc hoàn tất − tiền hàng trả trong kỳ' },
+  F2: { code: 'F2', name: 'Giá vốn', expression: 'Σ(giá vốn chốt lúc bán × số lượng) − giá vốn món đã trả' },
+  F3: { code: 'F3', name: 'Lãi gộp · biên gộp', expression: 'F1 − F2 · (F1 − F2) ÷ F1' },
+  F4: { code: 'F4', name: 'Giá trị trung bình đơn', expression: 'F1 ÷ số đơn' },
+  F5: { code: 'F5', name: 'Tách lệch doanh thu', expression: 'ΔDT = (Δ số đơn × GTTB kỳ so) + (Δ GTTB × số đơn kỳ này)' },
+  F6: { code: 'F6', name: 'Doanh thu hòa vốn tháng', expression: 'chi phí cố định ÷ (biên gộp − tỷ lệ hoa hồng)' },
+  F7: { code: 'F7', name: 'Tốc độ bán', expression: 'số lượng bán 28 ngày ÷ 28' },
+  F8: { code: 'F8', name: 'Số ngày còn đủ bán', expression: 'tồn ÷ F7' },
+  F9: { code: 'F9', name: 'Thời gian chờ nhà cung cấp', expression: 'TB(ngày nhận − ngày duyệt) đơn nhập; chưa có lịch sử thì 7 ngày' },
+  F10: { code: 'F10', name: 'Lượng thiếu dự kiến', expression: 'max(0, F9 − F8) × F7' },
+  F11: { code: 'F11', name: 'Điểm đặt lại', expression: 'F7 × F9 + tồn an toàn (F7 × 3 ngày)' },
+  F12: { code: 'F12', name: 'Vốn trong tồn', expression: 'Σ tồn × giá vốn' },
+  F13: { code: 'F13', name: 'Lãi gộp tăng thêm của đợt khuyến mãi', expression: 'lãi gộp trong đợt − lãi gộp mốc so (cùng số ngày liền trước)' },
+  F14: { code: 'F14', name: 'ROI khuyến mãi', expression: 'F13 ÷ tiền giảm; F13 đã trừ tiền giảm (tính từ doanh thu thuần) nên lãi khi F13 > 0, ngưỡng hòa là 0' },
+  F15: { code: 'F15', name: '% vốn thu hồi (thanh lý)', expression: 'doanh thu thuần hàng thanh lý ÷ giá vốn số hàng đó' },
+  F16: { code: 'F16', name: 'Tỷ lệ mua lại', expression: 'khách có ≥ 2 đơn trong 12 tháng ÷ khách có ≥ 1 đơn' },
+};
+
+export const buildMeta = (
+  layer: ReportLayer,
+  formulas: string[],
+  assumptions: string[] = [],
+  comparedTo?: string,
+): ReportMeta => ({ layer, formulas, assumptions, ...(comparedTo ? { comparedTo } : {}) });
+
+const round4 = (v: number) => Math.round(v * 10000) / 10000;
+
+// F3: biên gộp dạng tỷ lệ 0..1; chưa có doanh thu thì 0
+export const grossProfitOf = (netRevenue: number, cost: number) => ({
+  grossProfit: round(netRevenue - cost),
+  grossMargin: netRevenue > 0 ? round4((netRevenue - cost) / netRevenue) : 0,
+});
+
+// F4
+export const averageOrderValueOf = (netRevenue: number, orders: number): number =>
+  orders > 0 ? Math.round(netRevenue / orders) : 0;
+
+export interface RevenueSplit {
+  totalChange: number;
+  byOrders: number;
+  byAverageOrderValue: number;
+}
+
+// F5: ΔDT = Δđơn × GTTB kỳ so + ΔGTTB × đơn kỳ này; hai phần cộng đúng bằng tổng chênh
+export const splitRevenueChange = (
+  current: { orders: number; netRevenue: number },
+  previous: { orders: number; netRevenue: number },
+): RevenueSplit => {
+  const aovPrev = previous.orders ? previous.netRevenue / previous.orders : 0;
+  const aovCur = current.orders ? current.netRevenue / current.orders : 0;
+  return {
+    totalChange: round(current.netRevenue - previous.netRevenue),
+    byOrders: round((current.orders - previous.orders) * aovPrev),
+    byAverageOrderValue: round((aovCur - aovPrev) * current.orders),
+  };
+};
+
+// F6: null khi biên gộp không đủ bù hoa hồng (không có điểm hòa vốn)
+export const breakEvenRevenue = (fixedCost: number, grossMargin: number, commissionRate: number): number | null => {
+  const contribution = grossMargin - commissionRate;
+  return contribution > 0 ? Math.round(fixedCost / contribution) : null;
+};
+
+export interface BreakEvenInput {
+  netRevenue: number;
+  marginRatio: number;
+  fixedCost: number;
+  commissionRate: number;
+  daysElapsed: number;
+  daysInMonth: number;
+  target?: number | null;
+  // Dùng khi điểm hòa vốn đã tính ở mức thấp hơn (tổng các cửa hàng); undefined = tính từ F6
+  breakEvenOverride?: number | null;
+}
+
+// Hòa vốn tháng + tiến độ: % đạt, cần bán mỗi ngày còn lại, dự kiến cuối tháng nếu giữ tốc độ
+export const computeBreakEven = (i: BreakEvenInput) => {
+  const breakEven =
+    i.breakEvenOverride !== undefined
+      ? i.breakEvenOverride
+      : breakEvenRevenue(i.fixedCost, i.marginRatio, i.commissionRate);
+  const daysRemaining = Math.max(0, i.daysInMonth - i.daysElapsed);
+  const projected = i.daysElapsed > 0 ? Math.round((i.netRevenue / i.daysElapsed) * i.daysInMonth) : 0;
+  const perDay = (goal: number) =>
+    daysRemaining > 0 ? Math.max(0, Math.round((goal - i.netRevenue) / daysRemaining)) : null;
+  return {
+    breakEvenRevenue: breakEven,
+    achievedPercent: breakEven ? percent(i.netRevenue, breakEven) : null,
+    remainingToBreakEven: breakEven === null ? null : Math.max(0, breakEven - Math.round(i.netRevenue)),
+    requiredPerRemainingDay: breakEven === null ? null : perDay(breakEven),
+    projectedRevenue: projected,
+    projectedPercentOfBreakEven: breakEven ? percent(projected, breakEven) : null,
+    target: i.target ?? null,
+    targetAchievedPercent: i.target ? percent(i.netRevenue, i.target) : null,
+    targetRequiredPerRemainingDay: i.target ? perDay(i.target) : null,
+  };
+};
+
+// F13
+export const incrementalGrossProfit = (inPeriod: number, baseline: number): number => round(inPeriod - baseline);
+
+// F14: lãi gộp tăng thêm (đã trừ tiền giảm) trên mỗi 1đ giảm; null khi không có tiền giảm
+export const promotionRoiOf = (incremental: number, discount: number): number | null =>
+  discount > 0 ? round4(incremental / discount) : null;
+
+// F15: doanh thu thuần hàng thanh lý ÷ giá vốn số hàng đó (0..; 1 = thu đủ vốn); null khi giá vốn bằng 0
+export const recoveryRateOf = (netRevenue: number, cost: number): number | null =>
+  cost > 0 ? round4(netRevenue / cost) : null;
+
+export const daysInMonthOf = (month: string): number => {
+  const [y, m] = month.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+};
+
+export interface KeyedAmount {
+  key: string;
+  name: string;
+  amount: number;
+}
+
+export interface KeyedChange extends KeyedAmount {
+  previousAmount: number;
+  change: number;
+  changePercent: number | null;
+}
+
+// So hai danh sách theo khóa; khóa chỉ có ở một kỳ coi kỳ kia bằng 0; xếp theo mức lệch tuyệt đối giảm dần
+export const compareByKey = (current: KeyedAmount[], previous: KeyedAmount[]): KeyedChange[] => {
+  const keys = new Map<string, { name: string; cur: number; prev: number }>();
+  for (const c of current) keys.set(c.key, { name: c.name, cur: c.amount, prev: 0 });
+  for (const p of previous) {
+    const entry = keys.get(p.key) ?? { name: p.name, cur: 0, prev: 0 };
+    entry.prev = p.amount;
+    keys.set(p.key, entry);
+  }
+  return [...keys.entries()]
+    .map(([key, v]) => ({
+      key,
+      name: v.name,
+      amount: round(v.cur),
+      previousAmount: round(v.prev),
+      change: round(v.cur - v.prev),
+      changePercent: changePercent(v.cur, v.prev),
+    }))
+    .sort((a, b) => Math.abs(b.change) - Math.abs(a.change) || a.name.localeCompare(b.name));
+};
+
+export const HOUR_BAND_SIZE = 2;
+
+// Gộp ma trận nhiệt theo khung giờ 2 tiếng ("18–20h"), giờ VN
+export const hourBandsOf = (rows: { hour: number; revenue: number }[]): KeyedAmount[] => {
+  const bands = new Map<number, number>();
+  for (const r of rows) {
+    const start = Math.floor(r.hour / HOUR_BAND_SIZE) * HOUR_BAND_SIZE;
+    bands.set(start, (bands.get(start) ?? 0) + r.revenue);
+  }
+  return [...bands.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([start, amount]) => ({
+      key: String(start),
+      name: `${start}–${start + HOUR_BAND_SIZE}h`,
+      amount: round(amount),
+    }));
+};

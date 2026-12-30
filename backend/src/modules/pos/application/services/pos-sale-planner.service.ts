@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import {
   BadRequestException,
   ForbiddenException,
@@ -14,12 +15,14 @@ import {
   IPosOrderRepository,
   POS_ORDER_REPOSITORY,
 } from '../../domain/repositories/pos-order.repository.interface';
-import { buildPosPricing } from '../utils/pos-pricing.util';
+import { isBundleSellableAt, splitBundlePrice } from '@modules/bundles/application/utils/bundle.util';
+import { buildPosPricing, PosPricingLineInput } from '../utils/pos-pricing.util';
 import { PosStoreAccessService } from './pos-store-access.service';
 
 export interface PosSaleInput {
   storeId: string;
   items: Array<{ variantId: string; quantity: number }>;
+  bundles?: Array<{ bundleId: string; quantity: number }>;
   customerId?: string;
   couponCode?: string;
   pointsToUse?: number;
@@ -63,10 +66,20 @@ export class PosSalePlanner {
       quantities.set(item.variantId, (quantities.get(item.variantId) ?? 0) + item.quantity);
     }
 
+    // Cùng một combo quét nhiều lần thì gộp thành một lần bán
+    const bundleQuantities = new Map<string, number>();
+    for (const b of input.bundles ?? []) {
+      bundleQuantities.set(b.bundleId, (bundleQuantities.get(b.bundleId) ?? 0) + b.quantity);
+    }
+    if (quantities.size === 0 && bundleQuantities.size === 0) {
+      throw new BadRequestException('Giỏ hàng đang trống');
+    }
+
     const context = await this.repository.loadSaleContext({
       storeId: input.storeId,
       cashierUserId: userId,
       variantIds: [...quantities.keys()],
+      bundleIds: [...bundleQuantities.keys()],
       customerId: input.customerId ?? null,
       couponCode,
       now,
@@ -79,7 +92,7 @@ export class PosSalePlanner {
       throw new BadRequestException('Mã giảm giá không tồn tại');
     }
 
-    const lines = [...quantities.entries()].map(([variantId, quantity]) => {
+    const findActiveVariant = (variantId: string) => {
       const variant = context.variants.find((v) => v.variantId === variantId);
       if (!variant) {
         throw new BadRequestException('Có sản phẩm trong giỏ không tồn tại');
@@ -87,8 +100,52 @@ export class PosSalePlanner {
       if (!variant.isActive || !variant.productActive) {
         throw new BadRequestException(`Sản phẩm ${variant.productName} đã ngừng bán`);
       }
-      return { variant, quantity };
-    });
+      return variant;
+    };
+
+    const lines: PosPricingLineInput[] = [...quantities.entries()].map(([variantId, quantity]) => ({
+      variant: findActiveVariant(variantId),
+      quantity,
+    }));
+
+    const bundleNamesByVariant = new Map<string, string[]>();
+    for (const [bundleId, bundleQuantity] of bundleQuantities) {
+      const bundle = context.bundles.find((b) => b.id === bundleId);
+      if (!bundle) {
+        throw new BadRequestException('Có combo trong giỏ không tồn tại');
+      }
+      const state = isBundleSellableAt(bundle, 'POS', now);
+      if (state === 'INACTIVE') throw new BadRequestException(`Combo ${bundle.name} đã ngừng bán`);
+      if (state === 'WRONG_CHANNEL') throw new BadRequestException(`Combo ${bundle.name} không bán tại quầy`);
+      if (state === 'NOT_STARTED') throw new BadRequestException(`Combo ${bundle.name} chưa đến thời gian bán`);
+      if (state === 'ENDED') throw new BadRequestException(`Combo ${bundle.name} đã hết thời gian bán`);
+
+      const parts = bundle.items.map((item) => {
+        const variant = context.variants.find((v) => v.variantId === item.variantId);
+        if (!variant || !variant.isActive || !variant.productActive) {
+          throw new BadRequestException(
+            `Combo ${bundle.name} ngừng bán vì món ${variant?.productName ?? 'thành phần'} đã ngừng kinh doanh`,
+          );
+        }
+        return { variant, quantity: item.quantity * bundleQuantity };
+      });
+      const shares = splitBundlePrice(
+        bundle.price * bundleQuantity,
+        parts.map((p) => p.variant.price * p.quantity),
+      );
+      for (const part of parts) {
+        const names = bundleNamesByVariant.get(part.variant.variantId) ?? [];
+        bundleNamesByVariant.set(part.variant.variantId, [...names, bundle.name]);
+      }
+      const bundleGroup = randomUUID();
+      parts.forEach((part, i) => {
+        lines.push({
+          ...part,
+          fixedTotal: shares[i],
+          bundle: { bundleId: bundle.id, bundleGroup, bundleQuantity },
+        });
+      });
+    }
 
     const pricing = buildPosPricing({
       lines,
@@ -101,8 +158,14 @@ export class PosSalePlanner {
       now,
     });
 
-    const shortages: PosStockShortage[] = [];
+    // Tổng nhu cầu theo biến thể: món lẻ và món trong combo cùng trừ một kho
+    const required = new Map<string, { variant: (typeof lines)[number]['variant']; quantity: number }>();
     for (const { variant, quantity } of lines) {
+      const current = required.get(variant.variantId);
+      required.set(variant.variantId, { variant, quantity: (current?.quantity ?? 0) + quantity });
+    }
+    const shortages: PosStockShortage[] = [];
+    for (const { variant, quantity } of required.values()) {
       const sellable = Math.max(0, variant.onHand - variant.reserved - variant.expiredQuantity);
       if (sellable < quantity) {
         shortages.push({
@@ -111,6 +174,9 @@ export class PosSalePlanner {
           variantName: variant.variantName,
           requested: quantity,
           sellable,
+          ...(bundleNamesByVariant.has(variant.variantId)
+            ? { bundleNames: bundleNamesByVariant.get(variant.variantId) }
+            : {}),
         });
       }
     }

@@ -54,8 +54,21 @@ export interface PosSaleCustomer {
   pointMultiplier: number;
 }
 
+export interface PosSaleBundle {
+  id: string;
+  code: string;
+  name: string;
+  price: number;
+  isActive: boolean;
+  startDate: Date | null;
+  endDate: Date | null;
+  channels: string;
+  items: Array<{ variantId: string; quantity: number }>;
+}
+
 export interface PosSaleContext {
   variants: PosSaleVariant[];
+  bundles: PosSaleBundle[];
   promotions: PosPromotionRule[];
   coupon: PosCouponRule | null;
   couponUsageCount: number;
@@ -83,6 +96,10 @@ export interface PosPricedLine {
   pointsDiscount: number;
   // gross - discountAmount, đúng công thức total_price ở tài liệu 04
   lineTotal: number;
+  // Dòng bóc tách từ combo; cùng bundleGroup là một lần bán combo
+  bundleId: string | null;
+  bundleGroup: string | null;
+  bundleQuantity: number | null;
 }
 
 export interface PosPricing {
@@ -118,6 +135,7 @@ export interface PosStockShortage {
   variantName: string | null;
   requested: number;
   sellable: number;
+  bundleNames?: string[];
 }
 
 export interface CreatePosSaleCommand {
@@ -165,6 +183,8 @@ export interface PosReceipt {
     pointsDiscount: number;
     lineTotal: number;
     lineNetTotal: number;
+    bundleId: string | null;
+    bundleGroup: string | null;
   }>;
   subtotal: number;
   promotionDiscount: number;

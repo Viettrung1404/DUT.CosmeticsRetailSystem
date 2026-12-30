@@ -45,7 +45,7 @@ export class PrismaAdminUserRepository implements IAdminUserRepository {
       this.prisma.user.findMany({
         where,
         include: ADMIN_USER_INCLUDE,
-        orderBy: { createdAt: filter.order },
+        orderBy: [{ createdAt: filter.order }, { id: 'asc' }],
         skip: filter.skip,
         take: filter.take,
       }),

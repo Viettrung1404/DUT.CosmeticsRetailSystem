@@ -107,7 +107,7 @@ export class UpdatePromotionDto extends DiscountFields {
   @ValidateIf((_, v) => v !== null)
   @IsArray()
   @ArrayMaxSize(500)
-  @IsUUID('4', { each: true })
+  @IsUUID('all', { each: true })
   readonly applicableProducts?: string[] | null;
 
   @ApiPropertyOptional({ type: [String], nullable: true })
@@ -115,7 +115,7 @@ export class UpdatePromotionDto extends DiscountFields {
   @ValidateIf((_, v) => v !== null)
   @IsArray()
   @ArrayMaxSize(200)
-  @IsUUID('4', { each: true })
+  @IsUUID('all', { each: true })
   readonly applicableCategories?: string[] | null;
 }
 
@@ -169,14 +169,14 @@ export class CreatePromotionDto extends DiscountFields {
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(500)
-  @IsUUID('4', { each: true })
+  @IsUUID('all', { each: true })
   readonly applicableProducts?: string[];
 
   @ApiPropertyOptional({ type: [String] })
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(200)
-  @IsUUID('4', { each: true })
+  @IsUUID('all', { each: true })
   readonly applicableCategories?: string[];
 }
 
@@ -214,12 +214,12 @@ export class CreateCouponDto extends DiscountFields {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'promotionId không hợp lệ' })
+  @IsUUID('all', { message: 'promotionId không hợp lệ' })
   readonly promotionId?: string;
 
   @ApiPropertyOptional({ description: 'Mã tặng riêng một khách' })
   @IsOptional()
-  @IsUUID('4', { message: 'customerId không hợp lệ' })
+  @IsUUID('all', { message: 'customerId không hợp lệ' })
   readonly customerId?: string;
 
   @ApiProperty({ enum: COUPON_TYPES })
@@ -282,7 +282,7 @@ export class CouponQueryDto extends PageOptionsDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'promotionId không hợp lệ' })
+  @IsUUID('all', { message: 'promotionId không hợp lệ' })
   readonly promotionId?: string;
 
   @ApiPropertyOptional()
@@ -301,7 +301,7 @@ export class ReviewQueryDto extends PageOptionsDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'productId không hợp lệ' })
+  @IsUUID('all', { message: 'productId không hợp lệ' })
   readonly productId?: string;
 
   @ApiPropertyOptional({ minimum: 1, maximum: 5 })
@@ -358,7 +358,7 @@ export class UpdateBlogPostDto {
   @ApiPropertyOptional({ nullable: true })
   @IsOptional()
   @ValidateIf((_, v) => v !== null)
-  @IsUUID('4', { message: 'blogCategoryId không hợp lệ' })
+  @IsUUID('all', { message: 'blogCategoryId không hợp lệ' })
   readonly blogCategoryId?: string | null;
 
   @ApiPropertyOptional({ nullable: true })
@@ -404,7 +404,7 @@ export class BlogPostQueryDto extends PageOptionsDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'categoryId không hợp lệ' })
+  @IsUUID('all', { message: 'categoryId không hợp lệ' })
   readonly categoryId?: string;
 
   @ApiPropertyOptional()
@@ -618,7 +618,7 @@ export class ReorderDto {
   @IsArray({ message: 'ids phải là mảng' })
   @ArrayNotEmpty({ message: 'ids không được rỗng' })
   @ArrayMaxSize(500, { message: 'Tối đa 500 mục mỗi lần' })
-  @IsUUID('4', { each: true, message: 'Có id không hợp lệ' })
+  @IsUUID('all', { each: true, message: 'Có id không hợp lệ' })
   readonly ids: string[];
 }
 

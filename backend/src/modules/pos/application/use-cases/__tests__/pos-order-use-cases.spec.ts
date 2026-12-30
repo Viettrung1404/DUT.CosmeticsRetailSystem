@@ -32,6 +32,7 @@ const variant = (over: Partial<PosSaleVariant> = {}): PosSaleVariant => ({
 
 const context = (over: Partial<PosSaleContext> = {}): PosSaleContext => ({
   variants: [variant()],
+  bundles: [],
   promotions: [],
   coupon: null,
   couponUsageCount: 0,

@@ -1,16 +1,55 @@
 import { Injectable } from '@nestjs/common';
 import { Coupon, Prisma, Promotion } from '@prisma/client';
 import { PrismaService } from '@infrastructure/database/prisma.service';
+import { STORE_SHIPPING_POLICY } from '@modules/customer-experience/domain/pricing-engine';
 import {
   CouponData,
   CouponView,
   IPromotionRepository,
+  MoneyPair,
   PromotionData,
+  PromotionPerformance,
+  PromotionPerformanceQuery,
   PromotionView,
 } from '../../domain/repositories/promotion.repository.interface';
 
 const num = (d: Prisma.Decimal | null) => (d === null ? null : Number(d));
 const ids = (json: Prisma.JsonValue | null) => (Array.isArray(json) ? (json as string[]) : null);
+
+// Cùng cách ghi nhận như báo cáo doanh thu: POS lúc bán, online lúc hoàn tất (đơn COMPLETED / RETURNED)
+const storeClause = (column: Prisma.Sql, storeIds?: string[]) =>
+  storeIds
+    ? storeIds.length
+      ? Prisma.sql`AND ${column} IN (${Prisma.join(storeIds.map((id) => Prisma.sql`${id}::uuid`))})`
+      : Prisma.sql`AND false`
+    : Prisma.empty;
+
+const returnStoreClause = (storeIds?: string[]) =>
+  storeIds
+    ? Prisma.sql`AND EXISTS (SELECT 1 FROM orders so WHERE so.id = r.order_id ${storeClause(Prisma.sql`so.store_id`, storeIds)})`
+    : Prisma.empty;
+
+const recognizedSales = (from: Date, to: Date, storeIds?: string[]) => Prisma.sql`
+  sales AS (
+    SELECT o.id, o.total_amount, o.shipping_fee,
+      CASE WHEN o.order_type = 'POS' THEN o.created_at
+        ELSE (SELECT min(h.created_at) FROM order_status_history h WHERE h.order_id = o.id AND h.status = 'COMPLETED')
+      END AS recognized_at
+    FROM orders o WHERE o.status IN ('COMPLETED', 'RETURNED') ${storeClause(Prisma.sql`o.store_id`, storeIds)}
+  ),
+  rec AS (SELECT * FROM sales WHERE recognized_at >= ${from} AND recognized_at < ${to})`;
+
+const returnedAt = (from: Date, to: Date) => Prisma.sql`
+  (SELECT min(h.created_at) FROM return_status_history h WHERE h.return_order_id = r.id AND h.status = 'COMPLETED') >= ${from}
+  AND (SELECT min(h.created_at) FROM return_status_history h WHERE h.return_order_id = r.id AND h.status = 'COMPLETED') < ${to}`;
+
+// Phạm vi khuyến mãi: theo mã sản phẩm hoặc danh mục; để trống cả hai là áp mọi sản phẩm
+const scopeClause = (products: string[] | null, categories: string[] | null): Prisma.Sql => {
+  const parts: Prisma.Sql[] = [];
+  if (products?.length) parts.push(Prisma.sql`p.id = ANY(${products}::uuid[])`);
+  if (categories?.length) parts.push(Prisma.sql`p.category_id = ANY(${categories}::uuid[])`);
+  return parts.length ? Prisma.sql`AND (${Prisma.join(parts, ' OR ')})` : Prisma.empty;
+};
 
 const toPromotion = (p: Promotion & { _count?: { coupons: number } }): PromotionView => ({
   id: p.id,
@@ -29,6 +68,7 @@ const toPromotion = (p: Promotion & { _count?: { coupons: number } }): Promotion
   isActive: p.isActive,
   usedCount: p.usedCount,
   couponCount: p._count?.coupons ?? 0,
+  planId: p.planId,
   createdAt: p.createdAt,
 });
 
@@ -85,7 +125,7 @@ export class PrismaPromotionRepository implements IPromotionRepository {
       this.prisma.promotion.findMany({
         where,
         include: COUNT,
-        orderBy: { startDate: 'desc' },
+        orderBy: [{ startDate: 'desc' }, { id: 'asc' }],
         skip: filter.skip,
         take: filter.take,
       }),
@@ -99,23 +139,84 @@ export class PrismaPromotionRepository implements IPromotionRepository {
     return row ? toPromotion(row) : null;
   }
 
-  async getPromotionUsageTotals(id: string, orderStatuses: string[]) {
-    const [row] = await this.prisma.$queryRaw<
-      { orders: bigint; units: bigint; discount: Prisma.Decimal; gross: Prisma.Decimal; net: Prisma.Decimal }[]
-    >`SELECT COUNT(DISTINCT o.id) AS orders,
-             COALESCE(SUM(oi.quantity), 0) AS units,
-             COALESCE(SUM(oi.discount_amount), 0) AS discount,
-             COALESCE(SUM(oi.unit_price * oi.quantity), 0) AS gross,
-             COALESCE(SUM(oi.total_price), 0) AS net
-      FROM order_items oi JOIN orders o ON o.id = oi.order_id
-      WHERE oi.promotion_id = ${id}::uuid AND o.status IN (${Prisma.join(orderStatuses)})`;
+  async getPromotionPerformance(q: PromotionPerformanceQuery): Promise<PromotionPerformance> {
+    const attributedFilter =
+      q.type === 'FREE_SHIPPING'
+        ? Prisma.sql`EXISTS (SELECT 1 FROM promotion_order_usages u WHERE u.order_id = oi.order_id AND u.promotion_id = ${q.promotionId}::uuid)`
+        : Prisma.sql`oi.promotion_id = ${q.promotionId}::uuid`;
+    const scope = scopeClause(q.applicableProducts, q.applicableCategories);
+
+    const [attributed] = await this.prisma.$queryRaw<Record<string, unknown>[]>`
+      WITH ${recognizedSales(q.from, q.to, q.storeIds)},
+      sold AS (
+        SELECT oi.order_id, oi.quantity,
+          CASE WHEN oi.promotion_id = ${q.promotionId}::uuid
+            THEN COALESCE((oi.pricing_snapshot->>'lineDiscount')::numeric, oi.discount_amount) ELSE 0 END AS discount,
+          oi.unit_price * oi.quantity AS gross, oi.total_price - oi.points_discount AS net
+        FROM rec JOIN order_items oi ON oi.order_id = rec.id WHERE ${attributedFilter}
+      ),
+      back AS (
+        SELECT coalesce(sum(ri.refund_amount), 0) AS refund
+        FROM return_orders r
+        JOIN return_order_items ri ON ri.return_order_id = r.id
+        JOIN order_items oi ON oi.id = ri.order_item_id
+        WHERE r.status = 'COMPLETED' AND ${attributedFilter} AND ${returnedAt(q.from, q.to)} ${returnStoreClause(q.storeIds)}
+      )
+      SELECT (SELECT count(DISTINCT order_id) FROM sold) AS orders,
+        (SELECT coalesce(sum(quantity), 0) FROM sold) AS units,
+        (SELECT coalesce(sum(discount), 0) FROM sold) AS discount,
+        (SELECT coalesce(sum(gross), 0) FROM sold) AS gross,
+        (SELECT coalesce(sum(net), 0) FROM sold) - (SELECT refund FROM back) AS net`;
+
+    const [inPeriod, baseline] = await Promise.all([
+      this.scopeProfit(q.from, q.to, scope, q.storeIds),
+      this.scopeProfit(q.baselineFrom, q.baselineTo, scope, q.storeIds),
+    ]);
+
+    const [waived] = await this.prisma.$queryRaw<{ orders: bigint }[]>`
+      WITH ${recognizedSales(q.from, q.to, q.storeIds)}
+      SELECT count(DISTINCT rec.id) AS orders
+      FROM rec JOIN promotion_order_usages u ON u.order_id = rec.id
+      WHERE u.promotion_id = ${q.promotionId}::uuid AND rec.shipping_fee = 0
+        AND (rec.total_amount - rec.shipping_fee) < ${STORE_SHIPPING_POLICY.freeFrom}`;
+
     return {
-      orderCount: Number(row?.orders ?? 0),
-      unitCount: Number(row?.units ?? 0),
-      discountTotal: Number(row?.discount ?? 0),
-      grossRevenue: Number(row?.gross ?? 0),
-      netRevenue: Number(row?.net ?? 0),
+      orderCount: Number(attributed?.orders ?? 0),
+      unitCount: Number(attributed?.units ?? 0),
+      discountTotal: Number(attributed?.discount ?? 0),
+      grossRevenue: Number(attributed?.gross ?? 0),
+      netRevenue: Number(attributed?.net ?? 0),
+      inPeriod,
+      baseline,
+      shippingWaivedOrders: q.type === 'FREE_SHIPPING' ? Number(waived?.orders ?? 0) : 0,
     };
+  }
+
+  // Doanh thu thuần và giá vốn của mọi dòng thuộc phạm vi khuyến mãi, đã trừ hàng trả cùng phạm vi
+  private async scopeProfit(from: Date, to: Date, scope: Prisma.Sql, storeIds?: string[]): Promise<MoneyPair> {
+    const [row] = await this.prisma.$queryRaw<Record<string, unknown>[]>`
+      WITH ${recognizedSales(from, to, storeIds)},
+      sold AS (
+        SELECT coalesce(sum(oi.total_price - oi.points_discount), 0) AS revenue,
+          coalesce(sum(oi.unit_cost * oi.quantity), 0) AS cost
+        FROM rec JOIN order_items oi ON oi.order_id = rec.id
+        JOIN product_variants v ON v.id = oi.product_variant_id
+        JOIN products p ON p.id = v.product_id
+        WHERE true ${scope}
+      ),
+      back AS (
+        SELECT coalesce(sum(ri.refund_amount), 0) AS revenue,
+          coalesce(sum(ri.quantity * oi.unit_cost), 0) AS cost
+        FROM return_orders r
+        JOIN return_order_items ri ON ri.return_order_id = r.id
+        JOIN order_items oi ON oi.id = ri.order_item_id
+        JOIN product_variants v ON v.id = ri.product_variant_id
+        JOIN products p ON p.id = v.product_id
+        WHERE r.status = 'COMPLETED' AND ${returnedAt(from, to)} ${returnStoreClause(storeIds)} ${scope}
+      )
+      SELECT (SELECT revenue FROM sold) - (SELECT revenue FROM back) AS revenue,
+        (SELECT cost FROM sold) - (SELECT cost FROM back) AS cost`;
+    return { revenue: Number(row?.revenue ?? 0), cost: Number(row?.cost ?? 0) };
   }
 
   async createPromotion(data: PromotionData) {
@@ -170,7 +271,7 @@ export class PrismaPromotionRepository implements IPromotionRepository {
     const [rows, total] = await this.prisma.$transaction([
       this.prisma.coupon.findMany({
         where,
-        orderBy: { createdAt: 'desc' },
+        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
         skip: filter.skip,
         take: filter.take,
       }),

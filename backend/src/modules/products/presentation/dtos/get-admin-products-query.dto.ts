@@ -18,12 +18,12 @@ export class GetAdminProductsQueryDto extends PageOptionsDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'categoryId không hợp lệ' })
+  @IsUUID('all', { message: 'categoryId không hợp lệ' })
   readonly categoryId?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'brandId không hợp lệ' })
+  @IsUUID('all', { message: 'brandId không hợp lệ' })
   readonly brandId?: string;
 
   @ApiPropertyOptional({ description: 'Lọc theo trạng thái kinh doanh' })

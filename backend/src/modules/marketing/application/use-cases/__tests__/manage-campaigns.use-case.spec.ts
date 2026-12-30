@@ -7,7 +7,7 @@ import {
 import { IPromotionRepository } from '../../../domain/repositories/promotion.repository.interface';
 import { canTransition, chunk, validateAudience, validateChannelTarget } from '../../../domain/campaign-rules';
 import { ManageCampaignsUseCase } from '../manage-campaigns.use-case';
-import { ManagePromotionsUseCase, promotionRoi } from '../manage-promotions.use-case';
+import { ManagePromotionsUseCase } from '../manage-promotions.use-case';
 
 const ID = '11111111-1111-4111-8111-111111111111';
 const TIER = '22222222-2222-4222-8222-222222222222';
@@ -234,22 +234,100 @@ describe('ManageCampaignsUseCase', () => {
 });
 
 describe('thống kê khuyến mãi', () => {
-  it('ROI = (doanh thu - tiền giảm) / tiền giảm', () => {
-    expect(promotionRoi(1_000_000, 100_000)).toBe(9);
-    expect(promotionRoi(150_000, 100_000)).toBe(0.5);
-    expect(promotionRoi(500_000, 0)).toBeNull();
+  const NOW = new Date('2026-11-20T00:00:00Z');
+  const base = {
+    id: 'p',
+    name: 'Giảm 30% son',
+    type: 'PERCENTAGE',
+    startDate: new Date('2026-11-10T00:00:00Z'),
+    endDate: new Date('2026-11-30T00:00:00Z'),
+    applicableProducts: ['prod1'],
+    applicableCategories: null,
+  };
+  const perf = (over = {}) => ({
+    orderCount: 3,
+    unitCount: 5,
+    discountTotal: 10_000_000,
+    grossRevenue: 1_000_000,
+    netRevenue: 800_000,
+    inPeriod: { revenue: 120_000_000, cost: 72_000_000 },
+    baseline: { revenue: 100_000_000, cost: 60_000_000 },
+    shippingWaivedOrders: 0,
+    ...over,
+  });
+  const make = (promotion: object, performance: object) => {
+    const promoRepo = {
+      findPromotion: jest.fn().mockResolvedValue(promotion),
+      getPromotionPerformance: jest.fn().mockResolvedValue(performance),
+    } as unknown as jest.Mocked<IPromotionRepository>;
+    return { promoRepo, useCase: new ManagePromotionsUseCase(promoRepo) };
+  };
+
+  it('lãi gộp đợt 48 tr, mốc so 40 tr, tiền giảm 10 tr → tăng thêm 8 tr (đã trừ tiền giảm) là có lãi, ROI 0,8', async () => {
+    const { useCase, promoRepo } = make(base, perf());
+    const stats = await useCase.promotionStats('p', NOW);
+    expect(stats).toMatchObject({
+      periodGrossProfit: 48_000_000,
+      baselineGrossProfit: 40_000_000,
+      incrementalGrossProfit: 8_000_000,
+      discountTotal: 10_000_000,
+      roi: 0.8,
+      period: { days: 10 },
+      meta: { layer: 'tri_thuc', formulas: ['F1', 'F2', 'F3', 'F13', 'F14'], assumptions: [] },
+    });
+    expect(stats).not.toHaveProperty('netBenefit');
+    expect(stats.explanation).toContain('tăng thêm 8 tr sau khi đã trừ 10 tr tiền giảm → đợt có lãi');
+    expect(stats.explanation).toContain('mỗi 1đ giảm mang về 0,8đ lãi gộp thêm');
+    const query = promoRepo.getPromotionPerformance.mock.calls[0][0];
+    expect(query.to).toEqual(NOW);
+    expect(query.baselineFrom).toEqual(new Date('2026-10-31T00:00:00Z'));
+    expect(query.baselineTo).toEqual(base.startDate);
   });
 
-  it('gộp số liệu từ repository kèm ROI', async () => {
-    const promoRepo = {
-      findPromotion: jest.fn().mockResolvedValue({ id: 'p', name: 'KM' }),
-      getPromotionUsageTotals: jest.fn().mockResolvedValue({
-        orderCount: 3, unitCount: 5, discountTotal: 200_000, grossRevenue: 1_000_000, netRevenue: 800_000,
-      }),
-    } as unknown as jest.Mocked<IPromotionRepository>;
-    const stats = await new ManagePromotionsUseCase(promoRepo).promotionStats('p');
-    expect(stats).toMatchObject({ promotionId: 'p', orderCount: 3, roi: 4 });
-    expect(promoRepo.getPromotionUsageTotals).toHaveBeenCalledWith('p', expect.arrayContaining(['COMPLETED']));
-    expect(promoRepo.getPromotionUsageTotals.mock.calls[0][1]).not.toContain('CANCELLED');
+  it('đợt đã kết thúc thì lấy hết ngày kết thúc, không vượt qua hiện tại', async () => {
+    const { useCase, promoRepo } = make({ ...base, endDate: new Date('2026-11-15T00:00:00Z') }, perf());
+    const stats = await useCase.promotionStats('p', NOW);
+    expect(stats.period.days).toBe(5);
+    expect(promoRepo.getPromotionPerformance.mock.calls[0][0].to).toEqual(new Date('2026-11-15T00:00:00Z'));
+  });
+
+  it('lãi gộp tăng thêm âm thì đợt lỗ', async () => {
+    const { useCase } = make(base, perf({ inPeriod: { revenue: 100_000_000, cost: 65_000_000 } }));
+    const stats = await useCase.promotionStats('p', NOW);
+    expect(stats.incrementalGrossProfit).toBe(-5_000_000);
+    expect(stats.roi).toBe(-0.5);
+    expect(stats.explanation).toContain('đợt lỗ');
+  });
+
+  it('không có tiền giảm thì ROI null và nói rõ chưa tính được', async () => {
+    const { useCase } = make(base, perf({ discountTotal: 0 }));
+    const stats = await useCase.promotionStats('p', NOW);
+    expect(stats.roi).toBeNull();
+    expect(stats.explanation).toContain('chưa tính được ROI');
+  });
+
+  it('khuyến mãi chưa bắt đầu không có số liệu', async () => {
+    const { useCase } = make(
+      base,
+      perf({ inPeriod: { revenue: 0, cost: 0 }, baseline: { revenue: 0, cost: 0 }, discountTotal: 0 }),
+    );
+    const stats = await useCase.promotionStats('p', new Date('2026-11-01T00:00:00Z'));
+    expect(stats.period.days).toBe(0);
+    expect(stats.explanation).toContain('chưa bắt đầu');
+  });
+
+  it('FREE_SHIPPING: tiền giảm = số đơn được miễn × phí ship chuẩn, ghi giả định G11', async () => {
+    const { useCase } = make({ ...base, type: 'FREE_SHIPPING' }, perf({ discountTotal: 0, shippingWaivedOrders: 100 }));
+    const stats = await useCase.promotionStats('p', NOW);
+    expect(stats.discountTotal).toBe(3_000_000);
+    expect(stats.roi).toBeCloseTo(8_000_000 / 3_000_000, 4);
+    expect(stats.meta.assumptions).toEqual(['G11']);
+    expect(stats.limitations.join(' ')).toContain('phí ship chuẩn');
+  });
+
+  it('mốc so không có doanh thu thì cảnh báo trong limitations', async () => {
+    const { useCase } = make(base, perf({ baseline: { revenue: 0, cost: 0 } }));
+    const stats = await useCase.promotionStats('p', NOW);
+    expect(stats.limitations[0]).toContain('không có doanh thu');
   });
 });

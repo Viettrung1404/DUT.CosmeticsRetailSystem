@@ -33,7 +33,7 @@ export class PrismaBrandRepository implements IBrandRepository {
         where,
         skip: filter.skip,
         take: filter.take,
-        orderBy: [{ sortOrder: 'asc' }, { createdAt: filter.order }],
+        orderBy: [{ sortOrder: 'asc' }, { createdAt: filter.order }, { id: 'asc' }],
       }),
       this.prisma.brand.count({ where }),
     ]);

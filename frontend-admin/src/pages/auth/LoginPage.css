@@ -1,0 +1,352 @@
+.glowup-login-page-simple {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.glowup-login-art {
+  position: absolute;
+  inset: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 34px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  background:
+    radial-gradient(circle at 76% 22%, rgba(190, 18, 60, 0.3), transparent 24%),
+    radial-gradient(circle at 28% 80%, rgba(124, 58, 237, 0.12), transparent 28%),
+    linear-gradient(155deg, #0f172a 0%, #161827 48%, #32111d 100%);
+}
+
+.glowup-login-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 86%);
+}
+
+.glowup-login-art-brand,
+.glowup-login-art-caption,
+.glowup-login-art-scene {
+  position: relative;
+  z-index: 1;
+}
+
+.glowup-login-art-brand .glowup-brand-mark {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  box-shadow: 0 2px 6px rgba(136, 19, 55, 0.25);
+}
+
+.glowup-login-art-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.glowup-login-art-name {
+  color: #111827;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.glowup-login-art-subtitle {
+  margin-top: 4px;
+  color: #9f1239;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.glowup-login-art-scene {
+  height: 410px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px;
+  opacity: 0.4;
+  align-self: flex-end;
+  margin-right: 6%;
+  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.24));
+}
+
+.glowup-login-art-scene::before {
+  content: '';
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.055), transparent 64%);
+  bottom: 26px;
+}
+
+.glowup-cosmetic {
+  display: block;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.045));
+  backdrop-filter: blur(2px);
+}
+
+.glowup-cosmetic-bottle {
+  width: 92px;
+  height: 250px;
+  border-radius: 42px 42px 20px 20px;
+}
+
+.glowup-cosmetic-bottle::before {
+  content: '';
+  position: absolute;
+  width: 42px;
+  height: 44px;
+  left: 24px;
+  top: -38px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.glowup-cosmetic-tube {
+  width: 70px;
+  height: 190px;
+  margin-bottom: 4px;
+  border-radius: 20px 20px 10px 10px;
+  transform: rotate(-4deg);
+  background: linear-gradient(180deg, rgba(190, 18, 60, 0.28), rgba(255, 255, 255, 0.05));
+}
+
+.glowup-cosmetic-jar {
+  width: 118px;
+  height: 92px;
+  margin-bottom: 2px;
+  border-radius: 22px 22px 28px 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(190, 18, 60, 0.08));
+}
+
+.glowup-cosmetic-jar::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: -14px;
+  height: 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.glowup-login-art-caption {
+  color: #94a3b8;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.glowup-login-form-side-simple {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.glowup-login-card-simple {
+  width: min(420px, 100%);
+  border-radius: 12px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35) !important;
+}
+
+.glowup-login-card-simple .ant-card-body {
+  padding: 34px 34px 30px;
+}
+
+.glowup-login-form-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.glowup-login-form-icon {
+  letter-spacing: 0;
+  text-shadow: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.glowup-login-form-name {
+  display: inline-block;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.glowup-login-form-badge {
+  display: inline-block;
+  margin-left: 6px;
+  color: #64748b;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+
+.glowup-login-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.glowup-login-heading .ant-typography-secondary {
+  font-size: 12px;
+}
+
+.glowup-login-card-simple .glowup-login-title {
+  margin-bottom: 5px !important;
+  font-size: 24px !important;
+}
+
+.glowup-login-error {
+  margin-bottom: 18px;
+}
+
+.glowup-login-form .ant-form-item {
+  margin-bottom: 17px;
+}
+
+.glowup-login-form .ant-form-item-label > label {
+  color: #374151;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.glowup-login-form .ant-input-affix-wrapper {
+  height: 42px;
+  border-radius: 8px;
+}
+
+.glowup-login-form .ant-input-prefix {
+  color: #9ca3af;
+  margin-right: 8px;
+}
+
+.glowup-login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -1px 0 18px;
+  font-size: 12px;
+}
+
+.glowup-login-forgot {
+  padding: 0 !important;
+  color: #9f1239 !important;
+  font-size: 12px;
+}
+
+.glowup-login-submit {
+  height: 42px !important;
+  border-radius: 8px !important;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .glowup-login-art {
+    padding: 22px 18px;
+  }
+
+  .glowup-login-art-scene,
+  .glowup-login-art-caption {
+    display: none;
+  }
+
+  .glowup-login-form-side-simple {
+    padding: 20px 14px;
+  }
+}
+
+.glowup-demo-select {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.glowup-login-page-simple {
+  background: linear-gradient(155deg, #f6f1f3 0%, #efe7ea 100%);
+}
+
+.glowup-login-art {
+  color: #1f2937;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(190, 18, 60, 0.08), transparent 26%),
+    radial-gradient(circle at 10% 92%, rgba(190, 18, 60, 0.06), transparent 28%);
+}
+
+.glowup-login-art::before {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+
+.glowup-login-art-scene {
+  opacity: 0.7;
+  filter: none;
+}
+
+.glowup-login-art-scene::before {
+  border-color: rgba(190, 18, 60, 0.14);
+  background: radial-gradient(circle, rgba(190, 18, 60, 0.04), transparent 64%);
+}
+
+.glowup-cosmetic {
+  border: 1.5px solid rgba(190, 18, 60, 0.28);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: none;
+}
+
+.glowup-cosmetic::before {
+  border-color: rgba(190, 18, 60, 0.28) !important;
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+.glowup-login-card-simple {
+  border: 1px solid #e8dde1 !important;
+  box-shadow: 0 12px 36px rgba(120, 40, 60, 0.1) !important;
+}
+
+.ant-input-affix-wrapper input::placeholder,
+.ant-select-selection-placeholder {
+  color: #6b7280 !important;
+}
+
+.glowup-demo-select [class*='placeholder'] {
+  color: #6b7280 !important;
+}

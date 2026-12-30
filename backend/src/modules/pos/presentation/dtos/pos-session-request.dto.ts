@@ -8,7 +8,7 @@ const SESSION_STATUSES = ['OPEN', 'CLOSED', 'RECONCILED'];
 
 export class OpenPosSessionDto {
   @ApiProperty({ description: 'Cửa hàng mở ca' })
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 
   @ApiProperty({ description: 'Tiền mặt đầu ca có trong két (đồng)', example: 2000000 })
@@ -50,19 +50,19 @@ export class ReconcilePosSessionDto {
 
 export class CurrentPosSessionQueryDto {
   @ApiProperty({ description: 'Cửa hàng cần xem ca đang mở' })
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId: string;
 }
 
 export class PosSessionQueryDto extends PageOptionsDto {
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUUID('4', { message: 'storeId không hợp lệ' })
+  @IsUUID('all', { message: 'storeId không hợp lệ' })
   readonly storeId?: string;
 
   @ApiPropertyOptional({ description: 'Lọc theo thu ngân (id tài khoản)' })
   @IsOptional()
-  @IsUUID('4', { message: 'cashierId không hợp lệ' })
+  @IsUUID('all', { message: 'cashierId không hợp lệ' })
   readonly cashierId?: string;
 
   @ApiPropertyOptional({ enum: SESSION_STATUSES })

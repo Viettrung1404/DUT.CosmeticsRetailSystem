@@ -384,7 +384,7 @@ export class PrismaProductRepository implements IProductRepository {
         where,
         skip: filter.skip,
         take: filter.take,
-        orderBy: { createdAt: filter.order },
+        orderBy: [{ createdAt: filter.order }, { id: 'asc' }],
         include: productIncludeConfig,
       }),
       this.prisma.product.count({ where }),

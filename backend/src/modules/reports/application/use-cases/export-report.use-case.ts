@@ -78,14 +78,15 @@ export class ExportReportUseCase {
   async execute(
     userId: string,
     input: ExportInput,
+    now = new Date(),
   ): Promise<{ filename: string; contentType: string; body: Buffer | string }> {
     const permissions = await this.getPermissions.execute(userId);
     if (!permissions.includes(REQUIRED_PERMISSION[input.type])) {
       throw new ForbiddenException('Bạn không có quyền xem loại báo cáo này nên không thể xuất');
     }
     const format = input.format ?? 'xlsx';
-    const today = toVnDay(new Date());
-    const { subtitle, tables } = await this.content(userId, input);
+    const today = toVnDay(now);
+    const { subtitle, tables } = await this.content(userId, input, now);
     const body =
       format === 'csv'
         ? tables.map((t) => toCsv(t.headers, t.rows)).join('\r\n')
@@ -100,27 +101,27 @@ export class ExportReportUseCase {
     };
   }
 
-  private content(userId: string, input: ExportInput): Promise<ReportContent> {
+  private content(userId: string, input: ExportInput, now: Date): Promise<ReportContent> {
     switch (input.type) {
       case 'revenue':
-        return this.revenueContent(userId, input);
+        return this.revenueContent(userId, input, now);
       case 'products':
-        return this.productContent(userId, input);
+        return this.productContent(userId, input, now);
       case 'staff-kpi':
-        return this.staffContent(userId, input);
+        return this.staffContent(userId, input, now);
       case 'trends':
-        return this.trendContent(userId, input);
+        return this.trendContent(userId, input, now);
       case 'forecast':
-        return this.forecastContent(userId, input);
+        return this.forecastContent(userId, input, now);
       case 'hr':
-        return this.hrContent(userId, input);
+        return this.hrContent(userId, input, now);
       default:
-        return this.rfmContent(userId, input);
+        return this.rfmContent(userId, input, now);
     }
   }
 
-  private async revenueContent(userId: string, input: ExportInput): Promise<ReportContent> {
-    const { rows, totals, categories, from, to } = await this.revenue.execute(userId, input);
+  private async revenueContent(userId: string, input: ExportInput, now: Date): Promise<ReportContent> {
+    const { rows, totals, categories, from, to } = await this.revenue.execute(userId, input, now);
     return {
       subtitle: `Từ ${from} đến ${to}`,
       tables: [
@@ -162,15 +163,22 @@ export class ExportReportUseCase {
     };
   }
 
-  private async productContent(userId: string, input: ExportInput): Promise<ReportContent> {
-    const { bestSellers, slowMovers, byCategory, from, to } = await this.products.execute(userId, input);
+  private async productContent(userId: string, input: ExportInput, now: Date): Promise<ReportContent> {
+    const { bestSellers, slowMovers, byCategory, from, to } = await this.products.execute(userId, input, now);
+    const showProfit = bestSellers.some((p) => 'cost' in p);
     return {
       subtitle: `Từ ${from} đến ${to}`,
       tables: [
         {
           title: 'Bán chạy',
-          headers: ['SKU', 'Sản phẩm', 'Số lượng bán', 'Doanh thu', 'Giá vốn', 'Lợi nhuận gộp'],
-          rows: bestSellers.map((p) => [p.sku, p.productName, p.quantity, p.revenue, p.cost, p.grossProfit]),
+          headers: ['SKU', 'Sản phẩm', 'Số lượng bán', 'Doanh thu', ...(showProfit ? ['Giá vốn', 'Lợi nhuận gộp'] : [])],
+          rows: bestSellers.map((p) => [
+            p.sku,
+            p.productName,
+            p.quantity,
+            p.revenue,
+            ...('cost' in p ? [p.cost as number, (p as unknown as { grossProfit: number }).grossProfit] : []),
+          ]),
         },
         {
           title: 'Bán chậm',
@@ -186,8 +194,8 @@ export class ExportReportUseCase {
     };
   }
 
-  private async staffContent(userId: string, input: ExportInput): Promise<ReportContent> {
-    const { rows, from, to } = await this.staffKpi.execute(userId, input);
+  private async staffContent(userId: string, input: ExportInput, now: Date): Promise<ReportContent> {
+    const { rows, from, to } = await this.staffKpi.execute(userId, input, now);
     return {
       subtitle: `Từ ${from} đến ${to}`,
       tables: [
@@ -218,8 +226,8 @@ export class ExportReportUseCase {
     };
   }
 
-  private async trendContent(userId: string, input: ExportInput): Promise<ReportContent> {
-    const { revenueSeries, categories, heatmap, from, to } = await this.trends.execute(userId, input);
+  private async trendContent(userId: string, input: ExportInput, now: Date): Promise<ReportContent> {
+    const { revenueSeries, categories, heatmap, from, to } = await this.trends.execute(userId, input, now);
     return {
       subtitle: `Từ ${from} đến ${to}`,
       tables: [
@@ -242,10 +250,10 @@ export class ExportReportUseCase {
     };
   }
 
-  private async forecastContent(userId: string, input: ExportInput): Promise<ReportContent> {
+  private async forecastContent(userId: string, input: ExportInput, now: Date): Promise<ReportContent> {
     const { methodLabel, history, forecast } = await this.forecast.execute(userId, {
       storeId: input.storeId,
-    });
+    }, now);
     return {
       subtitle: methodLabel,
       tables: [
@@ -263,8 +271,8 @@ export class ExportReportUseCase {
     };
   }
 
-  private async hrContent(userId: string, input: ExportInput): Promise<ReportContent> {
-    const report = await this.hr.execute(userId, input);
+  private async hrContent(userId: string, input: ExportInput, now: Date): Promise<ReportContent> {
+    const report = await this.hr.execute(userId, input, now);
     const tables: ReportTable[] = [
       {
         title: 'Tổng quan',
@@ -301,11 +309,11 @@ export class ExportReportUseCase {
     return { subtitle: `Chấm công từ ${report.from} đến ${report.to}`, tables };
   }
 
-  private async rfmContent(userId: string, input: ExportInput): Promise<ReportContent> {
+  private async rfmContent(userId: string, input: ExportInput, now: Date): Promise<ReportContent> {
     const { customers } = await this.rfm.execute(userId, {
       storeId: input.storeId,
       limit: Number.MAX_SAFE_INTEGER,
-    });
+    }, now);
     return {
       subtitle: 'Khung 12 tháng gần nhất',
       tables: [
